@@ -1,0 +1,3238 @@
+{
+ "format": "lentrinh-pack",
+ "version": 1,
+ "topics": [
+  {
+   "id": "band-a-1",
+   "name": "🎧 A1–A2 · Bộ 1: Joining a library",
+   "words": [],
+   "sentences": [],
+   "passages": [
+    {
+     "title": "Section 1 · Joining a library",
+     "level": "A1–A2",
+     "lines": [
+      {
+       "en": "Good morning. I would like to join the library, please.",
+       "vi": "Chào buổi sáng. Tôi muốn đăng ký làm thẻ thư viện."
+      },
+      {
+       "en": "Of course. First, can I have your name?",
+       "vi": "Dạ được. Trước hết, cho tôi xin tên của bạn."
+      },
+      {
+       "en": "My name is Linda Parker. That is P, A, R, K, E, R.",
+       "vi": "Tên tôi là Linda Parker. Parker đánh vần là P, A, R, K, E, R."
+      },
+      {
+       "en": "Thank you. And what is your address?",
+       "vi": "Cảm ơn. Địa chỉ của bạn là gì?"
+      },
+      {
+       "en": "I live at 42 Green Street.",
+       "vi": "Tôi sống ở số 42 phố Green."
+      },
+      {
+       "en": "Good. Do you have a phone number?",
+       "vi": "Tốt. Bạn có số điện thoại không?"
+      },
+      {
+       "en": "Yes, it is 0912 4455.",
+       "vi": "Có, số là 0912 4455."
+      },
+      {
+       "en": "What kind of books do you like to read?",
+       "vi": "Bạn thích đọc loại sách nào?"
+      },
+      {
+       "en": "I like travel books and stories about animals.",
+       "vi": "Tôi thích sách du lịch và truyện về động vật."
+      },
+      {
+       "en": "You can take out five books at one time.",
+       "vi": "Bạn được mượn năm cuốn sách một lần."
+      },
+      {
+       "en": "You must bring them back after two weeks.",
+       "vi": "Bạn phải trả lại sau hai tuần."
+      },
+      {
+       "en": "The library is open from nine in the morning to six in the evening.",
+       "vi": "Thư viện mở cửa từ chín giờ sáng đến sáu giờ tối."
+      },
+      {
+       "en": "It is closed on Sundays.",
+       "vi": "Thư viện đóng cửa vào Chủ nhật."
+      },
+      {
+       "en": "The card costs ten dollars for one year.",
+       "vi": "Thẻ có giá mười đô la cho một năm."
+      }
+     ],
+     "form": [
+      {
+       "q": "Family name: ____",
+       "a": "Parker"
+      },
+      {
+       "q": "House number: ____ Green Street",
+       "a": "42"
+      },
+      {
+       "q": "Telephone: 0912 ____",
+       "a": "4455"
+      },
+      {
+       "q": "Number of books you can take: ____",
+       "a": "five",
+       "alt": [
+        "5"
+       ]
+      },
+      {
+       "q": "Return books after: ____ weeks",
+       "a": "two",
+       "alt": [
+        "2"
+       ]
+      },
+      {
+       "q": "Library closed on: ____",
+       "a": "Sundays"
+      },
+      {
+       "q": "Cost of card for one year: ____ dollars",
+       "a": "ten",
+       "alt": [
+        "10"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band-a-2",
+   "name": "🎧 A1–A2 · Bộ 2: Booking a table",
+   "words": [],
+   "sentences": [],
+   "passages": [
+    {
+     "title": "Section 1 · Booking a table",
+     "level": "A1–A2",
+     "lines": [
+      {
+       "en": "Hello, Blue Moon Restaurant. How can I help you?",
+       "vi": "Xin chào, nhà hàng Blue Moon đây. Tôi giúp gì được cho bạn?"
+      },
+      {
+       "en": "I would like to book a table for Saturday, please.",
+       "vi": "Tôi muốn đặt một bàn cho ngày thứ Bảy."
+      },
+      {
+       "en": "What time would you like to come?",
+       "vi": "Bạn muốn đến lúc mấy giờ?"
+      },
+      {
+       "en": "At seven o'clock in the evening.",
+       "vi": "Lúc bảy giờ tối."
+      },
+      {
+       "en": "How many people will there be?",
+       "vi": "Sẽ có bao nhiêu người?"
+      },
+      {
+       "en": "There will be six people, two adults and four children.",
+       "vi": "Sẽ có sáu người, hai người lớn và bốn trẻ em."
+      },
+      {
+       "en": "Can I have your name, please?",
+       "vi": "Cho tôi xin tên của bạn."
+      },
+      {
+       "en": "It is David Nguyen. My phone number is 0988 2201.",
+       "vi": "Tôi là David Nguyen. Số điện thoại của tôi là 0988 2201."
+      },
+      {
+       "en": "Do you want a table near the window or near the door?",
+       "vi": "Bạn muốn bàn gần cửa sổ hay gần cửa ra vào?"
+      },
+      {
+       "en": "Near the window, please. The children like to look outside.",
+       "vi": "Gần cửa sổ nhé. Bọn trẻ thích nhìn ra ngoài."
+      },
+      {
+       "en": "Is there anything special about the food?",
+       "vi": "Có điều gì đặc biệt về món ăn không?"
+      },
+      {
+       "en": "One of the children cannot eat fish.",
+       "vi": "Một đứa trẻ không ăn được cá."
+      },
+      {
+       "en": "No problem. We have chicken and rice for children.",
+       "vi": "Không sao. Chúng tôi có gà và cơm cho trẻ em."
+      },
+      {
+       "en": "Thank you. See you on Saturday.",
+       "vi": "Cảm ơn. Hẹn gặp vào thứ Bảy."
+      }
+     ],
+     "form": [
+      {
+       "q": "Day: ____",
+       "a": "Saturday"
+      },
+      {
+       "q": "Time in the evening: ____ o'clock",
+       "a": "seven",
+       "alt": [
+        "7"
+       ]
+      },
+      {
+       "q": "Number of people: ____",
+       "a": "six",
+       "alt": [
+        "6"
+       ]
+      },
+      {
+       "q": "Name: David ____",
+       "a": "Nguyen"
+      },
+      {
+       "q": "Phone: 0988 ____",
+       "a": "2201"
+      },
+      {
+       "q": "Table near the: ____",
+       "a": "window"
+      },
+      {
+       "q": "A child cannot eat: ____",
+       "a": "fish"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band-a-3",
+   "name": "🎧 A1–A2 · Bộ 3: A day at the city market",
+   "words": [],
+   "sentences": [],
+   "passages": [
+    {
+     "title": "Section 2 · A day at the city market",
+     "level": "A1–A2",
+     "lines": [
+      {
+       "en": "Welcome to the city market. I am your guide today.",
+       "vi": "Chào mừng đến chợ thành phố. Hôm nay tôi là hướng dẫn viên của các bạn."
+      },
+      {
+       "en": "The market is open every day from six in the morning.",
+       "vi": "Chợ mở cửa mỗi ngày từ sáu giờ sáng."
+      },
+      {
+       "en": "The best time to visit is early morning, when the food is fresh.",
+       "vi": "Thời gian tốt nhất để đến là buổi sáng sớm, khi đồ ăn còn tươi."
+      },
+      {
+       "en": "On the left, you can see the fruit stalls.",
+       "vi": "Bên trái, bạn có thể thấy các quầy trái cây."
+      },
+      {
+       "en": "Mangoes and bananas are very cheap this month.",
+       "vi": "Xoài và chuối rất rẻ trong tháng này."
+      },
+      {
+       "en": "In the middle of the market, there is a small cafe.",
+       "vi": "Ở giữa chợ có một quán cà phê nhỏ."
+      },
+      {
+       "en": "It sells hot coffee and sweet cakes.",
+       "vi": "Quán bán cà phê nóng và bánh ngọt."
+      },
+      {
+       "en": "At the back, you can buy clothes and shoes.",
+       "vi": "Ở phía sau, bạn có thể mua quần áo và giày dép."
+      },
+      {
+       "en": "Please remember to ask for a lower price. This is normal here.",
+       "vi": "Hãy nhớ hỏi giá thấp hơn. Điều này là bình thường ở đây."
+      },
+      {
+       "en": "Most stalls only take cash, so bring some money.",
+       "vi": "Hầu hết các quầy chỉ nhận tiền mặt, nên hãy mang theo tiền."
+      },
+      {
+       "en": "The toilets are next to the main gate.",
+       "vi": "Nhà vệ sinh ở cạnh cổng chính."
+      },
+      {
+       "en": "We will meet again at the gate at eleven o'clock.",
+       "vi": "Chúng ta sẽ gặp lại ở cổng lúc mười một giờ."
+      }
+     ],
+     "form": [
+      {
+       "q": "Market opens at: ____ a.m.",
+       "a": "six",
+       "alt": [
+        "6"
+       ]
+      },
+      {
+       "q": "Best time to visit: early ____",
+       "a": "morning"
+      },
+      {
+       "q": "Fruits that are cheap: mangoes and ____",
+       "a": "bananas"
+      },
+      {
+       "q": "The cafe sells coffee and ____",
+       "a": "cakes"
+      },
+      {
+       "q": "At the back you can buy clothes and ____",
+       "a": "shoes"
+      },
+      {
+       "q": "Most stalls only take: ____",
+       "a": "cash"
+      },
+      {
+       "q": "Meet at the gate at: ____ o'clock",
+       "a": "eleven",
+       "alt": [
+        "11"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band-b-1",
+   "name": "🎧 B1–B2 · Bộ 1: Welcome to the sports centre",
+   "words": [],
+   "sentences": [],
+   "passages": [
+    {
+     "title": "Section 2 · Welcome to the sports centre",
+     "level": "B1–B2",
+     "lines": [
+      {
+       "en": "Good evening, everyone, and welcome to the new Riverside Sports Centre.",
+       "vi": "Chào buổi tối mọi người, và chào mừng đến Trung tâm thể thao Riverside mới."
+      },
+      {
+       "en": "Before we begin the tour, let me explain a few important things about how the centre works.",
+       "vi": "Trước khi bắt đầu tham quan, hãy để tôi giải thích vài điều quan trọng về cách trung tâm hoạt động."
+      },
+      {
+       "en": "The swimming pool is on the ground floor, and it is open from six thirty in the morning until nine at night.",
+       "vi": "Hồ bơi ở tầng trệt và mở cửa từ sáu giờ rưỡi sáng đến chín giờ tối."
+      },
+      {
+       "en": "Please remember that children under twelve must always be with an adult.",
+       "vi": "Xin nhớ rằng trẻ em dưới mười hai tuổi luôn phải đi cùng người lớn."
+      },
+      {
+       "en": "The gym is on the first floor, and it has more than sixty machines, so you rarely have to wait.",
+       "vi": "Phòng tập ở tầng một, có hơn sáu mươi máy nên bạn hiếm khi phải chờ."
+      },
+      {
+       "en": "If you have never used a gym before, you can book a free session with one of our trainers.",
+       "vi": "Nếu bạn chưa từng tập gym, bạn có thể đặt một buổi miễn phí với huấn luyện viên."
+      },
+      {
+       "en": "We also offer a range of classes, including yoga on Monday evenings and dance on Thursdays.",
+       "vi": "Chúng tôi cũng có nhiều lớp, gồm yoga vào tối thứ Hai và nhảy vào thứ Năm."
+      },
+      {
+       "en": "Classes are included in the monthly fee, but you need to reserve a place online because they fill up quickly.",
+       "vi": "Các lớp đã gồm trong phí hằng tháng, nhưng bạn cần giữ chỗ trực tuyến vì chúng nhanh kín chỗ."
+      },
+      {
+       "en": "The monthly membership costs thirty-five pounds, or you can pay three hundred for a full year.",
+       "vi": "Thẻ thành viên hằng tháng giá ba mươi lăm bảng, hoặc bạn có thể trả ba trăm cho cả năm."
+      },
+      {
+       "en": "Students receive a twenty percent discount if they show a valid card.",
+       "vi": "Sinh viên được giảm hai mươi phần trăm nếu xuất trình thẻ hợp lệ."
+      },
+      {
+       "en": "Finally, please use the lockers in the changing rooms, because the centre cannot take responsibility for lost items.",
+       "vi": "Cuối cùng, xin hãy dùng tủ khóa trong phòng thay đồ vì trung tâm không chịu trách nhiệm về đồ bị mất."
+      },
+      {
+       "en": "Now, if you would like to follow me, we will start with the swimming pool.",
+       "vi": "Bây giờ, nếu mọi người đi theo tôi, chúng ta sẽ bắt đầu từ hồ bơi."
+      }
+     ],
+     "form": [
+      {
+       "q": "Pool opens at: ____ in the morning",
+       "a": "six thirty",
+       "alt": [
+        "6.30",
+        "6:30",
+        "6 30"
+       ]
+      },
+      {
+       "q": "Children under ____ must be with an adult",
+       "a": "twelve",
+       "alt": [
+        "12"
+       ]
+      },
+      {
+       "q": "Number of machines in the gym: more than ____",
+       "a": "sixty",
+       "alt": [
+        "60"
+       ]
+      },
+      {
+       "q": "Yoga class on: ____ evenings",
+       "a": "Monday"
+      },
+      {
+       "q": "Monthly fee: ____ pounds",
+       "a": "thirty-five",
+       "alt": [
+        "35",
+        "thirty five"
+       ]
+      },
+      {
+       "q": "Student discount: ____ percent",
+       "a": "twenty",
+       "alt": [
+        "20"
+       ]
+      },
+      {
+       "q": "Keep your things in the: ____",
+       "a": "lockers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band-b-2",
+   "name": "🎧 B1–B2 · Bộ 2: Students planning a project",
+   "words": [],
+   "sentences": [],
+   "passages": [
+    {
+     "title": "Section 3 · Students planning a project",
+     "level": "B1–B2",
+     "lines": [
+      {
+       "en": "So, we have to finish the group project by the end of the month, don't we?",
+       "vi": "Vậy là chúng ta phải xong dự án nhóm vào cuối tháng, đúng không?"
+      },
+      {
+       "en": "That's right, and we haven't even chosen a topic yet.",
+       "vi": "Đúng vậy, và chúng ta thậm chí còn chưa chọn chủ đề."
+      },
+      {
+       "en": "I was thinking we could look at how social media affects teenagers' sleep.",
+       "vi": "Mình nghĩ chúng ta có thể xem mạng xã hội ảnh hưởng đến giấc ngủ của thanh thiếu niên thế nào."
+      },
+      {
+       "en": "That sounds interesting, but I'm worried that there might be too much information to cover.",
+       "vi": "Nghe thú vị đấy, nhưng mình lo là có thể có quá nhiều thông tin để đề cập."
+      },
+      {
+       "en": "Perhaps we should narrow it down to students at our own university.",
+       "vi": "Có lẽ chúng ta nên thu hẹp lại ở sinh viên trường mình."
+      },
+      {
+       "en": "Good idea. We could send a short questionnaire to about a hundred students.",
+       "vi": "Ý hay đấy. Chúng ta có thể gửi một bảng hỏi ngắn cho khoảng một trăm sinh viên."
+      },
+      {
+       "en": "I can design the questionnaire if somebody else collects the answers.",
+       "vi": "Mình có thể thiết kế bảng hỏi nếu ai đó thu thập câu trả lời."
+      },
+      {
+       "en": "I'll do that. I'm quite good at organising data in spreadsheets.",
+       "vi": "Mình sẽ làm việc đó. Mình khá giỏi sắp xếp dữ liệu trong bảng tính."
+      },
+      {
+       "en": "Then Sam can write the introduction, and I'll prepare the presentation slides.",
+       "vi": "Vậy thì Sam có thể viết phần mở đầu và mình sẽ chuẩn bị các slide thuyết trình."
+      },
+      {
+       "en": "We must be careful about the deadline, because the tutor won't accept late work.",
+       "vi": "Chúng ta phải cẩn thận về hạn nộp vì giảng viên sẽ không nhận bài trễ."
+      },
+      {
+       "en": "Let's meet again on Friday afternoon to check our progress.",
+       "vi": "Hãy gặp lại vào chiều thứ Sáu để kiểm tra tiến độ."
+      },
+      {
+       "en": "Agreed. I'll book a study room in the library for two o'clock.",
+       "vi": "Đồng ý. Mình sẽ đặt một phòng học trong thư viện lúc hai giờ."
+      }
+     ],
+     "form": [
+      {
+       "q": "Project topic: social media and teenagers' ____",
+       "a": "sleep"
+      },
+      {
+       "q": "Number of students for the questionnaire: about ____",
+       "a": "a hundred",
+       "alt": [
+        "100",
+        "one hundred"
+       ]
+      },
+      {
+       "q": "Sam will write the: ____",
+       "a": "introduction"
+      },
+      {
+       "q": "The data will be organised in: ____",
+       "a": "spreadsheets"
+      },
+      {
+       "q": "The tutor will not accept ____ work",
+       "a": "late"
+      },
+      {
+       "q": "Next meeting: Friday ____",
+       "a": "afternoon"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band-b-3",
+   "name": "🎧 B1–B2 · Bộ 3: Booking a language course",
+   "words": [],
+   "sentences": [],
+   "passages": [
+    {
+     "title": "Section 1 · Booking a language course",
+     "level": "B1–B2",
+     "lines": [
+      {
+       "en": "Good morning, Sunrise Language School. How may I help you?",
+       "vi": "Chào buổi sáng, trường ngoại ngữ Sunrise. Tôi có thể giúp gì cho bạn?"
+      },
+      {
+       "en": "Hello. I'm interested in an evening course in Spanish for beginners.",
+       "vi": "Xin chào. Tôi quan tâm đến một khóa tiếng Tây Ban Nha buổi tối cho người mới bắt đầu."
+      },
+      {
+       "en": "We have two groups. One starts on the fourth of March and the other on the eighteenth.",
+       "vi": "Chúng tôi có hai nhóm. Một nhóm bắt đầu ngày mùng bốn tháng Ba và nhóm kia ngày mười tám."
+      },
+      {
+       "en": "I'd prefer the later one, if there are still places.",
+       "vi": "Tôi thích nhóm sau hơn, nếu còn chỗ."
+      },
+      {
+       "en": "Yes, there are three places left. Classes are on Tuesdays and Thursdays from six to eight.",
+       "vi": "Vâng, còn ba chỗ. Lớp học vào thứ Ba và thứ Năm từ sáu đến tám giờ."
+      },
+      {
+       "en": "How much does the whole course cost?",
+       "vi": "Cả khóa học giá bao nhiêu?"
+      },
+      {
+       "en": "It's two hundred and forty pounds, and that includes the textbook.",
+       "vi": "Là hai trăm bốn mươi bảng, và đã gồm sách giáo trình."
+      },
+      {
+       "en": "Is it possible to pay in two parts?",
+       "vi": "Có thể trả làm hai lần không?"
+      },
+      {
+       "en": "Certainly. You can pay half now and half in the third week.",
+       "vi": "Dĩ nhiên. Bạn có thể trả một nửa bây giờ và một nửa vào tuần thứ ba."
+      },
+      {
+       "en": "Could I have your full name and an email address, please?",
+       "vi": "Cho tôi xin họ tên đầy đủ và địa chỉ email của bạn."
+      },
+      {
+       "en": "It's Maria Costa, spelled C, O, S, T, A, and my email is maria dot costa at mail dot com.",
+       "vi": "Là Maria Costa, đánh vần C, O, S, T, A, và email của tôi là maria.costa@mail.com."
+      },
+      {
+       "en": "Thank you. We'll send you a confirmation by email within two days.",
+       "vi": "Cảm ơn bạn. Chúng tôi sẽ gửi xác nhận qua email trong vòng hai ngày."
+      }
+     ],
+     "form": [
+      {
+       "q": "Course language: ____",
+       "a": "Spanish"
+      },
+      {
+       "q": "Course starts on ____ March",
+       "a": "eighteenth"
+      },
+      {
+       "q": "Classes on Tuesdays and ____",
+       "a": "Thursdays"
+      },
+      {
+       "q": "Places left: ____",
+       "a": "three",
+       "alt": [
+        "3"
+       ]
+      },
+      {
+       "q": "Course fee: ____ pounds",
+       "a": "two hundred and forty",
+       "alt": [
+        "240",
+        "two hundred forty"
+       ]
+      },
+      {
+       "q": "Fee includes the ____",
+       "a": "textbook"
+      },
+      {
+       "q": "Second payment in week: ____",
+       "a": "three",
+       "alt": [
+        "3"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band-c-1",
+   "name": "🎧 C1–C2 · Bộ 1: The science of sleep",
+   "words": [],
+   "sentences": [],
+   "passages": [
+    {
+     "title": "Section 4 · Lecture: the science of sleep",
+     "level": "C1–C2",
+     "lines": [
+      {
+       "en": "Today I would like to examine one of the most overlooked aspects of human health, namely sleep, and why modern societies are sleeping less than ever before.",
+       "vi": "Hôm nay tôi muốn xem xét một trong những khía cạnh bị bỏ qua nhất của sức khỏe con người, đó là giấc ngủ, và vì sao các xã hội hiện đại ngủ ít hơn bao giờ hết."
+      },
+      {
+       "en": "For much of the twentieth century, researchers assumed that the brain simply switched off during the night.",
+       "vi": "Trong phần lớn thế kỷ hai mươi, các nhà nghiên cứu cho rằng não đơn giản là tắt đi vào ban đêm."
+      },
+      {
+       "en": "It was not until the 1950s that scientists discovered that sleep consists of distinct cycles, each lasting roughly ninety minutes.",
+       "vi": "Mãi đến thập niên 1950, các nhà khoa học mới phát hiện rằng giấc ngủ gồm các chu kỳ riêng biệt, mỗi chu kỳ kéo dài khoảng chín mươi phút."
+      },
+      {
+       "en": "During the deepest phase, the body repairs tissue and strengthens the immune system, whereas the dreaming phase appears to play a central role in memory.",
+       "vi": "Trong pha sâu nhất, cơ thể sửa chữa mô và tăng cường hệ miễn dịch, còn pha mơ dường như đóng vai trò trung tâm với trí nhớ."
+      },
+      {
+       "en": "A long-term study of more than ten thousand adults found that those who slept fewer than six hours were significantly more likely to develop heart disease.",
+       "vi": "Một nghiên cứu dài hạn trên hơn mười nghìn người trưởng thành cho thấy những ai ngủ dưới sáu giờ có khả năng mắc bệnh tim cao hơn đáng kể."
+      },
+      {
+       "en": "Interestingly, the effect was far weaker among participants who took a short nap during the afternoon.",
+       "vi": "Điều thú vị là tác động yếu hơn nhiều ở những người tham gia có chợp mắt ngắn vào buổi chiều."
+      },
+      {
+       "en": "The main culprit, according to most experts, is artificial light, particularly the blue light emitted by screens.",
+       "vi": "Thủ phạm chính, theo hầu hết các chuyên gia, là ánh sáng nhân tạo, đặc biệt là ánh sáng xanh phát ra từ màn hình."
+      },
+      {
+       "en": "This light suppresses melatonin, the hormone that tells the body it is time to rest.",
+       "vi": "Ánh sáng này ức chế melatonin, loại hormone báo cho cơ thể biết đã đến lúc nghỉ ngơi."
+      },
+      {
+       "en": "Some schools have responded by starting lessons later, and the early results show a modest improvement in concentration and exam performance.",
+       "vi": "Một số trường đã phản ứng bằng cách bắt đầu giờ học muộn hơn và kết quả ban đầu cho thấy sự cải thiện nhỏ về sự tập trung và kết quả thi."
+      },
+      {
+       "en": "In conclusion, sleep should be regarded not as a luxury but as a biological necessity, and policy makers would do well to treat it as such.",
+       "vi": "Tóm lại, giấc ngủ nên được xem không phải là điều xa xỉ mà là nhu cầu sinh học, và các nhà hoạch định chính sách nên coi nó như vậy."
+      }
+     ],
+     "form": [
+      {
+       "q": "Sleep cycles last roughly ____ minutes",
+       "a": "ninety"
+      },
+      {
+       "q": "Cycles were discovered in the ____",
+       "a": "1950s",
+       "alt": [
+        "1950",
+        "fifties"
+       ]
+      },
+      {
+       "q": "Deepest phase: the body repairs ____",
+       "a": "tissue"
+      },
+      {
+       "q": "Adults who slept fewer than ____ hours had more heart disease",
+       "a": "six",
+       "alt": [
+        "6"
+       ]
+      },
+      {
+       "q": "Effect was weaker in people who took a ____",
+       "a": "nap"
+      },
+      {
+       "q": "Blue light suppresses the hormone ____",
+       "a": "melatonin"
+      },
+      {
+       "q": "Some schools start lessons ____",
+       "a": "later"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band-c-2",
+   "name": "🎧 C1–C2 · Bộ 2: Coral reefs under pressure",
+   "words": [],
+   "sentences": [],
+   "passages": [
+    {
+     "title": "Section 4 · Lecture: coral reefs under pressure",
+     "level": "C1–C2",
+     "lines": [
+      {
+       "en": "Coral reefs cover less than one percent of the ocean floor, yet they support roughly a quarter of all marine species.",
+       "vi": "Rạn san hô phủ chưa đến một phần trăm đáy đại dương, nhưng nuôi dưỡng khoảng một phần tư toàn bộ loài sinh vật biển."
+      },
+      {
+       "en": "This extraordinary biodiversity depends on a delicate partnership between the coral animal and microscopic algae living inside its tissue.",
+       "vi": "Sự đa dạng sinh học phi thường này phụ thuộc vào mối hợp tác mong manh giữa động vật san hô và tảo vi mô sống bên trong mô của nó."
+      },
+      {
+       "en": "When the water becomes too warm, the coral expels these algae, and it turns white in a process known as bleaching.",
+       "vi": "Khi nước trở nên quá ấm, san hô thải tảo này ra và chuyển màu trắng trong một quá trình gọi là tẩy trắng."
+      },
+      {
+       "en": "Bleaching does not kill a reef immediately, but if high temperatures persist for several weeks, recovery becomes unlikely.",
+       "vi": "Tẩy trắng không giết chết rạn ngay lập tức, nhưng nếu nhiệt độ cao kéo dài vài tuần thì khó có thể phục hồi."
+      },
+      {
+       "en": "Over the past three decades, the Great Barrier Reef has lost approximately half of its coral cover.",
+       "vi": "Trong ba thập kỷ qua, Rạn san hô Great Barrier đã mất khoảng một nửa độ phủ san hô."
+      },
+      {
+       "en": "Rising temperature is not the only threat, since agricultural runoff carries fertiliser that encourages the growth of harmful seaweed.",
+       "vi": "Nhiệt độ tăng không phải là mối đe dọa duy nhất, vì nước chảy tràn từ nông nghiệp mang phân bón làm tảo hại phát triển."
+      },
+      {
+       "en": "Researchers are therefore experimenting with heat-tolerant coral, which is grown in laboratories and then planted on damaged reefs.",
+       "vi": "Vì vậy các nhà nghiên cứu đang thử nghiệm san hô chịu nhiệt, được nuôi trong phòng thí nghiệm rồi trồng lên các rạn bị hư hại."
+      },
+      {
+       "en": "Critics argue that such projects are costly and can only restore small areas, which is why reducing carbon emissions remains the priority.",
+       "vi": "Các nhà phê bình cho rằng những dự án như vậy tốn kém và chỉ phục hồi được diện tích nhỏ, đó là lý do giảm khí thải carbon vẫn là ưu tiên."
+      },
+      {
+       "en": "Local communities also have a vital role, because sustainable fishing can keep the ecosystem in balance.",
+       "vi": "Cộng đồng địa phương cũng có vai trò thiết yếu, vì đánh bắt bền vững có thể giữ cho hệ sinh thái cân bằng."
+      },
+      {
+       "en": "To sum up, the future of coral reefs will be decided by global climate policy as much as by scientific innovation.",
+       "vi": "Tóm lại, tương lai của rạn san hô sẽ được quyết định bởi chính sách khí hậu toàn cầu nhiều như bởi đổi mới khoa học."
+      }
+     ],
+     "form": [
+      {
+       "q": "Reefs cover less than ____ percent of the ocean floor",
+       "a": "one",
+       "alt": [
+        "1"
+       ]
+      },
+      {
+       "q": "Reefs support about a ____ of marine species",
+       "a": "quarter"
+      },
+      {
+       "q": "Corals turn white in a process called ____",
+       "a": "bleaching"
+      },
+      {
+       "q": "The Great Barrier Reef lost about ____ of its coral",
+       "a": "half"
+      },
+      {
+       "q": "Agricultural runoff carries ____",
+       "a": "fertiliser"
+      },
+      {
+       "q": "Scientists grow heat-tolerant coral in ____",
+       "a": "laboratories"
+      },
+      {
+       "q": "Priority: reducing carbon ____",
+       "a": "emissions"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "band-c-3",
+   "name": "🎧 C1–C2 · Bộ 3: A seminar on research methods",
+   "words": [],
+   "sentences": [],
+   "passages": [
+    {
+     "title": "Section 3 · Seminar on research methods",
+     "level": "C1–C2",
+     "lines": [
+      {
+       "en": "Before we begin the analysis, I'd like to hear your thoughts on whether our sample is representative enough.",
+       "vi": "Trước khi bắt đầu phân tích, tôi muốn nghe ý kiến của các bạn về việc mẫu của chúng ta có đủ tính đại diện hay không."
+      },
+      {
+       "en": "Honestly, I'm concerned that most of the respondents were first-year students, which could distort the results.",
+       "vi": "Thành thật mà nói, tôi lo rằng hầu hết người trả lời là sinh viên năm nhất, điều có thể làm sai lệch kết quả."
+      },
+      {
+       "en": "That's a fair point, although the response rate from the other years was disappointingly low.",
+       "vi": "Đó là một nhận xét hợp lý, dù tỷ lệ phản hồi từ các năm khác thấp một cách đáng thất vọng."
+      },
+      {
+       "en": "Might it be worth following up with a small number of interviews to balance the picture?",
+       "vi": "Liệu có đáng để làm thêm một số cuộc phỏng vấn nhỏ để cân bằng bức tranh không?"
+      },
+      {
+       "en": "Qualitative data would certainly add depth, but it would also take considerably more time than we have left.",
+       "vi": "Dữ liệu định tính chắc chắn sẽ thêm chiều sâu, nhưng cũng tốn nhiều thời gian hơn khoảng còn lại của chúng ta."
+      },
+      {
+       "en": "In that case, perhaps we should acknowledge the limitation openly in the discussion section rather than ignore it.",
+       "vi": "Vậy thì có lẽ chúng ta nên thừa nhận hạn chế đó một cách công khai trong phần thảo luận thay vì phớt lờ nó."
+      },
+      {
+       "en": "I agree, because examiners tend to reward honesty about methodology far more than they punish minor flaws.",
+       "vi": "Tôi đồng ý, vì giám khảo thường đánh giá cao sự trung thực về phương pháp hơn là phạt các sai sót nhỏ."
+      },
+      {
+       "en": "Moving on, the statistical test we selected assumes that the data follow a normal distribution.",
+       "vi": "Tiếp theo, phép kiểm định thống kê chúng ta chọn giả định dữ liệu tuân theo phân phối chuẩn."
+      },
+      {
+       "en": "It might be safer to run a non-parametric alternative as well and compare the outcomes.",
+       "vi": "Có thể an toàn hơn nếu chạy thêm một phép kiểm định phi tham số và so sánh kết quả."
+      },
+      {
+       "en": "Excellent suggestion. Let's divide the tasks and report back to the tutor on Wednesday.",
+       "vi": "Gợi ý tuyệt vời. Hãy chia việc và báo cáo lại với giảng viên vào thứ Tư."
+      }
+     ],
+     "form": [
+      {
+       "q": "Concern: most respondents were ____-year students",
+       "a": "first"
+      },
+      {
+       "q": "Response rate from other years was ____",
+       "a": "low"
+      },
+      {
+       "q": "Interviews would add depth but take more ____",
+       "a": "time"
+      },
+      {
+       "q": "The limitation should be acknowledged in the ____ section",
+       "a": "discussion"
+      },
+      {
+       "q": "Examiners reward honesty about ____",
+       "a": "methodology"
+      },
+      {
+       "q": "The test assumes a ____ distribution",
+       "a": "normal"
+      },
+      {
+       "q": "Report back to the tutor on ____",
+       "a": "Wednesday"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "id": "a2-bus-driver",
+   "title": "A Day in the Life of a Bus Driver",
+   "source": "Nguyên ơi học đi · bài tự soạn",
+   "level": "A1–A2",
+   "summary": "Một ngày làm việc của chú Tam, tài xế xe buýt ở thành phố.",
+   "tags": [
+    "công việc",
+    "thành phố"
+   ],
+   "paragraphs": [
+    [
+     {
+      "en": "Mr Tam is a bus driver.",
+      "vi": "Chú Tam là một tài xế xe buýt."
+     },
+     {
+      "en": "He lives in a small house near the city centre.",
+      "vi": "Chú sống trong một ngôi nhà nhỏ gần trung tâm thành phố."
+     },
+     {
+      "en": "He has two children and a kind wife.",
+      "vi": "Chú có hai con và một người vợ hiền."
+     },
+     {
+      "en": "Every morning, he gets up at four thirty.",
+      "vi": "Mỗi sáng, chú dậy lúc bốn giờ rưỡi."
+     },
+     {
+      "en": "It is very early, and the street is still dark.",
+      "vi": "Trời còn rất sớm và đường vẫn còn tối."
+     },
+     {
+      "en": "He washes his face and drinks a cup of hot tea.",
+      "vi": "Chú rửa mặt và uống một tách trà nóng."
+     },
+     {
+      "en": "Then he eats a bowl of noodles with his family.",
+      "vi": "Sau đó chú ăn một tô mì cùng gia đình."
+     },
+     {
+      "en": "His wife says, \"Be careful on the road.\"",
+      "vi": "Vợ chú nói: \"Anh hãy cẩn thận trên đường.\""
+     },
+     {
+      "en": "He smiles and says, \"I always am.\"",
+      "vi": "Chú mỉm cười và nói: \"Anh luôn như vậy.\""
+     }
+    ],
+    [
+     {
+      "en": "At five thirty, Mr Tam arrives at the bus station.",
+      "vi": "Lúc năm giờ rưỡi, chú Tam đến bến xe buýt."
+     },
+     {
+      "en": "First, he checks his bus.",
+      "vi": "Đầu tiên, chú kiểm tra xe của mình."
+     },
+     {
+      "en": "He looks at the tyres, the lights and the doors.",
+      "vi": "Chú xem lốp xe, đèn và các cửa."
+     },
+     {
+      "en": "He also checks that the bus is clean inside.",
+      "vi": "Chú cũng kiểm tra xem bên trong xe có sạch không."
+     },
+     {
+      "en": "His bus is number twelve.",
+      "vi": "Xe của chú là xe số mười hai."
+     },
+     {
+      "en": "It goes from the station to the big hospital and back.",
+      "vi": "Xe chạy từ bến đến bệnh viện lớn rồi quay lại."
+     },
+     {
+      "en": "The trip takes about fifty minutes.",
+      "vi": "Chuyến đi mất khoảng năm mươi phút."
+     },
+     {
+      "en": "He drives the same road many times every day.",
+      "vi": "Chú lái cùng một con đường nhiều lần mỗi ngày."
+     },
+     {
+      "en": "Even so, he never gets bored.",
+      "vi": "Dù vậy, chú không bao giờ thấy chán."
+     },
+     {
+      "en": "\"Every day is a little different,\" he says.",
+      "vi": "Chú nói: \"Mỗi ngày đều hơi khác nhau.\""
+     }
+    ],
+    [
+     {
+      "en": "In the morning, the bus is full of students and workers.",
+      "vi": "Buổi sáng, xe đầy học sinh và người đi làm."
+     },
+     {
+      "en": "Some people read books or look at their phones.",
+      "vi": "Một số người đọc sách hoặc xem điện thoại."
+     },
+     {
+      "en": "Other people sleep because they are tired.",
+      "vi": "Những người khác ngủ vì họ mệt."
+     },
+     {
+      "en": "Mr Tam knows many of his passengers.",
+      "vi": "Chú Tam biết nhiều hành khách của mình."
+     },
+     {
+      "en": "There is an old woman who always sits in the first seat.",
+      "vi": "Có một bà cụ luôn ngồi ở chỗ đầu tiên."
+     },
+     {
+      "en": "She brings flowers to the hospital for her husband.",
+      "vi": "Bà mang hoa đến bệnh viện cho chồng."
+     },
+     {
+      "en": "Mr Tam always says, \"Good morning, Grandma.\"",
+      "vi": "Chú Tam luôn nói: \"Chào bà ạ.\""
+     },
+     {
+      "en": "She always answers, \"Good morning, my dear.\"",
+      "vi": "Bà luôn đáp: \"Chào cháu.\""
+     }
+    ],
+    [
+     {
+      "en": "At ten o'clock, the bus is quiet.",
+      "vi": "Lúc mười giờ, xe vắng người."
+     },
+     {
+      "en": "Mr Tam has a short break at the station.",
+      "vi": "Chú Tam nghỉ ngắn ở bến xe."
+     },
+     {
+      "en": "He drinks some water and eats a banana.",
+      "vi": "Chú uống nước và ăn một quả chuối."
+     },
+     {
+      "en": "He talks with other drivers about the traffic.",
+      "vi": "Chú nói chuyện với các tài xế khác về giao thông."
+     },
+     {
+      "en": "Sometimes there is a lot of rain, and the road is dangerous.",
+      "vi": "Đôi khi có mưa lớn và đường rất nguy hiểm."
+     },
+     {
+      "en": "On those days, he drives slowly and carefully.",
+      "vi": "Vào những ngày đó, chú lái chậm và cẩn thận."
+     },
+     {
+      "en": "Safety is more important than time.",
+      "vi": "An toàn quan trọng hơn thời gian."
+     }
+    ],
+    [
+     {
+      "en": "The afternoon is the busiest time.",
+      "vi": "Buổi chiều là lúc đông nhất."
+     },
+     {
+      "en": "Children go home from school and fill the bus.",
+      "vi": "Trẻ em đi học về và làm đầy xe."
+     },
+     {
+      "en": "They are loud, but they are also very funny.",
+      "vi": "Các em ồn ào nhưng cũng rất vui."
+     },
+     {
+      "en": "One boy always asks, \"Can I press the button?\"",
+      "vi": "Có một cậu bé luôn hỏi: \"Cháu bấm nút được không?\""
+     },
+     {
+      "en": "Mr Tam laughs and says, \"Yes, you can.\"",
+      "vi": "Chú Tam cười và nói: \"Được, cháu bấm đi.\""
+     },
+     {
+      "en": "In the evening, he finishes work at six o'clock.",
+      "vi": "Buổi tối, chú tan làm lúc sáu giờ."
+     },
+     {
+      "en": "He is tired, but he is happy.",
+      "vi": "Chú mệt nhưng chú vui."
+     },
+     {
+      "en": "He likes his job because he helps people every day.",
+      "vi": "Chú thích công việc vì chú giúp mọi người mỗi ngày."
+     }
+    ],
+    [
+     {
+      "en": "At home, his children run to the door.",
+      "vi": "Ở nhà, các con chú chạy ra cửa."
+     },
+     {
+      "en": "They tell him about their day at school.",
+      "vi": "Chúng kể cho chú về một ngày ở trường."
+     },
+     {
+      "en": "After dinner, he watches the news for a short time.",
+      "vi": "Sau bữa tối, chú xem tin tức một lúc."
+     },
+     {
+      "en": "Then he goes to bed early because tomorrow is another working day.",
+      "vi": "Rồi chú đi ngủ sớm vì ngày mai lại là một ngày làm việc."
+     },
+     {
+      "en": "\"I am not rich,\" he says, \"but I have a good life.\"",
+      "vi": "Chú nói: \"Tôi không giàu, nhưng tôi có một cuộc sống tốt.\""
+     }
+    ]
+   ]
+  },
+  {
+   "id": "a2-cats",
+   "title": "Why Cats Are Popular Pets",
+   "source": "Nguyên ơi học đi · bài tự soạn",
+   "level": "A1–A2",
+   "summary": "Vì sao mèo là thú cưng được nhiều người yêu thích.",
+   "tags": [
+    "động vật",
+    "đời sống"
+   ],
+   "paragraphs": [
+    [
+     {
+      "en": "Many people around the world have a cat at home.",
+      "vi": "Nhiều người trên thế giới nuôi mèo ở nhà."
+     },
+     {
+      "en": "Cats are small, soft and very clean.",
+      "vi": "Mèo nhỏ, mềm và rất sạch sẽ."
+     },
+     {
+      "en": "They are also quiet, so they are good for people who live in small flats.",
+      "vi": "Chúng cũng yên lặng nên tốt cho người sống trong căn hộ nhỏ."
+     },
+     {
+      "en": "In this text, you will learn why cats are so popular.",
+      "vi": "Trong bài này, bạn sẽ biết vì sao mèo được yêu thích đến vậy."
+     }
+    ],
+    [
+     {
+      "en": "First, cats do not need much space.",
+      "vi": "Thứ nhất, mèo không cần nhiều chỗ."
+     },
+     {
+      "en": "A cat can play in a small room with a few toys.",
+      "vi": "Một con mèo có thể chơi trong phòng nhỏ với vài món đồ chơi."
+     },
+     {
+      "en": "It does not need a big garden like a dog.",
+      "vi": "Nó không cần một khu vườn lớn như chó."
+     },
+     {
+      "en": "Cats also like to sleep a lot.",
+      "vi": "Mèo cũng thích ngủ nhiều."
+     },
+     {
+      "en": "A cat can sleep for fourteen hours a day!",
+      "vi": "Một con mèo có thể ngủ mười bốn giờ mỗi ngày!"
+     },
+     {
+      "en": "This is why they are easy to look after when you work all day.",
+      "vi": "Vì vậy chúng dễ chăm sóc khi bạn đi làm cả ngày."
+     }
+    ],
+    [
+     {
+      "en": "Second, cats are very clean animals.",
+      "vi": "Thứ hai, mèo là loài rất sạch sẽ."
+     },
+     {
+      "en": "They wash themselves with their tongues many times a day.",
+      "vi": "Chúng tự liếm rửa bằng lưỡi nhiều lần mỗi ngày."
+     },
+     {
+      "en": "You do not need to give them a bath often.",
+      "vi": "Bạn không cần tắm cho chúng thường xuyên."
+     },
+     {
+      "en": "Most cats also learn to use a toilet box very quickly.",
+      "vi": "Hầu hết mèo cũng học dùng hộp vệ sinh rất nhanh."
+     },
+     {
+      "en": "This makes life easy for the owner.",
+      "vi": "Điều này làm cuộc sống của chủ dễ dàng."
+     }
+    ],
+    [
+     {
+      "en": "Third, cats are friendly in their own way.",
+      "vi": "Thứ ba, mèo thân thiện theo cách riêng của chúng."
+     },
+     {
+      "en": "When a cat is happy, it makes a soft sound called purring.",
+      "vi": "Khi mèo vui, nó phát ra âm thanh nhẹ gọi là kêu gừ gừ."
+     },
+     {
+      "en": "Many people say that this sound makes them feel calm.",
+      "vi": "Nhiều người nói âm thanh này làm họ thấy bình tĩnh."
+     },
+     {
+      "en": "A cat often sits on your knees when you read or watch television.",
+      "vi": "Mèo thường ngồi lên đầu gối bạn khi bạn đọc sách hay xem tivi."
+     },
+     {
+      "en": "Some cats even wait at the door when their owner comes home.",
+      "vi": "Một số con mèo thậm chí đợi ở cửa khi chủ về nhà."
+     }
+    ],
+    [
+     {
+      "en": "However, cats are not perfect pets.",
+      "vi": "Tuy nhiên, mèo không phải thú cưng hoàn hảo."
+     },
+     {
+      "en": "They can scratch the sofa or the curtains.",
+      "vi": "Chúng có thể cào ghế sofa hoặc rèm cửa."
+     },
+     {
+      "en": "Some people are also allergic to cat hair.",
+      "vi": "Một số người cũng dị ứng với lông mèo."
+     },
+     {
+      "en": "Cats need food, a vet and a lot of love.",
+      "vi": "Mèo cần thức ăn, bác sĩ thú y và nhiều tình yêu thương."
+     },
+     {
+      "en": "A cat can live for fifteen years or more, so it is a long promise.",
+      "vi": "Một con mèo có thể sống mười lăm năm hoặc hơn nên đó là lời hứa dài."
+     }
+    ],
+    [
+     {
+      "en": "Before you choose a cat, think about these questions.",
+      "vi": "Trước khi chọn một con mèo, hãy nghĩ về những câu hỏi này."
+     },
+     {
+      "en": "Do you have enough time to play with it every day?",
+      "vi": "Bạn có đủ thời gian chơi với nó mỗi ngày không?"
+     },
+     {
+      "en": "Can you pay for food and the doctor?",
+      "vi": "Bạn có thể trả tiền thức ăn và bác sĩ không?"
+     },
+     {
+      "en": "Does anyone in your family have an allergy?",
+      "vi": "Có ai trong gia đình bạn bị dị ứng không?"
+     },
+     {
+      "en": "If your answers are yes, a cat may be a good friend for you.",
+      "vi": "Nếu câu trả lời là có, mèo có thể là người bạn tốt của bạn."
+     }
+    ],
+    [
+     {
+      "en": "There are many ways to find a cat.",
+      "vi": "Có nhiều cách để tìm một con mèo."
+     },
+     {
+      "en": "You can go to an animal shelter, where many cats need a home.",
+      "vi": "Bạn có thể đến trạm cứu hộ động vật, nơi nhiều con mèo cần một mái nhà."
+     },
+     {
+      "en": "The people there can help you choose a cat with the right character.",
+      "vi": "Những người ở đó có thể giúp bạn chọn con mèo có tính cách phù hợp."
+     },
+     {
+      "en": "Adopting a cat from a shelter also saves a life.",
+      "vi": "Nhận nuôi một con mèo từ trạm cứu hộ cũng cứu một sinh mạng."
+     },
+     {
+      "en": "In short, cats are small, clean and friendly.",
+      "vi": "Tóm lại, mèo nhỏ, sạch và thân thiện."
+     },
+     {
+      "en": "With a little care, they can make your home warm and happy.",
+      "vi": "Chỉ cần chăm sóc một chút, chúng có thể làm ngôi nhà của bạn ấm áp và vui vẻ."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "a2-big-rain",
+   "title": "The Big Rain",
+   "source": "Nguyên ơi học đi · bài tự soạn",
+   "level": "A1–A2",
+   "summary": "Một câu chuyện ngắn về cơn mưa lớn và sự giúp đỡ giữa hàng xóm.",
+   "tags": [
+    "truyện",
+    "thời tiết"
+   ],
+   "paragraphs": [
+    [
+     {
+      "en": "Last July, there was a very big rain in our town.",
+      "vi": "Tháng Bảy năm ngoái, có một cơn mưa rất lớn ở thị trấn chúng tôi."
+     },
+     {
+      "en": "I remember it well because it was my birthday.",
+      "vi": "Tôi nhớ rõ vì hôm đó là sinh nhật tôi."
+     },
+     {
+      "en": "I was twelve years old, and my mother made a small cake.",
+      "vi": "Lúc đó tôi mười hai tuổi và mẹ làm một chiếc bánh nhỏ."
+     },
+     {
+      "en": "We wanted to have a party in the garden with my friends.",
+      "vi": "Chúng tôi muốn tổ chức tiệc trong vườn với bạn bè."
+     },
+     {
+      "en": "But in the morning, the sky was dark and grey.",
+      "vi": "Nhưng buổi sáng, bầu trời tối và xám xịt."
+     }
+    ],
+    [
+     {
+      "en": "At nine o'clock, the rain started.",
+      "vi": "Lúc chín giờ, mưa bắt đầu."
+     },
+     {
+      "en": "At first, it was only a small rain.",
+      "vi": "Lúc đầu chỉ là mưa nhỏ."
+     },
+     {
+      "en": "Then the wind came, and the rain became very strong.",
+      "vi": "Rồi gió đến và mưa trở nên rất mạnh."
+     },
+     {
+      "en": "Water ran down the street like a river.",
+      "vi": "Nước chảy xuống đường như một dòng sông."
+     },
+     {
+      "en": "My father looked out of the window and said, \"This is not good.\"",
+      "vi": "Bố nhìn ra cửa sổ và nói: \"Thế này không ổn.\""
+     },
+     {
+      "en": "My mother put the cake in the kitchen and closed all the doors.",
+      "vi": "Mẹ đặt bánh trong bếp và đóng hết các cửa."
+     }
+    ],
+    [
+     {
+      "en": "By noon, the water was in front of our house.",
+      "vi": "Đến trưa, nước đã ở trước nhà chúng tôi."
+     },
+     {
+      "en": "We put our shoes and books on the table.",
+      "vi": "Chúng tôi để giày và sách lên bàn."
+     },
+     {
+      "en": "My little brother was afraid, so I held his hand.",
+      "vi": "Em trai tôi sợ nên tôi nắm tay em."
+     },
+     {
+      "en": "The electricity went off, and the house became dark.",
+      "vi": "Điện bị cúp và ngôi nhà tối đi."
+     },
+     {
+      "en": "We lit some candles and sat together in the living room.",
+      "vi": "Chúng tôi thắp vài ngọn nến và ngồi cùng nhau trong phòng khách."
+     },
+     {
+      "en": "Then somebody knocked on the door.",
+      "vi": "Rồi có ai đó gõ cửa."
+     }
+    ],
+    [
+     {
+      "en": "It was our neighbour, Mr Lam.",
+      "vi": "Đó là hàng xóm của chúng tôi, chú Lâm."
+     },
+     {
+      "en": "He had a big boat made from plastic bottles.",
+      "vi": "Chú có một chiếc thuyền lớn làm từ chai nhựa."
+     },
+     {
+      "en": "\"Is everyone OK?\" he asked.",
+      "vi": "Chú hỏi: \"Mọi người ổn chứ?\""
+     },
+     {
+      "en": "\"Yes, but our neighbour, Mrs Hoa, is alone in her house,\" my father said.",
+      "vi": "Bố nói: \"Vâng, nhưng bà Hoa hàng xóm ở một mình trong nhà.\""
+     },
+     {
+      "en": "\"She is old, and she cannot walk well.\"",
+      "vi": "\"Bà đã già và đi lại không tốt.\""
+     },
+     {
+      "en": "My father and Mr Lam took the boat and went to her house.",
+      "vi": "Bố và chú Lâm lấy thuyền đi đến nhà bà."
+     }
+    ],
+    [
+     {
+      "en": "They came back after one hour with Mrs Hoa.",
+      "vi": "Họ quay lại sau một giờ cùng bà Hoa."
+     },
+     {
+      "en": "She was cold and wet, but she was safe.",
+      "vi": "Bà lạnh và ướt nhưng an toàn."
+     },
+     {
+      "en": "My mother gave her a dry blanket and a cup of hot tea.",
+      "vi": "Mẹ đưa cho bà một chiếc chăn khô và một tách trà nóng."
+     },
+     {
+      "en": "After a few minutes, other neighbours came too.",
+      "vi": "Vài phút sau, những người hàng xóm khác cũng đến."
+     },
+     {
+      "en": "Soon, our small house was full of people.",
+      "vi": "Chẳng mấy chốc, ngôi nhà nhỏ của chúng tôi đầy người."
+     },
+     {
+      "en": "Everyone brought some food to share.",
+      "vi": "Ai cũng mang theo ít thức ăn để chia sẻ."
+     }
+    ],
+    [
+     {
+      "en": "That evening, we had a strange birthday party.",
+      "vi": "Tối hôm đó, chúng tôi có một bữa tiệc sinh nhật kỳ lạ."
+     },
+     {
+      "en": "There were twenty people, ten candles and one small cake.",
+      "vi": "Có hai mươi người, mười ngọn nến và một chiếc bánh nhỏ."
+     },
+     {
+      "en": "Mr Lam sang a song, and everyone laughed.",
+      "vi": "Chú Lâm hát một bài và mọi người cười."
+     },
+     {
+      "en": "Mrs Hoa gave me a small gift, a red scarf.",
+      "vi": "Bà Hoa tặng tôi một món quà nhỏ, một chiếc khăn đỏ."
+     },
+     {
+      "en": "\"Happy birthday, my dear,\" she said.",
+      "vi": "Bà nói: \"Chúc mừng sinh nhật cháu.\""
+     },
+     {
+      "en": "I was very happy, even without my friends.",
+      "vi": "Tôi rất vui, dù không có bạn bè."
+     }
+    ],
+    [
+     {
+      "en": "The next morning, the rain stopped.",
+      "vi": "Sáng hôm sau, mưa tạnh."
+     },
+     {
+      "en": "The water went down slowly, and the sun came out.",
+      "vi": "Nước rút từ từ và mặt trời lên."
+     },
+     {
+      "en": "We cleaned the house together with our neighbours.",
+      "vi": "Chúng tôi cùng hàng xóm dọn dẹp nhà cửa."
+     },
+     {
+      "en": "It was hard work, but nobody complained.",
+      "vi": "Việc đó vất vả nhưng không ai phàn nàn."
+     },
+     {
+      "en": "Now, every July, we remember the big rain.",
+      "vi": "Bây giờ, mỗi tháng Bảy, chúng tôi nhớ lại cơn mưa lớn đó."
+     },
+     {
+      "en": "I learned an important thing that day.",
+      "vi": "Hôm đó tôi học được một điều quan trọng."
+     },
+     {
+      "en": "Good neighbours are like family.",
+      "vi": "Hàng xóm tốt giống như gia đình."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "b2-learn-language",
+   "title": "Why Learning Another Language Is Worth the Effort",
+   "source": "Nguyên ơi học đi · bài tự soạn",
+   "level": "B1–B2",
+   "summary": "Lợi ích của việc học thêm một ngôn ngữ đối với não bộ, công việc và các mối quan hệ.",
+   "tags": [
+    "học tập",
+    "ngôn ngữ"
+   ],
+   "paragraphs": [
+    [
+     {
+      "en": "Learning a new language is one of the hardest things an adult can try, yet millions of people do it every year.",
+      "vi": "Học một ngôn ngữ mới là một trong những việc khó nhất mà người lớn có thể thử, nhưng hàng triệu người vẫn làm điều đó mỗi năm."
+     },
+     {
+      "en": "Some do it for work, others for travel, and many simply because they enjoy the challenge.",
+      "vi": "Một số làm vì công việc, người khác vì du lịch, và nhiều người đơn giản vì thích thử thách."
+     },
+     {
+      "en": "Whatever the reason, research suggests that the benefits go far beyond being able to order a meal abroad.",
+      "vi": "Dù lý do là gì, nghiên cứu cho thấy lợi ích vượt xa việc gọi được một bữa ăn ở nước ngoài."
+     }
+    ],
+    [
+     {
+      "en": "One of the most interesting findings concerns the brain.",
+      "vi": "Một trong những phát hiện thú vị nhất liên quan đến bộ não."
+     },
+     {
+      "en": "Studies of bilingual people show that they are often better at switching between tasks and ignoring distractions.",
+      "vi": "Các nghiên cứu về người song ngữ cho thấy họ thường giỏi chuyển đổi giữa các nhiệm vụ và bỏ qua yếu tố gây xao nhãng."
+     },
+     {
+      "en": "This seems to happen because the brain has to choose between two languages every time a person speaks.",
+      "vi": "Điều này dường như xảy ra vì não phải chọn giữa hai ngôn ngữ mỗi lần một người nói."
+     },
+     {
+      "en": "In effect, speaking two languages is a daily mental workout.",
+      "vi": "Thực tế, nói hai ngôn ngữ là một bài tập trí óc hằng ngày."
+     },
+     {
+      "en": "Some scientists even believe that it may delay the symptoms of memory loss in old age, although more research is needed.",
+      "vi": "Một số nhà khoa học còn tin rằng nó có thể làm chậm các triệu chứng mất trí nhớ khi về già, dù cần thêm nghiên cứu."
+     }
+    ],
+    [
+     {
+      "en": "The advantages at work are easier to see.",
+      "vi": "Lợi thế trong công việc dễ thấy hơn."
+     },
+     {
+      "en": "Companies that sell their products abroad need employees who can communicate with customers in their own language.",
+      "vi": "Các công ty bán sản phẩm ra nước ngoài cần nhân viên có thể giao tiếp với khách hàng bằng chính ngôn ngữ của họ."
+     },
+     {
+      "en": "In many countries, a candidate who speaks English and another foreign language has a clear advantage in an interview.",
+      "vi": "Ở nhiều nước, ứng viên nói tiếng Anh và một ngoại ngữ khác có lợi thế rõ rệt trong buổi phỏng vấn."
+     },
+     {
+      "en": "Employers often see language skills as proof that a person is patient and willing to learn.",
+      "vi": "Nhà tuyển dụng thường xem kỹ năng ngôn ngữ là bằng chứng một người kiên nhẫn và sẵn sàng học hỏi."
+     },
+     {
+      "en": "For this reason, language classes are popular even among people who already have good jobs.",
+      "vi": "Vì lý do này, các lớp ngoại ngữ được ưa chuộng ngay cả với những người đã có công việc tốt."
+     }
+    ],
+    [
+     {
+      "en": "There is also a social side to the story.",
+      "vi": "Cũng có một khía cạnh xã hội trong câu chuyện này."
+     },
+     {
+      "en": "When you speak to someone in their native language, even badly, you show respect for their culture.",
+      "vi": "Khi bạn nói với ai đó bằng tiếng mẹ đẻ của họ, dù nói chưa giỏi, bạn thể hiện sự tôn trọng văn hóa của họ."
+     },
+     {
+      "en": "People are usually delighted and more willing to help or to make friends.",
+      "vi": "Mọi người thường rất vui và sẵn lòng giúp đỡ hoặc kết bạn hơn."
+     },
+     {
+      "en": "Many learners say that their most memorable moments abroad happened when they spoke the local language.",
+      "vi": "Nhiều người học nói những khoảnh khắc đáng nhớ nhất của họ ở nước ngoài xảy ra khi họ nói ngôn ngữ địa phương."
+     }
+    ],
+    [
+     {
+      "en": "Of course, learning a language is not easy, and many people give up after a few months.",
+      "vi": "Dĩ nhiên, học một ngôn ngữ không dễ và nhiều người bỏ cuộc sau vài tháng."
+     },
+     {
+      "en": "The most common mistake is expecting fast progress.",
+      "vi": "Sai lầm phổ biến nhất là mong đợi tiến bộ nhanh."
+     },
+     {
+      "en": "In reality, improvement is slow and sometimes it feels as if you are not moving forward at all.",
+      "vi": "Thực tế, sự tiến bộ chậm và đôi khi bạn cảm thấy như không tiến lên chút nào."
+     },
+     {
+      "en": "Experts therefore recommend short daily sessions rather than long weekly ones.",
+      "vi": "Vì vậy các chuyên gia khuyên nên học các buổi ngắn mỗi ngày thay vì buổi dài mỗi tuần."
+     },
+     {
+      "en": "Twenty minutes every day is more effective than two hours on Sunday.",
+      "vi": "Hai mươi phút mỗi ngày hiệu quả hơn hai giờ vào Chủ nhật."
+     }
+    ],
+    [
+     {
+      "en": "Another useful tip is to use the language in real situations as soon as possible.",
+      "vi": "Một mẹo hữu ích khác là dùng ngôn ngữ trong tình huống thực tế càng sớm càng tốt."
+     },
+     {
+      "en": "Listening to podcasts, watching films with subtitles and chatting with native speakers all make the language feel alive.",
+      "vi": "Nghe podcast, xem phim có phụ đề và trò chuyện với người bản ngữ đều làm ngôn ngữ trở nên sống động."
+     },
+     {
+      "en": "Making mistakes is not a failure but a necessary part of the process.",
+      "vi": "Mắc lỗi không phải là thất bại mà là một phần cần thiết của quá trình."
+     },
+     {
+      "en": "Children learn to speak by making thousands of mistakes, and adults should accept the same.",
+      "vi": "Trẻ em học nói bằng cách mắc hàng nghìn lỗi, và người lớn cũng nên chấp nhận như vậy."
+     }
+    ],
+    [
+     {
+      "en": "In the end, the real reward of learning a language is not a certificate but a new way of seeing the world.",
+      "vi": "Cuối cùng, phần thưởng thật sự của việc học ngôn ngữ không phải là chứng chỉ mà là một cách nhìn mới về thế giới."
+     },
+     {
+      "en": "Each language contains its own jokes, proverbs and ways of thinking.",
+      "vi": "Mỗi ngôn ngữ có những câu đùa, tục ngữ và cách suy nghĩ riêng."
+     },
+     {
+      "en": "Once you begin to understand them, it becomes difficult to go back to seeing things from only one point of view.",
+      "vi": "Khi bạn bắt đầu hiểu chúng, thật khó để quay lại nhìn mọi thứ chỉ từ một góc nhìn."
+     },
+     {
+      "en": "So if you are hesitating, start today with just a few words.",
+      "vi": "Vì vậy nếu bạn còn do dự, hãy bắt đầu hôm nay chỉ với vài từ."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "b2-street-food",
+   "title": "Street Food Around the World",
+   "source": "Nguyên ơi học đi · bài tự soạn",
+   "level": "B1–B2",
+   "summary": "Vì sao ẩm thực đường phố được yêu thích và cần chú ý gì khi thưởng thức.",
+   "tags": [
+    "ẩm thực",
+    "văn hóa"
+   ],
+   "paragraphs": [
+    [
+     {
+      "en": "Walk through any big city in Asia, Africa or Latin America, and you will probably smell street food before you see it.",
+      "vi": "Đi qua bất kỳ thành phố lớn nào ở châu Á, châu Phi hay Mỹ Latinh, bạn có thể ngửi thấy mùi đồ ăn đường phố trước khi nhìn thấy nó."
+     },
+     {
+      "en": "Every day, an estimated two and a half billion people eat food that was prepared on the street.",
+      "vi": "Mỗi ngày, ước tính hai tỷ rưỡi người ăn thức ăn được chuẩn bị ngoài đường."
+     },
+     {
+      "en": "For many of them, it is not a treat but the cheapest and most convenient way to eat.",
+      "vi": "Với nhiều người, đó không phải là món thưởng mà là cách ăn rẻ và tiện nhất."
+     }
+    ],
+    [
+     {
+      "en": "The attraction of street food is not only its price.",
+      "vi": "Sức hấp dẫn của đồ ăn đường phố không chỉ nằm ở giá cả."
+     },
+     {
+      "en": "Most dishes are cooked in front of the customer, which means they are fresh and made to order.",
+      "vi": "Hầu hết món ăn được nấu ngay trước mặt khách, nghĩa là tươi và làm theo yêu cầu."
+     },
+     {
+      "en": "A vendor may have sold the same recipe for thirty years, using techniques passed down in the family.",
+      "vi": "Một người bán có thể bán cùng một công thức suốt ba mươi năm, dùng kỹ thuật truyền lại trong gia đình."
+     },
+     {
+      "en": "That is why a simple bowl of noodles can taste better than a meal in an expensive restaurant.",
+      "vi": "Đó là lý do một tô mì đơn giản có thể ngon hơn bữa ăn ở nhà hàng đắt tiền."
+     }
+    ],
+    [
+     {
+      "en": "Each region has its own specialities.",
+      "vi": "Mỗi vùng có những đặc sản riêng."
+     },
+     {
+      "en": "In Vietnam, people queue for a crispy sandwich filled with pork, herbs and pickled vegetables.",
+      "vi": "Ở Việt Nam, người ta xếp hàng mua bánh mì giòn nhân thịt heo, rau thơm và đồ chua."
+     },
+     {
+      "en": "In Mexico, tacos are filled with grilled meat and served with fresh lime and chilli.",
+      "vi": "Ở Mexico, bánh taco có nhân thịt nướng và được ăn kèm chanh tươi và ớt."
+     },
+     {
+      "en": "In Istanbul, vendors sell grilled fish sandwiches on the bridge, while in Nigeria, spicy skewers called suya are a popular evening snack.",
+      "vi": "Ở Istanbul, người bán bán bánh mì cá nướng trên cầu, còn ở Nigeria, xiên nướng cay gọi là suya là món ăn vặt buổi tối phổ biến."
+     },
+     {
+      "en": "Although the dishes are different, they share one feature: they bring strangers together around a small table.",
+      "vi": "Dù các món khác nhau, chúng có một điểm chung: đưa những người xa lạ lại với nhau quanh một chiếc bàn nhỏ."
+     }
+    ],
+    [
+     {
+      "en": "However, street food also has a few risks.",
+      "vi": "Tuy nhiên, đồ ăn đường phố cũng có một vài rủi ro."
+     },
+     {
+      "en": "Poor hygiene can cause stomach problems, particularly for visitors whose bodies are not used to local bacteria.",
+      "vi": "Vệ sinh kém có thể gây các vấn đề về dạ dày, đặc biệt với du khách có cơ thể chưa quen vi khuẩn địa phương."
+     },
+     {
+      "en": "Travellers are usually advised to choose stalls with many customers, because a high turnover means the ingredients are fresh.",
+      "vi": "Du khách thường được khuyên chọn quầy có nhiều khách vì lượng bán nhanh nghĩa là nguyên liệu tươi."
+     },
+     {
+      "en": "It is also sensible to eat food that is served hot and to avoid raw vegetables washed in unknown water.",
+      "vi": "Cũng nên ăn đồ được phục vụ nóng và tránh rau sống rửa bằng nước không rõ nguồn gốc."
+     }
+    ],
+    [
+     {
+      "en": "Some governments have tried to control or even ban street vendors because they cause traffic jams and noise.",
+      "vi": "Một số chính phủ đã cố kiểm soát hoặc thậm chí cấm người bán rong vì họ gây tắc đường và tiếng ồn."
+     },
+     {
+      "en": "Critics of these policies argue that they destroy part of the city's identity and leave thousands of people without an income.",
+      "vi": "Những người chỉ trích các chính sách này cho rằng chúng phá hủy một phần bản sắc thành phố và khiến hàng nghìn người mất thu nhập."
+     },
+     {
+      "en": "In Singapore, a different solution was chosen: vendors were moved into clean, organised food centres with official inspections.",
+      "vi": "Ở Singapore, một giải pháp khác được chọn: người bán được chuyển vào các trung tâm ẩm thực sạch sẽ, có tổ chức và có kiểm tra chính thức."
+     },
+     {
+      "en": "These centres are now a tourist attraction in their own right.",
+      "vi": "Các trung tâm này giờ là điểm thu hút du lịch theo đúng nghĩa."
+     }
+    ],
+    [
+     {
+      "en": "Street food is also changing.",
+      "vi": "Đồ ăn đường phố cũng đang thay đổi."
+     },
+     {
+      "en": "Young chefs are returning to traditional recipes and giving them a modern look, while food trucks have turned fast food into a creative business.",
+      "vi": "Các đầu bếp trẻ quay lại công thức truyền thống và mang đến diện mạo hiện đại, trong khi xe bán đồ ăn biến thức ăn nhanh thành một ngành sáng tạo."
+     },
+     {
+      "en": "Mobile apps now allow customers to order from a stall and pay without cash.",
+      "vi": "Ứng dụng di động giờ cho phép khách đặt món ở quầy và trả tiền không dùng tiền mặt."
+     },
+     {
+      "en": "Yet the most important ingredient remains the same: a cook who cares about what he is serving.",
+      "vi": "Tuy nhiên thành phần quan trọng nhất vẫn như cũ: một người nấu quan tâm đến món mình phục vụ."
+     }
+    ],
+    [
+     {
+      "en": "If you travel this year, take a day to eat only on the street.",
+      "vi": "Nếu bạn đi du lịch năm nay, hãy dành một ngày chỉ ăn ngoài đường."
+     },
+     {
+      "en": "Ask the vendor what he recommends, and try something you cannot pronounce.",
+      "vi": "Hãy hỏi người bán anh ấy gợi ý món gì và thử món bạn không đọc nổi tên."
+     },
+     {
+      "en": "You may not remember the name of the museum you visited, but you will remember that meal.",
+      "vi": "Có thể bạn sẽ không nhớ tên bảo tàng mình đã thăm, nhưng bạn sẽ nhớ bữa ăn đó."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "b2-shopping-tech",
+   "title": "How Technology Has Changed the Way We Shop",
+   "source": "Nguyên ơi học đi · bài tự soạn",
+   "level": "B1–B2",
+   "summary": "Mua sắm trực tuyến đã thay đổi thói quen người tiêu dùng và các cửa hàng thế nào.",
+   "tags": [
+    "công nghệ",
+    "mua sắm"
+   ],
+   "paragraphs": [
+    [
+     {
+      "en": "Twenty years ago, shopping meant leaving the house, walking from shop to shop and carrying heavy bags home.",
+      "vi": "Hai mươi năm trước, mua sắm nghĩa là rời khỏi nhà, đi từ cửa hàng này sang cửa hàng khác và xách túi nặng về nhà."
+     },
+     {
+      "en": "Today, a person can buy almost anything with a few taps on a phone and wait for it to arrive at the door.",
+      "vi": "Ngày nay, một người có thể mua gần như mọi thứ chỉ bằng vài lần chạm điện thoại và đợi hàng đến tận cửa."
+     },
+     {
+      "en": "This change has been so fast that many of us hardly notice how different our habits have become.",
+      "vi": "Sự thay đổi nhanh đến mức nhiều người trong chúng ta hầu như không nhận ra thói quen đã khác thế nào."
+     }
+    ],
+    [
+     {
+      "en": "The biggest advantage of online shopping is convenience.",
+      "vi": "Ưu điểm lớn nhất của mua sắm trực tuyến là sự tiện lợi."
+     },
+     {
+      "en": "Customers can compare prices in seconds, read reviews from other buyers and shop at midnight in their pyjamas.",
+      "vi": "Khách hàng có thể so sánh giá trong vài giây, đọc đánh giá của người mua khác và mua sắm lúc nửa đêm trong bộ đồ ngủ."
+     },
+     {
+      "en": "For people who live in remote areas or who have difficulty walking, the internet has opened a whole new world.",
+      "vi": "Với người sống ở vùng xa hoặc khó đi lại, internet đã mở ra cả một thế giới mới."
+     },
+     {
+      "en": "Small businesses have also benefited, since a family workshop can now sell to customers in another country.",
+      "vi": "Các doanh nghiệp nhỏ cũng được hưởng lợi, vì một xưởng gia đình giờ có thể bán cho khách ở nước khác."
+     }
+    ],
+    [
+     {
+      "en": "On the other hand, the shift has created problems.",
+      "vi": "Mặt khác, sự chuyển dịch này đã tạo ra các vấn đề."
+     },
+     {
+      "en": "Many traditional shops cannot compete with the low prices of large websites and have been forced to close.",
+      "vi": "Nhiều cửa hàng truyền thống không thể cạnh tranh với giá thấp của các trang web lớn và buộc phải đóng cửa."
+     },
+     {
+      "en": "Town centres that were once full of life now have empty buildings and fewer visitors.",
+      "vi": "Các trung tâm thị trấn từng nhộn nhịp giờ có những tòa nhà trống và ít khách hơn."
+     },
+     {
+      "en": "There is also an environmental cost, because millions of small packages travel by van and plane every day.",
+      "vi": "Cũng có cái giá về môi trường, vì hàng triệu gói hàng nhỏ được vận chuyển bằng xe tải và máy bay mỗi ngày."
+     },
+     {
+      "en": "In addition, a large number of products are returned, and many of them end up in the bin.",
+      "vi": "Ngoài ra, một lượng lớn sản phẩm bị trả lại và nhiều món cuối cùng bị vứt bỏ."
+     }
+    ],
+    [
+     {
+      "en": "Technology has also changed the way shops advertise.",
+      "vi": "Công nghệ cũng đã thay đổi cách các cửa hàng quảng cáo."
+     },
+     {
+      "en": "Websites record what we search for and then show us products that match our interests.",
+      "vi": "Các trang web ghi lại những gì chúng ta tìm kiếm rồi hiển thị sản phẩm phù hợp với sở thích của mình."
+     },
+     {
+      "en": "This can be helpful, but it can also encourage us to buy things we do not need.",
+      "vi": "Điều này có thể hữu ích nhưng cũng có thể khuyến khích chúng ta mua thứ mình không cần."
+     },
+     {
+      "en": "Psychologists warn that tools such as one-click payment and limited-time offers make it easy to spend money without thinking.",
+      "vi": "Các nhà tâm lý học cảnh báo rằng những công cụ như thanh toán một chạm và ưu đãi có thời hạn khiến việc tiêu tiền không suy nghĩ trở nên dễ dàng."
+     }
+    ],
+    [
+     {
+      "en": "Interestingly, physical shops are not disappearing completely.",
+      "vi": "Điều thú vị là các cửa hàng thật không biến mất hoàn toàn."
+     },
+     {
+      "en": "Many retailers now combine the two worlds, allowing customers to order online and collect the goods in a nearby store.",
+      "vi": "Nhiều nhà bán lẻ giờ kết hợp hai thế giới, cho phép khách đặt hàng trực tuyến và nhận hàng ở cửa hàng gần đó."
+     },
+     {
+      "en": "Others have turned their shops into places where people can try products, attend workshops or enjoy a coffee.",
+      "vi": "Những nơi khác biến cửa hàng thành nơi mọi người có thể dùng thử sản phẩm, tham dự hội thảo hoặc thưởng thức cà phê."
+     },
+     {
+      "en": "In other words, shopping is becoming an experience rather than a simple purchase.",
+      "vi": "Nói cách khác, mua sắm đang trở thành một trải nghiệm hơn là một giao dịch đơn thuần."
+     }
+    ],
+    [
+     {
+      "en": "Looking ahead, experts predict further changes.",
+      "vi": "Nhìn về phía trước, các chuyên gia dự đoán còn nhiều thay đổi nữa."
+     },
+     {
+      "en": "Delivery by drone, virtual fitting rooms and voice-controlled shopping are already being tested in several countries.",
+      "vi": "Giao hàng bằng máy bay không người lái, phòng thử đồ ảo và mua sắm bằng giọng nói đang được thử nghiệm ở nhiều nước."
+     },
+     {
+      "en": "Whether these inventions will make life better or only make us spend more is still an open question.",
+      "vi": "Liệu những phát minh này sẽ làm cuộc sống tốt hơn hay chỉ khiến ta tiêu nhiều hơn vẫn là câu hỏi bỏ ngỏ."
+     }
+    ],
+    [
+     {
+      "en": "For consumers, the best approach is probably a balanced one.",
+      "vi": "Với người tiêu dùng, cách tiếp cận tốt nhất có lẽ là cân bằng."
+     },
+     {
+      "en": "Use the internet to save time and money, but support local shops when you can, and think before you click \"buy\".",
+      "vi": "Hãy dùng internet để tiết kiệm thời gian và tiền, nhưng ủng hộ cửa hàng địa phương khi có thể, và suy nghĩ trước khi bấm \"mua\"."
+     },
+     {
+      "en": "After all, technology is only a tool, and the choices we make with it are still our own.",
+      "vi": "Suy cho cùng, công nghệ chỉ là công cụ, và những lựa chọn chúng ta đưa ra với nó vẫn là của chính ta."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "c1-attention-economy",
+   "title": "The Attention Economy",
+   "source": "Nguyên ơi học đi · bài tự soạn",
+   "level": "C1–C2",
+   "summary": "Khi sự chú ý của con người trở thành thứ hàng hóa khan hiếm nhất của thời đại số.",
+   "tags": [
+    "kinh tế",
+    "công nghệ"
+   ],
+   "paragraphs": [
+    [
+     {
+      "en": "In 1971, the economist Herbert Simon observed that a wealth of information creates a poverty of attention.",
+      "vi": "Năm 1971, nhà kinh tế học Herbert Simon nhận xét rằng sự dồi dào thông tin tạo ra sự nghèo nàn về chú ý."
+     },
+     {
+      "en": "Half a century later, his remark reads less like an observation than a prophecy.",
+      "vi": "Nửa thế kỷ sau, nhận xét ấy đọc lên giống một lời tiên tri hơn là một quan sát."
+     },
+     {
+      "en": "In the digital age, the scarcest resource is no longer data but the limited time and mental energy that we can devote to it.",
+      "vi": "Trong thời đại số, nguồn lực khan hiếm nhất không còn là dữ liệu mà là thời gian và năng lượng tinh thần hạn chế mà ta có thể dành cho nó."
+     }
+    ],
+    [
+     {
+      "en": "This scarcity has given rise to what commentators call the attention economy, a market in which human focus is the commodity being bought and sold.",
+      "vi": "Sự khan hiếm này đã sinh ra cái mà các nhà bình luận gọi là nền kinh tế chú ý, một thị trường trong đó sự tập trung của con người là hàng hóa được mua bán."
+     },
+     {
+      "en": "Many of the most popular platforms are free to use, yet they generate enormous profits by selling advertisers access to their users' time.",
+      "vi": "Nhiều nền tảng phổ biến nhất miễn phí khi sử dụng, nhưng chúng tạo ra lợi nhuận khổng lồ bằng việc bán cho nhà quảng cáo quyền tiếp cận thời gian của người dùng."
+     },
+     {
+      "en": "The logic is simple: the longer people stay, the more advertisements they see, and the more valuable the platform becomes.",
+      "vi": "Logic rất đơn giản: người dùng ở lại càng lâu thì thấy càng nhiều quảng cáo, và nền tảng càng có giá trị."
+     }
+    ],
+    [
+     {
+      "en": "Consequently, designers have developed a sophisticated toolkit to keep us engaged.",
+      "vi": "Do đó, các nhà thiết kế đã phát triển một bộ công cụ tinh vi để giữ chúng ta gắn bó."
+     },
+     {
+      "en": "Endless scrolling removes the natural stopping points that once told us a task was finished.",
+      "vi": "Cuộn vô tận loại bỏ những điểm dừng tự nhiên từng cho ta biết một việc đã xong."
+     },
+     {
+      "en": "Notifications exploit our instinctive fear of missing out, while unpredictable rewards, such as a surprising message or a sudden surge of likes, keep us returning in the way that a slot machine does.",
+      "vi": "Thông báo khai thác nỗi sợ bỏ lỡ bản năng, còn những phần thưởng khó đoán, như một tin nhắn bất ngờ hay lượng thích tăng đột ngột, khiến ta quay lại giống như cách máy đánh bạc làm."
+     },
+     {
+      "en": "Former engineers at technology companies have admitted that these features were deliberately designed to be hard to resist.",
+      "vi": "Các cựu kỹ sư tại các công ty công nghệ đã thừa nhận những tính năng này được cố ý thiết kế để khó cưỡng lại."
+     }
+    ],
+    [
+     {
+      "en": "The consequences, researchers argue, extend well beyond wasted time.",
+      "vi": "Các nhà nghiên cứu cho rằng hậu quả vượt xa việc lãng phí thời gian."
+     },
+     {
+      "en": "Experiments suggest that the mere presence of a smartphone on a desk, even when switched off, reduces performance on tasks requiring concentration.",
+      "vi": "Các thí nghiệm cho thấy chỉ sự hiện diện của điện thoại thông minh trên bàn, kể cả khi đã tắt, cũng làm giảm hiệu suất ở những việc cần tập trung."
+     },
+     {
+      "en": "Other studies link heavy use of social media with anxiety and disrupted sleep, particularly among adolescents.",
+      "vi": "Các nghiên cứu khác liên hệ việc dùng mạng xã hội nhiều với lo âu và rối loạn giấc ngủ, đặc biệt ở thanh thiếu niên."
+     },
+     {
+      "en": "Although the evidence is far from conclusive, it has been sufficient to persuade several governments to consider regulation.",
+      "vi": "Dù bằng chứng còn xa mới có tính kết luận, nó đủ để thuyết phục một số chính phủ cân nhắc việc điều chỉnh bằng luật."
+     }
+    ],
+    [
+     {
+      "en": "Defenders of the industry respond that technology merely gives people what they want.",
+      "vi": "Những người bảo vệ ngành này đáp rằng công nghệ chỉ mang lại cho mọi người điều họ muốn."
+     },
+     {
+      "en": "They point out that the same platforms allow isolated individuals to find communities, small businesses to reach customers, and citizens to hold the powerful to account.",
+      "vi": "Họ chỉ ra rằng chính các nền tảng này giúp những cá nhân bị cô lập tìm được cộng đồng, doanh nghiệp nhỏ tiếp cận khách hàng, và công dân buộc người có quyền lực phải giải trình."
+     },
+     {
+      "en": "There is truth in this argument, yet it overlooks the imbalance between a single user and a team of engineers armed with data on millions of people.",
+      "vi": "Lập luận này có phần đúng, nhưng nó bỏ qua sự mất cân bằng giữa một người dùng đơn lẻ và một đội kỹ sư được trang bị dữ liệu của hàng triệu người."
+     }
+    ],
+    [
+     {
+      "en": "What, then, can be done?",
+      "vi": "Vậy có thể làm gì?"
+     },
+     {
+      "en": "At the individual level, simple measures such as disabling non-essential notifications, setting fixed times for checking messages and keeping the bedroom free of screens can restore a surprising degree of control.",
+      "vi": "Ở cấp cá nhân, những biện pháp đơn giản như tắt thông báo không thiết yếu, đặt giờ cố định để kiểm tra tin nhắn và giữ phòng ngủ không có màn hình có thể khôi phục mức độ kiểm soát đáng ngạc nhiên."
+     },
+     {
+      "en": "At the collective level, some experts advocate stricter rules on manipulative design, in the same way that societies once regulated tobacco advertising.",
+      "vi": "Ở cấp tập thể, một số chuyên gia ủng hộ các quy định chặt hơn về thiết kế gây thao túng, giống như xã hội từng kiểm soát quảng cáo thuốc lá."
+     }
+    ],
+    [
+     {
+      "en": "Ultimately, the question is not whether we should reject technology, which would be neither realistic nor desirable, but whether we can reclaim the right to decide where our attention goes.",
+      "vi": "Suy cho cùng, câu hỏi không phải là ta có nên từ chối công nghệ hay không, điều vừa không thực tế vừa không đáng mong muốn, mà là liệu ta có giành lại quyền quyết định sự chú ý của mình đi về đâu."
+     },
+     {
+      "en": "After all, what we pay attention to shapes what we learn, whom we trust and, in the end, who we become.",
+      "vi": "Suy cho cùng, điều ta chú ý định hình những gì ta học, người ta tin và cuối cùng là con người ta trở thành."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "c2-rewilding",
+   "title": "Rewilding: Letting Nature Take Back the Land",
+   "source": "Nguyên ơi học đi · bài tự soạn",
+   "level": "C1–C2",
+   "summary": "Phong trào tái hoang dã và những tranh luận quanh việc đưa thiên nhiên trở lại.",
+   "tags": [
+    "môi trường",
+    "sinh thái"
+   ],
+   "paragraphs": [
+    [
+     {
+      "en": "For centuries, the dominant human attitude towards nature was one of control: forests were cleared, rivers straightened and predators hunted to the brink of extinction.",
+      "vi": "Trong nhiều thế kỷ, thái độ thống trị của con người với thiên nhiên là kiểm soát: rừng bị phá, sông bị uốn thẳng và loài săn mồi bị săn đến bờ vực tuyệt chủng."
+     },
+     {
+      "en": "Rewilding, a movement that has gained momentum over the past two decades, proposes almost the opposite approach.",
+      "vi": "Tái hoang dã, một phong trào lấy đà trong hai thập kỷ qua, đề xuất cách tiếp cận gần như ngược lại."
+     },
+     {
+      "en": "Rather than managing every detail of a landscape, it aims to restore natural processes and then step back.",
+      "vi": "Thay vì quản lý từng chi tiết của một cảnh quan, nó nhằm khôi phục các quá trình tự nhiên rồi lùi lại."
+     }
+    ],
+    [
+     {
+      "en": "The most famous example occurred in Yellowstone National Park, where wolves were reintroduced in 1995 after an absence of seventy years.",
+      "vi": "Ví dụ nổi tiếng nhất xảy ra ở Vườn quốc gia Yellowstone, nơi sói được đưa trở lại năm 1995 sau bảy mươi năm vắng bóng."
+     },
+     {
+      "en": "The wolves reduced the number of deer, which had been overgrazing the valleys, and young trees began to recover along the riverbanks.",
+      "vi": "Sói làm giảm số lượng hươu vốn đã gặm cỏ quá mức ở các thung lũng, và cây non bắt đầu phục hồi dọc bờ sông."
+     },
+     {
+      "en": "Beavers, birds and fish returned to the improved habitat, and some scientists claim that even the course of the rivers subtly changed.",
+      "vi": "Hải ly, chim và cá quay lại môi trường sống được cải thiện, và một số nhà khoa học còn cho rằng cả dòng chảy của sông cũng thay đổi tinh tế."
+     },
+     {
+      "en": "This chain of effects, known as a trophic cascade, has since become a central idea in ecology.",
+      "vi": "Chuỗi tác động này, gọi là thác dinh dưỡng, từ đó trở thành ý tưởng trung tâm của sinh thái học."
+     }
+    ],
+    [
+     {
+      "en": "Similar projects are now under way across Europe.",
+      "vi": "Các dự án tương tự hiện đang được tiến hành khắp châu Âu."
+     },
+     {
+      "en": "In the Netherlands, herds of wild horses and cattle graze on a reclaimed wetland within sight of the capital.",
+      "vi": "Ở Hà Lan, các đàn ngựa và bò hoang dã gặm cỏ trên vùng đất ngập nước được cải tạo, nằm trong tầm nhìn của thủ đô."
+     },
+     {
+      "en": "In Portugal, abandoned farmland is being returned to forest, while lynx and bison are being reintroduced in parts of Spain and Romania.",
+      "vi": "Ở Bồ Đào Nha, đất nông nghiệp bị bỏ hoang đang được trả lại cho rừng, trong khi linh miêu và bò rừng được tái thả ở một số vùng của Tây Ban Nha và Romania."
+     },
+     {
+      "en": "Supporters argue that such areas can store carbon, prevent floods and attract tourists, thereby benefiting local economies as well as wildlife.",
+      "vi": "Những người ủng hộ cho rằng các khu vực này có thể lưu trữ carbon, ngăn lũ và thu hút du khách, nhờ đó mang lại lợi ích cho cả kinh tế địa phương lẫn động vật hoang dã."
+     }
+    ],
+    [
+     {
+      "en": "Nevertheless, rewilding remains controversial.",
+      "vi": "Tuy vậy, tái hoang dã vẫn gây tranh cãi."
+     },
+     {
+      "en": "Farmers fear for their livestock when large predators return, and some rural communities feel that decisions are imposed on them by urban conservationists.",
+      "vi": "Nông dân lo cho vật nuôi khi các loài săn mồi lớn quay lại, và một số cộng đồng nông thôn cảm thấy các quyết định bị áp đặt bởi những nhà bảo tồn thành thị."
+     },
+     {
+      "en": "Critics also point out that the concept of a pristine, original nature is largely a myth, since humans have shaped European landscapes for thousands of years.",
+      "vi": "Những người chỉ trích cũng chỉ ra rằng khái niệm về một thiên nhiên nguyên sơ gần như là huyền thoại, vì con người đã định hình cảnh quan châu Âu hàng nghìn năm."
+     },
+     {
+      "en": "Which moment in the past, they ask, should a rewilded landscape be restored to?",
+      "vi": "Họ hỏi: một cảnh quan được tái hoang dã nên được phục hồi về thời điểm nào trong quá khứ?"
+     }
+    ],
+    [
+     {
+      "en": "In response, many projects now emphasise cooperation.",
+      "vi": "Đáp lại, nhiều dự án hiện nhấn mạnh sự hợp tác."
+     },
+     {
+      "en": "Compensation schemes pay farmers for losses, and local people are employed as rangers, guides and researchers.",
+      "vi": "Các chương trình bồi thường trả tiền cho nông dân khi thiệt hại, và người địa phương được thuê làm kiểm lâm, hướng dẫn viên và nhà nghiên cứu."
+     },
+     {
+      "en": "In this way, the movement is shifting from a vision of nature without people to one of coexistence.",
+      "vi": "Theo cách này, phong trào đang chuyển từ tầm nhìn thiên nhiên không có con người sang tầm nhìn cùng tồn tại."
+     }
+    ],
+    [
+     {
+      "en": "Whether rewilding can deliver on its promises remains to be seen, since ecosystems change slowly and results may take decades to appear.",
+      "vi": "Liệu tái hoang dã có thực hiện được lời hứa hay không vẫn còn phải chờ xem, vì hệ sinh thái thay đổi chậm và kết quả có thể mất hàng chục năm mới xuất hiện."
+     },
+     {
+      "en": "Yet at a time when biodiversity is declining at an alarming rate, the idea of giving nature room to recover has undeniable appeal.",
+      "vi": "Tuy nhiên vào lúc đa dạng sinh học suy giảm với tốc độ đáng báo động, ý tưởng trao cho thiên nhiên không gian để hồi phục có sức hấp dẫn không thể phủ nhận."
+     },
+     {
+      "en": "Perhaps the greatest lesson of rewilding is a humble one: that nature is often better at healing itself than we are at repairing it.",
+      "vi": "Có lẽ bài học lớn nhất của tái hoang dã là một bài học khiêm nhường: thiên nhiên thường tự chữa lành tốt hơn việc ta sửa chữa nó."
+     }
+    ]
+   ]
+  },
+  {
+   "id": "c3-memory",
+   "title": "Why Memory Is Not a Recording",
+   "source": "Nguyên ơi học đi · bài tự soạn",
+   "level": "C1–C2",
+   "summary": "Trí nhớ con người hoạt động như một quá trình tái dựng chứ không phải như máy ghi hình.",
+   "tags": [
+    "tâm lý",
+    "khoa học"
+   ],
+   "paragraphs": [
+    [
+     {
+      "en": "Most of us assume that our memories work like a video camera, storing events faithfully so that we can replay them whenever we wish.",
+      "vi": "Hầu hết chúng ta cho rằng trí nhớ hoạt động như máy quay phim, lưu giữ sự kiện trung thực để ta có thể phát lại bất cứ khi nào muốn."
+     },
+     {
+      "en": "Decades of psychological research have shown that this picture is deeply mistaken.",
+      "vi": "Nhiều thập kỷ nghiên cứu tâm lý học đã chỉ ra rằng bức tranh này sai lầm sâu sắc."
+     },
+     {
+      "en": "Remembering, it turns out, is not the retrieval of a stored file but an act of reconstruction, and each reconstruction can change the memory itself.",
+      "vi": "Hóa ra ghi nhớ không phải là việc truy xuất một tệp đã lưu mà là một hành vi tái dựng, và mỗi lần tái dựng có thể làm thay đổi chính ký ức."
+     }
+    ],
+    [
+     {
+      "en": "The pioneering work in this field was carried out by Elizabeth Loftus in the 1970s.",
+      "vi": "Công trình tiên phong trong lĩnh vực này do Elizabeth Loftus thực hiện vào thập niên 1970."
+     },
+     {
+      "en": "In one famous experiment, participants watched a film of a car accident and were later asked how fast the cars were going when they \"smashed\" into each other.",
+      "vi": "Trong một thí nghiệm nổi tiếng, người tham gia xem một đoạn phim tai nạn xe hơi rồi được hỏi sau đó xe chạy nhanh thế nào khi chúng \"đâm sầm\" vào nhau."
+     },
+     {
+      "en": "Other participants were asked the same question using the verb \"hit\".",
+      "vi": "Những người tham gia khác được hỏi cùng câu nhưng dùng động từ \"va\"."
+     },
+     {
+      "en": "Those who heard the stronger word estimated a higher speed, and a week later many of them even remembered seeing broken glass that had never existed.",
+      "vi": "Những người nghe từ mạnh hơn ước lượng tốc độ cao hơn và một tuần sau nhiều người còn nhớ đã thấy kính vỡ vốn không hề tồn tại."
+     }
+    ],
+    [
+     {
+      "en": "Such findings have serious implications for the legal system.",
+      "vi": "Những phát hiện như vậy có hệ quả nghiêm trọng với hệ thống pháp luật."
+     },
+     {
+      "en": "Eyewitness testimony is often treated as the most convincing form of evidence, yet it has played a part in a large proportion of wrongful convictions later overturned by DNA tests.",
+      "vi": "Lời khai của nhân chứng thường được xem là bằng chứng thuyết phục nhất, nhưng nó đã góp phần vào một tỷ lệ lớn các bản án oan sau này bị DNA lật lại."
+     },
+     {
+      "en": "A witness may sincerely believe in a detail that is, in fact, a product of suggestion, stress or the passage of time.",
+      "vi": "Một nhân chứng có thể thành thật tin vào một chi tiết mà thực ra là sản phẩm của sự gợi ý, căng thẳng hoặc thời gian trôi qua."
+     },
+     {
+      "en": "Confidence, therefore, is not a reliable indicator of accuracy.",
+      "vi": "Do đó, sự tự tin không phải là chỉ báo đáng tin cậy về độ chính xác."
+     }
+    ],
+    [
+     {
+      "en": "Why would the brain have evolved such a flexible and error-prone system?",
+      "vi": "Vì sao não lại tiến hóa thành một hệ thống linh hoạt và dễ sai như vậy?"
+     },
+     {
+      "en": "One influential answer is that memory serves the future rather than the past.",
+      "vi": "Một câu trả lời có ảnh hưởng là trí nhớ phục vụ tương lai hơn là quá khứ."
+     },
+     {
+      "en": "By recombining fragments of earlier experience, we are able to imagine what might happen and to plan accordingly.",
+      "vi": "Nhờ tái kết hợp những mảnh trải nghiệm trước đó, ta có thể hình dung điều sẽ xảy ra và lên kế hoạch tương ứng."
+     },
+     {
+      "en": "The price of this ability is that the fragments sometimes fit together in ways that never occurred.",
+      "vi": "Cái giá của khả năng này là đôi khi các mảnh ghép khớp với nhau theo cách chưa từng xảy ra."
+     }
+    ],
+    [
+     {
+      "en": "None of this means that memory is useless.",
+      "vi": "Không điều nào trong số này có nghĩa là trí nhớ vô dụng."
+     },
+     {
+      "en": "Our recollection of the essential shape of our lives is generally reliable, and certain techniques can improve accuracy considerably.",
+      "vi": "Ký ức của ta về hình dạng cốt lõi của cuộc đời nhìn chung đáng tin cậy, và một số kỹ thuật có thể cải thiện độ chính xác đáng kể."
+     },
+     {
+      "en": "Writing down an event soon after it happens, avoiding leading questions and recognising the limits of our certainty are all sensible habits.",
+      "vi": "Ghi lại sự kiện ngay sau khi nó xảy ra, tránh các câu hỏi dẫn dắt và nhận ra giới hạn của sự chắc chắn đều là những thói quen hợp lý."
+     },
+     {
+      "en": "Perhaps, as one researcher put it, the wise attitude is to hold our memories lightly, treating them as stories that we tell about ourselves rather than as evidence that cannot be questioned.",
+      "vi": "Có lẽ, như một nhà nghiên cứu nói, thái độ khôn ngoan là cầm ký ức một cách nhẹ nhàng, xem chúng như những câu chuyện ta kể về mình hơn là bằng chứng không thể nghi ngờ."
+     }
+    ]
+   ]
+  }
+ ],
+ "writingTasks": [
+  {
+   "id": "w4-t1-transport",
+   "task": 1,
+   "kind": "Bar chart",
+   "title": "Cách học sinh đến trường",
+   "minWords": 80,
+   "minutes": 20,
+   "prompt": "The chart below shows how students travelled to school in 2010 and in 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\nWrite at least 80 words.",
+   "promptVi": "Biểu đồ cho thấy học sinh đi học bằng phương tiện gì vào năm 2010 và 2020. Hãy tóm tắt các ý chính và so sánh.",
+   "chart": {
+    "title": "How students travelled to school",
+    "labels": [
+     "Bus",
+     "Car",
+     "Bicycle",
+     "Walking"
+    ],
+    "series": [
+     {
+      "name": "2010",
+      "values": [
+       35,
+       20,
+       15,
+       30
+      ]
+     },
+     {
+      "name": "2020",
+      "values": [
+       30,
+       35,
+       10,
+       25
+      ]
+     }
+    ],
+    "unit": "% of students"
+   },
+   "tips": [
+    "Đừng chép lại mọi số. Chọn 2–3 điểm nổi bật nhất (cao nhất, thấp nhất, thay đổi lớn).",
+    "Không nêu ý kiến cá nhân trong Task 1. Chỉ mô tả số liệu.",
+    "Viết ở quá khứ vì năm 2010 và 2020 đã qua.",
+    "Luôn ghi đơn vị: percent hoặc %."
+   ],
+   "vocab": [
+    [
+     "percent",
+     "phần trăm"
+    ],
+    [
+     "the most popular",
+     "phổ biến nhất"
+    ],
+    [
+     "the least popular",
+     "ít phổ biến nhất"
+    ],
+    [
+     "increase",
+     "tăng"
+    ],
+    [
+     "decrease",
+     "giảm"
+    ],
+    [
+     "stay the same",
+     "giữ nguyên"
+    ],
+    [
+     "compared with",
+     "so với"
+    ],
+    [
+     "while",
+     "trong khi"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Đoạn 1: Giới thiệu",
+     "d": "Viết lại đề bằng lời của bạn (1–2 câu).",
+     "frames": [
+      "The bar chart shows how students travelled to school in 2010 and 2020."
+     ]
+    },
+    {
+     "h": "Đoạn 2: Điểm chính",
+     "d": "Nêu phương tiện nổi bật và thay đổi lớn nhất.",
+     "frames": [
+      "In 2010, the bus was the most popular way, at 35%.",
+      "Car travel increased from 20% to 35%."
+     ]
+    },
+    {
+     "h": "Đoạn 3: So sánh và kết",
+     "d": "Nói về phần còn lại và tóm tắt.",
+     "frames": [
+      "Fewer students used a bicycle or walked in 2020.",
+      "Overall, more students came by car."
+     ]
+    }
+   ],
+   "model": "The bar chart shows how students travelled to school in 2010 and 2020.\n\nIn 2010, the bus was the most popular way to go to school. It was used by 35% of students. Walking was in second place with 30%, while 20% of students came by car and 15% rode a bicycle.\n\nIn 2020, the number of students who came by car went up a lot, from 20% to 35%. This became the most popular way. The bus, bicycle and walking all went down a little.\n\nOverall, more students used cars in 2020, and fewer students rode bicycles."
+  },
+  {
+   "id": "w4-t1-freetime",
+   "task": 1,
+   "kind": "Bar chart",
+   "title": "Hoạt động lúc rảnh của thanh thiếu niên",
+   "minWords": 80,
+   "minutes": 20,
+   "prompt": "The chart below shows what boys and girls aged 13 to 16 like to do in their free time.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\nWrite at least 80 words.",
+   "promptVi": "Biểu đồ cho thấy các bạn nam và nữ 13–16 tuổi thích làm gì lúc rảnh. Hãy tóm tắt và so sánh.",
+   "chart": {
+    "title": "Free-time activities",
+    "labels": [
+     "Games",
+     "Sport",
+     "Reading",
+     "TV",
+     "Music"
+    ],
+    "series": [
+     {
+      "name": "Boys",
+      "values": [
+       40,
+       30,
+       10,
+       15,
+       5
+      ]
+     },
+     {
+      "name": "Girls",
+      "values": [
+       20,
+       15,
+       25,
+       20,
+       20
+      ]
+     }
+    ],
+    "unit": "% of teenagers"
+   },
+   "tips": [
+    "So sánh nam với nữ ở từng hoạt động nổi bật.",
+    "Dùng cấu trúc so sánh: more than, less than, the same as.",
+    "Dùng thì hiện tại đơn vì biểu đồ không có năm cụ thể.",
+    "Không cần nêu hết 5 hoạt động nếu chưa đủ thời gian."
+   ],
+   "vocab": [
+    [
+     "boys",
+     "các bạn nam"
+    ],
+    [
+     "girls",
+     "các bạn nữ"
+    ],
+    [
+     "more than",
+     "nhiều hơn"
+    ],
+    [
+     "less than",
+     "ít hơn"
+    ],
+    [
+     "the same as",
+     "giống như"
+    ],
+    [
+     "the highest",
+     "cao nhất"
+    ],
+    [
+     "popular",
+     "phổ biến"
+    ],
+    [
+     "activity",
+     "hoạt động"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Đoạn 1: Giới thiệu",
+     "d": "Nói biểu đồ cho thấy điều gì.",
+     "frames": [
+      "The chart shows what boys and girls like to do in their free time."
+     ]
+    },
+    {
+     "h": "Đoạn 2: Nam",
+     "d": "Hoạt động nam thích nhất.",
+     "frames": [
+      "Boys like playing games the most, at 40%."
+     ]
+    },
+    {
+     "h": "Đoạn 3: Nữ và so sánh",
+     "d": "Nữ thích gì, khác nam ở đâu.",
+     "frames": [
+      "Girls prefer reading, with 25%.",
+      "Overall, boys prefer games and sport, but girls enjoy reading and music more."
+     ]
+    }
+   ],
+   "model": "The chart shows what boys and girls aged 13 to 16 like to do in their free time.\n\nBoys like playing games the most. Forty percent of boys choose this activity, and 30% like sport. Reading and music are not popular with boys, at only 10% and 5%.\n\nGirls enjoy different activities. Reading is the most popular for girls, with 25%. Twenty percent of girls like watching TV and listening to music, but only 15% play sport.\n\nOverall, boys prefer games and sport, while girls like reading and music more than boys."
+  },
+  {
+   "id": "w4-t1-spending",
+   "task": 1,
+   "kind": "Table",
+   "title": "Chi tiêu hằng tuần",
+   "minWords": 80,
+   "minutes": 20,
+   "prompt": "The table below shows how much money students and workers spend each week on four things.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\nWrite at least 80 words.",
+   "promptVi": "Bảng cho thấy sinh viên và người đi làm chi bao nhiêu tiền mỗi tuần cho bốn khoản. Hãy tóm tắt và so sánh.",
+   "chart": {
+    "title": "Weekly spending ($)",
+    "table": [
+     [
+      "Item",
+      "Students ($)",
+      "Workers ($)"
+     ],
+     [
+      "Food",
+      "40",
+      "60"
+     ],
+     [
+      "Transport",
+      "15",
+      "30"
+     ],
+     [
+      "Entertainment",
+      "25",
+      "20"
+     ],
+     [
+      "Books",
+      "20",
+      "5"
+     ]
+    ]
+   },
+   "tips": [
+    "Với bảng, hãy tìm số lớn nhất và nhỏ nhất ở mỗi cột.",
+    "Nhóm các ý giống nhau: workers chi nhiều hơn ở đâu, students chi nhiều hơn ở đâu.",
+    "Ghi đơn vị tiền: dollars hoặc $.",
+    "Dùng thì hiện tại đơn."
+   ],
+   "vocab": [
+    [
+     "spend",
+     "tiêu (tiền)"
+    ],
+    [
+     "dollars",
+     "đô la"
+    ],
+    [
+     "the most",
+     "nhiều nhất"
+    ],
+    [
+     "the least",
+     "ít nhất"
+    ],
+    [
+     "twice as much",
+     "gấp đôi"
+    ],
+    [
+     "on food",
+     "cho đồ ăn"
+    ],
+    [
+     "whereas",
+     "trong khi đó"
+    ],
+    [
+     "total",
+     "tổng cộng"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Đoạn 1: Giới thiệu",
+     "d": "Mô tả bảng.",
+     "frames": [
+      "The table shows how much students and workers spend each week on four things."
+     ]
+    },
+    {
+     "h": "Đoạn 2: Workers",
+     "d": "Khoản workers chi nhiều.",
+     "frames": [
+      "Workers spend the most on food, at $60."
+     ]
+    },
+    {
+     "h": "Đoạn 3: Students và kết",
+     "d": "Khoản students chi nhiều hơn.",
+     "frames": [
+      "Students spend more on entertainment and books.",
+      "Overall, workers spend more money than students."
+     ]
+    }
+   ],
+   "model": "The table shows how much students and workers spend each week on four things.\n\nWorkers spend more than students on food and transport. They spend $60 on food, but students spend only $40. Workers also pay $30 for transport, which is twice as much as students, at $15.\n\nOn the other hand, students spend more on entertainment and books. Students spend $25 on entertainment, whereas workers spend $20. The biggest difference is books: students spend $20, but workers spend only $5.\n\nOverall, workers spend more on daily life, and students spend more on learning."
+  },
+  {
+   "id": "w4-t1-letter-friend",
+   "task": 1,
+   "kind": "Letter",
+   "title": "Thư cho bạn: công việc mới",
+   "minWords": 80,
+   "minutes": 20,
+   "prompt": "You have a new job. Write a letter to a friend.\nIn your letter:\n- tell your friend about the job\n- say what you like about it\n- invite your friend to visit you\nWrite at least 80 words. Begin your letter with Dear ...",
+   "promptVi": "Bạn có công việc mới. Viết thư cho bạn: kể về công việc, nói bạn thích gì, mời bạn đến thăm.",
+   "tips": [
+    "Thư thân mật: dùng Dear + tên, kết bằng Best wishes / See you soon + tên bạn.",
+    "Phải trả lời đủ 3 ý trong đề, mỗi ý 1 đoạn ngắn.",
+    "Có thể dùng dạng rút gọn (I'm, I've) trong thư thân mật.",
+    "Viết ở hiện tại và tương lai gần (I am going to…)."
+   ],
+   "vocab": [
+    [
+     "a new job",
+     "công việc mới"
+    ],
+    [
+     "I work as",
+     "tôi làm nghề"
+    ],
+    [
+     "colleague",
+     "đồng nghiệp"
+    ],
+    [
+     "I enjoy",
+     "tôi thích"
+    ],
+    [
+     "would you like to",
+     "bạn có muốn"
+    ],
+    [
+     "come and visit",
+     "đến thăm"
+    ],
+    [
+     "I hope to see you soon",
+     "mong sớm gặp bạn"
+    ],
+    [
+     "best wishes",
+     "trân trọng (thân mật)"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Mở đầu",
+     "d": "Chào và nói lý do viết.",
+     "frames": [
+      "Dear Anna, I am writing to tell you about my new job."
+     ]
+    },
+    {
+     "h": "Ý 1 và 2",
+     "d": "Công việc là gì, bạn thích điều gì.",
+     "frames": [
+      "I work as a shop assistant in the city centre.",
+      "I like my colleagues because they are very friendly."
+     ]
+    },
+    {
+     "h": "Ý 3 và kết thư",
+     "d": "Mời bạn đến thăm.",
+     "frames": [
+      "Would you like to come and visit me next month?",
+      "I hope to see you soon. Best wishes, Nam"
+     ]
+    }
+   ],
+   "model": "Dear Anna,\n\nI am writing to tell you about my new job. I work as a shop assistant in a book shop in the city centre. I started two weeks ago.\n\nI like my job very much. My colleagues are friendly, and they help me a lot. I also enjoy talking to customers about books.\n\nWould you like to come and visit me next month? We can have lunch together and I can show you the shop. I hope to see you soon.\n\nBest wishes,\nNam"
+  },
+  {
+   "id": "w4-t1-letter-hotel",
+   "task": 1,
+   "kind": "Letter",
+   "title": "Thư đặt phòng khách sạn",
+   "minWords": 80,
+   "minutes": 20,
+   "prompt": "You want to stay at a hotel next month. Write a letter to the hotel manager.\nIn your letter:\n- say when you want to stay\n- ask about the price of a room\n- ask if breakfast is included\nWrite at least 80 words. Begin your letter with Dear Sir or Madam,",
+   "promptVi": "Bạn muốn ở khách sạn tháng sau. Viết thư cho quản lý: nói thời gian ở, hỏi giá phòng, hỏi có gồm bữa sáng không.",
+   "tips": [
+    "Thư trang trọng: Dear Sir or Madam, kết bằng Yours faithfully + tên đầy đủ.",
+    "Không dùng dạng rút gọn (I am, not I'm), dùng lịch sự: I would like to…",
+    "Mỗi câu hỏi nên viết trọn vẹn: Could you tell me…?",
+    "Ghi rõ ngày: from 5 May to 8 May."
+   ],
+   "vocab": [
+    [
+     "I am writing to ask",
+     "tôi viết để hỏi"
+    ],
+    [
+     "I would like to stay",
+     "tôi muốn ở"
+    ],
+    [
+     "double room",
+     "phòng đôi"
+    ],
+    [
+     "per night",
+     "mỗi đêm"
+    ],
+    [
+     "breakfast is included",
+     "đã gồm bữa sáng"
+    ],
+    [
+     "Could you tell me",
+     "bạn có thể cho tôi biết"
+    ],
+    [
+     "I look forward to",
+     "tôi mong nhận"
+    ],
+    [
+     "Yours faithfully",
+     "trân trọng"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Mở đầu",
+     "d": "Nói bạn là ai và viết để làm gì.",
+     "frames": [
+      "Dear Sir or Madam, I am writing to ask about a room at your hotel."
+     ]
+    },
+    {
+     "h": "Ý 1, 2, 3",
+     "d": "Ngày ở, giá, bữa sáng.",
+     "frames": [
+      "I would like to stay from 5 May to 8 May.",
+      "Could you tell me the price of a double room per night?",
+      "Is breakfast included in the price?"
+     ]
+    },
+    {
+     "h": "Kết thư",
+     "d": "Mong nhận trả lời.",
+     "frames": [
+      "I look forward to your reply. Yours faithfully, Linh Tran"
+     ]
+    }
+   ],
+   "model": "Dear Sir or Madam,\n\nI am writing to ask about a room at your hotel. I would like to stay for three nights, from 5 May to 8 May.\n\nCould you tell me the price of a double room per night? I would also like to know if breakfast is included in the price. If not, please tell me how much it costs.\n\nI look forward to your reply.\n\nYours faithfully,\nLinh Tran"
+  },
+  {
+   "id": "w4-t1-letter-teacher",
+   "task": 1,
+   "kind": "Letter",
+   "title": "Thư xin nghỉ học",
+   "minWords": 80,
+   "minutes": 20,
+   "prompt": "You could not come to class last week. Write a letter to your teacher.\nIn your letter:\n- say why you were not in class\n- say what you did at home\n- ask what homework you missed\nWrite at least 80 words. Begin your letter with Dear ...",
+   "promptVi": "Tuần trước bạn không đến lớp. Viết thư cho giáo viên: lý do vắng, bạn đã làm gì ở nhà, hỏi bài tập đã bỏ lỡ.",
+   "tips": [
+    "Giọng lịch sự vừa phải: Dear Mr/Ms + họ.",
+    "Xin lỗi ngắn gọn: I am sorry that I missed…",
+    "Dùng quá khứ đơn để kể lý do (I was ill, I stayed at home).",
+    "Hỏi bằng câu lịch sự: Could you tell me…?"
+   ],
+   "vocab": [
+    [
+     "I am sorry that",
+     "tôi xin lỗi vì"
+    ],
+    [
+     "I was ill",
+     "tôi bị ốm"
+    ],
+    [
+     "I stayed at home",
+     "tôi ở nhà"
+    ],
+    [
+     "I read",
+     "tôi đã đọc"
+    ],
+    [
+     "homework",
+     "bài tập về nhà"
+    ],
+    [
+     "I missed",
+     "tôi đã bỏ lỡ"
+    ],
+    [
+     "Could you tell me",
+     "thầy/cô có thể cho em biết"
+    ],
+    [
+     "Thank you for your help",
+     "cảm ơn sự giúp đỡ"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Mở đầu và lý do",
+     "d": "Xin lỗi và nói lý do.",
+     "frames": [
+      "Dear Ms Hoa, I am sorry that I missed class last week.",
+      "I was ill, so I stayed at home."
+     ]
+    },
+    {
+     "h": "Ở nhà làm gì",
+     "d": "Nói bạn đã học gì.",
+     "frames": [
+      "At home, I read the lesson and did some exercises."
+     ]
+    },
+    {
+     "h": "Hỏi bài tập và kết",
+     "d": "Hỏi bài đã bỏ lỡ.",
+     "frames": [
+      "Could you tell me what homework I missed?",
+      "Thank you for your help. Yours sincerely, Minh"
+     ]
+    }
+   ],
+   "model": "Dear Ms Hoa,\n\nI am sorry that I missed your class last week. I was ill with a bad cold, so I stayed at home for three days.\n\nWhile I was at home, I read the lesson in the book and did some exercises. I also listened to English songs every day to practise my listening.\n\nCould you tell me what homework I missed? I would like to finish it as soon as possible.\n\nThank you for your help.\n\nYours sincerely,\nMinh"
+  },
+  {
+   "id": "w4-t2-city",
+   "task": 2,
+   "kind": "City or countryside",
+   "title": "Sống ở thành phố hay nông thôn",
+   "minWords": 120,
+   "minutes": 40,
+   "prompt": "Some people like living in a big city. Other people like living in the countryside.\nWhich do you prefer? Give reasons for your answer.\nWrite at least 120 words.",
+   "promptVi": "Có người thích sống ở thành phố lớn, có người thích nông thôn. Bạn thích nơi nào? Nêu lý do.",
+   "tips": [
+    "Chọn một bên rõ ràng, đừng nói chung chung.",
+    "Mỗi đoạn thân bài một lý do, kèm một ví dụ nhỏ.",
+    "Dùng because, so, for example để nối ý.",
+    "Kết bài nhắc lại lựa chọn bằng từ khác."
+   ],
+   "vocab": [
+    [
+     "I prefer",
+     "tôi thích hơn"
+    ],
+    [
+     "the countryside",
+     "nông thôn"
+    ],
+    [
+     "traffic",
+     "giao thông"
+    ],
+    [
+     "noisy",
+     "ồn ào"
+    ],
+    [
+     "fresh air",
+     "không khí trong lành"
+    ],
+    [
+     "convenient",
+     "thuận tiện"
+    ],
+    [
+     "entertainment",
+     "giải trí"
+    ],
+    [
+     "peaceful",
+     "yên bình"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Mở bài",
+     "d": "Nêu lựa chọn.",
+     "frames": [
+      "I prefer living in the countryside to living in a big city."
+     ]
+    },
+    {
+     "h": "Thân bài 1",
+     "d": "Lý do thứ nhất + ví dụ.",
+     "frames": [
+      "First, the countryside is quiet and peaceful.",
+      "For example, I can sleep well at night."
+     ]
+    },
+    {
+     "h": "Thân bài 2",
+     "d": "Lý do thứ hai.",
+     "frames": [
+      "Second, the air is fresh and life is cheaper."
+     ]
+    },
+    {
+     "h": "Kết bài",
+     "d": "Nhắc lại.",
+     "frames": [
+      "In conclusion, I think the countryside is a better place to live."
+     ]
+    }
+   ],
+   "model": "I prefer living in the countryside to living in a big city. There are two main reasons for my choice.\n\nFirst, the countryside is quiet and peaceful. In a big city, there is a lot of traffic and noise, so people feel tired. In the countryside, I can sleep well at night and enjoy a calm life.\n\nSecond, the air is fresh and living costs are lower. In cities, food and houses are very expensive. In the countryside, people can grow their own vegetables and live in a bigger house for less money.\n\nHowever, cities have good schools and many jobs. Even so, I think the countryside is better for a healthy and happy life.\n\nIn conclusion, I would choose to live in the countryside."
+  },
+  {
+   "id": "w4-t2-homework",
+   "task": 2,
+   "kind": "Homework",
+   "title": "Bài tập về nhà mỗi ngày",
+   "minWords": 120,
+   "minutes": 40,
+   "prompt": "Some people think children should do homework every day. Other people think this is not necessary.\nWhat is your opinion?\nWrite at least 120 words.",
+   "promptVi": "Có người cho rằng trẻ nên làm bài tập mỗi ngày, người khác thì không. Ý kiến của bạn là gì?",
+   "tips": [
+    "Nêu ý kiến ngay ở mở bài: I agree / I disagree / In my opinion.",
+    "Có thể đồng ý một phần: homework is useful but not every day.",
+    "Mỗi lý do kèm một ví dụ đơn giản.",
+    "Giữ câu ngắn và đúng, đừng cố viết câu dài."
+   ],
+   "vocab": [
+    [
+     "homework",
+     "bài tập về nhà"
+    ],
+    [
+     "practise",
+     "luyện tập"
+    ],
+    [
+     "free time",
+     "thời gian rảnh"
+    ],
+    [
+     "stressed",
+     "căng thẳng"
+    ],
+    [
+     "remember",
+     "ghi nhớ"
+    ],
+    [
+     "tired",
+     "mệt"
+    ],
+    [
+     "balance",
+     "sự cân bằng"
+    ],
+    [
+     "in my opinion",
+     "theo ý kiến của tôi"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Mở bài",
+     "d": "Nêu ý kiến.",
+     "frames": [
+      "In my opinion, children should do some homework, but not every day."
+     ]
+    },
+    {
+     "h": "Thân bài 1",
+     "d": "Lợi ích.",
+     "frames": [
+      "Homework helps children remember what they learn."
+     ]
+    },
+    {
+     "h": "Thân bài 2",
+     "d": "Mặt hại.",
+     "frames": [
+      "However, too much homework makes children tired and stressed."
+     ]
+    },
+    {
+     "h": "Kết bài",
+     "d": "Tóm tắt.",
+     "frames": [
+      "To sum up, a little homework is good, but children also need free time."
+     ]
+    }
+   ],
+   "model": "In my opinion, children should do some homework, but not every day.\n\nOn the one hand, homework is useful. When children practise at home, they remember new words and lessons better. For example, a student who writes ten new words every evening will learn them faster.\n\nOn the other hand, too much homework is bad for children. After a long day at school, they are tired. If they must study every night, they have no time to play, do sport or talk with their family. This can make them stressed.\n\nI think teachers should give homework three or four days a week. This is a good balance.\n\nTo sum up, a little homework is good, but children also need free time."
+  },
+  {
+   "id": "w4-t2-online",
+   "task": 2,
+   "kind": "Learning English",
+   "title": "Học tiếng Anh online hay ở lớp",
+   "minWords": 120,
+   "minutes": 40,
+   "prompt": "Some people learn English online. Other people learn English in a classroom.\nWhich way is better? Give reasons for your answer.\nWrite at least 120 words.",
+   "promptVi": "Có người học tiếng Anh online, có người học ở lớp. Cách nào tốt hơn? Nêu lý do.",
+   "tips": [
+    "Có thể chọn một cách và nói cách kia cũng có điểm tốt.",
+    "Dùng so sánh: cheaper than, more flexible than.",
+    "Mỗi lý do một đoạn.",
+    "Kết bài không thêm ý mới."
+   ],
+   "vocab": [
+    [
+     "online",
+     "trực tuyến"
+    ],
+    [
+     "classroom",
+     "lớp học"
+    ],
+    [
+     "flexible",
+     "linh hoạt"
+    ],
+    [
+     "cheaper",
+     "rẻ hơn"
+    ],
+    [
+     "teacher",
+     "giáo viên"
+    ],
+    [
+     "speak with",
+     "nói chuyện với"
+    ],
+    [
+     "at my own speed",
+     "theo tốc độ của mình"
+    ],
+    [
+     "advantage",
+     "ưu điểm"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Mở bài",
+     "d": "Chọn cách học.",
+     "frames": [
+      "I think learning English in a classroom is better than learning online."
+     ]
+    },
+    {
+     "h": "Thân bài 1",
+     "d": "Lý do 1.",
+     "frames": [
+      "First, students can speak with the teacher and other students."
+     ]
+    },
+    {
+     "h": "Thân bài 2",
+     "d": "Lý do 2 và thừa nhận cách kia.",
+     "frames": [
+      "Online lessons are cheaper, but it is easy to stop studying."
+     ]
+    },
+    {
+     "h": "Kết bài",
+     "d": "Tóm tắt.",
+     "frames": [
+      "In conclusion, I prefer a classroom."
+     ]
+    }
+   ],
+   "model": "I think learning English in a classroom is better than learning online.\n\nFirst, in a classroom, students can speak with the teacher and with other students. This is very important for speaking practice. If a student makes a mistake, the teacher can help at once.\n\nSecond, a classroom helps students keep studying. When you go to class every week, you have a fixed time to learn. Online, it is easy to stop or to watch other things on the screen.\n\nOf course, online lessons have advantages. They are cheaper, and students can learn at their own speed from home. However, I think speaking with real people is the best way to improve.\n\nIn conclusion, I prefer to learn English in a classroom."
+  },
+  {
+   "id": "w4-t2-eating",
+   "task": 2,
+   "kind": "Eating out",
+   "title": "Ăn ở nhà hay ăn ngoài",
+   "minWords": 120,
+   "minutes": 40,
+   "prompt": "Some people prefer to eat at home. Other people prefer to eat in restaurants.\nWhich do you prefer? Give reasons for your answer.\nWrite at least 120 words.",
+   "promptVi": "Có người thích ăn ở nhà, có người thích ăn nhà hàng. Bạn thích cách nào? Nêu lý do.",
+   "tips": [
+    "Chọn một bên và đưa 2 lý do cụ thể.",
+    "Dùng tính từ đơn giản nhưng đúng: healthy, cheap, tasty.",
+    "So sánh hai bên bằng but / however.",
+    "Câu mở bài nên có I prefer…"
+   ],
+   "vocab": [
+    [
+     "I prefer",
+     "tôi thích hơn"
+    ],
+    [
+     "healthy",
+     "tốt cho sức khỏe"
+    ],
+    [
+     "save money",
+     "tiết kiệm tiền"
+    ],
+    [
+     "cook",
+     "nấu ăn"
+    ],
+    [
+     "restaurant",
+     "nhà hàng"
+    ],
+    [
+     "family meal",
+     "bữa cơm gia đình"
+    ],
+    [
+     "tasty",
+     "ngon"
+    ],
+    [
+     "waste time",
+     "tốn thời gian"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Mở bài",
+     "d": "Chọn.",
+     "frames": [
+      "I prefer eating at home to eating in restaurants."
+     ]
+    },
+    {
+     "h": "Thân bài 1",
+     "d": "Sức khỏe và tiền.",
+     "frames": [
+      "Home food is healthier and cheaper."
+     ]
+    },
+    {
+     "h": "Thân bài 2",
+     "d": "Gia đình.",
+     "frames": [
+      "Family meals bring people together."
+     ]
+    },
+    {
+     "h": "Kết bài",
+     "d": "Tóm tắt.",
+     "frames": [
+      "For these reasons, I like eating at home."
+     ]
+    }
+   ],
+   "model": "I prefer eating at home to eating in restaurants for two reasons.\n\nFirst, food at home is healthier and cheaper. When we cook at home, we can choose fresh vegetables and use less oil and sugar. A meal in a restaurant often costs two or three times more.\n\nSecond, family meals bring people together. At home, we sit at the table, talk about our day and share the food. This is a nice time for the family.\n\nHowever, restaurants are good when we want to try new food or celebrate a special day. They are also useful when we are very busy and have no time to cook.\n\nFor these reasons, I like eating at home most of the time."
+  },
+  {
+   "id": "w4-t2-exercise",
+   "task": 2,
+   "kind": "Exercise",
+   "title": "Tập thể dục mỗi ngày",
+   "minWords": 120,
+   "minutes": 40,
+   "prompt": "Some people say everyone should exercise every day.\nDo you agree or disagree? Give reasons for your answer.\nWrite at least 120 words.",
+   "promptVi": "Có người nói ai cũng nên tập thể dục mỗi ngày. Bạn đồng ý hay không? Nêu lý do.",
+   "tips": [
+    "Chọn agree hoặc disagree rõ ràng ở mở bài.",
+    "Dùng lý do về sức khỏe, tinh thần, và thời gian.",
+    "Có thể nói tập 30 phút là đủ.",
+    "Dùng should / can để đưa lời khuyên."
+   ],
+   "vocab": [
+    [
+     "exercise",
+     "tập thể dục"
+    ],
+    [
+     "healthy",
+     "khỏe mạnh"
+    ],
+    [
+     "energy",
+     "năng lượng"
+    ],
+    [
+     "strong",
+     "khỏe"
+    ],
+    [
+     "stress",
+     "căng thẳng"
+    ],
+    [
+     "at least",
+     "ít nhất"
+    ],
+    [
+     "go jogging",
+     "đi chạy bộ"
+    ],
+    [
+     "I agree",
+     "tôi đồng ý"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Mở bài",
+     "d": "Nêu quan điểm.",
+     "frames": [
+      "I agree that people should exercise every day."
+     ]
+    },
+    {
+     "h": "Thân bài 1",
+     "d": "Lợi ích thể chất.",
+     "frames": [
+      "Exercise makes our body strong and healthy."
+     ]
+    },
+    {
+     "h": "Thân bài 2",
+     "d": "Tinh thần và thời gian.",
+     "frames": [
+      "It also reduces stress. Thirty minutes a day is enough."
+     ]
+    },
+    {
+     "h": "Kết bài",
+     "d": "Tóm tắt.",
+     "frames": [
+      "In conclusion, daily exercise is good for everyone."
+     ]
+    }
+   ],
+   "model": "I agree that people should exercise every day.\n\nFirst, exercise makes our body strong and healthy. When we walk, run or play sport, our heart and muscles work well. People who exercise often get ill less and have more energy at work or at school.\n\nSecond, exercise is good for our mind. After a hard day, going jogging or riding a bicycle can reduce stress and help us sleep better.\n\nSome people say they are too busy. However, we do not need a lot of time. Thirty minutes a day is enough. We can walk to work or climb the stairs.\n\nIn conclusion, daily exercise is good for everyone, and it is easy to start."
+  },
+  {
+   "id": "w4-t2-phones",
+   "task": 2,
+   "kind": "Phones in class",
+   "title": "Điện thoại trong lớp học",
+   "minWords": 120,
+   "minutes": 40,
+   "prompt": "Some schools do not allow students to use phones in class. Other schools allow it.\nWhat do you think? Give reasons for your answer.\nWrite at least 120 words.",
+   "promptVi": "Có trường cấm dùng điện thoại trong lớp, có trường cho phép. Bạn nghĩ sao? Nêu lý do.",
+   "tips": [
+    "Nêu rõ bạn ủng hộ cấm hay cho phép (hoặc cho phép có điều kiện).",
+    "Một đoạn cho mặt lợi, một đoạn cho mặt hại.",
+    "Dùng for example để đưa ví dụ.",
+    "Kết bài đưa ra giải pháp ngắn."
+   ],
+   "vocab": [
+    [
+     "allow",
+     "cho phép"
+    ],
+    [
+     "phone",
+     "điện thoại"
+    ],
+    [
+     "pay attention",
+     "chú ý"
+    ],
+    [
+     "distract",
+     "làm xao nhãng"
+    ],
+    [
+     "dictionary",
+     "từ điển"
+    ],
+    [
+     "rule",
+     "quy định"
+    ],
+    [
+     "in class",
+     "trong lớp"
+    ],
+    [
+     "useful",
+     "hữu ích"
+    ]
+   ],
+   "outline": [
+    {
+     "h": "Mở bài",
+     "d": "Nêu quan điểm.",
+     "frames": [
+      "I think students should not use phones in class, except for study."
+     ]
+    },
+    {
+     "h": "Thân bài 1",
+     "d": "Mặt hại.",
+     "frames": [
+      "Phones distract students, so they do not pay attention."
+     ]
+    },
+    {
+     "h": "Thân bài 2",
+     "d": "Mặt lợi.",
+     "frames": [
+      "A phone can be a dictionary, so it is useful sometimes."
+     ]
+    },
+    {
+     "h": "Kết bài",
+     "d": "Giải pháp.",
+     "frames": [
+      "In conclusion, schools should make clear rules."
+     ]
+    }
+   ],
+   "model": "I think students should not use phones in class, except when the teacher asks them to.\n\nThe main problem is that phones distract students. When a student looks at messages or plays games, he cannot pay attention to the lesson. This also disturbs other students and the teacher.\n\nHowever, phones can be useful for learning. For example, students can use a phone as a dictionary or look up information quickly. Some teachers also use apps for English practice.\n\nTo solve this problem, schools should make clear rules. Students can keep their phones in a bag during the lesson and use them only when the teacher says it is OK.\n\nIn conclusion, phones are useful tools, but they should be used with care in class."
+  }
+ ]
+}
