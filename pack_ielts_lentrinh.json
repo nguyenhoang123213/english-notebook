@@ -1,0 +1,1605 @@
+{
+ "format": "lentrinh-pack",
+ "version": 1,
+ "listenTests": [
+  {
+   "id": "lt-a-1",
+   "band": "A1–A2",
+   "sec": 1,
+   "title": "Đăng ký lớp bơi cho con",
+   "intro": "Một cuộc gọi đến trung tâm thể thao. Điền thông tin còn thiếu (mỗi chỗ trống một từ hoặc một số).",
+   "spk": [
+    "Receptionist",
+    "Customer"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Good morning, Sunrise Sports Centre. How can I help you?"
+    },
+    {
+     "s": 1,
+     "t": "Hello. I would like to join a swimming class for my son."
+    },
+    {
+     "s": 0,
+     "t": "Of course. How old is he?"
+    },
+    {
+     "s": 1,
+     "t": "He is eight years old."
+    },
+    {
+     "s": 0,
+     "t": "Good. We have a beginner class on Saturday at ten o'clock. It costs forty-five dollars for one month."
+    },
+    {
+     "s": 1,
+     "t": "That sounds fine. Is there also a class on Sunday?"
+    },
+    {
+     "s": 0,
+     "t": "Yes, but the Sunday class is at four in the afternoon."
+    },
+    {
+     "s": 1,
+     "t": "Saturday morning is better for us."
+    },
+    {
+     "s": 0,
+     "t": "Can I have your name, please?"
+    },
+    {
+     "s": 1,
+     "t": "My name is Daniel Brooks. That is B, R, O, O, K, S."
+    },
+    {
+     "s": 0,
+     "t": "And your phone number?"
+    },
+    {
+     "s": 1,
+     "t": "It is five five four, three two one."
+    },
+    {
+     "s": 0,
+     "t": "Thank you. Please bring a towel and a swimming cap. The pool is next to the library on Green Street."
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "Age of the son: ____ years old",
+     "a": "8",
+     "alt": [
+      "eight"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Class day: ____",
+     "a": "saturday"
+    },
+    {
+     "t": "f",
+     "q": "Class time: ____ o'clock",
+     "a": "10",
+     "alt": [
+      "ten"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Price for one month: $ ____",
+     "a": "45",
+     "alt": [
+      "forty-five",
+      "forty five"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Surname: ____",
+     "a": "brooks"
+    },
+    {
+     "t": "f",
+     "q": "Phone number: ____",
+     "a": "554321",
+     "alt": [
+      "five five four three two one"
+     ]
+    },
+    {
+     "t": "m",
+     "q": "What must the boy bring?",
+     "o": [
+      "A towel and a swimming cap",
+      "A towel and a book",
+      "A bottle and a cap"
+     ],
+     "a": 0
+    },
+    {
+     "t": "f",
+     "q": "The pool is next to the ____",
+     "a": "library"
+    }
+   ],
+   "minutes": 10
+  },
+  {
+   "id": "lt-a-2",
+   "band": "A1–A2",
+   "sec": 2,
+   "title": "Hướng dẫn tham quan nông trại",
+   "intro": "Một hướng dẫn viên nói với nhóm học sinh. Điền từ còn thiếu.",
+   "spk": [
+    "Guide"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Welcome to Green Hill Farm. My name is Anna, and I will be your guide today."
+    },
+    {
+     "s": 0,
+     "t": "First, we will visit the animals. We have cows, sheep and twelve chickens. The children can feed the sheep, but please do not touch the cows."
+    },
+    {
+     "s": 0,
+     "t": "At eleven thirty we will have lunch in the picnic area behind the red barn. Lunch is free, but you must bring your own water bottle."
+    },
+    {
+     "s": 0,
+     "t": "After lunch, there is a small shop where you can buy honey and cheese. The shop closes at three o'clock."
+    },
+    {
+     "s": 0,
+     "t": "The bus will leave at three thirty from the front gate. If you have a problem, please ask me. Have a nice day!"
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "The guide's name is ____",
+     "a": "anna"
+    },
+    {
+     "t": "f",
+     "q": "Number of chickens: ____",
+     "a": "12",
+     "alt": [
+      "twelve"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Lunch is behind the ____ barn",
+     "a": "red"
+    },
+    {
+     "t": "f",
+     "q": "Lunch time: ____",
+     "a": "11:30",
+     "alt": [
+      "11.30",
+      "eleven thirty",
+      "1130"
+     ]
+    },
+    {
+     "t": "m",
+     "q": "What must visitors bring for lunch?",
+     "o": [
+      "Sandwiches",
+      "A water bottle",
+      "Money"
+     ],
+     "a": 1
+    },
+    {
+     "t": "f",
+     "q": "The shop sells honey and ____",
+     "a": "cheese"
+    },
+    {
+     "t": "f",
+     "q": "The bus leaves from the ____",
+     "a": "front gate",
+     "alt": [
+      "front gates"
+     ]
+    }
+   ],
+   "minutes": 10
+  },
+  {
+   "id": "lt-a-3",
+   "band": "A1–A2",
+   "sec": 3,
+   "title": "Hai bạn chuẩn bị bài thuyết trình",
+   "intro": "Hai học sinh nói chuyện về bài thuyết trình. Chọn đáp án đúng hoặc điền từ.",
+   "spk": [
+    "Mia",
+    "Tom"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Tom, have you started our presentation about recycling?"
+    },
+    {
+     "s": 1,
+     "t": "Not yet. I am not sure which topic to choose."
+    },
+    {
+     "s": 0,
+     "t": "I think plastic bottles is a good topic. Everyone uses them."
+    },
+    {
+     "s": 1,
+     "t": "Good idea. We should also talk about paper."
+    },
+    {
+     "s": 0,
+     "t": "Okay. The presentation is on Thursday, but our teacher wants the slides by Wednesday evening."
+    },
+    {
+     "s": 1,
+     "t": "Then we should meet tomorrow. I am free after lunch, at one thirty."
+    },
+    {
+     "s": 0,
+     "t": "I have a class until two. Can we meet at two fifteen in the library?"
+    },
+    {
+     "s": 1,
+     "t": "Fine. I will bring my laptop. Can you find some pictures?"
+    },
+    {
+     "s": 0,
+     "t": "Sure. And I will ask my brother, because he works at a recycling plant."
+    },
+    {
+     "s": 1,
+     "t": "That is great. How long should the talk be?"
+    },
+    {
+     "s": 0,
+     "t": "Ten minutes."
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "First topic: ____ bottles",
+     "a": "plastic"
+    },
+    {
+     "t": "f",
+     "q": "Second topic: ____",
+     "a": "paper"
+    },
+    {
+     "t": "f",
+     "q": "Slides are due on ____ evening",
+     "a": "wednesday"
+    },
+    {
+     "t": "f",
+     "q": "They will meet at ____",
+     "a": "2:15",
+     "alt": [
+      "2.15",
+      "two fifteen",
+      "215"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Meeting place: the ____",
+     "a": "library"
+    },
+    {
+     "t": "m",
+     "q": "What will Tom bring?",
+     "o": [
+      "A camera",
+      "A laptop",
+      "A book"
+     ],
+     "a": 1
+    },
+    {
+     "t": "f",
+     "q": "Length of the talk: ____ minutes",
+     "a": "10",
+     "alt": [
+      "ten"
+     ]
+    }
+   ],
+   "minutes": 12
+  },
+  {
+   "id": "lt-a-4",
+   "band": "A1–A2",
+   "sec": 4,
+   "title": "Bài giảng ngắn về loài ong",
+   "intro": "Một bài giảng ngắn. Điền từ còn thiếu.",
+   "spk": [
+    "Lecturer"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Today I want to talk about bees. Bees are very important insects because they help plants grow."
+    },
+    {
+     "s": 0,
+     "t": "When a bee visits a flower, it carries pollen from one flower to another. This helps the plant make seeds and fruit. About one third of the food we eat depends on bees."
+    },
+    {
+     "s": 0,
+     "t": "A honey bee lives for about six weeks in summer. In one hive there can be fifty thousand bees, but only one queen. The queen lays up to two thousand eggs a day."
+    },
+    {
+     "s": 0,
+     "t": "Sadly, the number of bees is getting smaller. The main reasons are chemicals used on farms and the loss of wild flowers."
+    },
+    {
+     "s": 0,
+     "t": "We can help by planting flowers in our gardens and by buying honey from local farmers."
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "Bees carry ____ from flower to flower",
+     "a": "pollen"
+    },
+    {
+     "t": "f",
+     "q": "About one ____ of our food depends on bees",
+     "a": "third",
+     "alt": [
+      "1/3"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "A honey bee lives about ____ weeks",
+     "a": "6",
+     "alt": [
+      "six"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Bees in one hive: ____",
+     "a": "50000",
+     "alt": [
+      "50,000",
+      "fifty thousand"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "The queen lays up to ____ eggs a day",
+     "a": "2000",
+     "alt": [
+      "2,000",
+      "two thousand"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "One reason bees are disappearing: ____ used on farms",
+     "a": "chemicals"
+    },
+    {
+     "t": "m",
+     "q": "How can we help bees?",
+     "o": [
+      "Plant flowers",
+      "Build roads",
+      "Stop buying honey"
+     ],
+     "a": 0
+    }
+   ],
+   "minutes": 12
+  },
+  {
+   "id": "lt-b-1",
+   "band": "B1–B2",
+   "sec": 1,
+   "title": "Hỏi về khóa tiếng Anh buổi tối",
+   "intro": "Cuộc gọi hỏi thông tin khóa học. Điền thông tin vào mẫu (không quá hai từ hoặc một số).",
+   "spk": [
+    "Clerk",
+    "Caller"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Harbour College, Lisa speaking."
+    },
+    {
+     "s": 1,
+     "t": "Hi, I saw an advertisement for your evening English courses and I'd like some information."
+    },
+    {
+     "s": 0,
+     "t": "Certainly. There are two levels at the moment: intermediate and advanced. Which one are you interested in?"
+    },
+    {
+     "s": 1,
+     "t": "Probably intermediate. I've been studying for about two years."
+    },
+    {
+     "s": 0,
+     "t": "The intermediate course runs on Tuesdays and Thursdays from six thirty to eight thirty, and it starts on the ninth of October. The fee is three hundred and eighty pounds, which includes books."
+    },
+    {
+     "s": 1,
+     "t": "Is there a discount for students?"
+    },
+    {
+     "s": 0,
+     "t": "Yes, ten per cent if you can show a student card."
+    },
+    {
+     "s": 1,
+     "t": "I'm afraid I'm not a student. I work as a nurse."
+    },
+    {
+     "s": 0,
+     "t": "No problem. Can I take your details? What's your full name?"
+    },
+    {
+     "s": 1,
+     "t": "Maria Gonzalez. That's G, O, N, Z, A, L, E, Z."
+    },
+    {
+     "s": 0,
+     "t": "Thanks. You'll need to take a short placement test before the course. It's on Friday at five, in Room twelve on the second floor."
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "Level: ____",
+     "a": "intermediate"
+    },
+    {
+     "t": "f",
+     "q": "Days of class: Tuesdays and ____",
+     "a": "thursdays",
+     "alt": [
+      "thursday"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Start date: ____ October",
+     "a": "9",
+     "alt": [
+      "9th",
+      "ninth"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Fee: £ ____",
+     "a": "380",
+     "alt": [
+      "three hundred and eighty"
+     ]
+    },
+    {
+     "t": "m",
+     "q": "What is the caller's job?",
+     "o": [
+      "Student",
+      "Nurse",
+      "Teacher"
+     ],
+     "a": 1
+    },
+    {
+     "t": "f",
+     "q": "Surname: ____",
+     "a": "gonzalez"
+    },
+    {
+     "t": "f",
+     "q": "Placement test on ____ at five",
+     "a": "friday"
+    },
+    {
+     "t": "f",
+     "q": "Test room number: ____",
+     "a": "12",
+     "alt": [
+      "twelve"
+     ]
+    }
+   ],
+   "minutes": 10
+  },
+  {
+   "id": "lt-b-2",
+   "band": "B1–B2",
+   "sec": 2,
+   "title": "Giới thiệu trung tâm cộng đồng",
+   "intro": "Một bài giới thiệu trong buổi ra mắt. Điền từ và chọn đáp án.",
+   "spk": [
+    "Manager"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Good evening everyone, and welcome to the Riverside Community Centre open evening. I'd like to tell you what we offer."
+    },
+    {
+     "s": 0,
+     "t": "On the ground floor you'll find the café, which is open from eight until six, and the main hall, which we use for concerts and for the weekly market. The market takes place every Saturday."
+    },
+    {
+     "s": 0,
+     "t": "On the first floor there are three meeting rooms. Room A is the largest and can hold up to sixty people, so it's perfect for parties, while rooms B and C are smaller and are mainly used for classes such as yoga, painting and computer skills. The yoga class has proved so popular that we've added a second session on Wednesday mornings."
+    },
+    {
+     "s": 0,
+     "t": "If you'd like to become a member, the annual fee is twenty-five pounds, but if you are over sixty-five, you only pay half. Members also get a fifteen per cent discount in the café."
+    },
+    {
+     "s": 0,
+     "t": "The sports field behind the building will close for repairs until the end of March, so football teams should use the school field in the meantime. For more information please pick up a leaflet from the desk by the main entrance."
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "The café closes at ____",
+     "a": "6",
+     "alt": [
+      "six",
+      "6pm",
+      "6 pm",
+      "6:00"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "The market is held every ____",
+     "a": "saturday"
+    },
+    {
+     "t": "f",
+     "q": "Room A can hold ____ people",
+     "a": "60",
+     "alt": [
+      "sixty"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Second yoga session: ____ mornings",
+     "a": "wednesday"
+    },
+    {
+     "t": "f",
+     "q": "Annual membership fee: £ ____",
+     "a": "25",
+     "alt": [
+      "twenty-five",
+      "twenty five"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Café discount for members: ____ %",
+     "a": "15",
+     "alt": [
+      "fifteen"
+     ]
+    },
+    {
+     "t": "m",
+     "q": "How much do people over 65 pay for membership?",
+     "o": [
+      "Nothing",
+      "Half the fee",
+      "The full fee"
+     ],
+     "a": 1
+    },
+    {
+     "t": "m",
+     "q": "While the sports field is closed, football teams should use",
+     "o": [
+      "the park",
+      "the school field",
+      "the main hall"
+     ],
+     "a": 1
+    }
+   ],
+   "minutes": 10
+  },
+  {
+   "id": "lt-b-3",
+   "band": "B1–B2",
+   "sec": 3,
+   "title": "Sinh viên và giảng viên bàn về đề tài nghiên cứu",
+   "intro": "Một sinh viên trao đổi với giảng viên. Điền từ và chọn đáp án.",
+   "spk": [
+    "Tutor",
+    "Jake"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "So, Jake, tell me how your research project is going."
+    },
+    {
+     "s": 1,
+     "t": "Well, I've decided to investigate how teenagers use social media, but I'm having trouble choosing the method."
+    },
+    {
+     "s": 0,
+     "t": "What are the options?"
+    },
+    {
+     "s": 1,
+     "t": "Interviews or a questionnaire. Interviews would give more detail, but they take too long. I only have three weeks for collecting data."
+    },
+    {
+     "s": 0,
+     "t": "Then a questionnaire seems more realistic. How many people do you plan to ask?"
+    },
+    {
+     "s": 1,
+     "t": "I was thinking about two hundred, but my friend says one hundred is enough."
+    },
+    {
+     "s": 0,
+     "t": "A hundred and fifty would be a good compromise. Just make sure they come from different schools, otherwise the results won't be reliable."
+    },
+    {
+     "s": 1,
+     "t": "Right. Should I give the questionnaire online?"
+    },
+    {
+     "s": 0,
+     "t": "Yes, it's quicker, and you can analyse the answers automatically. But keep it short, no more than fifteen questions, or people will give up."
+    },
+    {
+     "s": 1,
+     "t": "And when do you need the first draft?"
+    },
+    {
+     "s": 0,
+     "t": "By the twelfth of November. Send it by email rather than printing it."
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "Topic: how ____ use social media",
+     "a": "teenagers",
+     "alt": [
+      "teenager"
+     ]
+    },
+    {
+     "t": "m",
+     "q": "Which method will Jake use?",
+     "o": [
+      "Interviews",
+      "A questionnaire",
+      "Observation"
+     ],
+     "a": 1
+    },
+    {
+     "t": "f",
+     "q": "Time for collecting data: ____ weeks",
+     "a": "3",
+     "alt": [
+      "three"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Recommended number of participants: ____",
+     "a": "150",
+     "alt": [
+      "a hundred and fifty",
+      "one hundred and fifty"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Participants should come from different ____",
+     "a": "schools"
+    },
+    {
+     "t": "f",
+     "q": "Maximum number of questions: ____",
+     "a": "15",
+     "alt": [
+      "fifteen"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Draft due on ____ November",
+     "a": "12",
+     "alt": [
+      "12th",
+      "twelfth"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Jake should send the draft by ____",
+     "a": "email",
+     "alt": [
+      "e-mail"
+     ]
+    }
+   ],
+   "minutes": 12
+  },
+  {
+   "id": "lt-b-4",
+   "band": "B1–B2",
+   "sec": 4,
+   "title": "Bài giảng: Khoa học về giấc ngủ",
+   "intro": "Một bài giảng đại học. Điền từ còn thiếu và chọn đáp án.",
+   "spk": [
+    "Lecturer"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Today I'd like to look at the science of sleep. Most adults need between seven and nine hours a night, yet surveys show that nearly a third of people sleep for less than six."
+    },
+    {
+     "s": 0,
+     "t": "Sleep has several stages. During deep sleep, which occurs mostly in the first half of the night, the body repairs muscles and strengthens the immune system. Later, during REM sleep, the brain is highly active and this is when most dreaming takes place. REM sleep is thought to be vital for memory."
+    },
+    {
+     "s": 0,
+     "t": "In one experiment, students who slept eight hours after learning a list of words remembered forty per cent more than those who stayed awake."
+    },
+    {
+     "s": 0,
+     "t": "Experts recommend several habits: going to bed at the same time every night, avoiding caffeine after lunch, and switching off screens at least an hour before bed, because blue light delays the release of melatonin, the hormone that makes us sleepy."
+    },
+    {
+     "s": 0,
+     "t": "Surprisingly, a short nap of twenty minutes can improve alertness, but longer naps may make you feel worse."
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "Most adults need ____ to nine hours of sleep",
+     "a": "7",
+     "alt": [
+      "seven"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Nearly ____ of people sleep less than six hours",
+     "a": "a third",
+     "alt": [
+      "third",
+      "one third",
+      "1/3"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "During deep sleep the body repairs ____",
+     "a": "muscles"
+    },
+    {
+     "t": "m",
+     "q": "REM sleep is thought to be important for",
+     "o": [
+      "memory",
+      "growth",
+      "digestion"
+     ],
+     "a": 0
+    },
+    {
+     "t": "f",
+     "q": "Students remembered ____ per cent more after sleeping",
+     "a": "40",
+     "alt": [
+      "forty"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Avoid ____ after lunch",
+     "a": "caffeine"
+    },
+    {
+     "t": "f",
+     "q": "Blue light delays the hormone ____",
+     "a": "melatonin"
+    },
+    {
+     "t": "f",
+     "q": "A helpful nap lasts ____ minutes",
+     "a": "20",
+     "alt": [
+      "twenty"
+     ]
+    }
+   ],
+   "minutes": 12
+  },
+  {
+   "id": "lt-c-1",
+   "band": "C1–C2",
+   "sec": 1,
+   "title": "Đặt phòng khách sạn cho hội nghị",
+   "intro": "Người gọi tự sửa thông tin giữa chừng, hãy nghe kỹ thông tin cuối cùng.",
+   "spk": [
+    "Receptionist",
+    "Caller"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Hartley Conference Hotel, how may I help?"
+    },
+    {
+     "s": 1,
+     "t": "Good afternoon. I'm calling about a booking for our company's annual meeting. We'd need twenty rooms for the weekend of the fourteenth of June. Actually, sorry, the twenty-first."
+    },
+    {
+     "s": 0,
+     "t": "Let me check. Yes, the twenty-first is available. How many nights?"
+    },
+    {
+     "s": 1,
+     "t": "Two, arriving Friday and leaving on Sunday. Fifteen of the rooms should be singles and the rest twins."
+    },
+    {
+     "s": 0,
+     "t": "Right. Our standard rate is a hundred and twenty pounds a night for a single, but groups of more than fifteen receive a reduction of twelve per cent."
+    },
+    {
+     "s": 1,
+     "t": "That's acceptable. Would it be possible to hire a conference room? We'd need seating for about forty and a projector."
+    },
+    {
+     "s": 0,
+     "t": "The Magnolia Suite seats up to forty-five and includes a projector and a microphone. It's two hundred and fifty pounds for the day."
+    },
+    {
+     "s": 1,
+     "t": "We'll take it for Saturday. Do you provide catering?"
+    },
+    {
+     "s": 0,
+     "t": "Lunch is included. Dinner can be arranged at thirty-five pounds per head, though vegetarian options must be requested in advance."
+    },
+    {
+     "s": 1,
+     "t": "Ah, three people are vegetarian. And one is allergic to nuts."
+    },
+    {
+     "s": 0,
+     "t": "Noted. And the name for the booking?"
+    },
+    {
+     "s": 1,
+     "t": "Priya Venkataraman. V, E, N, K, A, T, A, R, A, M, A, N."
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "Date of the booking: ____ June",
+     "a": "21",
+     "alt": [
+      "21st",
+      "twenty-first",
+      "twenty first"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Number of nights: ____",
+     "a": "2",
+     "alt": [
+      "two"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Number of single rooms: ____",
+     "a": "15",
+     "alt": [
+      "fifteen"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Group discount: ____ %",
+     "a": "12",
+     "alt": [
+      "twelve"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Conference room: the ____ Suite",
+     "a": "magnolia"
+    },
+    {
+     "t": "f",
+     "q": "Conference room price per day: £ ____",
+     "a": "250",
+     "alt": [
+      "two hundred and fifty"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Dinner costs £ ____ per head",
+     "a": "35",
+     "alt": [
+      "thirty-five",
+      "thirty five"
+     ]
+    },
+    {
+     "t": "m",
+     "q": "What special requirement was mentioned for one guest?",
+     "o": [
+      "A nut allergy",
+      "A wheelchair",
+      "A late checkout"
+     ],
+     "a": 0
+    }
+   ],
+   "minutes": 10
+  },
+  {
+   "id": "lt-c-2",
+   "band": "C1–C2",
+   "sec": 2,
+   "title": "Định hướng tình nguyện viên tại khu bảo tồn",
+   "intro": "Một bài nói định hướng. Lưu ý các thông tin trái với tờ rơi.",
+   "spk": [
+    "Warden"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Thank you all for volunteering at Marlow Heath. Before we start, a few points about safety and about the tasks."
+    },
+    {
+     "s": 0,
+     "t": "The reserve covers around four hundred hectares, most of it wetland, which is why you'll need waterproof boots at all times."
+    },
+    {
+     "s": 0,
+     "t": "There are three main tasks this season. The first is clearing invasive plants, particularly Himalayan balsam, which spreads quickly along the river and crowds out native species. The second is repairing the boardwalk across the marsh. This is physically demanding, so it's limited to people with previous experience. The third, and perhaps the most rewarding, is counting the wintering birds. Counts take place every second Sunday at dawn, and observers work in pairs."
+    },
+    {
+     "s": 0,
+     "t": "Please note that, contrary to what the leaflet says, the visitor centre will not reopen until the spring because the roof needs replacing. In the meantime, volunteers should sign in at the old gatehouse."
+    },
+    {
+     "s": 0,
+     "t": "Finally, if you see anything unusual, such as injured wildlife, do not attempt to handle it yourselves. Ring the warden, whose number is on the back of your badge."
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "Most of the reserve is ____",
+     "a": "wetland",
+     "alt": [
+      "wetlands"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Volunteers must wear waterproof ____",
+     "a": "boots"
+    },
+    {
+     "t": "f",
+     "q": "Invasive plant: Himalayan ____",
+     "a": "balsam"
+    },
+    {
+     "t": "m",
+     "q": "Who can repair the boardwalk?",
+     "o": [
+      "Anyone",
+      "People with experience",
+      "Only the wardens"
+     ],
+     "a": 1
+    },
+    {
+     "t": "f",
+     "q": "Bird counts take place every second ____ at dawn",
+     "a": "sunday"
+    },
+    {
+     "t": "f",
+     "q": "Observers work in ____",
+     "a": "pairs"
+    },
+    {
+     "t": "f",
+     "q": "The visitor centre needs a new ____",
+     "a": "roof"
+    },
+    {
+     "t": "f",
+     "q": "Volunteers sign in at the old ____",
+     "a": "gatehouse",
+     "alt": [
+      "gate house"
+     ]
+    }
+   ],
+   "minutes": 10
+  },
+  {
+   "id": "lt-c-3",
+   "band": "C1–C2",
+   "sec": 3,
+   "title": "Giảng viên góp ý đề cương nghiên cứu",
+   "intro": "Một sinh viên sau đại học trao đổi với giảng viên. Nghe cả ý kiến thay đổi.",
+   "spk": [
+    "Dr Patel",
+    "Hannah"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Hannah, I've read your outline on community wind turbines. It's promising, but I do have some reservations."
+    },
+    {
+     "s": 1,
+     "t": "Go on."
+    },
+    {
+     "s": 0,
+     "t": "Your argument rests almost entirely on a single case study in Denmark. Reviewers will say it's hardly representative."
+    },
+    {
+     "s": 1,
+     "t": "I did consider adding Scotland, but the data is much patchier."
+    },
+    {
+     "s": 0,
+     "t": "Patchy data isn't necessarily a disadvantage if you acknowledge the limitations. In fact, contrasting the two would make the analysis considerably more interesting."
+    },
+    {
+     "s": 1,
+     "t": "That makes sense. I suppose I was worried about exceeding the word limit, which is five thousand words."
+    },
+    {
+     "s": 0,
+     "t": "You can cut the section on the history of wind power. The examiners will know that already."
+    },
+    {
+     "s": 1,
+     "t": "Right. And what about the interviews with residents? I only managed to speak to eight people."
+    },
+    {
+     "s": 0,
+     "t": "It's a small sample, so treat the interviews as illustrative rather than conclusive, and say so explicitly in the methodology."
+    },
+    {
+     "s": 1,
+     "t": "Okay. When is the final submission?"
+    },
+    {
+     "s": 0,
+     "t": "The deadline is the third of December, but I'd like to see a revised draft a fortnight before that."
+    }
+   ],
+   "qs": [
+    {
+     "t": "m",
+     "q": "What is Dr Patel's main concern?",
+     "o": [
+      "The topic is too broad",
+      "Only one case study is used",
+      "The outline is too long"
+     ],
+     "a": 1
+    },
+    {
+     "t": "f",
+     "q": "Country Hannah could add: ____",
+     "a": "scotland"
+    },
+    {
+     "t": "f",
+     "q": "Why was Hannah hesitant? The data is ____",
+     "a": "patchy"
+    },
+    {
+     "t": "f",
+     "q": "Word limit: ____ words",
+     "a": "5000",
+     "alt": [
+      "5,000",
+      "five thousand"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Section to cut: the history of ____",
+     "a": "wind power"
+    },
+    {
+     "t": "f",
+     "q": "Number of residents interviewed: ____",
+     "a": "8",
+     "alt": [
+      "eight"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Interviews should be treated as ____",
+     "a": "illustrative"
+    },
+    {
+     "t": "f",
+     "q": "Final deadline: ____ December",
+     "a": "3",
+     "alt": [
+      "3rd",
+      "third"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Revised draft wanted ____ before the deadline",
+     "a": "a fortnight",
+     "alt": [
+      "fortnight",
+      "two weeks",
+      "2 weeks"
+     ]
+    }
+   ],
+   "minutes": 12
+  },
+  {
+   "id": "lt-c-4",
+   "band": "C1–C2",
+   "sec": 4,
+   "title": "Bài giảng: Hiệu ứng đảo nhiệt đô thị",
+   "intro": "Bài giảng học thuật. Điền từ còn thiếu và chọn đáp án.",
+   "spk": [
+    "Lecturer"
+   ],
+   "script": [
+    {
+     "s": 0,
+     "t": "Cities are typically warmer than the surrounding countryside, a phenomenon known as the urban heat island effect. On a calm evening the difference can reach as much as seven degrees Celsius."
+    },
+    {
+     "s": 0,
+     "t": "The primary cause is the replacement of vegetation with dark surfaces such as asphalt and roofing, which absorb heat during the day and release it slowly at night. A secondary cause is the lack of trees. Evapotranspiration, whereby plants release water vapour, has a natural cooling effect. Waste heat from air conditioners, vehicles and industry compounds the problem."
+    },
+    {
+     "s": 0,
+     "t": "The consequences are not trivial. During the 2003 European heatwave, an estimated seventy thousand deaths were recorded, many of them in cities."
+    },
+    {
+     "s": 0,
+     "t": "Planners have responded with a range of strategies. Green roofs, which are covered in vegetation, can lower roof temperatures by up to thirty degrees. Painting roofs white, known as cool roofs, reflects sunlight, although in cold climates this may increase heating costs in winter. Finally, some cities, notably Singapore, have invested in planting corridors that channel breezes through dense districts."
+    }
+   ],
+   "qs": [
+    {
+     "t": "f",
+     "q": "Maximum temperature difference: ____ degrees Celsius",
+     "a": "7",
+     "alt": [
+      "seven"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Main cause: dark surfaces such as ____",
+     "a": "asphalt"
+    },
+    {
+     "t": "f",
+     "q": "Plants cool the air through ____",
+     "a": "evapotranspiration"
+    },
+    {
+     "t": "f",
+     "q": "Deaths in the 2003 heatwave: about ____",
+     "a": "70000",
+     "alt": [
+      "70,000",
+      "seventy thousand"
+     ]
+    },
+    {
+     "t": "f",
+     "q": "Green roofs can lower temperature by up to ____ degrees",
+     "a": "30",
+     "alt": [
+      "thirty"
+     ]
+    },
+    {
+     "t": "m",
+     "q": "A drawback of cool roofs in cold climates is",
+     "o": [
+      "higher heating costs in winter",
+      "more rain damage",
+      "higher building costs"
+     ],
+     "a": 0
+    },
+    {
+     "t": "f",
+     "q": "A city that invested in planting corridors: ____",
+     "a": "singapore"
+    },
+    {
+     "t": "f",
+     "q": "Planting corridors channel ____ through dense districts",
+     "a": "breezes",
+     "alt": [
+      "breeze"
+     ]
+    }
+   ],
+   "minutes": 12
+  }
+ ],
+ "speaking": [
+  {
+   "id": "sp-a-1",
+   "band": "A1–A2",
+   "kind": "monologue",
+   "title": "My morning routine",
+   "goal": "Nói chậm, rõ từng từ; nhấn vào các từ nội dung (động từ, danh từ).",
+   "lines": [
+    {
+     "en": "I *wake* up at *six* thirty every *day*.",
+     "vi": "Tôi thức dậy lúc 6 giờ 30 mỗi ngày.",
+     "tip": "Nhấn: wake, six, day. 'up at' đọc nhẹ."
+    },
+    {
+     "en": "First, I *brush* my *teeth* and *wash* my *face*.",
+     "vi": "Đầu tiên tôi đánh răng và rửa mặt.",
+     "tip": "Liệt kê 3 ý: giọng lên nhẹ ở teeth, xuống ở face."
+    },
+    {
+     "en": "Then I have *breakfast* with my *family*.",
+     "vi": "Sau đó tôi ăn sáng cùng gia đình.",
+     "tip": ""
+    },
+    {
+     "en": "I usually eat *bread* and *eggs*, and I drink *milk*.",
+     "vi": "Tôi thường ăn bánh mì, trứng và uống sữa.",
+     "tip": "Liệt kê: lên - lên - xuống."
+    },
+    {
+     "en": "At *seven* fifteen, I *take* the *bus* to *work*.",
+     "vi": "Lúc 7 giờ 15 tôi đi xe buýt đi làm.",
+     "tip": "Số giờ cần rõ: seven fifteen."
+    },
+    {
+     "en": "I *like* my morning because it is *quiet* and *calm*.",
+     "vi": "Tôi thích buổi sáng vì nó yên tĩnh và thanh bình.",
+     "tip": "Nhấn like, quiet, calm."
+    }
+   ]
+  },
+  {
+   "id": "sp-a-2",
+   "band": "A1–A2",
+   "kind": "part2",
+   "title": "Describe your best friend",
+   "cue": "You should say: who your friend is · how you met · what you do together · why he or she is special",
+   "goal": "Mô phỏng IELTS Speaking Part 2: nói liền mạch 1 phút bằng câu đơn giản.",
+   "lines": [
+    {
+     "en": "I would like to talk about my *best* friend, *Linh*.",
+     "vi": "Tôi muốn nói về người bạn thân nhất của tôi, Linh.",
+     "tip": "Dừng ngắn sau friend."
+    },
+    {
+     "en": "We *met* at *school* when we were *ten* years old.",
+     "vi": "Chúng tôi gặp nhau ở trường khi mười tuổi.",
+     "tip": ""
+    },
+    {
+     "en": "At the *weekend*, we often *watch* films or *go* shopping *together*.",
+     "vi": "Cuối tuần chúng tôi thường xem phim hoặc đi mua sắm cùng nhau.",
+     "tip": "Hai ý nối bằng 'or': lên ở films, xuống ở together."
+    },
+    {
+     "en": "She is *kind* and *funny*, and she always *listens* to me.",
+     "vi": "Cô ấy tốt bụng, hài hước và luôn lắng nghe tôi.",
+     "tip": ""
+    },
+    {
+     "en": "That is why she is *very* *special* to me.",
+     "vi": "Đó là lý do cô ấy rất đặc biệt với tôi.",
+     "tip": "Nhấn mạnh very special, hạ giọng ở cuối."
+    }
+   ]
+  },
+  {
+   "id": "sp-a-3",
+   "band": "A1–A2",
+   "kind": "read",
+   "title": "A walk in the park (đọc diễn cảm)",
+   "goal": "Đọc diễn cảm: ngắt hơi ở dấu phẩy, hạ giọng ở dấu chấm, lên giọng ở câu hỏi.",
+   "lines": [
+    {
+     "en": "It is a *sunny* Sunday *morning*.",
+     "vi": "Đó là một sáng Chủ nhật đầy nắng.",
+     "tip": "Giọng tươi, nhẹ nhàng."
+    },
+    {
+     "en": "Tom and his *dog*, Max, *walk* in the *park*.",
+     "vi": "Tom và chú chó Max đi dạo trong công viên.",
+     "tip": ""
+    },
+    {
+     "en": "The *birds* are *singing*, and the *flowers* are *beautiful*.",
+     "vi": "Chim đang hót và hoa thật đẹp.",
+     "tip": "Ngắt hơi sau singing."
+    },
+    {
+     "en": "Suddenly, Max *runs* after a *ball*!",
+     "vi": "Bỗng nhiên Max chạy theo quả bóng!",
+     "tip": "'Suddenly' nói nhanh, lên giọng hào hứng."
+    },
+    {
+     "en": "'Max, *stop*!' *shouts* Tom. 'Where are *you* going?'",
+     "vi": "'Max, dừng lại!' Tom hét. 'Con đi đâu thế?'",
+     "tip": "Câu hỏi Wh- hạ giọng ở cuối: going ↘."
+    }
+   ]
+  },
+  {
+   "id": "sp-b-1",
+   "band": "B1–B2",
+   "kind": "monologue",
+   "title": "Working from home",
+   "goal": "Trình bày ý kiến có lý do: dùng từ nối và nhấn đúng từ khóa.",
+   "lines": [
+    {
+     "en": "Many people now *prefer* working from *home*, and I can *understand* why.",
+     "vi": "Nhiều người giờ thích làm việc tại nhà và tôi hiểu vì sao.",
+     "tip": "Nhấn prefer, home, understand."
+    },
+    {
+     "en": "The *biggest* advantage is that you *save* a lot of *time* on *travelling*.",
+     "vi": "Lợi thế lớn nhất là tiết kiệm nhiều thời gian đi lại.",
+     "tip": ""
+    },
+    {
+     "en": "However, it can be *lonely*, *especially* if you live *alone*.",
+     "vi": "Tuy nhiên nó có thể cô đơn, nhất là khi sống một mình.",
+     "tip": "'However' ngắt hơi rồi tiếp; nhấn lonely."
+    },
+    {
+     "en": "In my *opinion*, the *best* solution is to work from home *two* or *three* days a week.",
+     "vi": "Theo tôi, giải pháp tốt nhất là làm ở nhà hai hoặc ba ngày mỗi tuần.",
+     "tip": "Liệt kê two or three: lên rồi xuống."
+    },
+    {
+     "en": "That way, you get *flexibility* and you still *meet* your *colleagues*.",
+     "vi": "Như vậy bạn linh hoạt mà vẫn gặp đồng nghiệp.",
+     "tip": "Cụm 'that way' nói nhẹ."
+    }
+   ]
+  },
+  {
+   "id": "sp-b-2",
+   "band": "B1–B2",
+   "kind": "part2",
+   "title": "Describe a trip you enjoyed",
+   "cue": "You should say: where you went · who you went with · what you did there · and explain why you enjoyed it",
+   "goal": "Part 2: kể theo trình tự, dùng thì quá khứ, nối ý bằng then / after that / in the end.",
+   "lines": [
+    {
+     "en": "I'd like to tell you about a *trip* to *Da Lat* that I *took* last *year*.",
+     "vi": "Tôi muốn kể về chuyến đi Đà Lạt năm ngoái.",
+     "tip": "Nhấn trip, Da Lat, year."
+    },
+    {
+     "en": "I went with *three* close *friends*, and we *travelled* by *coach* overnight.",
+     "vi": "Tôi đi cùng ba người bạn thân, đi xe khách qua đêm.",
+     "tip": ""
+    },
+    {
+     "en": "When we *arrived*, the *weather* was *cool* and *misty*, which was a *lovely* change.",
+     "vi": "Khi đến nơi, trời mát và có sương, thật dễ chịu.",
+     "tip": "Hai tính từ: cool ↗ misty ↘."
+    },
+    {
+     "en": "During the *day*, we *cycled* around the *lake* and *tried* local *street food*.",
+     "vi": "Ban ngày chúng tôi đạp xe quanh hồ và thử đồ ăn đường phố.",
+     "tip": ""
+    },
+    {
+     "en": "What I *enjoyed* most was *watching* the *sunrise* over the *hills*.",
+     "vi": "Điều tôi thích nhất là ngắm bình minh trên những ngọn đồi.",
+     "tip": "Câu nhấn 'most', dừng một nhịp trước sunrise."
+    },
+    {
+     "en": "In the *end*, it was a *perfect* way to *escape* from *busy* city life.",
+     "vi": "Cuối cùng, đó là cách hoàn hảo để thoát khỏi nhịp sống thành phố.",
+     "tip": ""
+    }
+   ]
+  },
+  {
+   "id": "sp-b-3",
+   "band": "B1–B2",
+   "kind": "read",
+   "title": "Station announcement (đọc thông báo)",
+   "goal": "Đọc thông báo: rõ ràng, nhịp đều, nhấn số liệu và địa điểm.",
+   "lines": [
+    {
+     "en": "*Attention*, please. The *train* to *Manchester*, platform *four*, is *delayed*.",
+     "vi": "Xin chú ý. Chuyến tàu đi Manchester, sân ga số 4, bị hoãn.",
+     "tip": "Nhấn Attention, Manchester, four, delayed."
+    },
+    {
+     "en": "It is now *expected* to *leave* at *ten* forty-*five*.",
+     "vi": "Hiện dự kiến khởi hành lúc 10 giờ 45.",
+     "tip": "Đọc giờ rõ từng âm tiết."
+    },
+    {
+     "en": "We *apologise* for any *inconvenience* this may have *caused*.",
+     "vi": "Chúng tôi xin lỗi vì sự bất tiện này.",
+     "tip": "Giọng lịch sự, hạ nhẹ."
+    },
+    {
+     "en": "Passengers are *advised* to *keep* their *belongings* with them *at all times*.",
+     "vi": "Hành khách nên mang theo đồ đạc bên mình mọi lúc.",
+     "tip": ""
+    },
+    {
+     "en": "Thank you for your *patience*.",
+     "vi": "Cảm ơn sự kiên nhẫn của quý khách.",
+     "tip": "Hạ giọng, chậm ở cuối."
+    }
+   ]
+  },
+  {
+   "id": "sp-c-1",
+   "band": "C1–C2",
+   "kind": "monologue",
+   "title": "Technology in education",
+   "goal": "Lập luận học thuật: câu dài, mệnh đề phụ, ngắt nhịp theo cụm ý (thought groups).",
+   "lines": [
+    {
+     "en": "It is *widely* argued that *technology* has *transformed* the way we *learn*.",
+     "vi": "Có quan điểm rộng rãi cho rằng công nghệ đã thay đổi cách chúng ta học.",
+     "tip": "Nhấn widely, technology, transformed, learn."
+    },
+    {
+     "en": "On the *one* hand, online platforms give *students* in *remote* areas access to *world-class* teaching.",
+     "vi": "Một mặt, nền tảng trực tuyến giúp học sinh vùng xa tiếp cận nền giáo dục đẳng cấp.",
+     "tip": "Ngắt hơi sau 'one hand' và sau 'areas'."
+    },
+    {
+     "en": "On the *other* hand, there is a *genuine* risk that *constant* screen time *undermines* concentration and *face-to-face* communication.",
+     "vi": "Mặt khác, có nguy cơ thật sự là việc dùng màn hình liên tục làm giảm sự tập trung và giao tiếp trực tiếp.",
+     "tip": "Câu dài: ngắt sau 'risk' và sau 'concentration'."
+    },
+    {
+     "en": "*Ultimately*, the *key* is not the *tool* itself, but how *thoughtfully* it is *used*.",
+     "vi": "Cuối cùng, mấu chốt không phải là công cụ mà là cách dùng nó một cách có suy xét.",
+     "tip": "Cấu trúc not A but B: nhấn tool và thoughtfully."
+    },
+    {
+     "en": "If *teachers* are properly *trained*, technology can *enhance*, rather than *replace*, human *interaction*.",
+     "vi": "Nếu giáo viên được đào tạo đúng mức, công nghệ có thể bổ trợ chứ không thay thế tương tác con người.",
+     "tip": "enhance ↗ rather than replace ↘."
+    }
+   ]
+  },
+  {
+   "id": "sp-c-2",
+   "band": "C1–C2",
+   "kind": "part2",
+   "title": "Describe a person who influenced you",
+   "cue": "You should say: who the person is · how you know them · what they did · and explain how they influenced you",
+   "goal": "Part 2 band cao: dùng từ vựng linh hoạt, mệnh đề quan hệ và so sánh, giữ nhịp tự nhiên.",
+   "lines": [
+    {
+     "en": "The person who has had the *greatest* influence on me is my *former* *mentor*, Mr Hoang.",
+     "vi": "Người ảnh hưởng lớn nhất đến tôi là người cố vấn cũ, thầy Hoàng.",
+     "tip": "Nhấn greatest, former mentor."
+    },
+    {
+     "en": "I *met* him during my *first* job, when I was *completely* out of my *depth*.",
+     "vi": "Tôi gặp thầy ở công việc đầu tiên, khi tôi hoàn toàn bỡ ngỡ.",
+     "tip": "'out of my depth' là thành ngữ, nói liền mạch."
+    },
+    {
+     "en": "Rather than *giving* me the *answers*, he *encouraged* me to *think* for *myself*.",
+     "vi": "Thay vì đưa đáp án, thầy khuyến khích tôi tự suy nghĩ.",
+     "tip": "Nhấn answers vs think for myself để tạo tương phản."
+    },
+    {
+     "en": "That *approach* was *frustrating* at *first*, but it *taught* me to *trust* my own *judgement*.",
+     "vi": "Cách đó ban đầu làm tôi bực nhưng dạy tôi tin vào phán đoán của chính mình.",
+     "tip": ""
+    },
+    {
+     "en": "To this *day*, I *still* *hear* his voice whenever I *face* a *tough* decision.",
+     "vi": "Đến nay tôi vẫn nghe giọng thầy mỗi khi đối mặt quyết định khó.",
+     "tip": "Chậm lại ở cuối câu để tạo cảm xúc."
+    }
+   ]
+  },
+  {
+   "id": "sp-c-3",
+   "band": "C1–C2",
+   "kind": "read",
+   "title": "Persuasive speech: protect our oceans",
+   "goal": "Đọc diễn thuyết thuyết phục: thay đổi tốc độ, tạm dừng có chủ đích, lên giọng ở điểm nhấn.",
+   "lines": [
+    {
+     "en": "*Imagine* a world without *coral* reefs, without *whales*, without the *sound* of the *sea*.",
+     "vi": "Hãy tưởng tượng một thế giới không còn rạn san hô, cá voi hay tiếng sóng biển.",
+     "tip": "Cấu trúc lặp 'without...': tăng dần cảm xúc, dừng ngắn giữa các cụm."
+    },
+    {
+     "en": "It *sounds* like a *distant* *nightmare*, but for *millions* of species, it is *already* *happening*.",
+     "vi": "Nghe như cơn ác mộng xa vời, nhưng với hàng triệu loài, nó đang xảy ra rồi.",
+     "tip": "Chậm ở 'already happening'."
+    },
+    {
+     "en": "Every *year*, *eight* million *tonnes* of *plastic* *enter* our *oceans*.",
+     "vi": "Mỗi năm có tám triệu tấn nhựa đổ vào đại dương.",
+     "tip": "Số liệu đọc rõ, nhấn eight million."
+    },
+    {
+     "en": "We *cannot* *afford* to *wait*.",
+     "vi": "Chúng ta không thể chờ đợi thêm.",
+     "tip": "Câu ngắn: dừng trước và sau để tạo sức nặng."
+    },
+    {
+     "en": "The *choices* we make *today* will *decide* what *kind* of *planet* we *leave* behind.",
+     "vi": "Lựa chọn hôm nay sẽ quyết định hành tinh ta để lại.",
+     "tip": "Hạ giọng và chậm ở câu kết."
+    }
+   ]
+  }
+ ]
+}

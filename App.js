@@ -14,7 +14,7 @@ const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'chu-de';
 
 /* ---------- Dữ liệu ---------- */
-const blank = () => ({ topics: [], noted: [], articles: [], artRead: {}, journal: {}, dict: {}, placed: {}, writingTasks: [], writingSubs: {}, wDraft: {}, log: {}, day: {}, shadow: {}, settings: { newPerDay: 15, newSent: 8, sentGoal: 20, rate: 0.85, voice: '', goalDays: 5 } });
+const blank = () => ({ topics: [], noted: [], articles: [], artRead: {}, journal: {}, dict: {}, placed: {}, writingTasks: [], listenTests: [], speaking: [], ltRes: {}, spRes: {}, writingSubs: {}, wDraft: {}, log: {}, day: {}, shadow: {}, settings: { newPerDay: 15, newSent: 8, sentGoal: 20, rate: 0.85, voice: '', goalDays: 5 } });
 function load() { try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && Array.isArray(j.topics)) { const b = blank(); const r = Object.assign(b, j, { settings: Object.assign(b.settings, j.settings || {}) }); migrate(r); return r; } } catch (e) { } return blank(); }
 function migrate(st) {
   if (st.srsV2) return; const MP = { 1: 4, 2: 5, 3: 6, 4: 6, 5: 7, 6: 7 }, fix = x => { if (!x || !x.b) return; x.b = MP[x.b] || 4; x.due = typeof x.due === 'string' ? new Date(x.due + 'T00:00:00').getTime() : (x.due || Date.now()); };
@@ -112,8 +112,11 @@ function importText(txt) {
 }
 function importPack(j) {
   let list = Array.isArray(j) ? j : j.topics ? j.topics : (j.words ? [j] : null);
+  const lts = !Array.isArray(j) && Array.isArray(j.listenTests) ? j.listenTests : [], sps = !Array.isArray(j) && Array.isArray(j.speaking) ? j.speaking : [];
+  lts.forEach(t => { if (!t.id || !Array.isArray(t.qs) || !Array.isArray(t.script)) return; S.listenTests = S.listenTests || []; const i = S.listenTests.findIndex(x => x.id === t.id); if (i >= 0) S.listenTests[i] = t; else S.listenTests.push(t); });
+  sps.forEach(t => { if (!t.id || !Array.isArray(t.lines)) return; S.speaking = S.speaking || []; const i = S.speaking.findIndex(x => x.id === t.id); if (i >= 0) S.speaking[i] = t; else S.speaking.push(t); });
   const arts = !Array.isArray(j) && Array.isArray(j.articles) ? j.articles : [], wts = !Array.isArray(j) && Array.isArray(j.writingTasks) ? j.writingTasks : [];
-  if ((!list || !list.length) && !arts.length && !wts.length) return { err: 'Không thấy chủ đề hay bài báo nào. File cần có mục "topics" (hoặc "words") hoặc "articles".' };
+  if ((!list || !list.length) && !arts.length && !wts.length && !lts.length && !sps.length) return { err: 'Không thấy chủ đề hay bài báo nào. File cần có mục "topics" (hoặc "words") hoặc "articles".' };
   list = list || [];
   const rep = { topics: 0, wNew: 0, wUp: 0, pas: 0, sen: 0, wr: 0, art: 0, warn: [] };
   wts.forEach(w => { if (!w.id || !w.prompt || !w.title) { return; } const o = Object.assign({ task: 1, kind: '', minWords: 80, minutes: 20, promptVi: '', tips: [], vocab: [], outline: [], model: '' }, w); const i = S.writingTasks.findIndex(x => x.id === o.id); if (i >= 0) S.writingTasks[i] = o; else S.writingTasks.push(o); rep.wt = (rep.wt || 0) + 1; });
@@ -184,7 +187,7 @@ async function fillIpa() {
 /* ---------- Giao diện chung ---------- */
 const VIEWS = {};
 function nav() {
-  const c = counts(), G = [['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents]]], ['Luyện kỹ năng', [['dict', '🎧', 'Nghe chép', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
+  const c = counts(), G = [['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['dict', '⌨️', 'Chép chính tả', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
   $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
@@ -822,7 +825,7 @@ function dcSrc() {
 const dcMask = (en, lv) => en.split(/\s+/).map(w => w.replace(/[A-Za-z0-9]/g, (ch, i) => i < lv - 1 ? ch : '•')).join(' ');
 const dcBest = (src, i) => S.dict[src.key + '|' + src.lines[i].oi];
 VIEWS.dict = () => {
-  const D = ui.dc, src = dcSrc(), head = '<h1>Nghe chép</h1><p class="muted" style="margin-top:0">Nghe từng câu rồi gõ lại đúng những gì bạn nghe được. Không hiện chữ trước, chỉ gợi ý khi bạn cần. Đây là cách luyện tai và chính tả hiệu quả nhất.</p>';
+  const D = ui.dc, src = dcSrc(), head = '<h1>Chép chính tả</h1><p class="muted" style="margin-top:0">Nghe từng câu rồi gõ lại đúng những gì bạn nghe được. Không hiện chữ trước, chỉ gợi ý khi bạn cần. Đây là cách luyện tai và chính tả hiệu quả nhất.</p>';
   const srcSel = `<select data-chg="dsrc" aria-label="Nguồn"><option value="p" ${D.src === 'p' ? 'selected' : ''}>Đoạn văn trong chủ đề</option><option value="a" ${D.src === 'a' ? 'selected' : ''}>Bài báo</option></select>`;
   if (!src) return head + `<div class="panel"><div class="row">${srcSel}</div></div>` + empty(D.src === 'a' ? 'Chưa có bài báo. Hãy nhập gói bài báo hoặc dán bài ở mục Đọc báo.' : 'Chưa có đoạn văn nào để nghe chép.');
   if (!src.lines.length) return head + `<div class="panel"><div class="row">${srcSel}</div></div>` + empty('Mọi câu của đoạn này đã xuất hiện ở phần Đặt câu nên được loại khỏi Nghe chép. Hãy chọn đoạn hoặc bài khác.');
@@ -1122,8 +1125,165 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.i
 document.addEventListener('keydown', e => { if (ui.view === 'ipa' && e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ACT.ipaRun(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { const t = $('#tip'); if (t) t.remove(); } });
 if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') render(); };
+/* ===== Nghe chép kiểu IELTS Listening + Shadowing theo band (dữ liệu riêng) ===== */
+(function () {
+  const st = document.createElement('style'); st.textContent = `
+.bt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}.bt button{border:1px solid var(--line,#cfe3fb);background:var(--card,#fff);color:inherit;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer}.bt button.on{background:var(--pri,#2f8df5);border-color:transparent;color:#fff}
+.ltg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.ltcard{text-align:left;border:1px solid var(--line,#cfe3fb);background:var(--card,#fff);color:inherit;border-radius:16px;padding:14px 16px;cursor:pointer;display:block;width:100%}.ltcard:hover{border-color:var(--pri,#2f8df5);transform:translateY(-1px)}.ltcard b{display:block;font-size:16px;margin:6px 0 4px}.ltcard .small{display:block}
+.secb{display:inline-block;background:rgba(47,141,245,.14);color:var(--pri,#2f8df5);border-radius:8px;padding:2px 9px;font-weight:800;font-size:12px}
+.clock{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--pri,#2f8df5)}
+.phase{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line,#d6e6fb)}.qrow:last-child{border-bottom:0}.qn{min-width:28px;height:28px;border-radius:50%;background:var(--pri,#2f8df5);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.qrow input[type=text]{width:150px;max-width:100%;border:0;border-bottom:2px solid var(--pri,#2f8df5);background:transparent;color:inherit;font:inherit;font-weight:700;text-align:center;padding:2px 4px;outline:none}
+.qrow label.opt{display:block;padding:3px 0;cursor:pointer}
+.qrow.good{background:rgba(34,197,94,.08)}.qrow.bad{background:rgba(239,68,68,.08)}
+.bandbig{font-size:46px;font-weight:800;color:var(--pri,#2f8df5);line-height:1}
+.trs p{margin:6px 0}.trs .spk{font-weight:800;color:var(--pri,#2f8df5);margin-right:6px}
+.stress{font-style:normal;color:var(--pri,#2f8df5);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cue{border:2px dashed var(--pri,#2f8df5);border-radius:14px;padding:12px 16px;margin:10px 0;background:rgba(47,141,245,.06)}
+.kind{display:inline-block;border-radius:8px;padding:2px 9px;font-weight:800;font-size:12px;background:rgba(56,189,248,.18);color:var(--pri,#2f8df5)}
+.tipbox{background:rgba(250,204,21,.16);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:14px}`;
+  document.head.appendChild(st);
+  const BANDS = ['A1–A2', 'B1–B2', 'C1–C2'], SECN = { 1: 'Hội thoại đời thường (điền form)', 2: 'Độc thoại đời thường', 3: 'Thảo luận học thuật', 4: 'Bài giảng học thuật' };
+  const KINDN = { monologue: 'Độc thoại', part2: 'Speaking Part 2', read: 'Đọc diễn cảm' };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const qKey = s => String(s == null ? '' : s).toLowerCase().replace(/[£$%,]/g, '').replace(/[’]/g, "'").replace(/[\s\-.:]/g, '');
+  const qOk = (q, v) => q.t === 'm' ? (v !== '' && v != null && +v === q.a) : (!!qKey(v) && [q.a].concat(q.alt || []).some(a => qKey(a) === qKey(v)));
+  const bandOf = (c, n) => { const s = Math.round(c / n * 40), T = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5]]; for (const [m, b] of T) if (s >= m) return b; return 2; };
+  ui.lt = { band: 'all', id: null, ph: 'list', ans: {}, left: 0, k: 0, seg: 0, done: null };
+  ui.sp = { band: 'all', id: null, li: 0, res: null, rec: false, err: '', hide: false, full: null, fullRec: null };
+  const tabs = (cur, act) => '<div class="bt">' + ['all'].concat(BANDS).map(b => `<button class="${cur === b ? 'on' : ''}" data-act="${act}" data-b="${b}">${b === 'all' ? 'Tất cả' : b}</button>`).join('') + '</div>';
+  const ltT = () => (S.listenTests || []).find(x => x.id === ui.lt.id);
+
+  /* ---------- NGHE CHÉP: đề IELTS Listening ---------- */
+  VIEWS.lt = () => {
+    const L = ui.lt, all = S.listenTests || [];
+    if (!all.length) return '<h1>Nghe chép</h1>' + empty('Chưa có đề Listening. Hãy đặt file pack_ielts_lentrinh.json cạnh index.html rồi tải lại trang (Ctrl+F5).');
+    const t = L.id && ltT(); if (!t) { L.id = null; L.ph = 'list'; return ltList(all); }
+    return ltTest(t);
+  };
+  function ltList(all) {
+    const L = ui.lt, list = all.filter(t => L.band === 'all' || t.band === L.band);
+    return `<h1>Nghe chép · đề IELTS Listening</h1><p class="muted" style="margin-top:0">Làm như thi thật: chọn band và Section, có thời gian đọc câu hỏi, <b>audio chỉ phát một lần</b>, có thời gian kiểm tra đáp án rồi chấm điểm và quy ra band ước tính. Muốn chép từng câu thì dùng mục <b>Chép chính tả</b>.</p>` + tabs(L.band, 'ltBand') +
+      `<div class="ltg">${list.map(t => { const r = (S.ltRes || {})[t.id]; return `<button class="ltcard" data-act="ltOpen" data-id="${t.id}"><span class="secb">Section ${t.sec}</span> <span class="small muted">${t.band}</span><b>${esc(t.title)}</b><span class="small muted">${SECN[t.sec]} · ${t.qs.length} câu · ${t.minutes} phút</span>${r ? `<span class="small" style="margin-top:6px">Tốt nhất: <b>${r.c}/${r.n}</b> · Band ${r.band.toFixed(1)}</span>` : ''}</button>`; }).join('')}</div>`;
+  }
+  function ltQs(t, mode) {
+    const L = ui.lt, dis = mode === 'ready' || mode === 'done' ? 'disabled' : '';
+    return t.qs.map((q, i) => {
+      const v = L.ans[i], good = mode === 'done' ? qOk(q, v) : null; let body;
+      if (q.t === 'm') body = `<div><div>${esc(q.q)}</div>${q.o.map((o, j) => `<label class="opt"><input type="radio" name="lq${i}" data-lq="${i}" value="${j}" ${+v === j && v !== undefined && v !== '' ? 'checked' : ''} ${dis}> ${'ABC'[j]}. ${esc(o)}</label>`).join('')}</div>`;
+      else body = `<div>${esc(q.q).replace('____', `<input type="text" data-lq="${i}" value="${esc(v || '')}" ${dis} autocomplete="off" spellcheck="false">`)}</div>`;
+      const fb = mode === 'done' ? `<div class="small" style="margin-top:4px">${good ? '✅ Đúng' : '❌ Sai'} · Đáp án: <b>${esc(q.t === 'm' ? 'ABC'[q.a] + '. ' + q.o[q.a] : q.a)}</b>${!good ? ` · Bạn chọn/gõ: <i>${esc(q.t === 'm' ? (v !== undefined && v !== '' ? 'ABC'[+v] : '—') : (v || '—'))}</i>` : ''}</div>` : '';
+      return `<div class="qrow ${good === true ? 'good' : good === false ? 'bad' : ''}"><span class="qn">${i + 1}</span><div style="flex:1">${body}${fb}</div></div>`;
+    }).join('');
+  }
+  function ltTest(t) {
+    const L = ui.lt, ph = L.ph; let bar = '';
+    if (ph === 'ready') bar = `<div class="phase"><button class="btn go" data-act="ltStart">▶ Bắt đầu làm bài</button><span class="small muted">Bạn có 20 giây đọc câu hỏi, sau đó audio phát <b>một lần duy nhất</b>, rồi 30 giây kiểm tra đáp án. Nên đeo tai nghe và bật loa.</span></div>`;
+    else if (ph === 'prep') bar = `<div class="phase"><span class="clock" id="ltClk">${L.left}</span><b>Đọc nhanh các câu hỏi bên dưới. Audio sắp phát…</b><button class="btn" data-act="ltSkip">Phát luôn</button></div>`;
+    else if (ph === 'play') bar = `<div class="phase"><span style="font-size:30px">🔊</span><b>Đang phát audio (chỉ một lần). Vừa nghe vừa điền đáp án.</b><span class="small muted" id="ltSeg">Đoạn ${L.seg + 1}/${t.script.length}</span></div>`;
+    else if (ph === 'check') bar = `<div class="phase"><span class="clock" id="ltClk">${L.left}</span><b>Audio đã kết thúc. Kiểm tra lại đáp án.</b><button class="btn go" data-act="ltSubmit">Nộp bài và chấm</button></div>`;
+    const head = `<div class="row"><button class="btn" data-act="ltBack">← Danh sách đề</button><span class="secb">Section ${t.sec}</span><span class="small muted">${t.band} · ${SECN[t.sec]}</span></div><h1 style="margin-top:10px">${esc(t.title)}</h1>`;
+    if (ph === 'done') {
+      const d = L.done; return head + `<div class="panel"><div class="row" style="gap:24px"><div><div class="small muted">Điểm</div><div class="bandbig">${d.c}/${d.n}</div></div><div><div class="small muted">Band ước tính</div><div class="bandbig">${d.band.toFixed(1)}</div></div><div style="flex:1"><b>${d.c / d.n >= .8 ? 'Rất tốt!' : d.c / d.n >= .5 ? 'Khá, nghe lại bản đầy đủ để rút kinh nghiệm.' : 'Cần luyện thêm, hãy đọc transcript bên dưới.'}</b><p class="small muted" style="margin:4px 0 0">Band quy đổi theo thang 40 câu của IELTS Listening (ví dụ: 30/40 ≈ 7.0), chỉ để tham khảo.</p></div></div>
+      <div class="row" style="margin-top:10px"><button class="btn pri" data-act="ltFull">🔊 Nghe lại bản đầy đủ</button><button class="btn" data-act="ltOpen" data-id="${t.id}">↺ Làm lại</button><button class="btn" data-act="ltBack">Đề khác</button></div></div>
+      <div class="panel"><h2>Kết quả từng câu</h2>${ltQs(t, 'done')}</div><div class="panel trs"><h2>Transcript</h2>${t.script.map(s => `<p><span class="spk">${esc(t.spk[s.s] || '')}:</span>${esc(s.t)}</p>`).join('')}</div>`;
+    }
+    return head + `<div class="panel">${bar}</div><div class="panel"><p class="muted" style="margin-top:0">${esc(t.intro)}</p><h2>Questions 1–${t.qs.length}</h2>${ltQs(t, ph)}</div>`;
+  }
+  const enVoices = () => { try { return speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); } catch (e) { return []; } };
+  function ltSay(text, s, band, vs) {
+    return new Promise(res => {
+      if (!tts) return res(); const u = new SpeechSynthesisUtterance(text), v = vs.length ? (vs.length > 1 ? vs[s % 2 === 0 ? 0 : Math.min(1, vs.length - 1)] : vs[0]) : null;
+      u.lang = v ? v.lang : 'en-US'; if (v) u.voice = v; u.rate = band === 'A1–A2' ? .88 : band === 'B1–B2' ? .98 : 1.05; u.pitch = s % 2 ? .82 : 1.08;
+      let done = false; const fin = () => { if (!done) { done = true; clearTimeout(tm); res(); } }, tm = setTimeout(fin, text.length * 130 + 4000);
+      u.onend = u.onerror = fin; speechSynthesis.speak(u);
+    });
+  }
+  function ltClock(sec, then) {
+    const L = ui.lt, k = ++L.k; L.left = sec;
+    const iv = setInterval(() => { if (k !== L.k || ui.view !== 'lt') { clearInterval(iv); return; } L.left--; const el = $('#ltClk'); if (el) el.textContent = L.left; if (L.left <= 0) { clearInterval(iv); then(); } }, 1000);
+  }
+  async function ltPlay() {
+    const L = ui.lt, t = ltT(); if (!t) return; if (tts) speechSynthesis.cancel(); const tok = ++ui.tok, k = ++L.k; L.ph = 'play'; L.seg = 0; render(); const vs = enVoices();
+    for (let i = 0; i < t.script.length; i++) {
+      if (tok !== ui.tok || k !== L.k || L.ph !== 'play') return; L.seg = i; const el = $('#ltSeg'); if (el) el.textContent = `Đoạn ${i + 1}/${t.script.length}`;
+      await ltSay(t.script[i].t, t.script[i].s, t.band, vs); await sleep(500);
+    }
+    if (tok === ui.tok && k === L.k && L.ph === 'play') { L.ph = 'check'; render(); ltClock(30, () => ACT.ltSubmit()); }
+  }
+  Object.assign(ACT, {
+    ltBand: el => { ui.lt.band = el.dataset.b; render(); },
+    ltOpen: el => { stopSpeak(); const L = ui.lt; L.k++; L.id = el.dataset.id; L.ph = 'ready'; L.ans = {}; L.done = null; render(); },
+    ltBack: () => { stopSpeak(); const L = ui.lt; L.k++; L.id = null; L.ph = 'list'; render(); },
+    ltStart: () => { const L = ui.lt; L.ph = 'prep'; render(); ltClock(20, ltPlay); },
+    ltSkip: () => { ui.lt.k++; ltPlay(); },
+    ltSubmit: () => {
+      const L = ui.lt, t = ltT(); if (!t || L.ph === 'done') return; stopSpeak(); L.k++;
+      const c = t.qs.filter((q, i) => qOk(q, L.ans[i])).length, n = t.qs.length, band = bandOf(c, n); L.done = { c, n, band }; L.ph = 'done';
+      S.ltRes = S.ltRes || {}; const o = S.ltRes[t.id]; if (!o || c > o.c) S.ltRes[t.id] = { c, n, band, date: today() };
+      try { bump('dict'); } catch (e) { } save(); render(); window.scrollTo(0, 0);
+    },
+    ltFull: async () => { const t = ltT(); if (!t) return; stopSpeak(); const tok = ++ui.tok, vs = enVoices(); for (const s of t.script) { if (tok !== ui.tok) return; await ltSay(s.t, s.s, t.band, vs); await sleep(400); } },
+  });
+  document.addEventListener('input', e => { const i = e.target.dataset && e.target.dataset.lq; if (i == null) return; ui.lt.ans[i] = e.target.value; });
+  const _go = ACT.go; ACT.go = el => { const L = ui.lt; if (['prep', 'play', 'check'].includes(L.ph)) { L.k++; L.ph = 'ready'; L.ans = {}; } _go(el); };
+
+  /* ---------- SHADOWING: bài nói theo band ---------- */
+  const spT = () => (S.speaking || []).find(x => x.id === ui.sp.id);
+  const spPlain = s => String(s).replace(/\*/g, '');
+  const spHtml = s => esc(s).replace(/\*([^*]+)\*/g, '<em class="stress">$1</em>');
+  VIEWS.shadow = () => {
+    const P = ui.sp, all = S.speaking || [];
+    if (!all.length) return '<h1>Shadowing</h1>' + empty('Chưa có bài Shadowing. Hãy đặt file pack_ielts_lentrinh.json cạnh index.html rồi tải lại trang (Ctrl+F5).');
+    const t = P.id && spT();
+    if (!t) {
+      P.id = null; const list = all.filter(x => P.band === 'all' || x.band === P.band);
+      return `<h1>Shadowing · bài nói theo band</h1><p class="muted" style="margin-top:0">Bài nói chia theo trình độ: độc thoại, Speaking Part 2 và đọc diễn cảm. Mỗi bài có ghi chú <em class="stress">nhấn âm</em> và ngữ điệu. Nghe từng câu, nhại lại, thu âm để chấm, sau đó nói cả bài.</p>` + tabs(P.band, 'spBand') +
+        `<div class="ltg">${list.map(x => { const n = x.lines.length, got = x.lines.filter((l, i) => (S.spRes || {})[x.id + '|' + i] >= 70).length, f = (S.spRes || {})[x.id + '|full']; return `<button class="ltcard" data-act="spOpen" data-id="${x.id}"><span class="kind">${KINDN[x.kind] || x.kind}</span> <span class="small muted">${x.band}</span><b>${esc(x.title)}</b><span class="small muted">${n} câu · đạt ${got}/${n}${f != null ? ' · cả bài ' + f + '%' : ''}</span></button>`; }).join('')}</div>`;
+    }
+    P.li = Math.min(P.li, t.lines.length - 1); const l = t.lines[P.li], key = i => t.id + '|' + i, R = S.spRes || {};
+    const list = t.lines.map((x, i) => `<div class="sline ${i === P.li ? 'on' : ''}" data-act="spLine" data-i="${i}" tabindex="0" role="button"><b>${i + 1}</b><span style="flex:1" class="en-t">${P.hide ? '••••••' : spHtml(x.en)}</span>${R[key(i)] != null ? `<span class="chip ${R[key(i)] >= 80 ? 't' : R[key(i)] >= 50 ? 'y' : 'r'}">${R[key(i)]}%</span>` : ''}</div>`).join('');
+    let res = ''; if (P.res) { const r = P.res; res = `<div class="res ${r.score >= 80 ? 'yes' : r.score >= 50 ? 'near' : 'no'}"><div class="row"><span class="score">${r.score}%</span><div><b>${r.score >= 80 ? 'Rất tốt' : r.score >= 50 ? 'Khá, thử lại để rõ hơn' : 'Cần luyện thêm'}</b><br><span class="small">Máy nghe thấy: “${esc(r.said)}”</span></div></div><p style="margin:8px 0 0">${diffHtml(r.ops)}</p></div>`; }
+    if (P.err) res = `<div class="msg warn">${esc(P.err)}</div>`;
+    let full = ''; if (P.full) { const f = P.full; full = `<div class="res ${f.score >= 80 ? 'yes' : f.score >= 50 ? 'near' : 'no'}"><div class="row"><span class="score">${f.score}%</span><div><b>Tốc độ nói: ${f.wpm} từ/phút</b> <span class="small muted">(tự nhiên khoảng 110–150)</span><br><span class="small">Thời lượng ${f.sec}s · máy nghe được ${f.words} từ</span></div></div><p style="margin:8px 0 0">${diffHtml(f.ops)}</p></div>`; }
+    return `<div class="row"><button class="btn" data-act="spBack">← Danh sách bài</button><span class="kind">${KINDN[t.kind] || t.kind}</span><span class="small muted">${t.band}</span></div><h1 style="margin-top:10px">${esc(t.title)}</h1>
+    <div class="tipbox">🎯 <b>Mục tiêu:</b> ${esc(t.goal)}</div>${t.cue ? `<div class="cue"><b>Cue card</b><br>${esc(t.cue)}<br><span class="small muted">Chuẩn bị 1 phút, nói 1–2 phút. Bài mẫu bên dưới để bạn nhại lại.</span></div>` : ''}
+    <div class="grid g2" style="align-items:start"><div class="panel" style="padding:8px">${list}</div>
+    <div class="panel"><div class="ctype">Câu ${P.li + 1}/${t.lines.length}</div><div class="en-t" style="font-size:22px;font-weight:800;line-height:1.6">${P.hide ? '••••••' : spHtml(l.en)}</div><p class="muted">${esc(l.vi)}</p>${l.tip ? `<div class="tipbox">🎵 ${esc(l.tip)}</div>` : ''}
+    <div class="row"><button class="btn pri" data-act="spSay" data-r="1">🔊 Nghe</button><button class="btn" data-act="spSay" data-r="0.6">🐢 Chậm</button><button class="btn warn" data-act="spRec" ${SR ? '' : 'disabled title="Cần Chrome hoặc Edge"'}>🎙 ${P.rec ? 'Đang nghe…' : 'Thu âm và chấm'}</button></div>
+    <label class="small" style="display:block;margin-top:10px"><input type="checkbox" data-chg="spHide" ${P.hide ? 'checked' : ''}> Giấu chữ, chỉ nghe rồi nói</label>${res}</div></div>
+    <div class="panel"><h2>Nói cả bài</h2><p class="muted" style="margin-top:0">Nghe cả bài một lượt, sau đó tự nói liền mạch theo mẫu và bấm dừng để chấm độ chính xác và tốc độ.</p><div class="row"><button class="btn pri" data-act="spFullSay">🔊 Nghe cả bài</button>${P.fullRec ? '<button class="btn warn" data-act="spFullStop">⏹ Dừng và chấm</button><span class="small">🔴 Đang thu âm…</span>' : `<button class="btn go" data-act="spFullRec" ${SR ? '' : 'disabled'}>🎙 Bắt đầu nói cả bài</button>`}</div>${full}</div>`;
+  };
+  function listenLong() {
+    if (!SR) return null; const r = new SR(); r.lang = 'en-US'; r.continuous = true; r.interimResults = false; let txt = ''; const t0 = Date.now();
+    const p = new Promise((res, rej) => { r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) txt += ' ' + e.results[i][0].transcript; }; r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') rej(e.error); }; r.onend = () => res({ txt: txt.trim(), sec: (Date.now() - t0) / 1000 }); });
+    try { r.start(); } catch (e) { return null; } ui.rec = r; return { stop: () => { try { r.stop(); } catch (e) { } }, p };
+  }
+  const score = (target, said) => { const d = lcsDiff(nzs(target).split(' '), nzs(said).split(' ').filter(Boolean)), hit = d.ops.filter(o => o.t === 'ok').length, tot = d.ops.filter(o => o.t !== 'extra').length; return { ops: d.ops, score: tot ? Math.round(100 * hit / tot) : 0 }; };
+  let longH = null;
+  Object.assign(ACT, {
+    spBand: el => { ui.sp.band = el.dataset.b; render(); },
+    spOpen: el => { stopSpeak(); const P = ui.sp; P.id = el.dataset.id; P.li = 0; P.res = null; P.err = ''; P.full = null; P.fullRec = null; render(); window.scrollTo(0, 0); },
+    spBack: () => { stopSpeak(); if (longH) { longH.stop(); longH = null; } ui.sp.id = null; ui.sp.fullRec = null; render(); },
+    spLine: el => { stopSpeak(); const P = ui.sp; P.li = +el.dataset.i; P.res = null; P.err = ''; render(); },
+    spSay: el => { const t = spT(); stopSpeak(); speak(spPlain(t.lines[ui.sp.li].en), +el.dataset.r); },
+    spRec: async () => {
+      const P = ui.sp, t = spT(), l = t.lines[P.li]; if (P.rec) return; if (tts) speechSynthesis.cancel(); P.rec = true; P.err = ''; P.res = null; render();
+      try { const said = await listen(), r = score(spPlain(l.en), said); P.res = { said, ops: r.ops, score: r.score }; S.spRes = S.spRes || {}; const k = t.id + '|' + P.li; S.spRes[k] = Math.max(S.spRes[k] || 0, r.score); try { bump('shadow'); } catch (e) { } save(); }
+      catch (e) { P.err = e === 'not-allowed' || e === 'service-not-allowed' ? 'Trình duyệt chưa được cấp quyền micro. Hãy cho phép micro rồi thử lại.' : e === 'no-speech' ? 'Không nghe thấy tiếng. Hãy nói gần micro hơn và thử lại.' : e === 'unsupported' ? 'Trình duyệt này không hỗ trợ nhận dạng giọng nói.' : 'Không thu âm được (' + e + '). Cần mạng và Chrome hoặc Edge.'; }
+      P.rec = false; render();
+    },
+    spFullSay: async () => { const t = spT(); stopSpeak(); const tok = ++ui.tok; for (const l of t.lines) { if (tok !== ui.tok) return; await speak(spPlain(l.en), 0.95); await sleep(250); } },
+    spFullRec: () => { const P = ui.sp; stopSpeak(); longH = listenLong(); if (!longH) { P.err = 'Không bật được micro. Cần Chrome hoặc Edge và quyền micro.'; render(); return; } P.fullRec = true; P.full = null; P.err = ''; render(); const t = spT(); longH.p.then(o => { P.fullRec = null; longH = null; const target = t.lines.map(l => spPlain(l.en)).join(' '), r = score(target, o.txt), words = nzs(o.txt).split(' ').filter(Boolean).length; P.full = { score: r.score, ops: r.ops, words, sec: Math.round(o.sec), wpm: o.sec > 2 ? Math.round(words / (o.sec / 60)) : 0 }; if (ui.view === 'shadow') { S.spRes = S.spRes || {}; S.spRes[t.id + '|full'] = Math.max(S.spRes[t.id + '|full'] || 0, r.score); save(); render(); } }).catch(e => { P.fullRec = null; longH = null; P.err = 'Không thu âm được (' + e + ').'; if (ui.view === 'shadow') render(); }); },
+    spFullStop: () => { if (longH) longH.stop(); },
+  });
+  document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.chg === 'spHide') { ui.sp.hide = e.target.checked; render(); } });
+})();
+
+
 /* Tự nạp sẵn các gói dữ liệu nằm cạnh index.html (không cần nhập tay; chạy cả trên Vercel/điện thoại) */
-const SEED_PACKS = ['pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
+const SEED_PACKS = ['pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
 (async function seedPacks() {
   if (!/^https?:/.test(location.protocol)) return;
   S.seeded = S.seeded || {}; let changed = false;
