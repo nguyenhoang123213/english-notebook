@@ -55,7 +55,7 @@ function applyGrade(s, g, kind) {
   const wasNew = s.b === 0; s.reps++; if (g === 1) s.lapses++;
   s.b = nextBox(s, g); s.due = Date.now() + INT[s.b];
   const r = dayRec(); if (wasNew) r[kind === 'sent' ? 'sentNew' : 'new'] = (r[kind === 'sent' ? 'sentNew' : 'new'] || 0) + 1;
-  if (kind === 'sent') { r.sent++; if (g >= 2) r.sentOk = (r.sentOk || 0) + 1; } else r.reviews++;
+  if (kind === 'sent') { r.sent++; if (g >= 2) { r.sentOk = (r.sentOk || 0) + 1; s.pd = today(); } } else r.reviews++;
   if (g >= 4) r.ok = (r.ok || 0) + 1; else if (g >= 2) r.hard = (r.hard || 0) + 1; else r.miss = (r.miss || 0) + 1;
   S.log[today()] = (S.log[today()] || 0) + 1; save();
 }
@@ -72,10 +72,24 @@ function cardQueue(tid, extra = 0) {
 }
 const sentsOf = tp => tp.sentences.map(s => (s.srs = s.srs || ns(), { tp, q: s, s: s.srs }));
 function sentQueue(tid, extra = 0) {
-  const per = [], goal = S.settings.sentGoal || 20, left = Math.max(0, goal - (dayRec().sentOk || 0)) + extra; let totalNew = 0;
-  selTopics('all').forEach(tp => { const d = [], f = []; sentsOf(tp).forEach(c => { if (c.s.b > 0) { if (isDue(c.s)) d.push(c); } else f.push(c); }); totalNew += f.length; per.push([...shuffle(d), ...shuffle(f)]); });
-  const order = []; let i = 0; while (order.length < left && per.some(l => l.length > i)) { shuffle(per.filter(l => l.length > i)).forEach(l => { if (order.length < left) order.push(l[i]); }); i++; }
-  return { order, due: order.filter(c => c.s.b > 0), fresh: order.filter(c => c.s.b === 0), totalNew, goal, done: dayRec().sentOk || 0 };
+  /* Mỗi ngày: 20 câu MỚI ngẫu nhiên (đều các chủ đề) + 20 câu CŨ ngẫu nhiên để ôn = 40 câu. Kế hoạch được chốt một lần/ngày. */
+  const NEWN = S.settings.sentGoal || 20, REVN = S.settings.revSent == null ? 20 : S.settings.revSent, td = today(), r = dayRec();
+  const all = S.topics.flatMap(sentsOf), key = c => c.tp.id + '|' + c.q.vi, byKey = {}; all.forEach(c => { byKey[key(c)] = c; });
+  const pickNew = (n, skip) => {
+    const per = S.topics.map(tp => shuffle(sentsOf(tp).filter(c => c.s.b === 0 && !skip.has(key(c))))), out = []; let i = 0;
+    while (out.length < n && per.some(l => l.length > i)) { shuffle(per.filter(l => l.length > i)).forEach(l => { if (out.length < n) out.push(l[i]); }); i++; }
+    return out;
+  };
+  if (r.plan && !r.sentOk && !r.sent && (r.plan.n.length < NEWN || r.plan.r.length < REVN) && all.length) r.plan = null; /* dữ liệu nạp thêm trong ngày, chưa học thì lập lại */
+  if (!r.plan) {
+    const nw = pickNew(NEWN, new Set()), used = new Set(nw.map(key));
+    const rv = shuffle(all.filter(c => c.s.b > 0 && c.s.pd !== td && !used.has(key(c)))).slice(0, REVN);
+    r.plan = { n: nw.map(key), r: rv.map(key) }; save();
+  }
+  if (extra) { const have = new Set(r.plan.n.concat(r.plan.r)); r.plan.n = r.plan.n.concat(pickNew(extra, have).map(key)); save(); }
+  const items = r.plan.n.concat(r.plan.r).map(k => byKey[k]).filter(Boolean), pending = items.filter(c => c.s.pd !== td);
+  const order = shuffle(pending.slice()), totalNew = all.filter(c => c.s.b === 0).length;
+  return { order, due: order.filter(c => c.s.b > 0), fresh: order.filter(c => c.s.b === 0), totalNew, goal: items.length, done: items.length - pending.length };
 }
 function counts() { const c = cardQueue('all'), s = sentQueue('all'); return { cards: c.due.length + c.fresh.length, sents: s.due.length + s.fresh.length }; }
 
