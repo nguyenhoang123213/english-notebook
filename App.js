@@ -207,7 +207,7 @@ function nav() {
 }
 function render() { $('#app').innerHTML = VIEWS[ui.view](); nav(); const f = $('#ans') || $('#sans') || $('#dans') || $('#jtx'); if (f && !ui.noFocus) f.focus(); if (ui.view === 'journal') jRender(); }
 function topicSelect(only) {
-  const list = only ? S.topics.filter(only) : S.topics;
+  const list = only ? S.topics.filter(only) : S.topics.filter(t => t.words.length);
   return `<label class="small muted" for="tsel">Chủ đề</label> <select id="tsel" data-chg="tsel">${only ? '' : '<option value="all">Tất cả chủ đề</option>'}${list.map(t => `<option value="${t.id}" ${ui.tid === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`;
 }
 function empty(msg) { return `<div class="panel"><h2>Chưa có dữ liệu</h2><p>${msg}</p><button class="btn pri" data-act="go" data-v="home">Về trang Chủ đề để nhập từ vựng</button></div>`; }
@@ -230,7 +230,7 @@ VIEWS.home = () => {
     <div class="drop" id="drop"><p style="margin:0 0 8px"><b>Kéo thả file .json hoặc .txt vào đây</b>, hoặc</p><input type="file" id="file" accept=".json,.txt,.csv,.md" aria-label="Chọn file"></div>
     <label class="small muted" for="paste" style="display:block;margin-top:12px">Hoặc dán nội dung</label><textarea id="paste" placeholder="# Thiết bị mạng&#10;router - bộ định tuyến&#10;switch - bộ chuyển mạch"></textarea>
     <div class="row" style="margin-top:10px"><button class="btn pri" data-act="doImport">Nhập</button><button class="btn" data-act="copyPrompt">Sao chép lời nhắn gửi Claude</button><button class="btn" data-act="fillIpa">Bổ sung IPA tự động</button></div></div>`;
-  const tcs = S.topics.map(t => {
+  const tcs = S.topics.filter(t => t.words.length || t.sentences.length).map(t => {
     const n = t.words.length, mst = t.words.filter(w => w.srs && w.srs.r && w.srs.r.b >= 6).length, leech = t.words.filter(w => Object.values(w.srs || {}).some(s => s.lapses >= 4)).length;
     const open = ui.open[t.id], rows = open ? `<table class="wl" style="margin-top:10px"><tr><th>Từ</th><th>IPA</th><th>Nghĩa</th><th>Hộp</th></tr>${t.words.map(w => { const b = (w.srs && w.srs.r) ? w.srs.r.b : 0, lc = Object.values(w.srs || {}).some(s => s.lapses >= 4); return `<tr><td><b>${esc(w.w)}</b> <small class="muted">${esc(w.pos)}</small></td><td class="ipa">${w.ipa ? '/' + esc(w.ipa) + '/' : ''}</td><td>${esc(w.vi)}</td><td><span class="box b${b}">${b}</span>${lc ? ' <span title="Hay quên: nên đọc lại ví dụ và đặt câu thêm">⚠</span>' : ''}</td></tr>`; }).join('')}</table>` : '';
     return `<article class="panel tcard"><div class="row"><h3 style="margin:0">${esc(t.name)}</h3><span class="sp"></span><button class="btn sm" data-act="toggleOpen" data-tid="${t.id}">${open ? 'Ẩn từ' : 'Xem từ'}</button><button class="btn sm bad" data-act="delTopic" data-tid="${t.id}" aria-label="Xoá chủ đề ${esc(t.name)}">Xoá</button></div>
@@ -252,7 +252,7 @@ function startCards(tid, extra) {
 }
 VIEWS.cards = () => {
   if (!S.topics.length) return empty('Hãy nhập từ vựng trước khi học thẻ.');
-  const c = ui.cs;
+  const c = ui.cs; if (ui.tid !== 'all' && !S.topics.some(t => t.id === ui.tid && t.words.length)) ui.tid = 'all';
   if (!c || c.empty && !c.show) {
     const q = cardQueue(ui.tid), nd = q.due.length, nf = q.fresh.length;
     return `<h1>Thẻ từ vựng</h1><p class="muted" style="margin-top:0">Học ngắt quãng: thẻ nhớ tốt sẽ xuất hiện thưa dần (1, 3, 7, 14, 30, 60 ngày), thẻ quên quay lại ngay hôm sau. Mỗi từ có thẻ nhận biết (Anh sang Việt), thẻ gõ từ (Việt sang Anh) và thẻ điền từ vào câu.</p>
