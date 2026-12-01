@@ -1,0 +1,861 @@
+{
+ "format": "lentrinh-pack",
+ "version": 1,
+ "lessons": [
+  {
+   "id": "ls-a-1",
+   "band": "A1–A2",
+   "title": "My plans for tonight",
+   "topic": "Kế hoạch buổi tối (be going to)",
+   "paras": [
+    "Hi! Today I want to talk {{about|on|at}} my plans for tonight. Right now I am {{at|in|on}} the park near my house. I am going to run for forty minutes because I need {{to|for|at}} get some exercise. I try to run every day, and I feel much {{better|good|best}} after that.",
+    "After the run, I am going to take some photos of the park and {{share|sharing|shares}} them with my friends. Then I am going to drive home and have dinner {{with|at|for}} my family. I think we are going to have pizza, but I am not sure.",
+    "After dinner, I am going to relax and {{chat|chats|chatting}} with my parents. I am not going to stay up late {{because|so|but}} tomorrow I have to get up early. I am going to visit my cousin in another city. So tonight is going {{to|for|of}} be a busy night!"
+   ],
+   "ask": [
+    "What are you going to do tonight?",
+    "What are you going to have for dinner?",
+    "Who are you going to see tomorrow?"
+   ],
+   "quiz": [
+    {
+     "q": "Where is the speaker now?",
+     "o": [
+      "At a park",
+      "At home",
+      "At work"
+     ],
+     "a": 0
+    },
+    {
+     "q": "How long is he going to run?",
+     "o": [
+      "Twenty minutes",
+      "Forty minutes",
+      "One hour"
+     ],
+     "a": 1
+    },
+    {
+     "q": "What are they probably going to have for dinner?",
+     "o": [
+      "Pizza",
+      "Soup",
+      "Sushi"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Why isn't he going to stay up late?",
+     "o": [
+      "He is ill",
+      "He has to get up early tomorrow",
+      "He has a lot of homework"
+     ],
+     "a": 1
+    },
+    {
+     "q": "What will he do after running?",
+     "o": [
+      "Take photos of the park",
+      "Go shopping",
+      "Call his cousin"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "w": "exercise",
+     "def": "physical activity that keeps you healthy",
+     "vi": "tập thể dục"
+    },
+    {
+     "w": "share",
+     "def": "to give or show something to other people",
+     "vi": "chia sẻ"
+    },
+    {
+     "w": "relax",
+     "def": "to rest and feel calm",
+     "vi": "thư giãn"
+    },
+    {
+     "w": "busy",
+     "def": "having a lot of things to do",
+     "vi": "bận rộn"
+    },
+    {
+     "w": "early",
+     "def": "before the usual or normal time",
+     "vi": "sớm"
+    },
+    {
+     "w": "another",
+     "def": "one more, a different one",
+     "vi": "một… khác"
+    }
+   ]
+  },
+  {
+   "id": "ls-a-2",
+   "band": "A1–A2",
+   "title": "Do you eat at restaurants?",
+   "topic": "Ăn uống và nấu ăn",
+   "paras": [
+    "Hello! Someone asked me, “Do you eat {{at|in|on}} restaurants a lot?” Well, not really. I usually cook {{at|in|to}} home because it is cheaper and healthier. {{When|What|Where}} I am very tired, I order food on my phone.",
+    "My favourite food is noodle soup. I {{like|likes|liking}} to add fresh vegetables and a little chicken. I don't like fast food {{because|so|if}} it is not very healthy. I also don't like cold sandwiches. They don't taste {{fresh|freshly|freshness}}.",
+    "On weekends, I sometimes go out {{with|to|of}} my friends. We often choose a small family restaurant near the river. {{It|He|They}} has delicious food, and the people are very friendly."
+   ],
+   "ask": [
+    "Do you cook at home?",
+    "What is your favourite food?",
+    "Where do you eat with your friends?"
+   ],
+   "quiz": [
+    {
+     "q": "Where does the speaker usually cook?",
+     "o": [
+      "At home",
+      "At a restaurant",
+      "At school"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Why does he cook at home?",
+     "o": [
+      "It is cheaper and healthier",
+      "He has a big kitchen",
+      "He has no friends"
+     ],
+     "a": 0
+    },
+    {
+     "q": "When does he order food on his phone?",
+     "o": [
+      "When he is very tired",
+      "Every day",
+      "On weekends"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What does he NOT like?",
+     "o": [
+      "Noodle soup",
+      "Fast food",
+      "Fresh vegetables"
+     ],
+     "a": 1
+    },
+    {
+     "q": "Where does he go with friends?",
+     "o": [
+      "A small family restaurant near the river",
+      "A big hotel",
+      "A fast food shop"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "w": "cheaper",
+     "def": "costing less money",
+     "vi": "rẻ hơn"
+    },
+    {
+     "w": "healthy",
+     "def": "good for your body",
+     "vi": "tốt cho sức khỏe"
+    },
+    {
+     "w": "order",
+     "def": "to ask for food or a drink to be brought to you",
+     "vi": "gọi món"
+    },
+    {
+     "w": "fresh",
+     "def": "new, not old or frozen",
+     "vi": "tươi"
+    },
+    {
+     "w": "favourite",
+     "def": "liked more than all others",
+     "vi": "yêu thích nhất"
+    },
+    {
+     "w": "friendly",
+     "def": "kind and nice to other people",
+     "vi": "thân thiện"
+    }
+   ]
+  },
+  {
+   "id": "ls-a-3",
+   "band": "A1–A2",
+   "title": "Shopping for clothes",
+   "topic": "Mua sắm quần áo (quá khứ đơn)",
+   "paras": [
+    "Hi everyone! Today I am {{going|go|goes}} to talk about shopping. I don't like {{shopping|shop|to shopping}} in big malls because they are too crowded. I prefer small shops {{in|at|of}} my neighbourhood.",
+    "Last Saturday, I {{bought|buy|buyed}} a blue jacket. It was on sale, so it was only twenty dollars. I tried it {{on|up|in}} and it fit perfectly. {{My|Me|Mine}} sister said it looked great.",
+    "I usually check the price first. If something is {{too|very|so}} expensive, I don't buy it. I also read the label to see if it is {{made|make|making}} of cotton, because cotton is comfortable in hot weather."
+   ],
+   "ask": [
+    "Where do you like shopping?",
+    "What did you buy last month?",
+    "Do you check the price first?"
+   ],
+   "quiz": [
+    {
+     "q": "Why doesn't he like big malls?",
+     "o": [
+      "They are too crowded",
+      "They are too far",
+      "They are too cold"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What colour is the jacket?",
+     "o": [
+      "Red",
+      "Blue",
+      "Black"
+     ],
+     "a": 1
+    },
+    {
+     "q": "How much was the jacket?",
+     "o": [
+      "Ten dollars",
+      "Twenty dollars",
+      "Thirty dollars"
+     ],
+     "a": 1
+    },
+    {
+     "q": "What did his sister say?",
+     "o": [
+      "It looked great",
+      "It was too small",
+      "It was too expensive"
+     ],
+     "a": 0
+    },
+    {
+     "q": "Why does he like cotton?",
+     "o": [
+      "It is cheap",
+      "It is comfortable in hot weather",
+      "It is warm"
+     ],
+     "a": 1
+    }
+   ],
+   "vocab": [
+    {
+     "w": "crowded",
+     "def": "full of people",
+     "vi": "đông đúc"
+    },
+    {
+     "w": "on sale",
+     "def": "sold at a lower price than usual",
+     "vi": "đang giảm giá"
+    },
+    {
+     "w": "fit",
+     "def": "to be the right size",
+     "vi": "vừa vặn"
+    },
+    {
+     "w": "price",
+     "def": "the amount of money you pay for something",
+     "vi": "giá"
+    },
+    {
+     "w": "label",
+     "def": "a small piece of paper or cloth with information on a product",
+     "vi": "nhãn mác"
+    },
+    {
+     "w": "comfortable",
+     "def": "giving you a pleasant, relaxed feeling",
+     "vi": "thoải mái"
+    }
+   ]
+  },
+  {
+   "id": "ls-b-1",
+   "band": "B1–B2",
+   "title": "Working from home: my experience",
+   "topic": "Làm việc tại nhà",
+   "paras": [
+    "Hi, everyone. A lot of people ask me what it is {{like|as|than}} to work from home, so I decided to make this video. I started working remotely two years ago, and honestly, it has {{changed|change|changing}} my life in both good and bad ways.",
+    "The best thing is that I save about two hours every day, {{which|what|who}} I used to spend in traffic. I can also organise my schedule, so I do the hardest tasks in the morning when I feel most {{focused|focus|focusing}}. On the other hand, it can be quite lonely. If I don't make an effort, I sometimes go a whole day {{without|with|except}} speaking to anyone.",
+    "To deal with that, I now work from a café twice a week, and I have a video call with my team {{every|each|all}} morning. I have also learnt that it is important to finish work at a fixed time. {{Otherwise|However|Therefore}}, work slowly takes over the whole evening."
+   ],
+   "ask": [
+    "Would you prefer to work from home or in an office?",
+    "What is the biggest advantage of working remotely?",
+    "How do you separate work from free time?"
+   ],
+   "quiz": [
+    {
+     "q": "When did the speaker start working remotely?",
+     "o": [
+      "Two years ago",
+      "Two months ago",
+      "Last week"
+     ],
+     "a": 0
+    },
+    {
+     "q": "How much time does he save every day?",
+     "o": [
+      "About one hour",
+      "About two hours",
+      "About four hours"
+     ],
+     "a": 1
+    },
+    {
+     "q": "When does he do the hardest tasks?",
+     "o": [
+      "In the morning",
+      "In the evening",
+      "At the weekend"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What is a disadvantage of working from home?",
+     "o": [
+      "It is noisy",
+      "It can be lonely",
+      "It is expensive"
+     ],
+     "a": 1
+    },
+    {
+     "q": "How does he deal with this problem?",
+     "o": [
+      "He works from a café and has a daily video call",
+      "He moves to another city",
+      "He works longer hours"
+     ],
+     "a": 0
+    }
+   ],
+   "vocab": [
+    {
+     "w": "remotely",
+     "def": "from a distance, not in the office",
+     "vi": "từ xa"
+    },
+    {
+     "w": "schedule",
+     "def": "a plan of when things will happen",
+     "vi": "lịch trình"
+    },
+    {
+     "w": "focused",
+     "def": "giving all your attention to one thing",
+     "vi": "tập trung"
+    },
+    {
+     "w": "lonely",
+     "def": "unhappy because you are alone",
+     "vi": "cô đơn"
+    },
+    {
+     "w": "effort",
+     "def": "physical or mental energy used to do something",
+     "vi": "nỗ lực"
+    },
+    {
+     "w": "fixed",
+     "def": "set, not changing",
+     "vi": "cố định"
+    }
+   ]
+  },
+  {
+   "id": "ls-b-2",
+   "band": "B1–B2",
+   "title": "A trip I will never forget",
+   "topic": "Kể chuyện chuyến đi (quá khứ)",
+   "paras": [
+    "Two summers ago, I {{travelled|travel|have travelled}} to Da Nang with three friends. We {{had|have|has}} planned the trip for months, but on the first day everything went wrong. Our flight was delayed {{by|for|at}} four hours, and when we finally arrived, the hotel had lost our booking.",
+    "At first, we were really {{annoyed|annoying|annoy}}. Then the receptionist offered us a bigger room at the same price, so we {{ended|finished|stopped}} up with a beautiful view of the sea! After that, the trip was {{amazing|amazed|amaze}}. We swam every morning, and in the evening we tried local seafood at small restaurants.",
+    "If I {{could|can|will}} go back, I wouldn't change anything. The experience taught me that plans don't always work out, and that sometimes the unexpected {{turns|takes|makes}} out to be the best part of a journey."
+   ],
+   "ask": [
+    "Tell me about a trip you will never forget.",
+    "Has anything ever gone wrong on your holiday?",
+    "Do you prefer planning everything or being spontaneous?"
+   ],
+   "quiz": [
+    {
+     "q": "Where did the speaker travel to?",
+     "o": [
+      "Da Lat",
+      "Da Nang",
+      "Hue"
+     ],
+     "a": 1
+    },
+    {
+     "q": "How late was the flight?",
+     "o": [
+      "Two hours",
+      "Four hours",
+      "Six hours"
+     ],
+     "a": 1
+    },
+    {
+     "q": "What went wrong at the hotel?",
+     "o": [
+      "The room was dirty",
+      "They lost the booking",
+      "It was too expensive"
+     ],
+     "a": 1
+    },
+    {
+     "q": "How did the hotel solve the problem?",
+     "o": [
+      "A bigger room at the same price",
+      "A free dinner",
+      "A refund"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What lesson did the speaker learn?",
+     "o": [
+      "Never travel in summer",
+      "Plans don't always work out, but the unexpected can be good",
+      "Always book a taxi"
+     ],
+     "a": 1
+    }
+   ],
+   "vocab": [
+    {
+     "w": "delayed",
+     "def": "happening later than planned",
+     "vi": "bị hoãn"
+    },
+    {
+     "w": "booking",
+     "def": "a reservation for a room, seat or ticket",
+     "vi": "đặt chỗ"
+    },
+    {
+     "w": "annoyed",
+     "def": "slightly angry",
+     "vi": "bực mình"
+    },
+    {
+     "w": "offer",
+     "def": "to say you will give something to someone",
+     "vi": "đề nghị"
+    },
+    {
+     "w": "view",
+     "def": "what you can see from a place",
+     "vi": "tầm nhìn, cảnh"
+    },
+    {
+     "w": "unexpected",
+     "def": "not expected, surprising",
+     "vi": "bất ngờ"
+    }
+   ]
+  },
+  {
+   "id": "ls-b-3",
+   "band": "B1–B2",
+   "title": "How I stay healthy",
+   "topic": "Thói quen sống khỏe",
+   "paras": [
+    "People often ask me how I stay healthy {{despite|although|however}} having a busy job. The truth is, I don't follow any strict rules. I just try to build small habits that are easy {{to|for|of}} keep.",
+    "First, I walk to work instead of {{taking|take|to take}} the bus, which gives me thirty minutes of exercise without extra effort. Second, I drink at least two litres of water a day. I used to drink a lot of sugary drinks, but I gave {{them|it|those}} up last year, and I {{feel|am feeling|felt}} more energetic now.",
+    "Finally, sleep is {{crucial|crucially|crucialize}}. I go to bed before eleven, and I {{avoid|avoids|avoiding}} using my phone for an hour before that. If I sleep badly, everything, my mood, my work, even my appetite, gets worse."
+   ],
+   "ask": [
+    "What small habits keep you healthy?",
+    "Do you get enough sleep?",
+    "What unhealthy habit would you like to give up?"
+   ],
+   "quiz": [
+    {
+     "q": "What does the speaker say about rules?",
+     "o": [
+      "He follows strict rules",
+      "He doesn't follow any strict rules",
+      "He has only one rule"
+     ],
+     "a": 1
+    },
+    {
+     "q": "How does he get to work?",
+     "o": [
+      "By bus",
+      "By bike",
+      "On foot"
+     ],
+     "a": 2
+    },
+    {
+     "q": "How much water does he drink at least?",
+     "o": [
+      "One litre",
+      "Two litres",
+      "Three litres"
+     ],
+     "a": 1
+    },
+    {
+     "q": "What did he give up last year?",
+     "o": [
+      "Coffee",
+      "Sugary drinks",
+      "Meat"
+     ],
+     "a": 1
+    },
+    {
+     "q": "What does he avoid before bed?",
+     "o": [
+      "Eating",
+      "Using his phone",
+      "Reading"
+     ],
+     "a": 1
+    }
+   ],
+   "vocab": [
+    {
+     "w": "habit",
+     "def": "something you do regularly, often without thinking",
+     "vi": "thói quen"
+    },
+    {
+     "w": "strict",
+     "def": "very firm, allowing no exceptions",
+     "vi": "nghiêm ngặt"
+    },
+    {
+     "w": "instead of",
+     "def": "in place of something else",
+     "vi": "thay vì"
+    },
+    {
+     "w": "energetic",
+     "def": "full of energy",
+     "vi": "tràn đầy năng lượng"
+    },
+    {
+     "w": "crucial",
+     "def": "extremely important",
+     "vi": "cực kỳ quan trọng"
+    },
+    {
+     "w": "appetite",
+     "def": "the desire to eat",
+     "vi": "cảm giác thèm ăn"
+    }
+   ]
+  },
+  {
+   "id": "ls-c-1",
+   "band": "C1–C2",
+   "title": "Learning a language as an adult",
+   "topic": "Học ngoại ngữ khi trưởng thành",
+   "paras": [
+    "Many adults believe that they are {{too|very|so}} old to learn a new language, but research suggests otherwise. Although children may pick up pronunciation more easily, adults have {{significant|significantly|signify}} advantages, such as better learning strategies and a clearer sense of why they are studying.",
+    "In my own case, I began learning English seriously at the age of twenty-eight. The first year was frustrating; I {{made|did|had}} progress so slowly that I nearly gave up. What changed things was consistency. Rather than {{cramming|crammed|to cram}} for hours at the weekend, I committed to twenty minutes every single day.",
+    "Looking back, I realise that motivation is overrated. It comes and goes. {{What|That|Which}} really matters is building a routine that doesn't depend on how I feel. If I had {{started|start|starting}} earlier, I would be fluent by now, but I don't regret it. It's never too late."
+   ],
+   "ask": [
+    "Do you think adults can learn languages as well as children?",
+    "What routine helps you study consistently?",
+    "What would you do differently if you started again?"
+   ],
+   "quiz": [
+    {
+     "q": "What do many adults believe?",
+     "o": [
+      "They are too old to learn a language",
+      "Languages are easy",
+      "Children learn slower"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What advantage do adults have?",
+     "o": [
+      "Better pronunciation",
+      "Better learning strategies and a clear purpose",
+      "More free time"
+     ],
+     "a": 1
+    },
+    {
+     "q": "How old was the speaker when he began learning English seriously?",
+     "o": [
+      "Eighteen",
+      "Twenty-eight",
+      "Thirty-eight"
+     ],
+     "a": 1
+    },
+    {
+     "q": "What changed his progress?",
+     "o": [
+      "Consistency, twenty minutes daily",
+      "A new teacher",
+      "Studying at the weekend only"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What does he say is overrated?",
+     "o": [
+      "Routine",
+      "Motivation",
+      "Pronunciation"
+     ],
+     "a": 1
+    }
+   ],
+   "vocab": [
+    {
+     "w": "strategies",
+     "def": "plans for achieving something",
+     "vi": "chiến lược"
+    },
+    {
+     "w": "frustrating",
+     "def": "making you feel annoyed because you can't achieve something",
+     "vi": "gây bực bội"
+    },
+    {
+     "w": "consistency",
+     "def": "doing something in the same way regularly",
+     "vi": "sự đều đặn"
+    },
+    {
+     "w": "cram",
+     "def": "to study a lot in a short time",
+     "vi": "học nhồi nhét"
+    },
+    {
+     "w": "overrated",
+     "def": "thought to be better than it really is",
+     "vi": "được đánh giá quá cao"
+    },
+    {
+     "w": "regret",
+     "def": "to feel sorry about something you did",
+     "vi": "hối tiếc"
+    }
+   ]
+  },
+  {
+   "id": "ls-c-2",
+   "band": "C1–C2",
+   "title": "Social media and my attention",
+   "topic": "Mạng xã hội và sự tập trung",
+   "paras": [
+    "I used to check my phone about a hundred times a day, {{which|what|who}} I only realised when an app showed me the statistics. It was a real wake-up call. I wasn't even enjoying most of {{it|them|that}}; it had simply become a reflex.",
+    "So I decided to run an experiment. For a month, I turned off all notifications and {{limited|limit|limiting}} myself to thirty minutes of social media per day. The first week was surprisingly difficult, as if I had lost something. {{By|At|In}} the third week, however, I noticed that I could read for an hour without {{feeling|to feel|felt}} the urge to look at my screen.",
+    "I'm not claiming that social media is inherently harmful. {{Rather|Instead|Unless}}, I think the problem lies in design: these platforms are built to capture our attention for as long as possible. Being aware of that is the first step towards using them on {{our|ours|us}} own terms."
+   ],
+   "ask": [
+    "How often do you check your phone?",
+    "Would you try a month without notifications?",
+    "Is social media harmful or just badly designed?"
+   ],
+   "quiz": [
+    {
+     "q": "How often did he check his phone?",
+     "o": [
+      "About ten times a day",
+      "About a hundred times a day",
+      "Once an hour"
+     ],
+     "a": 1
+    },
+    {
+     "q": "How did he realise this?",
+     "o": [
+      "A friend told him",
+      "An app showed statistics",
+      "He counted by hand"
+     ],
+     "a": 1
+    },
+    {
+     "q": "What did he do in his experiment?",
+     "o": [
+      "Deleted his phone",
+      "Turned off notifications and limited use to thirty minutes",
+      "Stopped using the internet"
+     ],
+     "a": 1
+    },
+    {
+     "q": "What happened by the third week?",
+     "o": [
+      "He could read for an hour without the urge to check his screen",
+      "He felt more anxious",
+      "He quit his job"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What does he think is the main problem?",
+     "o": [
+      "Social media is inherently harmful",
+      "The design of the platforms",
+      "People are lazy"
+     ],
+     "a": 1
+    }
+   ],
+   "vocab": [
+    {
+     "w": "reflex",
+     "def": "an automatic reaction you do without thinking",
+     "vi": "phản xạ"
+    },
+    {
+     "w": "notification",
+     "def": "a message from an app telling you something new has happened",
+     "vi": "thông báo"
+    },
+    {
+     "w": "urge",
+     "def": "a strong wish to do something",
+     "vi": "thôi thúc"
+    },
+    {
+     "w": "inherently",
+     "def": "in a natural and permanent way",
+     "vi": "về bản chất"
+    },
+    {
+     "w": "capture",
+     "def": "to take and hold (attention)",
+     "vi": "thu hút, giữ chặt"
+    },
+    {
+     "w": "aware",
+     "def": "knowing that something exists",
+     "vi": "nhận thức được"
+    }
+   ]
+  },
+  {
+   "id": "ls-c-3",
+   "band": "C1–C2",
+   "title": "Big city or small town?",
+   "topic": "Sống ở thành phố lớn hay thị trấn nhỏ",
+   "paras": [
+    "I grew up in a small town, and I now live {{in|at|on}} a city of eight million people, so I've experienced both ends of the spectrum. People tend to {{assume|assure|resume}} that one is simply better than the other, but in my experience it depends entirely on what stage of life you're in.",
+    "The city offers {{endless|endlessly|endlessness}} opportunities: career prospects, cultural events and a diverse community. {{Nevertheless|Therefore|Moreover}}, the cost of living is punishing, and I rarely know my neighbours. In my hometown, by contrast, everyone {{knows|know|known}} everyone, which is comforting but can also feel suffocating.",
+    "If I were to settle down and raise children, I would probably move {{back|to back|backward}} to a smaller place, where life is slower and housing is more affordable. For now, though, the energy of the city suits me."
+   ],
+   "ask": [
+    "Would you rather live in a big city or a small town?",
+    "What do you miss about your hometown?",
+    "Where would you raise children?"
+   ],
+   "quiz": [
+    {
+     "q": "Where did the speaker grow up?",
+     "o": [
+      "A big city",
+      "A small town",
+      "A village abroad"
+     ],
+     "a": 1
+    },
+    {
+     "q": "How many people live in his current city?",
+     "o": [
+      "About two million",
+      "About eight million",
+      "About eighteen million"
+     ],
+     "a": 1
+    },
+    {
+     "q": "What is a disadvantage of the city?",
+     "o": [
+      "Few jobs",
+      "High cost of living and not knowing neighbours",
+      "Bad weather"
+     ],
+     "a": 1
+    },
+    {
+     "q": "How does he describe life in his hometown?",
+     "o": [
+      "Comforting but sometimes suffocating",
+      "Boring and cheap",
+      "Dangerous"
+     ],
+     "a": 0
+    },
+    {
+     "q": "What would he do when raising children?",
+     "o": [
+      "Stay in the city",
+      "Move to a smaller place",
+      "Move abroad"
+     ],
+     "a": 1
+    }
+   ],
+   "vocab": [
+    {
+     "w": "spectrum",
+     "def": "a range of different possibilities",
+     "vi": "phạm vi, dải"
+    },
+    {
+     "w": "prospects",
+     "def": "chances of future success",
+     "vi": "triển vọng"
+    },
+    {
+     "w": "diverse",
+     "def": "made up of many different kinds",
+     "vi": "đa dạng"
+    },
+    {
+     "w": "suffocating",
+     "def": "making you feel you cannot breathe or have freedom",
+     "vi": "ngột ngạt"
+    },
+    {
+     "w": "affordable",
+     "def": "not too expensive",
+     "vi": "giá phải chăng"
+    },
+    {
+     "w": "settle down",
+     "def": "to start a stable life in one place",
+     "vi": "ổn định cuộc sống"
+    }
+   ]
+  }
+ ]
+}

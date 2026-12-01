@@ -1,0 +1,743 @@
+{
+ "format": "zh-pack",
+ "version": 1,
+ "lessons": [
+  {
+   "id": "hsk2-b1",
+   "course": "HSK 2",
+   "no": 1,
+   "title": "九月去北京旅游",
+   "viTitle": "Tháng chín đi Bắc Kinh du lịch",
+   "vocab": [
+    {
+     "h": "旅游",
+     "p": "lǚyóu",
+     "m": "Du lịch",
+     "pos": "danh từ / động từ",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "你喜欢去旅游吗？",
+      "p": "Nǐ xǐhuan qù lǚyóu ma?",
+      "vi": "Bạn có thích đi du lịch không?"
+     }
+    },
+    {
+     "h": "觉得",
+     "p": "juéde",
+     "m": "Cảm thấy, nghĩ rằng",
+     "pos": "động từ",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "我觉得北京很漂亮。",
+      "p": "Wǒ juéde Běijīng hěn piàoliang.",
+      "vi": "Tôi thấy Bắc Kinh rất đẹp."
+     }
+    },
+    {
+     "h": "最",
+     "p": "zuì",
+     "m": "Nhất",
+     "pos": "phó từ nhấn mạnh mức độ",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "我最喜欢吃米饭。",
+      "p": "Wǒ zuì xǐhuan chī mǐfàn.",
+      "vi": "Tôi thích ăn cơm nhất."
+     }
+    },
+    {
+     "h": "为什么",
+     "p": "wèishénme",
+     "m": "Tại sao",
+     "pos": "đại từ nghi vấn",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "你为什么想去北京？",
+      "p": "Nǐ wèishénme xiǎng qù Běijīng?",
+      "vi": "Tại sao bạn muốn đến Bắc Kinh?"
+     }
+    },
+    {
+     "h": "也",
+     "p": "yě",
+     "m": "Cũng",
+     "pos": "phó từ",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "我也喜欢踢足球。",
+      "p": "Wǒ yě xǐhuan tī zúqiú.",
+      "vi": "Tôi cũng thích đá bóng."
+     }
+    },
+    {
+     "h": "运动",
+     "p": "yùndòng",
+     "m": "Thể thao, vận động",
+     "pos": "danh từ / động từ",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "你喜欢什么运动？",
+      "p": "Nǐ xǐhuan shénme yùndòng?",
+      "vi": "Bạn thích môn thể thao nào?"
+     }
+    },
+    {
+     "h": "要",
+     "p": "yào",
+     "m": "Cần, phải, muốn",
+     "pos": "động từ năng nguyện",
+     "core": 1,
+     "grp": 2,
+     "note": "Phủ định ý muốn dùng 不想, không dùng 不要.",
+     "ex": {
+      "h": "我要去商店买椅子。",
+      "p": "Wǒ yào qù shāngdiàn mǎi yǐzi.",
+      "vi": "Tôi muốn đi cửa hàng mua ghế."
+     }
+    },
+    {
+     "h": "新",
+     "p": "xīn",
+     "m": "Mới",
+     "pos": "tính từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "我有一个新朋友。",
+      "p": "Wǒ yǒu yí ge xīn péngyou.",
+      "vi": "Tôi có một người bạn mới."
+     }
+    },
+    {
+     "h": "它",
+     "p": "tā",
+     "m": "Nó (chỉ vật, con vật)",
+     "pos": "đại từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "它的眼睛最漂亮。",
+      "p": "Tā de yǎnjing zuì piàoliang.",
+      "vi": "Mắt của nó đẹp nhất."
+     }
+    },
+    {
+     "h": "眼睛",
+     "p": "yǎnjing",
+     "m": "Mắt, con mắt",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "猫的眼睛很漂亮。",
+      "p": "Māo de yǎnjing hěn piàoliang.",
+      "vi": "Mắt con mèo rất đẹp."
+     }
+    },
+    {
+     "h": "踢足球",
+     "p": "tī zúqiú",
+     "m": "Đá bóng",
+     "pos": "cụm động từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "你男朋友会踢足球吗？",
+      "p": "Nǐ nánpéngyou huì tī zúqiú ma?",
+      "vi": "Bạn trai bạn có biết đá bóng không?"
+     }
+    },
+    {
+     "h": "一起",
+     "p": "yīqǐ",
+     "m": "Cùng nhau",
+     "pos": "phó từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "我们一起去北京旅游吧。",
+      "p": "Wǒmen yīqǐ qù Běijīng lǚyóu ba.",
+      "vi": "Chúng ta cùng đi Bắc Kinh du lịch nhé."
+     }
+    },
+    {
+     "h": "猫",
+     "p": "māo",
+     "m": "Con mèo",
+     "pos": "danh từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "你的猫在哪儿？",
+      "p": "Nǐ de māo zài nǎr?",
+      "vi": "Con mèo của bạn ở đâu?"
+     }
+    },
+    {
+     "h": "椅子",
+     "p": "yǐzi",
+     "m": "Cái ghế",
+     "pos": "danh từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "那个椅子在桌子旁边。",
+      "p": "Nàge yǐzi zài zhuōzi pángbiān.",
+      "vi": "Cái ghế đó ở bên cạnh cái bàn."
+     }
+    },
+    {
+     "h": "足球",
+     "p": "zúqiú",
+     "m": "Bóng đá, quả bóng đá",
+     "pos": "danh từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "你喜欢看足球比赛吗？",
+      "p": "Nǐ xǐhuan kàn zúqiú bǐsài ma?",
+      "vi": "Bạn có thích xem thi đấu bóng đá không?"
+     }
+    },
+    {
+     "h": "坐在…上",
+     "p": "zuò zài … shàng",
+     "m": "Ngồi trên …",
+     "pos": "cấu trúc",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "我的猫坐在椅子上。",
+      "p": "Wǒ de māo zuò zài yǐzi shàng.",
+      "vi": "Con mèo của tôi ngồi trên ghế."
+     }
+    },
+    {
+     "h": "在…旁边",
+     "p": "zài … pángbiān",
+     "m": "Ở bên cạnh …",
+     "pos": "cấu trúc",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "那个椅子在桌子旁边。",
+      "p": "Nàge yǐzi zài zhuōzi pángbiān.",
+      "vi": "Cái ghế đó ở bên cạnh cái bàn."
+     }
+    }
+   ],
+   "grammar": [
+    {
+     "id": "g1",
+     "title": "要 và 不想: diễn tả ý muốn, sự cần thiết",
+     "formula": "S + 要 + V + O",
+     "notes": [
+      "Nghĩa: muốn / cần / sẽ làm gì.",
+      "Câu hỏi: S + 要 + V + O + 吗？ hoặc S + 要不要 + V + O？",
+      "Phủ định (khi nói về ý muốn): KHÔNG dùng 不要, hãy dùng 不想."
+     ],
+     "examples": [
+      {
+       "h": "小王要去，我不想去。",
+       "p": "Xiǎo Wáng yào qù, wǒ bù xiǎng qù.",
+       "vi": "Tiểu Vương muốn đi, tôi không muốn đi."
+      },
+      {
+       "h": "你要吃米饭吗？",
+       "p": "Nǐ yào chī mǐfàn ma?",
+       "vi": "Bạn muốn ăn cơm không?"
+      },
+      {
+       "h": "我不想吃米饭。",
+       "p": "Wǒ bù xiǎng chī mǐfàn.",
+       "vi": "Tôi không muốn ăn cơm."
+      },
+      {
+       "h": "我要去商店买椅子，你去吗？",
+       "p": "Wǒ yào qù shāngdiàn mǎi yǐzi, nǐ qù ma?",
+       "vi": "Tôi muốn đi cửa hàng mua ghế, bạn đi không?"
+      },
+      {
+       "h": "我不去，我不想买椅子。",
+       "p": "Wǒ bú qù, wǒ bù xiǎng mǎi yǐzi.",
+       "vi": "Tôi không đi, tôi không muốn mua ghế."
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "title": "最: nhấn mạnh mức độ cao nhất",
+     "formula": "S + 最 + Tính từ / Động từ",
+     "notes": [
+      "Nghĩa: … nhất.",
+      "最 đứng trước tính từ hoặc động từ chỉ cảm xúc như 喜欢."
+     ],
+     "examples": [
+      {
+       "h": "大卫的汉语最好。",
+       "p": "Dàwèi de Hànyǔ zuì hǎo.",
+       "vi": "Tiếng Hán của David giỏi nhất."
+      },
+      {
+       "h": "我最喜欢吃米饭。",
+       "p": "Wǒ zuì xǐhuan chī mǐfàn.",
+       "vi": "Tôi thích ăn cơm nhất."
+      },
+      {
+       "h": "它的眼睛最漂亮。",
+       "p": "Tā de yǎnjing zuì piàoliang.",
+       "vi": "Mắt của nó đẹp nhất."
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "title": "几 và 多: hỏi và nói số lượng",
+     "formula": "几 + lượng từ + N  /  số + 多 + lượng từ + N",
+     "notes": [
+      "几 hỏi số lượng nhỏ (thường dưới 10).",
+      "多 / 多少 hỏi số lượng lớn (thường trên 10).",
+      "Số + 多 = hơn …, ví dụ 五十多个人 là hơn 50 người, 十多本书 là hơn 10 cuốn sách."
+     ],
+     "table": {
+      "head": [
+       "Từ",
+       "Cách dùng",
+       "Ví dụ"
+      ],
+      "rows": [
+       [
+        "几",
+        "Hỏi số lượng nhỏ (thường ≤ 10)",
+        "你有几个苹果？ / 车上有几人？"
+       ],
+       [
+        "多（少）",
+        "Hỏi số lượng lớn (thường > 10)",
+        "这本书多少钱？ / 你有多少个朋友？"
+       ],
+       [
+        "số + 多",
+        "Chỉ số lượng khoảng chừng",
+        "五十多个人 / 十多本书"
+       ]
+      ]
+     },
+     "examples": [
+      {
+       "h": "你们班有几个学生？",
+       "p": "Nǐmen bān yǒu jǐ ge xuésheng?",
+       "vi": "Lớp các bạn có mấy học sinh?"
+      },
+      {
+       "h": "我买了几本书。",
+       "p": "Wǒ mǎi le jǐ běn shū.",
+       "vi": "Tôi đã mua mấy cuốn sách."
+      },
+      {
+       "h": "这里有五十多个人。",
+       "p": "Zhèlǐ yǒu wǔshí duō ge rén.",
+       "vi": "Ở đây có hơn năm mươi người."
+      },
+      {
+       "h": "他买了十多本书。",
+       "p": "Tā mǎi le shí duō běn shū.",
+       "vi": "Anh ấy đã mua hơn mười cuốn sách."
+      },
+      {
+       "h": "这本书多少钱？",
+       "p": "Zhè běn shū duōshao qián?",
+       "vi": "Cuốn sách này bao nhiêu tiền?"
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "h": "你的猫在哪儿？",
+     "p": "Nǐ de māo zài nǎr?",
+     "vi": "Con mèo của bạn ở đâu?"
+    },
+    {
+     "h": "我的猫坐在椅子上。",
+     "p": "Wǒ de māo zuò zài yǐzi shàng.",
+     "vi": "Con mèo của tôi ngồi trên ghế."
+    },
+    {
+     "h": "猫的眼睛很漂亮。",
+     "p": "Māo de yǎnjing hěn piàoliang.",
+     "vi": "Mắt con mèo rất đẹp."
+    },
+    {
+     "h": "她的眼睛又大又漂亮。",
+     "p": "Tā de yǎnjing yòu dà yòu piàoliang.",
+     "vi": "Mắt cô ấy vừa to vừa đẹp."
+    },
+    {
+     "h": "那只狗坐在椅子上。",
+     "p": "Nà zhī gǒu zuò zài yǐzi shàng.",
+     "vi": "Con chó đó ngồi trên ghế."
+    },
+    {
+     "h": "那个椅子在桌子旁边。",
+     "p": "Nàge yǐzi zài zhuōzi pángbiān.",
+     "vi": "Cái ghế đó ở bên cạnh cái bàn."
+    },
+    {
+     "h": "你喜欢看足球比赛吗？",
+     "p": "Nǐ xǐhuan kàn zúqiú bǐsài ma?",
+     "vi": "Bạn có thích xem thi đấu bóng đá không?"
+    },
+    {
+     "h": "你男朋友会踢足球吗？",
+     "p": "Nǐ nánpéngyou huì tī zúqiú ma?",
+     "vi": "Bạn trai bạn có biết đá bóng không?"
+    },
+    {
+     "h": "你喜欢什么运动？",
+     "p": "Nǐ xǐhuan shénme yùndòng?",
+     "vi": "Bạn thích môn thể thao nào?"
+    },
+    {
+     "h": "我什么运动都不喜欢。",
+     "p": "Wǒ shénme yùndòng dōu bù xǐhuan.",
+     "vi": "Tôi môn thể thao nào cũng không thích."
+    },
+    {
+     "h": "你喜欢去旅游吗？",
+     "p": "Nǐ xǐhuan qù lǚyóu ma?",
+     "vi": "Bạn có thích đi du lịch không?"
+    },
+    {
+     "h": "我想去北京旅游。",
+     "p": "Wǒ xiǎng qù Běijīng lǚyóu.",
+     "vi": "Tôi muốn đến Bắc Kinh du lịch."
+    }
+   ],
+   "exercises": [
+    {
+     "t": "mcq",
+     "q": "你要吃米饭吗？我____吃米饭。",
+     "o": [
+      "不想",
+      "不要",
+      "没想"
+     ],
+     "a": 0,
+     "exp": "Phủ định ý muốn dùng 不想."
+    },
+    {
+     "t": "mcq",
+     "q": "小王要去，我____去。",
+     "o": [
+      "不想",
+      "不要",
+      "没有"
+     ],
+     "a": 0,
+     "exp": "要 → phủ định là 不想."
+    },
+    {
+     "t": "mcq",
+     "q": "A: 我要去商店买椅子，你去吗？ B: 我____，我不想买椅子。",
+     "o": [
+      "不去",
+      "不要去",
+      "没去"
+     ],
+     "a": 0,
+     "exp": "Trả lời “không đi” là 不去."
+    },
+    {
+     "t": "mcq",
+     "q": "“Bạn có muốn đi không?” nói thế nào?",
+     "o": [
+      "你要不要去？",
+      "你不要要去？",
+      "你要去不？"
+     ],
+     "a": 0,
+     "exp": "Câu hỏi chính phản: 要不要 + V."
+    },
+    {
+     "t": "mcq",
+     "q": "我____喜欢吃米饭。(thích nhất)",
+     "o": [
+      "最",
+      "很",
+      "也"
+     ],
+     "a": 0,
+     "exp": "最 + động từ/tính từ = nhất."
+    },
+    {
+     "t": "mcq",
+     "q": "大卫的汉语____好。(giỏi nhất)",
+     "o": [
+      "最",
+      "不",
+      "几"
+     ],
+     "a": 0,
+     "exp": "最好 = tốt nhất."
+    },
+    {
+     "t": "mcq",
+     "q": "“Mắt của nó đẹp nhất” là:",
+     "o": [
+      "它的眼睛最漂亮",
+      "它的最眼睛漂亮",
+      "最它的眼睛漂亮"
+     ],
+     "a": 0,
+     "exp": "最 đứng ngay trước tính từ."
+    },
+    {
+     "t": "mcq",
+     "q": "你们班有____个学生？",
+     "o": [
+      "几",
+      "多",
+      "什么"
+     ],
+     "a": 0,
+     "exp": "Hỏi số lượng nhỏ dùng 几."
+    },
+    {
+     "t": "mcq",
+     "q": "这本书____钱？",
+     "o": [
+      "多少",
+      "几",
+      "什么"
+     ],
+     "a": 0,
+     "exp": "Hỏi giá tiền dùng 多少钱."
+    },
+    {
+     "t": "mcq",
+     "q": "这里有五十____个人。(hơn 50)",
+     "o": [
+      "多",
+      "几",
+      "少"
+     ],
+     "a": 0,
+     "exp": "số + 多 = hơn … (五十多个人)."
+    },
+    {
+     "t": "mcq",
+     "q": "他买了十____本书。(hơn 10 cuốn)",
+     "o": [
+      "多",
+      "几个",
+      "多少"
+     ],
+     "a": 0,
+     "exp": "十多本书 = hơn mười cuốn sách."
+    },
+    {
+     "t": "mcq",
+     "q": "我的猫____椅子上。",
+     "o": [
+      "坐在",
+      "在坐",
+      "坐"
+     ],
+     "a": 0,
+     "exp": "Cấu trúc 坐在 + nơi chốn + 上."
+    },
+    {
+     "t": "mcq",
+     "q": "那个椅子在桌子____。",
+     "o": [
+      "旁边",
+      "前",
+      "后"
+     ],
+     "a": 0,
+     "exp": "在……旁边 = ở bên cạnh."
+    },
+    {
+     "t": "mcq",
+     "q": "你喜欢什么____？我什么运动都不喜欢。",
+     "o": [
+      "运动",
+      "旅游",
+      "眼睛"
+     ],
+     "a": 0,
+     "exp": "Câu trả lời nhắc lại 运动."
+    },
+    {
+     "t": "mcq",
+     "q": "你____想去北京旅游？(tại sao)",
+     "o": [
+      "为什么",
+      "什么",
+      "多少"
+     ],
+     "a": 0,
+     "exp": "为什么 = tại sao."
+    },
+    {
+     "t": "mcq",
+     "q": "我____喜欢踢足球。(tôi cũng)",
+     "o": [
+      "也",
+      "最",
+      "要"
+     ],
+     "a": 0,
+     "exp": "也 = cũng."
+    },
+    {
+     "t": "mcq",
+     "q": "我们____去北京旅游吧。(cùng nhau)",
+     "o": [
+      "一起",
+      "一样",
+      "一定"
+     ],
+     "a": 0,
+     "exp": "一起 = cùng nhau."
+    },
+    {
+     "t": "mcq",
+     "q": "我____北京很漂亮。(tôi thấy)",
+     "o": [
+      "觉得",
+      "知道",
+      "最"
+     ],
+     "a": 0,
+     "exp": "觉得 = cảm thấy, nghĩ rằng."
+    },
+    {
+     "t": "order",
+     "vi": "Con mèo của tôi ngồi trên ghế.",
+     "tok": [
+      "我的猫",
+      "坐在",
+      "椅子",
+      "上"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Mắt cô ấy vừa to vừa đẹp.",
+     "tok": [
+      "她的",
+      "眼睛",
+      "又",
+      "大",
+      "又",
+      "漂亮"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Tôi thích ăn cơm nhất.",
+     "tok": [
+      "我",
+      "最",
+      "喜欢",
+      "吃",
+      "米饭"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Lớp các bạn có mấy học sinh?",
+     "tok": [
+      "你们班",
+      "有",
+      "几个",
+      "学生"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Tôi muốn đến Bắc Kinh du lịch.",
+     "tok": [
+      "我",
+      "想",
+      "去",
+      "北京",
+      "旅游"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Ở đây có hơn năm mươi người.",
+     "tok": [
+      "这里",
+      "有",
+      "五十",
+      "多",
+      "个",
+      "人"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Bạn thích môn thể thao nào?",
+     "tok": [
+      "你",
+      "喜欢",
+      "什么",
+      "运动"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Cái ghế đó ở bên cạnh cái bàn.",
+     "tok": [
+      "那个椅子",
+      "在",
+      "桌子",
+      "旁边"
+     ],
+     "exp": ""
+    }
+   ],
+   "groups": {
+    "1": "Nhóm ôn 1",
+    "2": "Nhóm ôn 2"
+   },
+   "homework": [
+    "Viết mỗi từ mới ít nhất 3 lần (chụp hình gửi)",
+    "Đọc lại 4 đoạn văn (第一～第四课文), che pinyin và quay video"
+   ]
+  }
+ ]
+}

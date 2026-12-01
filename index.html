@@ -3,32 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nguyên ơi học đi</title>
+<title>Hệ sinh thái của Hoàng Nguyên</title>
 <meta name="theme-color" content="#2f8df5">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Học đi">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="Style.css">
-<script>try{var t=localStorage.getItem('nguyen.theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6ff;--card:#fff;--ink:#17325c;--muted:#5b7396;--line:#d3e5fb;--en:#2f8df5;--en2:#38bdf8;--zh:#e5484d;--zh2:#f5a524;--sh:0 10px 30px rgba(35,90,170,.12)}
+:root[data-theme=dark]{--bg:#0b1630;--card:#122246;--ink:#e8f1ff;--muted:#9bb2d6;--line:#22386a;--sh:0 10px 30px rgba(0,0,0,.35)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1630;--card:#122246;--ink:#e8f1ff;--muted:#9bb2d6;--line:#22386a;--sh:0 10px 30px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:radial-gradient(1100px 600px at 15% -10%,rgba(56,189,248,.28),transparent 60%),radial-gradient(900px 600px at 100% 0,rgba(245,165,36,.18),transparent 55%),var(--bg);min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}.logo img{width:38px;height:38px;border-radius:10px}
+#th{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:clamp(10px,4vh,40px) clamp(16px,4vw,32px) 40px;text-align:center}
+.hello{color:var(--muted);font-weight:600;margin:0 0 8px;letter-spacing:.3px}
+h1{font-size:clamp(26px,5vw,44px);line-height:1.2;margin:0 0 10px;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--en),var(--zh));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ask{font-size:clamp(18px,3vw,24px);color:var(--muted);margin:0 0 34px;font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;text-align:left}
+@media(max-width:720px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{position:relative;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 26px 24px;box-shadow:var(--sh);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.opt:hover,.opt:focus-visible{transform:translateY(-5px);box-shadow:0 18px 40px rgba(35,90,170,.22);outline:none}
+.opt::before{content:"";position:absolute;inset:0 0 auto 0;height:7px}
+.opt.en::before{background:linear-gradient(90deg,var(--en),var(--en2))}.opt.zh::before{background:linear-gradient(90deg,var(--zh),var(--zh2))}
+.big{font-size:56px;line-height:1;margin-bottom:12px;font-weight:800}
+.en .big{color:var(--en)}.zh .big{color:var(--zh);font-family:'Noto Sans TC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+.opt h2{margin:0 0 4px;font-size:26px}.opt p{margin:0 0 16px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}.tags span{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 11px;background:rgba(47,141,245,.12);color:var(--en)}.zh .tags span{background:rgba(229,72,77,.12);color:var(--zh)}
+.stat{font-size:14px;font-weight:700;color:var(--muted);min-height:20px;margin-bottom:14px}
+.go{display:inline-block;border-radius:14px;padding:11px 20px;font-weight:800;color:#fff}
+.en .go{background:linear-gradient(135deg,var(--en),var(--en2))}.zh .go{background:linear-gradient(135deg,var(--zh),var(--zh2))}
+.soon{position:absolute;top:18px;right:18px;font-size:12px;font-weight:800;background:rgba(245,165,36,.2);color:#b86e00;border-radius:999px;padding:4px 10px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+</style>
 </head>
 <body>
-<div class="shell">
-  <header id="top">
-    <div class="brand"><span class="logo">🌱</span><div><b>Nguyên ơi học đi</b><small>Mỗi ngày một chút, tiến bộ thấy rõ</small></div></div>
-    <nav id="nav" aria-label="Menu chính"></nav>
-    <div id="sidefoot"></div>
-  </header>
-  <main id="app"></main>
-</div>
-<div id="toast" role="status" aria-live="polite"></div>
-<script src="App.js"></script>
+<header><div class="logo"><img src="icon-192.png" alt=""><span>Hệ sinh thái Hoàng Nguyên</span></div><button id="th" type="button" aria-label="Đổi giao diện sáng/tối">🌓 Giao diện</button></header>
+<main>
+  <p class="hello">Xin chào 👋</p>
+  <h1>Mừng bạn đến với <span>hệ sinh thái của Hoàng Nguyên</span></h1>
+  <p class="ask">Hôm nay bạn muốn học gì?</p>
+  <div class="opts">
+    <a class="opt en" href="english.html">
+      <div class="big">A<small style="font-size:.55em">a</small></div>
+      <h2>Tiếng Anh</h2><p>English · Nguyên ơi học đi</p>
+      <div class="tags"><span>Từ vựng</span><span>Đặt câu</span><span>Nghe chép IELTS</span><span>Shadowing</span><span>Writing</span></div>
+      <div class="stat" id="enStat"></div><span class="go">Vào học tiếng Anh →</span>
+    </a>
+    <a class="opt zh" href="chinese.html">
+      <span class="soon">Mới: HSK 2 · Buổi 1</span>
+      <div class="big">中文</div>
+      <h2>Tiếng Trung</h2><p>Hán ngữ · Từ vựng và ngữ pháp</p>
+      <div class="tags"><span>Thẻ từ vựng</span><span>Ngữ pháp</span><span>Bài tập theo buổi</span></div>
+      <div class="stat" id="zhStat"></div><span class="go">Vào học tiếng Trung →</span>
+    </a>
+  </div>
+</main>
+<footer>Mỗi ngày một chút, tiến bộ thấy rõ 🌱</footer>
+<script>
+(function(){
+  var r=document.documentElement;try{var t=localStorage.getItem('eco.theme');if(t)r.setAttribute('data-theme',t)}catch(e){}
+  document.getElementById('th').onclick=function(){var cur=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('eco.theme',n)}catch(e){}};
+  try{var s=JSON.parse(localStorage.getItem('len-trinh.v3')||'null');if(s&&s.topics){var w=0;s.topics.forEach(function(x){w+=(x.words||[]).length});var d=s.day&&s.day[Object.keys(s.day).sort().pop()];document.getElementById('enStat').textContent=w?(w+' từ vựng'+(d&&d.sentOk?' · hôm nay đã đặt '+d.sentOk+' câu':'')):''}}catch(e){}
+  try{var z=JSON.parse(localStorage.getItem('zh.v1')||'null');if(z){var k=0,c=z.cards||{};for(var id in c)if(c[id].b>0)k++;document.getElementById('zhStat').textContent=k?(k+' từ đã học'):(z.lessons&&z.lessons.length?z.lessons.length+' buổi học':'')}}catch(e){}
+})();
+</script>
 <script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>

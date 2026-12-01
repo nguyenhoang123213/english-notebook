@@ -1,5 +1,5 @@
 /* Service worker: ưu tiên mạng (luôn lấy bản mới), mất mạng thì dùng bản đã lưu. Đổi VER khi muốn xóa cache cũ. */
-const VER = 'hocdi-v1', SHELL = ['./', 'index.html', 'Style.css', 'App.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
+const VER = 'hocdi-v4', SHELL = ['english.html', 'chinese.html', 'zh.css', 'zh.js', 'zh_pack_hsk2_b1.json', 'pack_lessons_lentrinh.json', './', 'index.html', 'Style.css', 'App.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VER).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => { })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
