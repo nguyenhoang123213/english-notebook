@@ -74,18 +74,13 @@ VIEWS.lesson = bar => {
 };
 
 /* ---------- thẻ từ vựng: lập lịch kiểu Anki ---------- */
-/* Mức 1-3: học lại sau 1 / 5 / 10 phút, theo ĐÚNG GIỜ (không lặp theo số thẻ). Mức 4-7: khoảng cách ôn tăng dần theo độ dễ của từng thẻ (ease). */
-const LRN_AHEAD = 20 * 60e3, LEARN = [0, 60e3, 300e3, 600e3], BASE = [0, 0, 0, 0, 1, 3, 7, 30], D = 864e5;
-function calcNext(c, g, preview) {
-  const now = Date.now(); let ease = c.ease || 2.5, iv = c.iv || 0;
-  if (g <= 3) { ease = Math.max(1.3, ease - [0, .2, .15, .05][g]); if (c.st === 'R' || iv > 0) iv = Math.max(1, Math.round(iv * [0, .3, .6, .8][g])); return { due: now + LEARN[g], iv, ease, st: 'L' }; }
-  ease = Math.min(3.2, ease + [0, 0, 0, 0, 0, 0, .05, .1][g]);
-  const m = [0, 0, 0, 0, 1.2, ease, ease * 1.3, ease * 1.8][g]; let n = Math.max(BASE[g], iv > 0 ? iv * m : 0);
-  if (!preview && n >= 7) n *= 0.95 + Math.random() * 0.1; n = Math.max(1, Math.round(n));
-  return { due: now + n * D, iv: n, ease, st: 'R' };
+/* Lịch ôn do ts-fsrs tính (Learning steps 1m 10m, Relearning 10m, Review theo FSRS). Mỗi thẻ có 4 lịch tính trước, bấm nút nào chỉ lưu lịch của nút đó. */
+const LRN_AHEAD = 20 * 60e3, D = 864e5, GN = { 1: 'Again', 2: 'Hard', 3: 'Good', 4: 'Easy' };
+function pvOf(id) {
+  if (!SRS.ok) return null; const C = ui.cs, c = S.cards[id] || card(id);
+  if (!c.f && c.b >= 4 && c.iv) SRS.migrate(c, c.iv);
+  if (!C.pv || C.pv.id !== id) C.pv = { id, p: SRS.preview(c, new Date()) }; return C.pv.p;
 }
-const dayLbl = n => n < 30 ? n + ' ngày' : n < 365 ? (Math.round(n / 3) / 10) + ' tháng' : (Math.round(n / 36.5) / 10) + ' năm';
-const prevLbl = (c, g) => g <= 3 ? LVT[g] : dayLbl(calcNext(c, g, true).iv);
 const scope = () => words(curL().id, ui.grp || 0);
 const lrnCards = () => { const now = Date.now(); return scope().filter(x => { const c = card(x.id); return c.b > 0 && c.st === 'L' && c.due <= now + LRN_AHEAD; }).sort((a, b) => card(a.id).due - card(b.id).due); };
 function buildSession() {
@@ -99,7 +94,7 @@ VIEWS.cards = bar => {
   if (!ui.cs) { const b = buildSession(); ui.cs = { pool: b.pool, done: 0, flip: false, started: false, info: b.info, cur: null, force: null }; }
   const C = ui.cs, b = C.info, total = b.rev + b.fresh + b.lrn;
   if (!C.started) return bar + `<h1>Thẻ từ vựng</h1><div class="card"><p>Buổi <b>${l.no}</b>${ui.grp ? ' · ' + esc(l.groups[ui.grp]) : ''}: <b>${b.rev}</b> từ đến hạn ôn, <b>${b.fresh}</b> từ mới hôm nay, <b>${b.lrn}</b> từ đang học lại, <b>${b.soon}</b> từ chưa đến hạn (${b.total} từ tổng).</p><div class="row"><button class="btn pri" data-act="start" ${total ? '' : 'disabled'}>${total ? '▶ Bắt đầu (' + total + ' thẻ)' : 'Hôm nay đã xong'}</button><label class="small"><input type="checkbox" data-act="py" ${S.settings.py ? 'checked' : ''}> Hiện pinyin ở mặt trước</label></div></div>
-  <div class="card"><b>Cách lặp lại (giống Anki)</b><ul class="muted small" style="margin:6px 0 0;padding-left:18px"><li><b>Mức 1, 2, 3</b> (Khó, Khá khó, Nhẹ nhớ): thẻ quay lại sau <b>1, 5, 10 phút</b>, đúng giờ chứ không lặp theo số thẻ. Nếu bạn chỉ còn vài thẻ khó, app sẽ chờ đến giờ rồi mới hiện lại.</li><li><b>Mức 4 đến 7</b> (Nhớ 1 ngày, Nhớ dai 3 ngày, Nhớ siêu dai 7 ngày, Khắc cốt ghi tâm 1 tháng): đây là mức tối thiểu; lần ôn sau khoảng cách sẽ <b>tăng dần</b> theo độ dễ của riêng từng thẻ.</li><li>Thẻ bạn hay quên sẽ bị giảm độ dễ nên được ôn dày hơn; thẻ luôn nhớ tốt sẽ giãn ra thành nhiều tuần, nhiều tháng.</li></ul></div>`;
+  <div class="card"><b>Cách lặp lại (giống Anki)</b><ul class="muted small" style="margin:6px 0 0;padding-left:18px"><li><b>4 nút</b> Again, Hard, Good, Easy, phía trên mỗi nút là thời gian thẻ sẽ gặp lại.</li><li><b>Thẻ mới</b>: Learning steps <b>1m, 10m</b>. Again về bước đầu, Hard ở mức trung gian, Good sang bước kế, Easy tốt nghiệp ngay.</li><li><b>Review</b>: thuật toán <b>FSRS</b> (thư viện ts-fsrs) tính riêng cho từng thẻ. Bấm Again ở Review thì thẻ vào <b>Relearning 10m</b> rồi quay lại Review.</li><li>Thẻ chỉ hiện lại đúng giờ, không lặp theo số thẻ; ôn muộn thì tính theo thời điểm thực tế.</li></ul></div>`;
   const now = Date.now(), lr = lrnCards(), dueL = lr.filter(x => card(x.id).due <= now);
   let id = C.force || (dueL.length ? dueL[0].id : (C.pool[0] || null)); C.cur = id;
   const nNew = C.pool.filter(x => card(x).b === 0).length, nRev = C.pool.length - nNew, counts = `<span style="color:#2563eb">Mới ${nNew}</span> · <span style="color:#dc2626">Đang học ${lr.length}</span> · <span style="color:#16a34a">Ôn ${nRev}</span>`;
@@ -110,14 +105,15 @@ VIEWS.cards = bar => {
   const f = findW(id), w = f.w, c = card(id);
   const front = `<div class="hanzi cn">${esc(w.h)}</div>${S.settings.py || C.flip ? `<div class="pinyin">${esc(w.p)}</div>` : ''}`;
   const back = C.flip ? `<div class="mean">${esc(w.m)}</div><div class="small muted">${esc(w.pos || '')}${w.note ? ' · ' + esc(w.note) : ''}</div>${w.ex ? `<div class="exbox"><div class="row"><span class="cn" style="font-size:19px">${esc(w.ex.h)}</span><button class="ico" data-say="${esc(w.ex.h)}">🔊</button></div><div class="py small">${esc(w.ex.p)}</div><div class="small muted">${esc(w.ex.vi)}</div></div>` : ''}` : '';
-  const grades = C.flip ? `<div class="grades">${[1, 2, 3, 4, 5, 6, 7].map(g => `<button class="g${g}" data-grade="${g}"><b>${g}</b> ${LVN[g]}<small>${prevLbl(c, g)}</small></button>`).join('')}</div>` : `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-act="flip">Hiện đáp án (Space)</button></div>`;
+  const pv = C.flip ? pvOf(id) : null, grades = C.flip ? (pv ? `<div class="grades" style="grid-template-columns:repeat(4,1fr)">${[1, 2, 3, 4].map(g => `<button class="g${g}" data-grade="${g}"><small style="font-weight:800;color:inherit">${pv.rec[g].label}</small><b>${GN[g]}</b> (${g})</button>`).join('')}</div>` : `<p class="muted small">${SRS.err ? '⚠ ' + esc(SRS.err) : '⏳ Đang nạp thư viện FSRS...'}</p>`) : `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-act="flip">Hiện đáp án (Space)</button></div>`;
   return bar + `<div class="row small muted"><span>${counts}</span><span class="sp"></span><span>${c.b === 0 ? 'Từ mới' : c.st === 'L' ? 'Đang học lại' : 'Ôn tập'} · đã làm ${C.done}</span></div><div class="card fc">${front}<button class="ico" data-say="${esc(w.h)}" title="Nghe">🔊</button>${back}</div>${grades}`;
 };
 function grade(g) {
-  const C = ui.cs; if (!C || !C.cur || !C.flip) return; const id = C.cur, c = S.cards[id] = S.cards[id] || { b: 0, due: 0, st: 'N', iv: 0, ease: 2.5, lapses: 0, n: 0 };
-  if (c.b === 0) dayRec().nw++; dayRec().rv++; const n = calcNext(c, g); if (C.pool[0] === id) C.pool.shift();
-  Object.assign(c, { b: g, due: n.due, iv: n.iv, ease: n.ease, st: n.st }); c.n = (c.n || 0) + 1; if (g === 1) c.lapses = (c.lapses || 0) + 1;
-  if (g >= 4) C.done++; C.force = null; C.flip = false; save(); render();
+  const C = ui.cs; if (!C || !C.cur || !C.flip || !SRS.ok) return; const id = C.cur, c = S.cards[id] = S.cards[id] || { b: 0, due: 0, st: 'N', iv: 0, ease: 2.5, lapses: 0, n: 0 };
+  let p = pvOf(id); if (Date.now() - p.now > 60000) p = SRS.preview(c, new Date()); /* ôn muộn: tính lại theo giờ thật */
+  if (c.b === 0 && !c.f) dayRec().nw++; dayRec().rv++; if (C.pool[0] === id) C.pool.shift();
+  SRS.apply(c, p, g); c.st = SRS.isLearning(c) ? 'L' : 'R'; c.iv = c.f.scheduled_days; c.n = (c.n || 0) + 1; if (g === 1) c.lapses = (c.lapses || 0) + 1;
+  if (c.st === 'R') C.done++; C.force = null; C.flip = false; C.pv = null; save(); render();
 }
 
 /* ---------- ngữ pháp ---------- */
@@ -192,10 +188,12 @@ document.addEventListener('click', e => { const t = e.target.closest('#tabs [dat
 document.addEventListener('keydown', e => {
   if (ui.view !== 'cards' || !ui.cs || !ui.cs.started || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if (e.key === ' ') { e.preventDefault(); if (!ui.cs.flip && ui.cs.cur) { ui.cs.flip = true; render(); const f = findW(ui.cs.cur); if (f) say(f.w.h); } }
-  else if (/^[1-7]$/.test(e.key)) grade(+e.key);
+  else if (/^[1-4]$/.test(e.key)) grade(+e.key);
 });
 $('#th').onclick = () => { const r = document.documentElement, cur = r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'), n = cur === 'dark' ? 'light' : 'dark'; r.setAttribute('data-theme', n); try { localStorage.setItem('eco.theme', n); } catch (e) { } };
 try { const t = localStorage.getItem('eco.theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) { }
 try { speechSynthesis.addEventListener('voiceschanged', () => { if (ui.view === 'home') render(); }); } catch (e) { }
 ui.lid = L()[0] ? L()[0].id : null;
 render(); seed();
+
+if (window.SRS) { SRS.onReady(() => { try { render(); } catch (e) { } }); SRS.onFail(() => { try { render(); } catch (e) { } }); }

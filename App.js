@@ -48,15 +48,16 @@ function clozeOf(w) {
 }
 
 /* ---------- SRS: 7 mốc nhớ (1 phút, 5 phút, 10 phút, 1 ngày, 3 ngày, 7 ngày, 1 tháng) ---------- */
-const nextBox = (s, g) => g;
-const previewMs = (s, g) => INT[nextBox(s, g)];
 const isDue = s => (typeof s.due === 'number' ? s.due : 0) <= Date.now();
-function applyGrade(s, g, kind) {
-  const wasNew = s.b === 0; s.reps++; if (g === 1) s.lapses++;
-  s.b = nextBox(s, g); s.due = Date.now() + INT[s.b];
+const GN = { 1: 'Again', 2: 'Hard', 3: 'Good', 4: 'Easy' }, GCLS = { 1: 'bad', 2: 'warn', 3: 'pri', 4: 'go' };
+/* Tính trước 4 lịch bằng ts-fsrs (không ghi vào dữ liệu). Giữ trong c.pv để bấm nút chỉ áp dụng đúng lịch đã hiển thị. */
+function pvOf(c, k) { if (!SRS.ok) return null; if (!c.pv || c.pv.k !== k) c.pv = { k, p: SRS.preview(k.s, new Date()) }; return c.pv.p; }
+function applyGrade(s, g, kind, p) {
+  const wasNew = !s.f && !s.b; s.reps = (s.reps || 0) + 1; if (g === 1) s.lapses = (s.lapses || 0) + 1;
+  SRS.apply(s, p, g);
   const r = dayRec(); if (wasNew) r[kind === 'sent' ? 'sentNew' : 'new'] = (r[kind === 'sent' ? 'sentNew' : 'new'] || 0) + 1;
   if (kind === 'sent') { r.sent++; if (g >= 2) { r.sentOk = (r.sentOk || 0) + 1; s.pd = today(); } } else r.reviews++;
-  if (g >= 4) r.ok = (r.ok || 0) + 1; else if (g >= 2) r.hard = (r.hard || 0) + 1; else r.miss = (r.miss || 0) + 1;
+  if (g >= 3) r.ok = (r.ok || 0) + 1; else if (g === 2) r.hard = (r.hard || 0) + 1; else r.miss = (r.miss || 0) + 1;
   S.log[today()] = (S.log[today()] || 0) + 1; save();
 }
 const shortTense = t => { const [a, b] = String(t).split(' · '); return b && /^(Động từ khuyết thiếu|Cấu trúc bắt buộc|Nghĩa vụ|Lời rủ rê|Động từ tri giác)$/.test(a) ? b.replace(/\s*\(.*?\)/g, '').trim() : a; };
@@ -259,10 +260,11 @@ VIEWS.cards = () => {
   const c = ui.cs; if (ui.tid !== 'all' && !S.topics.some(t => t.id === ui.tid && t.words.length)) ui.tid = 'all';
   if (!c || c.empty && !c.show) {
     const q = cardQueue(ui.tid), nd = q.due.length, nf = q.fresh.length;
-    return `<h1>Thẻ từ vựng</h1><p class="muted" style="margin-top:0">Học ngắt quãng: thẻ nhớ tốt sẽ xuất hiện thưa dần (1, 3, 7, 14, 30, 60 ngày), thẻ quên quay lại ngay hôm sau. Mỗi từ có thẻ nhận biết (Anh sang Việt), thẻ gõ từ (Việt sang Anh) và thẻ điền từ vào câu.</p>
+    return `<h1>Thẻ từ vựng</h1><p class="muted" style="margin-top:0">Học ngắt quãng: thẻ nhớ tốt sẽ xuất hiện thưa dần do thuật toán FSRS (ts-fsrs) tính riêng cho từng thẻ. Thẻ mới đi qua các bước 1m, 10m; mỗi thẻ có 4 nút Again, Hard, Good, Easy kèm thời gian gặp lại dự kiến. Mỗi từ có thẻ nhận biết (Anh sang Việt), thẻ gõ từ (Việt sang Anh) và thẻ điền từ vào câu.</p>
     <div class="panel"><div class="row">${topicSelect()}</div><div class="grid g4" style="margin:14px 0"><div class="stat"><b>${nd}</b><span>thẻ đến hạn ôn</span></div><div class="stat"><b>${nf}</b><span>thẻ mới hôm nay</span></div><div class="stat"><b>${q.totalNew - nf}</b><span>thẻ mới còn lại</span></div></div>
     ${nd + nf ? `<button class="btn pri big" data-act="startCards" data-tid="${ui.tid}">▶ Bắt đầu (${nd + nf} thẻ)</button>` : `<p>🎉 Hôm nay bạn đã xong phần ôn của chủ đề này.</p>`}${q.totalNew > nf ? ` <button class="btn big" data-act="more">+10 thẻ mới</button>` : ''}</div>`;
   }
+  if (c.wait) return waitHtml(c);
   if (c.done) return summaryHtml('Thẻ từ vựng', c, 'startCards');
   const k = c.queue[c.i], w = k.w, pct = Math.round(100 * c.i / c.queue.length), isNew = k.s.b === 0;
   const head = `<div class="prog"><div class="row"><span class="small muted">${c.i + 1}/${c.queue.length}${isNew ? ' · thẻ mới' : ''}</span><span class="sp"></span><button class="btn sm" data-act="endSess">Dừng</button></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
@@ -278,16 +280,26 @@ VIEWS.cards = () => {
     if (c.res) body += resultHtml(c, cz.ans, w);
   }
   let btns = '';
-  if (!typed) btns = c.flipped ? gradeBtns(k.s, [1, 2, 3, 4, 5, 6, 7], true) : `<div style="margin-top:18px"><button class="btn pri big" data-act="flip">Hiện đáp án (Space)</button></div>`;
-  else if (c.res) btns = gradeBtns(k.s, optsOf(c.res, false), true);
+  if (!typed) btns = c.flipped ? gradeBtns(c, k, optsOf(), true) : `<div style="margin-top:18px"><button class="btn pri big" data-act="flip">Hiện đáp án (Space)</button></div>`;
+  else if (c.res) btns = gradeBtns(c, k, optsOf(), true);
   return `${head}<div class="panel flash">${body}${btns}</div><p class="small muted" style="text-align:center">Phím tắt: Space hoặc Enter để lật hoặc kiểm tra, 1 đến 4 để chấm.</p>`;
 };
 const typedForm = c => c.res ? `<input type="text" id="ans" value="${esc(c.val)}" disabled aria-label="Câu trả lời">` : `<div class="row" style="justify-content:center"><input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:360px" aria-label="Gõ đáp án"><button class="btn pri" data-act="check">Kiểm tra (Enter)</button></div>`;
 const resultHtml = (c, ans, w) => `<div class="res ${c.res}"><b>${c.res === 'yes' ? '✔ Chính xác' : c.res === 'near' ? '≈ Gần đúng, sai chính tả' : '✘ Chưa đúng'}</b><br>Đáp án: <b>${esc(ans)}</b> ${w.ipa ? `<span class="ipa">/${esc(w.ipa)}/</span>` : ''} ${spk(w.w)}<br><span class="muted">${esc(w.vi)}</span>${w.ex ? `<br><span class="small">${esc(w.ex)}</span>` : ''}</div>`;
-const lvCls = L => L === 1 ? 'bad' : L <= 3 ? 'warn' : L === 4 ? 'pri' : 'go';
-const gradeBtns = (s, levels, keys) => `<div class="grades">${levels.map((L, i) => `<button class="btn ${lvCls(L)}" data-act="grade" data-g="${L}"><span>${LVN[L]}${keys ? ' (' + (i + 1) + ')' : ''}</span><small>gặp lại sau ${dueTxt(INT[L])}</small></button>`).join('')}</div>`;
-const optsOf = (res, sent) => { const v = sent ? res.v : res; return v === 'yes' ? [3, 4, 5, 6, 7] : v === 'near' ? [2, 3] : [1]; };
-const defOf = (res, sent) => { const v = sent ? res.v : res; return v === 'yes' ? 4 : v === 'near' ? 2 : 1; };
+const gradeBtns = (c, k, levels, keys) => {
+  if (!SRS.ok) return `<p class="muted" style="margin-top:16px">${SRS.err ? '⚠ ' + esc(SRS.err) : '⏳ Đang nạp thư viện FSRS...'}</p>`;
+  const p = pvOf(c, k); return `<div class="grades">${levels.map((L, i) => `<button class="btn ${GCLS[L]}" data-act="grade" data-g="${L}"><small class="gt" style="font-size:13px;font-weight:700;opacity:1">${p.rec[L].label}</small><span>${GN[L]}${keys ? ' (' + L + ')' : ''}</span></button>`).join('')}</div>`;
+};
+const optsOf = () => [1, 2, 3, 4];
+const defOf = (res, sent) => { const v = sent ? res.v : res; return v === 'yes' ? 3 : v === 'near' ? 2 : 1; };
+/* Hàng đợi học lại theo thời gian thực (Learning/Relearning): thẻ chỉ quay lại khi đến giờ, hết thẻ khác thì chờ. */
+function pull(c, force) {
+  c.wait = null; const L = c.lrn || []; if (!L.length) return; L.sort((a, b) => a.due - b.due);
+  if (L[0].due <= Date.now() || force) { c.queue.splice(c.i, 0, L.shift().k); c.done = false; }
+  else if (c.i >= c.queue.length) c.wait = { due: L[0].due };
+}
+const waitHtml = c => `<div class="prog"><div class="row"><span class="small muted">${c.n} lượt đã chấm</span><span class="sp"></span><button class="btn sm" data-act="endSess">Dừng</button></div></div><div class="panel flash"><div class="ctype">Đang chờ thẻ học lại</div><div class="word" style="font-size:44px" id="wt">${Math.max(0, Math.ceil((c.wait.due - Date.now()) / 1000))}s</div><p class="muted">${c.lrn.length} thẻ sẽ quay lại khi đến giờ (theo Learning steps 1m 10m).</p><button class="btn big" data-act="early">Học sớm</button></div>`;
+setInterval(() => { const c = ui.view === 'cards' ? ui.cs : ui.view === 'sent' ? ui.ss : null; if (!c || !c.wait) return; if (Date.now() >= c.wait.due) { pull(c); render(); } else { const e = $('#wt'); if (e) e.textContent = Math.max(0, Math.ceil((c.wait.due - Date.now()) / 1000)) + 's'; } }, 1000);
 function summaryHtml(title, c, again) {
   const ok = c.n - c.again; return `<h1>${title}: xong phiên</h1><div class="panel"><div class="grid g4"><div class="stat"><b>${c.n}</b><span>lượt chấm</span></div><div class="stat"><b>${c.n ? Math.round(100 * ok / c.n) : 0}%</b><span>nhớ ngay lần đầu</span></div><div class="stat"><b>${c.fresh}</b><span>mục mới học</span></div></div><div class="row" style="margin-top:16px"><button class="btn pri" data-act="endSess">Quay lại</button><button class="btn" data-act="${again === 'startCards' ? 'more' : 'moreS'}">+10 mục mới</button></div></div>`;
 }
@@ -412,13 +424,14 @@ VIEWS.sent = () => {
     const stid = ui.stid || 'all', q = sentQueue(stid), nd = q.due.length, nf = q.fresh.length, sopts = S.topics.filter(t => t.sentences.length).map(t => `<option value="${esc(t.id)}" ${stid === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('');
     return `<h1>Đặt câu</h1><p class="muted" style="margin-top:0">Đọc câu tiếng Việt, tự viết lại bằng tiếng Anh, dùng đúng từ vựng được nhắc. Câu viết đúng sẽ lùi lại ôn thưa dần, câu sai quay lại sớm.</p><div class="panel"><div class="grid g4" style="margin:0 0 14px"><div class="stat"><b>${q.done}/${q.goal}</b><span>câu đã đặt hôm nay</span></div><div class="stat"><b>${nd}</b><span>câu đến hạn ôn</span></div><div class="stat"><b>${nf}</b><span>câu mới</span></div></div><div class="row" style="margin-bottom:10px"><label class="small muted" for="stid">Chủ đề</label> <select id="stid" data-chg="stid"><option value="all" ${stid === 'all' ? 'selected' : ''}>🔀 Xáo trộn ngẫu nhiên tất cả chủ đề</option>${sopts}</select></div><p class="small muted" style="margin:-4px 0 12px">${stid === 'all' ? 'Trộn lẫn câu của <b>tất cả chủ đề</b>, mỗi chủ đề xuất hiện với tần suất như nhau.' : 'Chỉ luyện các câu của chủ đề đã chọn.'} Mỗi ngày gồm 20 câu mới và 20 câu cũ để ôn.</p>${nd + nf ? `<button class="btn pri big" data-act="startSent" data-tid="${ui.tid}">▶ Bắt đầu (${nd + nf} câu)</button>` : '<p>🎉 Hôm nay bạn đã xong phần này.</p>'}${q.totalNew > nf ? ' <button class="btn big" data-act="moreS">+10 câu mới</button>' : ''}</div>${placedList()}<div class="panel">${lkBox('s')}</div>${sentList()}`;
   }
+  if (c.wait) return waitHtml(c);
   if (c.done) return summaryHtml('Đặt câu', c, 'startSent');
   const k = c.queue[c.i], q = k.q, pct = Math.round(100 * c.i / c.queue.length);
   let res = '';
   if (c.res) {
     const r = c.res; res = `<div class="res ${r.v}"><b>${r.v === 'yes' ? '✔ Chính xác' : r.v === 'near' ? '≈ Gần đúng' : '✘ Chưa đúng'}</b> · khớp ${Math.round(r.ratio * 100)}%<p style="margin:6px 0">Câu của bạn so với đáp án (từ <span class="miss">xanh</span> là thiếu hoặc sai, <del class="extra">gạch đỏ</del> là thừa):</p><p style="margin:0">${diffHtml(r.ops)}</p>${r.unused.length ? `<p style="margin:8px 0 0">⚠ Bạn chưa dùng: <b>${r.unused.map(esc).join(', ')}</b></p>` : ''}${r.tips && r.tips.length ? `<p style="margin:8px 0 0"><b>Lỗi có thể gặp:</b></p><ul style="margin:4px 0 0 18px">${r.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="small muted" style="margin:4px 0 0">Gợi ý tự động so với đáp án mẫu, có thể chưa đúng nếu bạn diễn đạt theo cách khác. Muốn chắc chắn thì bấm nút nhờ Claude bên dưới.</p>` : ''}<p style="margin:8px 0 0"><b>Đáp án:</b> ${q.en.map((e, i) => `<span class="ansen" data-i="${i}">${rwHtml(e)}</span> <button class="ico" data-act="sayHl" data-i="${i}" aria-label="Nghe" title="Nghe và tô từ đang đọc">🔊</button>`).join('<br>')}</p>${rateBar(q)}${whyTense(q)}${q.note ? `<p class="small" style="margin:8px 0 0">💡 ${esc(q.note)}</p>` : ''}${r.v !== 'yes' ? '<p style="margin:10px 0 0"><button class="btn sm" data-act="askClaude">📋 Nhờ Claude chấm chi tiết</button></p>' : ''}</div>`;
   }
-  const btns = c.res ? gradeBtns(k.s, optsOf(c.res, true), true) : '';
+  const btns = c.res ? gradeBtns(c, k, optsOf(), true) : '';
   return `<div class="prog"><div class="row"><span class="small muted">${c.i + 1}/${c.queue.length}${k.s.b === 0 ? ' · câu mới' : ''}</span><span class="sp"></span><button class="btn sm" data-act="endSess">Dừng</button></div><div class="bar"><i style="width:${pct}%"></i></div></div>
   <div class="panel"><div class="ctype">Dịch sang tiếng Anh</div><div class="vi-big" style="font-size:24px">${esc(q.vi)}</div>${q.tense ? `<p style="margin:8px 0">Dùng thì: <span class="chip t">${esc(shortTense(q.tense))}</span></p>` : ''}${q.uses.length ? `<p style="margin:8px 0">Dùng từ <span class="small muted">(bấm vào từ để note)</span>: ${q.uses.map(u => noteChip(u, k.tp.id)).join('')}</p>` : ''}
   <textarea id="sans" rows="2" placeholder="Viết câu tiếng Anh ở đây" ${c.res ? 'disabled' : ''} aria-label="Câu tiếng Anh của bạn">${esc(c.val || '')}</textarea>${c.res ? '' : `<div class="row" style="margin-top:10px"><button class="btn pri" data-act="checkS">Kiểm tra (Enter)</button><button class="btn" data-act="giveUp">Chưa biết, xem đáp án</button>${k.n > 1 ? `<button class="btn" data-act="reVary">🔀 Đổi câu khác (${k.n - 1})</button>` : ''}</div>`}${res}${btns}</div><div class="panel">${lkBox('s')}</div>`;
@@ -580,8 +593,12 @@ VIEWS.noted = () => {
 /* ---------- Sự kiện ---------- */
 const wordLookup = (tid, lw) => { const tp = S.topics.find(t => t.id === tid); return tp && tp.words.find(w => w.w.toLowerCase() === lw); };
 function advance(c, g, kind) {
-  const k = c.queue[c.i]; applyGrade(k.s, g, kind); if (kind === 'sent' && g >= 2) { S.placed = S.placed || {}; (k.q.uses || []).forEach(u => { S.placed[k.tp.id + '|' + u.toLowerCase()] = today(); }); save(); } c.n++; if (g === 1) c.again++; if (k.s.b >= 1 && k.s.b <= 3) c.queue.splice(Math.min(c.queue.length, c.i + 1 + [0, 3, 6, 10][k.s.b]), 0, Object.assign({}, k, { s: k.s }));
-  c.i++; c.res = null; c.val = ''; c.flipped = false; if (c.i >= c.queue.length) c.done = true; render();
+  if (!SRS.ok) return toast('Thư viện FSRS chưa nạp xong, hãy chờ giây lát hoặc kiểm tra mạng.');
+  const k = c.queue[c.i]; let p = c.pv && c.pv.k === k ? c.pv.p : null;
+  if (!p || Date.now() - p.now > 60000) p = SRS.preview(k.s, new Date()); /* ôn muộn/để lâu: tính lại theo giờ thật lúc bấm */
+  applyGrade(k.s, g, kind, p); if (kind === 'sent' && g >= 2) { S.placed = S.placed || {}; (k.q.uses || []).forEach(u => { S.placed[k.tp.id + '|' + u.toLowerCase()] = today(); }); save(); }
+  c.n++; if (g === 1) c.again++; c.lrn = c.lrn || []; if (SRS.isLearning(k.s)) c.lrn.push({ k, due: k.s.due });
+  c.i++; c.res = null; c.val = ''; c.flipped = false; c.pv = null; pull(c); if (c.i >= c.queue.length && !c.wait) c.done = true; render();
 }
 function checkTyped() {
   const c = ui.cs, k = c.queue[c.i], v = ($('#ans') || {}).value || ''; c.val = v;
@@ -604,6 +621,7 @@ const ACT = {
   reset: () => { if (confirm('Xoá TOÀN BỘ chủ đề và tiến độ? Không thể hoàn tác.')) { S = blank(); save(); ui.cs = ui.ss = null; render(); } },
   /* thẻ */
   startCards: el => startCards(el.dataset.tid), more: () => startCards(ui.tid, 10),
+  early: () => { const c = ui.view === 'sent' ? ui.ss : ui.cs; if (c) { pull(c, true); render(); } },
   flip: () => { ui.cs.flipped = true; ui.noFocus = false; render(); },
   check: checkTyped, grade: el => { const sent = ui.view === 'sent'; advance(sent ? ui.ss : ui.cs, +el.dataset.g, sent ? 'sent' : 'card'); },
   endSess: () => { ui.cs = null; ui.ss = null; render(); },
@@ -1142,9 +1160,9 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.matches && e.target.matches('mark')) return ACT.tip(e.target, e);
   if (ui.view === 'cards' && ui.cs && !ui.cs.done && !ui.cs.empty) {
     const c = ui.cs, k = c.queue[c.i], typed = k.ty !== 'r';
-    if (typed) { if (e.key === 'Enter') { e.preventDefault(); if (!c.res) checkTyped(); else advance(c, defOf(c.res, false), 'card'); } else if (c.res && /^[1-7]$/.test(e.key) && !inField) { const o = optsOf(c.res, false)[+e.key - 1]; if (o) advance(c, o, 'card'); } return; }
+    if (typed) { if (e.key === 'Enter') { e.preventDefault(); if (!c.res) checkTyped(); else advance(c, defOf(c.res, false), 'card'); } else if (c.res && /^[1-4]$/.test(e.key) && !inField) advance(c, +e.key, 'card'); return; }
     if (inField) return;
-    if (!c.flipped && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); ACT.flip(); } else if (c.flipped && /^[1-7]$/.test(e.key)) advance(c, +e.key, 'card');
+    if (!c.flipped && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); ACT.flip(); } else if (c.flipped && /^[1-4]$/.test(e.key)) advance(c, +e.key, 'card');
   } else if (ui.view === 'sent' && ui.ss && !ui.ss.done && !ui.ss.empty) {
     const c = ui.ss; if (e.target.dataset && e.target.dataset.lk) return; if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!c.res) ACT.checkS(); else advance(c, defOf(c.res, true), 'sent'); }
   }
@@ -1410,4 +1428,4 @@ const SEED_PACKS = ['pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'p
   if (changed) { save(); render(); }
 })();
 
-render();
+render();if (window.SRS) { SRS.onReady(() => { try { render(); } catch (e) { } }); SRS.onFail(() => { try { render(); } catch (e) { } }); }
