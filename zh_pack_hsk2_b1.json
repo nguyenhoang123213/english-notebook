@@ -864,6 +864,166 @@
    "homework": [
     "Viết mỗi từ mới ít nhất 3 lần (chụp hình gửi)",
     "Đọc lại 4 đoạn văn (第一～第四课文), che pinyin và quay video"
+   ],
+   "texts": [
+    {
+     "id": "t1",
+     "title": "第一课文：去北京旅游",
+     "viTitle": "Bài khóa 1: Đi Bắc Kinh du lịch",
+     "scene": "Hai người bạn bàn chuyện đi du lịch.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你为什么想去北京旅游？",
+       "p": "Nǐ wèishénme xiǎng qù Běijīng lǚyóu?",
+       "vi": "Tại sao bạn muốn đi Bắc Kinh du lịch?"
+      },
+      {
+       "s": "B",
+       "h": "我觉得北京很漂亮，我最喜欢那里的菜。",
+       "p": "Wǒ juéde Běijīng hěn piàoliang, wǒ zuì xǐhuan nàlǐ de cài.",
+       "vi": "Tôi thấy Bắc Kinh rất đẹp, tôi thích nhất món ăn ở đó."
+      },
+      {
+       "s": "A",
+       "h": "九月去怎么样？",
+       "p": "Jiǔ yuè qù zěnmeyàng?",
+       "vi": "Tháng Chín đi thì thế nào?"
+      },
+      {
+       "s": "B",
+       "h": "太好了！你也一起去吧。",
+       "p": "Tài hǎo le! Nǐ yě yīqǐ qù ba.",
+       "vi": "Tuyệt quá! Bạn cũng đi cùng nhé."
+      },
+      {
+       "s": "A",
+       "h": "好，我们一起去北京旅游！",
+       "p": "Hǎo, wǒmen yīqǐ qù Běijīng lǚyóu!",
+       "vi": "Được, chúng ta cùng đi Bắc Kinh du lịch!"
+      }
+     ],
+     "quiz": [
+      {
+       "q": "B 为什么想去北京？",
+       "o": [
+        "他没有时间",
+        "他觉得北京很漂亮",
+        "他在北京工作"
+       ],
+       "a": 1,
+       "exp": "我觉得北京很漂亮。"
+      },
+      {
+       "q": "B 最喜欢北京的什么？",
+       "o": [
+        "猫",
+        "菜",
+        "椅子"
+       ],
+       "a": 1,
+       "exp": "我最喜欢那里的菜。"
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "title": "第二课文：我的猫",
+     "viTitle": "Bài khóa 2: Con mèo của tôi",
+     "scene": "Hỏi han về con mèo.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你的猫在哪儿？",
+       "p": "Nǐ de māo zài nǎr?",
+       "vi": "Con mèo của bạn ở đâu?"
+      },
+      {
+       "s": "B",
+       "h": "它坐在椅子上。",
+       "p": "Tā zuò zài yǐzi shàng.",
+       "vi": "Nó đang ngồi trên ghế."
+      },
+      {
+       "s": "A",
+       "h": "它的眼睛又大又漂亮！",
+       "p": "Tā de yǎnjing yòu dà yòu piàoliang!",
+       "vi": "Mắt nó vừa to vừa đẹp!"
+      },
+      {
+       "s": "B",
+       "h": "对，我觉得它最可爱。",
+       "p": "Duì, wǒ juéde tā zuì kě’ài.",
+       "vi": "Đúng, tôi thấy nó dễ thương nhất."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "猫坐在哪儿？",
+       "o": [
+        "公园里",
+        "桌子旁边",
+        "椅子上"
+       ],
+       "a": 2,
+       "exp": "它坐在椅子上。"
+      },
+      {
+       "q": "猫的眼睛怎么样？",
+       "o": [
+        "不漂亮",
+        "很小",
+        "又大又漂亮"
+       ],
+       "a": 2,
+       "exp": "它的眼睛又大又漂亮。"
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "title": "第三课文：踢足球",
+     "viTitle": "Bài khóa 3: Đá bóng",
+     "scene": "Hai bạn nói về môn thể thao yêu thích.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你喜欢什么运动？",
+       "p": "Nǐ xǐhuan shénme yùndòng?",
+       "vi": "Bạn thích môn thể thao nào?"
+      },
+      {
+       "s": "B",
+       "h": "我喜欢踢足球，你呢？",
+       "p": "Wǒ xǐhuan tī zúqiú, nǐ ne?",
+       "vi": "Tôi thích đá bóng, còn bạn?"
+      },
+      {
+       "s": "A",
+       "h": "我也喜欢踢足球。",
+       "p": "Wǒ yě xǐhuan tī zúqiú.",
+       "vi": "Tôi cũng thích đá bóng."
+      },
+      {
+       "s": "B",
+       "h": "我们一起踢吧！",
+       "p": "Wǒmen yīqǐ tī ba!",
+       "vi": "Chúng ta cùng đá nhé!"
+      }
+     ],
+     "quiz": [
+      {
+       "q": "他们都喜欢什么运动？",
+       "o": [
+        "旅游",
+        "踢足球",
+        "跑步"
+       ],
+       "a": 1,
+       "exp": "我也喜欢踢足球。"
+      }
+     ]
+    }
    ]
   }
  ]

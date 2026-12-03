@@ -2,7 +2,7 @@
 /* Khu học tiếng Trung: thẻ từ vựng (7 mốc nhớ), ngữ pháp và bài tập theo buổi. Dữ liệu lưu riêng ở khóa zh.v1 */
 const KEY = 'zh.v1', INT = [0, 60e3, 300e3, 600e3, 864e5, 3 * 864e5, 7 * 864e5, 30 * 864e5];
 const LVN = ['', 'Khó', 'Khá khó', 'Nhẹ nhớ', 'Nhớ', 'Nhớ dai', 'Nhớ siêu dai', 'Khắc cốt ghi tâm'], LVT = ['', '1 phút', '5 phút', '10 phút', '1 ngày', '3 ngày', '7 ngày', '1 tháng'];
-const SEED = ['zh_pack_hsk2_b1.json'];
+const SEED = ['zh_pack_hsk2_b1.json', 'zh_pack_hsk2_b2.json'];
 const $ = (s, r = document) => r.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -38,8 +38,8 @@ async function seed() {
 }
 
 /* ---------- khung ---------- */
-const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '🃏 Thẻ từ vựng'], ['grammar', '🧩 Ngữ pháp'], ['ex', '✏️ Bài tập']];
-function go(v, lid) { stopSay(); if (lid) ui.lid = lid; ui.view = v; if (v === 'cards') ui.cs = null; if (v === 'ex') ui.ex = null; render(); window.scrollTo(0, 0); }
+const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '🃏 Thẻ từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['ex', '✏️ Bài tập']];
+function go(v, lid) { stopSay(); ui.playing = false; if (lid) ui.lid = lid; ui.view = v; if (v === 'cards') ui.cs = null; if (v === 'ex') ui.ex = null; render(); window.scrollTo(0, 0); }
 function render() {
   clearTimeout(ui.wt);
   $('#tabs').innerHTML = TABS.map(t => `<button class="${ui.view === t[0] ? 'on' : ''}" data-go="${t[0]}">${t[1]}</button>`).join('');
@@ -67,7 +67,7 @@ VIEWS.lesson = bar => {
   const hw = (l.homework || []).map((t, i) => `<label class="chk"><input type="checkbox" data-hw="${esc(l.id)}|${i}" ${S.hw[l.id + '|' + i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('');
   const groups = Object.keys(l.groups || {}).map(g => `<button class="btn" data-go="cards" data-grp="${g}">${esc(l.groups[g])}</button>`).join('');
   return bar + `<h1 class="cn">${esc(l.title)}</h1><p class="muted" style="margin-top:-6px">${esc(l.course)} · Buổi ${l.no}${l.viTitle ? ' · ' + esc(l.viTitle) : ''}</p>
-  <div class="row"><button class="btn pri" data-go="cards" data-grp="0">🃏 Học thẻ cả buổi</button>${groups}<button class="btn" data-go="grammar">🧩 Ngữ pháp</button><button class="btn" data-go="ex">✏️ Làm bài tập</button></div>
+  <div class="row"><button class="btn pri" data-go="cards" data-grp="0">🃏 Học thẻ cả buổi</button>${groups}<button class="btn" data-go="text">📖 Bài khóa</button><button class="btn" data-go="grammar">🧩 Ngữ pháp</button><button class="btn" data-go="ex">✏️ Làm bài tập</button></div>
   <h2>Từ vựng (${l.vocab.length})</h2><div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>Hán tự</th><th>Pinyin</th><th>Nghĩa</th><th>Trạng thái</th><th></th></tr>${rows}</table></div>
   <h2>Câu mẫu trong bài</h2><div class="card">${(l.sentences || []).map(s => `<div class="ex1"><div class="row"><span class="hz cn">${esc(s.h)}</span><button class="ico" data-say="${esc(s.h)}">🔊</button></div><div class="py">${esc(s.p)}</div><div class="muted">${esc(s.vi)}</div></div>`).join('')}</div>
   <h2>Bài tập về nhà</h2><div class="card">${hw || '<span class="muted">Không có.</span>'}</div>`;
@@ -116,6 +116,28 @@ function grade(g) {
   if (c.st === 'R') C.done++; C.force = null; C.flip = false; C.pv = null; save(); render();
 }
 
+
+/* ---------- bài khóa (hội thoại) ---------- */
+function sayAll(lines) {
+  if (!tts) return; try {
+    speechSynthesis.cancel(); const v = zhVoice();
+    lines.forEach(x => { const u = new SpeechSynthesisUtterance(x.h); u.lang = v ? v.lang : 'zh-CN'; try { if (v) u.voice = v; } catch (e) { } u.rate = S.settings.rate; u.pitch = x.s === 'A' ? 1 : 1.25; speechSynthesis.speak(u); });
+  } catch (e) { }
+}
+VIEWS.text = bar => {
+  const l = curL(); if (!l) return empty(); const T = l.texts || [];
+  if (!T.length) return bar + `<h1>Bài khóa · Buổi ${l.no}</h1><div class="card"><p class="muted">Buổi này chưa có bài khóa.</p></div>`;
+  const ti = Math.min(ui.ti || 0, T.length - 1), tx = T[ti], showPy = ui.tpy !== false, showVi = ui.tvi !== false, key = l.id + '|' + tx.id, ans = (ui.tans || {})[key] || {};
+  const tabs = T.map((t, i) => `<button class="btn ${i === ti ? 'pri' : ''}" data-ti="${i}">${esc(t.title.split('：')[0])}</button>`).join('');
+  const lines = tx.lines.map(x => `<div class="bub ${x.s === 'A' ? 'a' : 'b'}"><div class="who">${esc(x.s)}</div><div class="bd"><div class="row"><span class="cn" style="font-size:21px">${esc(x.h)}</span><button class="ico" data-say="${esc(x.h)}" title="Nghe câu này">🔊</button></div>${showPy ? `<div class="py small">${esc(x.p)}</div>` : ''}${showVi ? `<div class="small muted">${esc(x.vi)}</div>` : ''}</div></div>`).join('');
+  const done = Object.keys(ans).length, ok = tx.quiz.filter((q, i) => ans[i] === q.a).length;
+  const quiz = tx.quiz.map((q, qi) => `<div class="card"><b>Câu ${qi + 1}.</b> ${esc(q.q)}<div class="row" style="margin-top:8px">${q.o.map((o, oi) => { const sel = ans[qi] === oi, right = ans[qi] != null && oi === q.a; return `<button class="btn ${ans[qi] != null ? (right ? 'pri' : sel ? 'bad' : '') : ''}" data-tq="${qi}|${oi}" ${ans[qi] != null ? 'disabled' : ''}><span class="cn">${esc(o)}</span></button>`; }).join('')}</div>${ans[qi] != null ? `<p class="small ${ans[qi] === q.a ? '' : 'muted'}" style="margin:8px 0 0">${ans[qi] === q.a ? '✔ Đúng.' : '✘ Chưa đúng.'} Trong bài: <span class="cn">${esc(q.exp)}</span></p>` : ''}</div>`).join('');
+  return bar + `<h1 class="cn">${esc(tx.title)}</h1><p class="muted" style="margin-top:-6px">${esc(tx.viTitle)} · ${esc(tx.scene)}</p><div class="row" style="margin-bottom:10px">${tabs}</div>
+  <div class="row" style="margin-bottom:10px"><button class="btn pri" data-act="playall">▶ Nghe cả bài</button><button class="btn" data-act="stopall">⏹ Dừng</button><label class="small"><input type="checkbox" data-act="tpy2" ${showPy ? 'checked' : ''}> Pinyin</label><label class="small"><input type="checkbox" data-act="tvi2" ${showVi ? 'checked' : ''}> Nghĩa tiếng Việt</label></div>
+  <p class="small muted" style="margin:0 0 10px">Mẹo luyện tập: tắt Pinyin và Nghĩa, nghe cả bài rồi tự đọc theo từng câu, sau đó bật lại để kiểm tra (đúng như bài tập về nhà "che pinyin và quay video"). Giọng A và B được đọc với âm điệu khác nhau.</p>
+  <div class="dlg">${lines}</div><h2>Câu hỏi hiểu bài ${done ? `· ${ok}/${tx.quiz.length}` : ''}</h2>${quiz}${done === tx.quiz.length ? `<div class="row"><button class="btn" data-act="tredo">↻ Làm lại</button>${ti < T.length - 1 ? `<button class="btn pri" data-ti="${ti + 1}">Bài khóa tiếp theo →</button>` : ''}</div>` : ''}`;
+};
+
 /* ---------- ngữ pháp ---------- */
 VIEWS.grammar = bar => {
   const l = curL(); if (!l) return empty();
@@ -157,9 +179,11 @@ function autoPlay() { const E = ui.ex; if (E && E.qs[E.i] && E.qs[E.i].auto) set
 
 /* ---------- sự kiện ---------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-go],[data-say],[data-grade],[data-opt],[data-tk],[data-un],[data-act]'); if (!t || t.tagName === 'SELECT' || t.tagName === 'INPUT') return; const d = t.dataset;
+  const t = e.target.closest('[data-go],[data-say],[data-grade],[data-tq],[data-ti],[data-opt],[data-tk],[data-un],[data-act]'); if (!t || t.tagName === 'SELECT' || t.tagName === 'INPUT') return; const d = t.dataset;
   if (d.go) { if (d.go === 'cards') { ui.grp = d.grp != null ? +d.grp || 0 : 0; } go(d.go, d.lid); return; }
   if (d.say) { say(d.say); return; }
+  if (d.ti != null) { ui.ti = +d.ti; stopSay(); render(); return; }
+  if (d.tq) { const [qi, oi] = d.tq.split('|').map(Number), l = curL(), tx = l.texts[ui.ti || 0], key = l.id + '|' + tx.id; ui.tans = ui.tans || {}; ui.tans[key] = ui.tans[key] || {}; if (ui.tans[key][qi] == null) { ui.tans[key][qi] = oi; const ok = tx.quiz[qi].a === oi, r = S.res[l.id] = S.res[l.id] || { best: 0 }; r.tx = r.tx || {}; r.tx[tx.id] = r.tx[tx.id] || { ok: 0, n: 0 }; r.tx[tx.id].n++; if (ok) r.tx[tx.id].ok++; save(); render(); } return; }
   if (d.grade) { grade(+d.grade); return; }
   if (d.opt != null) { const E = ui.ex, q = E.qs[E.i]; if (E.sel != null) return; E.sel = +d.opt; exAnswered(q.o[E.sel] === q.a, q); render(); return; }
   if (d.tk != null) { const E = ui.ex; if (E.done) return; E.ord.push(+d.tk); render(); return; }
@@ -168,6 +192,9 @@ document.addEventListener('click', e => {
   if (a === 'start') { C.started = true; render(); }
   else if (a === 'flip') { if (C && C.cur) { C.flip = true; render(); const f = findW(C.cur); if (f) say(f.w.h); } }
   else if (a === 'early') { const x = lrnCards()[0]; if (x) { C.force = x.id; render(); } }
+  else if (a === 'playall') { const l = curL(), tx = l.texts[ui.ti || 0]; sayAll(tx.lines); }
+  else if (a === 'stopall') { stopSay(); }
+  else if (a === 'tredo') { const l = curL(), tx = l.texts[ui.ti || 0]; if (ui.tans) delete ui.tans[l.id + '|' + tx.id]; render(); }
   else if (a === 'exstart') exStart(false);
   else if (a === 'exwrong') exStart(true);
   else if (a === 'exnext') { E.i++; E.sel = null; E.ord = []; E.done = false; if (E.i >= E.qs.length) exFinish(); render(); autoPlay(); }
@@ -176,7 +203,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target, a = t.dataset && t.dataset.act;
-  if (a === 'pick') { ui.lid = t.value; ui.cs = null; ui.ex = null; render(); }
+  if (a === 'pick') { ui.lid = t.value; ui.cs = null; ui.ex = null; ui.ti = 0; stopSay(); render(); }
+  else if (a === 'tpy2') { ui.tpy = t.checked; render(); } else if (a === 'tvi2') { ui.tvi = t.checked; render(); }
   else if (a === 'npd') { S.settings.newPerDay = +t.value; save(); render(); }
   else if (a === 'rate') { S.settings.rate = +t.value; save(); say('你好，欢迎来到中文课。'); }
   else if (a === 'py') { S.settings.py = t.checked; save(); }

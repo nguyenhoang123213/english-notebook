@@ -1,0 +1,1382 @@
+{
+ "format": "zh-pack",
+ "version": 1,
+ "lessons": [
+  {
+   "id": "hsk2-b2",
+   "course": "HSK 2",
+   "no": 2,
+   "title": "我每天六点起床",
+   "viTitle": "Mỗi ngày tôi dậy lúc sáu giờ",
+   "vocab": [
+    {
+     "h": "起床",
+     "p": "qǐchuáng",
+     "m": "Thức dậy",
+     "pos": "động từ",
+     "core": 1,
+     "grp": 1,
+     "note": "Động từ li hợp: 起 + 床",
+     "ex": {
+      "h": "你每天几点起床？",
+      "p": "Nǐ měitiān jǐ diǎn qǐchuáng?",
+      "vi": "Mỗi ngày bạn mấy giờ thức dậy?"
+     }
+    },
+    {
+     "h": "跑步",
+     "p": "pǎobù",
+     "m": "Chạy bộ",
+     "pos": "động từ",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "我每天早上去公园跑步。",
+      "p": "Wǒ měitiān zǎoshang qù gōngyuán pǎobù.",
+      "vi": "Mỗi sáng tôi ra công viên chạy bộ."
+     }
+    },
+    {
+     "h": "生病",
+     "p": "shēngbìng",
+     "m": "Phát bệnh, ốm",
+     "pos": "động từ",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "她生病了，今天没来上课。",
+      "p": "Tā shēngbìng le, jīntiān méi lái shàngkè.",
+      "vi": "Cô ấy bị ốm, hôm nay không đến lớp."
+     }
+    },
+    {
+     "h": "吃药",
+     "p": "chī yào",
+     "m": "Uống thuốc",
+     "pos": "cụm động từ",
+     "core": 1,
+     "grp": 0,
+     "note": "Tiếng Trung dùng 吃 (ăn) cho thuốc",
+     "ex": {
+      "h": "我生病了，要吃药。",
+      "p": "Wǒ shēngbìng le, yào chī yào.",
+      "vi": "Tôi bị ốm, phải uống thuốc."
+     }
+    },
+    {
+     "h": "休息",
+     "p": "xiūxi",
+     "m": "Nghỉ ngơi",
+     "pos": "động từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "我累了，要休息一下。",
+      "p": "Wǒ lèi le, yào xiūxi yíxià.",
+      "vi": "Tôi mệt rồi, phải nghỉ một chút."
+     }
+    },
+    {
+     "h": "出院",
+     "p": "chūyuàn",
+     "m": "Xuất viện",
+     "pos": "động từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "她身体好了，她会出院。",
+      "p": "Tā shēntǐ hǎo le, tā huì chūyuàn.",
+      "vi": "Cô ấy khỏe rồi, cô ấy sẽ xuất viện."
+     }
+    },
+    {
+     "h": "每",
+     "p": "měi",
+     "m": "Mỗi",
+     "pos": "đại từ / phó từ",
+     "core": 1,
+     "grp": 1,
+     "note": "每天, 每年, 每个星期",
+     "ex": {
+      "h": "我每天六点起床。",
+      "p": "Wǒ měitiān liù diǎn qǐchuáng.",
+      "vi": "Mỗi ngày tôi dậy lúc sáu giờ."
+     }
+    },
+    {
+     "h": "早上",
+     "p": "zǎoshang",
+     "m": "Buổi sáng",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "我每天早上跑步。",
+      "p": "Wǒ měitiān zǎoshang pǎobù.",
+      "vi": "Mỗi sáng tôi chạy bộ."
+     }
+    },
+    {
+     "h": "药",
+     "p": "yào",
+     "m": "Thuốc",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "医生说我每天要吃三次药。",
+      "p": "Yīshēng shuō wǒ měitiān yào chī sān cì yào.",
+      "vi": "Bác sĩ nói tôi mỗi ngày phải uống thuốc ba lần."
+     }
+    },
+    {
+     "h": "身体",
+     "p": "shēntǐ",
+     "m": "Cơ thể, thân thể, sức khỏe",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "",
+     "ex": {
+      "h": "你的身体好吗？",
+      "p": "Nǐ de shēntǐ hǎo ma?",
+      "vi": "Sức khỏe của bạn tốt không?"
+     }
+    },
+    {
+     "h": "高",
+     "p": "gāo",
+     "m": "Cao",
+     "pos": "tính từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "他儿子很高。",
+      "p": "Tā érzi hěn gāo.",
+      "vi": "Con trai anh ấy rất cao."
+     }
+    },
+    {
+     "h": "米",
+     "p": "mǐ",
+     "m": "Mét",
+     "pos": "lượng từ",
+     "core": 1,
+     "grp": 2,
+     "note": "Cùng chữ 米 với \"gạo\" (米饭) nhưng ở đây là đơn vị đo",
+     "ex": {
+      "h": "他儿子一米七。",
+      "p": "Tā érzi yì mǐ qī.",
+      "vi": "Con trai anh ấy cao một mét bảy."
+     }
+    },
+    {
+     "h": "知道",
+     "p": "zhīdào",
+     "m": "Biết, hiểu rõ",
+     "pos": "động từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "我知道她生病了。",
+      "p": "Wǒ zhīdào tā shēngbìng le.",
+      "vi": "Tôi biết cô ấy bị ốm."
+     }
+    },
+    {
+     "h": "忙",
+     "p": "máng",
+     "m": "Bận",
+     "pos": "tính từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "今天我很忙。",
+      "p": "Jīntiān wǒ hěn máng.",
+      "vi": "Hôm nay tôi rất bận."
+     }
+    },
+    {
+     "h": "时间",
+     "p": "shíjiān",
+     "m": "Thời gian",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "你明天有时间吗？",
+      "p": "Nǐ míngtiān yǒu shíjiān ma?",
+      "vi": "Ngày mai bạn có thời gian không?"
+     }
+    },
+    {
+     "h": "刷牙",
+     "p": "shuāyá",
+     "m": "Đánh răng",
+     "pos": "động từ",
+     "core": 0,
+     "grp": 0,
+     "note": "Động từ li hợp",
+     "ex": {
+      "h": "我早上起床以后先刷牙。",
+      "p": "Wǒ zǎoshang qǐchuáng yǐhòu xiān shuāyá.",
+      "vi": "Sáng dậy xong tôi đánh răng trước."
+     }
+    },
+    {
+     "h": "早饭",
+     "p": "zǎofàn",
+     "m": "Bữa sáng",
+     "pos": "danh từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "我每天七点吃早饭。",
+      "p": "Wǒ měitiān qī diǎn chī zǎofàn.",
+      "vi": "Mỗi ngày tôi ăn sáng lúc bảy giờ."
+     }
+    },
+    {
+     "h": "听音乐",
+     "p": "tīng yīnyuè",
+     "m": "Nghe nhạc",
+     "pos": "cụm động từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "跑步的时候，我常常听音乐。",
+      "p": "Pǎobù de shíhou, wǒ chángcháng tīng yīnyuè.",
+      "vi": "Lúc chạy bộ, tôi thường nghe nhạc."
+     }
+    },
+    {
+     "h": "公园",
+     "p": "gōngyuán",
+     "m": "Công viên",
+     "pos": "danh từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "公园里有很多人。",
+      "p": "Gōngyuán lǐ yǒu hěn duō rén.",
+      "vi": "Trong công viên có rất nhiều người."
+     }
+    },
+    {
+     "h": "上课",
+     "p": "shàngkè",
+     "m": "Đi học, lên lớp",
+     "pos": "động từ",
+     "core": 0,
+     "grp": 0,
+     "note": "Động từ li hợp",
+     "ex": {
+      "h": "我们八点上课。",
+      "p": "Wǒmen bā diǎn shàngkè.",
+      "vi": "Chúng tôi vào học lúc tám giờ."
+     }
+    },
+    {
+     "h": "医生",
+     "p": "yīshēng",
+     "m": "Bác sĩ",
+     "pos": "danh từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "王医生是我的朋友。",
+      "p": "Wáng yīshēng shì wǒ de péngyou.",
+      "vi": "Bác sĩ Vương là bạn của tôi."
+     }
+    },
+    {
+     "h": "累",
+     "p": "lèi",
+     "m": "Mệt",
+     "pos": "tính từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "我今天很累。",
+      "p": "Wǒ jīntiān hěn lèi.",
+      "vi": "Hôm nay tôi rất mệt."
+     }
+    },
+    {
+     "h": "中午",
+     "p": "zhōngwǔ",
+     "m": "Buổi trưa",
+     "pos": "danh từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "我每天中午休息一个小时。",
+      "p": "Wǒ měitiān zhōngwǔ xiūxi yí ge xiǎoshí.",
+      "vi": "Mỗi trưa tôi nghỉ một tiếng."
+     }
+    },
+    {
+     "h": "以后",
+     "p": "yǐhòu",
+     "m": "Sau khi, sau này",
+     "pos": "danh từ chỉ thời gian",
+     "core": 0,
+     "grp": 0,
+     "note": "Xem ngữ pháp A",
+     "ex": {
+      "h": "下课以后，我去公园。",
+      "p": "Xiàkè yǐhòu, wǒ qù gōngyuán.",
+      "vi": "Tan học xong, tôi đến công viên."
+     }
+    },
+    {
+     "h": "先",
+     "p": "xiān",
+     "m": "Trước, trước tiên",
+     "pos": "phó từ",
+     "core": 0,
+     "grp": 0,
+     "note": "Đi với 然后",
+     "ex": {
+      "h": "我先吃饭，然后休息。",
+      "p": "Wǒ xiān chīfàn, ránhòu xiūxi.",
+      "vi": "Tôi ăn cơm trước, rồi nghỉ ngơi."
+     }
+    },
+    {
+     "h": "然后",
+     "p": "ránhòu",
+     "m": "Sau đó, rồi",
+     "pos": "liên từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "先刷牙，然后吃早饭。",
+      "p": "Xiān shuāyá, ránhòu chī zǎofàn.",
+      "vi": "Đánh răng trước, sau đó ăn sáng."
+     }
+    },
+    {
+     "h": "常常",
+     "p": "chángcháng",
+     "m": "Thường xuyên",
+     "pos": "phó từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "我常常听音乐。",
+      "p": "Wǒ chángcháng tīng yīnyuè.",
+      "vi": "Tôi thường nghe nhạc."
+     }
+    },
+    {
+     "h": "很少",
+     "p": "hěn shǎo",
+     "m": "Rất ít khi",
+     "pos": "phó từ",
+     "core": 0,
+     "grp": 0,
+     "note": "",
+     "ex": {
+      "h": "你很少生病。",
+      "p": "Nǐ hěn shǎo shēngbìng.",
+      "vi": "Bạn rất ít khi bị ốm."
+     }
+    }
+   ],
+   "grammar": [
+    {
+     "id": "g1",
+     "title": "V / cụm V + 以后: sau khi làm gì",
+     "formula": "V / Cụm V + 以后，S + V ……",
+     "notes": [
+      "以后 đặt SAU động từ hoặc cụm động từ để nói \"sau khi làm việc đó\".",
+      "Vế sau nói việc xảy ra tiếp theo.",
+      "Chủ ngữ của vế sau đặt sau dấu phẩy."
+     ],
+     "examples": [
+      {
+       "h": "起床以后，我先刷牙，然后吃早饭。",
+       "p": "Qǐchuáng yǐhòu, wǒ xiān shuāyá, ránhòu chī zǎofàn.",
+       "vi": "Sau khi thức dậy, tôi đánh răng trước rồi ăn sáng."
+      },
+      {
+       "h": "出院以后，你要多休息。",
+       "p": "Chūyuàn yǐhòu, nǐ yào duō xiūxi.",
+       "vi": "Sau khi xuất viện, bạn phải nghỉ ngơi nhiều."
+      },
+      {
+       "h": "下课以后，我去公园跑步。",
+       "p": "Xiàkè yǐhòu, wǒ qù gōngyuán pǎobù.",
+       "vi": "Tan học xong, tôi ra công viên chạy bộ."
+      },
+      {
+       "h": "吃药以后，她就休息了。",
+       "p": "Chī yào yǐhòu, tā jiù xiūxi le.",
+       "vi": "Uống thuốc xong, cô ấy nghỉ ngơi."
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "title": "先……然后……: trước tiên …, sau đó …",
+     "formula": "S + 先 + V1，然后 + V2",
+     "notes": [
+      "Diễn tả hai việc xảy ra theo thứ tự thời gian.",
+      "先 đứng trước động từ thứ nhất, 然后 đứng trước động từ thứ hai.",
+      "Thường kết hợp với 以后: V以后，先……然后……"
+     ],
+     "examples": [
+      {
+       "h": "我先刷牙，然后吃早饭。",
+       "p": "Wǒ xiān shuāyá, ránhòu chī zǎofàn.",
+       "vi": "Tôi đánh răng trước, sau đó ăn sáng."
+      },
+      {
+       "h": "先吃药，然后休息。",
+       "p": "Xiān chī yào, ránhòu xiūxi.",
+       "vi": "Uống thuốc trước, sau đó nghỉ ngơi."
+      },
+      {
+       "h": "我们先去公园，然后去商店。",
+       "p": "Wǒmen xiān qù gōngyuán, ránhòu qù shāngdiàn.",
+       "vi": "Chúng ta đến công viên trước, rồi đến cửa hàng."
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "title": "是不是: có phải … không? … phải không?",
+     "formula": "S + 是不是 + V/Adj……？  |  Câu khẳng định + 是不是？",
+     "notes": [
+      "Dùng khi bạn đã đoán được điều gì và muốn người nghe xác nhận.",
+      "Có thể đặt 是不是 trước vị ngữ, trước cả câu hoặc ở cuối câu.",
+      "Trả lời: 是 / 对 (đúng) hoặc 不是 (không phải)."
+     ],
+     "examples": [
+      {
+       "h": "你很少生病，是不是喜欢运动？",
+       "p": "Nǐ hěn shǎo shēngbìng, shì bu shì xǐhuan yùndòng?",
+       "vi": "Bạn rất ít ốm, có phải thích thể thao không?"
+      },
+      {
+       "h": "是不是明天爸爸休息？",
+       "p": "Shì bu shì míngtiān bàba xiūxi?",
+       "vi": "Có phải ngày mai bố được nghỉ không?"
+      },
+      {
+       "h": "我们星期一去北京，是不是？",
+       "p": "Wǒmen xīngqīyī qù Běijīng, shì bu shì?",
+       "vi": "Chúng ta thứ Hai đi Bắc Kinh, đúng không?"
+      },
+      {
+       "h": "你是不是很累？",
+       "p": "Nǐ shì bu shì hěn lèi?",
+       "vi": "Bạn có phải rất mệt không?"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "title": "每: mỗi",
+     "formula": "每 + thời gian / đơn vị (天、年、个星期、次……)",
+     "notes": [
+      "每 nghĩa là \"mỗi\", chỉ tất cả các đơn vị trong nhóm.",
+      "Thường đi với 都 hoặc động từ chỉ thói quen.",
+      "每天, 每年, 每个星期六, 每次, 每个人."
+     ],
+     "examples": [
+      {
+       "h": "我每天六点起床。",
+       "p": "Wǒ měitiān liù diǎn qǐchuáng.",
+       "vi": "Mỗi ngày tôi dậy lúc sáu giờ."
+      },
+      {
+       "h": "山姆每年都去中国旅游。",
+       "p": "Shān Mǔ měi nián dōu qù Zhōngguó lǚyóu.",
+       "vi": "Mỗi năm Sam đều đi du lịch Trung Quốc."
+      },
+      {
+       "h": "你每个星期六都工作吗？",
+       "p": "Nǐ měi ge xīngqīliù dōu gōngzuò ma?",
+       "vi": "Thứ Bảy nào bạn cũng làm việc à?"
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "title": "多 + Tính từ: hỏi mức độ, số đo",
+     "formula": "S + 多 + Adj？  (多大、多高、多长……)",
+     "notes": [
+      "Hỏi tuổi, chiều cao, độ dài, … Câu trả lời phải là một con số cụ thể.",
+      "多大 hỏi tuổi; 多高 hỏi chiều cao; 多长 hỏi độ dài.",
+      "一米八几 = một mét tám mấy (hơn 1,80 m)."
+     ],
+     "table": {
+      "head": [
+       "Câu hỏi",
+       "Nghĩa",
+       "Trả lời mẫu"
+      ],
+      "rows": [
+       [
+        "你多大？",
+        "Bạn bao nhiêu tuổi?",
+        "我十六岁。"
+       ],
+       [
+        "他多高？",
+        "Anh ấy cao bao nhiêu?",
+        "他一米八几。"
+       ],
+       [
+        "这条路多长？",
+        "Con đường này dài bao nhiêu?",
+        "两公里。"
+       ]
+      ]
+     },
+     "examples": [
+      {
+       "h": "你多大？",
+       "p": "Nǐ duō dà?",
+       "vi": "Bạn bao nhiêu tuổi?"
+      },
+      {
+       "h": "王医生的儿子多高？",
+       "p": "Wáng yīshēng de érzi duō gāo?",
+       "vi": "Con trai bác sĩ Vương cao bao nhiêu?"
+      },
+      {
+       "h": "他儿子一米七。",
+       "p": "Tā érzi yì mǐ qī.",
+       "vi": "Con trai anh ấy cao một mét bảy."
+      },
+      {
+       "h": "他多高？一米八几。",
+       "p": "Tā duō gāo? Yì mǐ bā jǐ.",
+       "vi": "Anh ấy cao bao nhiêu? Một mét tám mấy."
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "h": "你每天几点起床？",
+     "p": "Nǐ měitiān jǐ diǎn qǐchuáng?",
+     "vi": "Mỗi ngày bạn mấy giờ thức dậy?"
+    },
+    {
+     "h": "起床以后，我先刷牙，然后吃早饭。",
+     "p": "Qǐchuáng yǐhòu, wǒ xiān shuāyá, ránhòu chī zǎofàn.",
+     "vi": "Sau khi dậy, tôi đánh răng trước rồi ăn sáng."
+    },
+    {
+     "h": "跑步的时候，我常常听音乐。",
+     "p": "Pǎobù de shíhou, wǒ chángcháng tīng yīnyuè.",
+     "vi": "Lúc chạy bộ tôi thường nghe nhạc."
+    },
+    {
+     "h": "我每天早上六点去公园跑步。",
+     "p": "Wǒ měitiān zǎoshang liù diǎn qù gōngyuán pǎobù.",
+     "vi": "Mỗi sáng sáu giờ tôi ra công viên chạy bộ."
+    },
+    {
+     "h": "她生病了，今天没来上课。",
+     "p": "Tā shēngbìng le, jīntiān méi lái shàngkè.",
+     "vi": "Cô ấy bị ốm, hôm nay không đến lớp."
+    },
+    {
+     "h": "我生病了，我想休息。",
+     "p": "Wǒ shēngbìng le, wǒ xiǎng xiūxi.",
+     "vi": "Tôi bị ốm, tôi muốn nghỉ ngơi."
+    },
+    {
+     "h": "医生说我每天要吃三次药。",
+     "p": "Yīshēng shuō wǒ měitiān yào chī sān cì yào.",
+     "vi": "Bác sĩ bảo tôi mỗi ngày uống thuốc ba lần."
+    },
+    {
+     "h": "我生病了，要吃药。",
+     "p": "Wǒ shēngbìng le, yào chī yào.",
+     "vi": "Tôi bị ốm, phải uống thuốc."
+    },
+    {
+     "h": "我累了，要休息一下。",
+     "p": "Wǒ lèi le, yào xiūxi yíxià.",
+     "vi": "Tôi mệt rồi, phải nghỉ một lát."
+    },
+    {
+     "h": "我每天中午都休息一个小时。",
+     "p": "Wǒ měitiān zhōngwǔ dōu xiūxi yí ge xiǎoshí.",
+     "vi": "Mỗi trưa tôi đều nghỉ một tiếng."
+    },
+    {
+     "h": "她身体好了，她会出院。",
+     "p": "Tā shēntǐ hǎo le, tā huì chūyuàn.",
+     "vi": "Cô ấy khỏe rồi, cô ấy sẽ xuất viện."
+    },
+    {
+     "h": "出院以后，你要多休息。",
+     "p": "Chūyuàn yǐhòu, nǐ yào duō xiūxi.",
+     "vi": "Sau khi xuất viện, bạn phải nghỉ ngơi nhiều."
+    },
+    {
+     "h": "你多大？我十六岁。",
+     "p": "Nǐ duō dà? Wǒ shíliù suì.",
+     "vi": "Bạn bao nhiêu tuổi? Tôi mười sáu tuổi."
+    },
+    {
+     "h": "他多高？一米八几。",
+     "p": "Tā duō gāo? Yì mǐ bā jǐ.",
+     "vi": "Anh ấy cao bao nhiêu? Một mét tám mấy."
+    }
+   ],
+   "exercises": [
+    {
+     "t": "mcq",
+     "q": "起床以后，我____刷牙，____吃早饭。",
+     "o": [
+      "也……也……",
+      "先……然后……",
+      "又……又……"
+     ],
+     "a": 1,
+     "exp": "先……然后…… = trước tiên … sau đó …"
+    },
+    {
+     "t": "mcq",
+     "q": "“Sau khi xuất viện” nói thế nào?",
+     "o": [
+      "出院以前",
+      "出院以后",
+      "以后出院"
+     ],
+     "a": 1,
+     "exp": "以后 đặt SAU động từ: 出院以后."
+    },
+    {
+     "t": "mcq",
+     "q": "我____六点起床。(mỗi ngày)",
+     "o": [
+      "每个",
+      "每次天",
+      "每天"
+     ],
+     "a": 2,
+     "exp": "每天 = mỗi ngày."
+    },
+    {
+     "t": "mcq",
+     "q": "山姆____年都去中国旅游。(mỗi năm)",
+     "o": [
+      "多",
+      "每",
+      "都"
+     ],
+     "a": 1,
+     "exp": "每年 = mỗi năm, thường kèm 都."
+    },
+    {
+     "t": "mcq",
+     "q": "你很少生病，____喜欢运动？",
+     "o": [
+      "有没有",
+      "是不是",
+      "好不好"
+     ],
+     "a": 1,
+     "exp": "是不是 dùng để xác nhận điều mình đoán."
+    },
+    {
+     "t": "mcq",
+     "q": "Hỏi chiều cao của ai đó:",
+     "o": [
+      "他几高？",
+      "他多少高？",
+      "他多高？"
+     ],
+     "a": 2,
+     "exp": "多 + Adj hỏi mức độ: 多高."
+    },
+    {
+     "t": "mcq",
+     "q": "Hỏi tuổi (người ngang tuổi hoặc trẻ hơn):",
+     "o": [
+      "你多大？",
+      "你多大了岁？",
+      "你几大？"
+     ],
+     "a": 0,
+     "exp": "你多大？ là cách hỏi tuổi phổ biến."
+    },
+    {
+     "t": "mcq",
+     "q": "他儿子一____七。",
+     "o": [
+      "个",
+      "岁",
+      "米"
+     ],
+     "a": 2,
+     "exp": "米 = mét, 一米七 = 1,70 m."
+    },
+    {
+     "t": "mcq",
+     "q": "Câu nào đúng?",
+     "o": [
+      "我去公园，下课以后去。",
+      "以后下课，我去公园。",
+      "下课以后，我去公园。"
+     ],
+     "a": 2,
+     "exp": "V + 以后, S + V."
+    },
+    {
+     "t": "mcq",
+     "q": "医生说我每天要____三次药。",
+     "o": [
+      "喝了",
+      "做",
+      "吃"
+     ],
+     "a": 2,
+     "exp": "Thuốc đi với 吃 (吃药)."
+    },
+    {
+     "t": "mcq",
+     "q": "我累了，要____一下。",
+     "o": [
+      "起床",
+      "出院",
+      "休息"
+     ],
+     "a": 2,
+     "exp": "累了 → 休息."
+    },
+    {
+     "t": "mcq",
+     "q": "她____了，今天没来上课。",
+     "o": [
+      "生病",
+      "跑步",
+      "刷牙"
+     ],
+     "a": 0,
+     "exp": "生病了 = bị ốm."
+    },
+    {
+     "t": "mcq",
+     "q": "Từ nào chỉ buổi trưa?",
+     "o": [
+      "早上",
+      "早饭",
+      "中午"
+     ],
+     "a": 2,
+     "exp": "中午 = buổi trưa."
+    },
+    {
+     "t": "mcq",
+     "q": "他____高？—— 一米八几。",
+     "o": [
+      "几",
+      "很",
+      "多"
+     ],
+     "a": 2,
+     "exp": "多高 = cao bao nhiêu."
+    },
+    {
+     "t": "mcq",
+     "q": "今天我很____，没有时间。",
+     "o": [
+      "忙",
+      "米",
+      "药"
+     ],
+     "a": 0,
+     "exp": "忙 = bận."
+    },
+    {
+     "t": "mcq",
+     "q": "我____她生病了。(biết)",
+     "o": [
+      "觉得",
+      "起床",
+      "知道"
+     ],
+     "a": 2,
+     "exp": "知道 = biết."
+    },
+    {
+     "t": "mcq",
+     "q": "跑步的时候，我____听音乐。(thường)",
+     "o": [
+      "常常",
+      "很少不",
+      "每"
+     ],
+     "a": 0,
+     "exp": "常常 = thường xuyên."
+    },
+    {
+     "t": "mcq",
+     "q": "“Tôi rất ít khi ốm” là:",
+     "o": [
+      "我少很生病",
+      "我很少生病",
+      "我生病很少了"
+     ],
+     "a": 1,
+     "exp": "很少 đứng trước động từ."
+    },
+    {
+     "t": "mcq",
+     "q": "我们星期一去北京，____？(đúng không)",
+     "o": [
+      "对不对了",
+      "好不是",
+      "是不是"
+     ],
+     "a": 2,
+     "exp": "Đặt 是不是 ở cuối câu để xác nhận."
+    },
+    {
+     "t": "mcq",
+     "q": "Chữ 米 trong 他一米七 có nghĩa là:",
+     "o": [
+      "mễ cốc",
+      "mét",
+      "gạo"
+     ],
+     "a": 1,
+     "exp": "Ở đây 米 là đơn vị đo chiều dài."
+    },
+    {
+     "t": "order",
+     "vi": "Mỗi ngày tôi dậy lúc sáu giờ.",
+     "tok": [
+      "我",
+      "每天",
+      "六点",
+      "起床"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Sau khi dậy, tôi đánh răng trước rồi ăn sáng.",
+     "tok": [
+      "起床以后",
+      "我",
+      "先",
+      "刷牙",
+      "然后",
+      "吃早饭"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Lúc chạy bộ tôi thường nghe nhạc.",
+     "tok": [
+      "跑步的时候",
+      "我",
+      "常常",
+      "听音乐"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Bác sĩ bảo tôi mỗi ngày uống thuốc ba lần.",
+     "tok": [
+      "医生说",
+      "我",
+      "每天",
+      "要",
+      "吃",
+      "三次药"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Cô ấy bị ốm, hôm nay không đến lớp.",
+     "tok": [
+      "她",
+      "生病了",
+      "今天",
+      "没来",
+      "上课"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Sau khi xuất viện, bạn phải nghỉ ngơi nhiều.",
+     "tok": [
+      "出院以后",
+      "你",
+      "要",
+      "多",
+      "休息"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Bạn rất ít khi ốm, có phải thích thể thao không?",
+     "tok": [
+      "你",
+      "很少",
+      "生病",
+      "是不是",
+      "喜欢",
+      "运动"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Bạn bao nhiêu tuổi?",
+     "tok": [
+      "你",
+      "多",
+      "大"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Anh ấy cao bao nhiêu?",
+     "tok": [
+      "他",
+      "多",
+      "高"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Con trai anh ấy cao một mét bảy.",
+     "tok": [
+      "他",
+      "儿子",
+      "一米",
+      "七"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Mỗi trưa tôi đều nghỉ một tiếng.",
+     "tok": [
+      "我",
+      "每天",
+      "中午",
+      "都",
+      "休息",
+      "一个小时"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Mỗi sáng sáu giờ tôi ra công viên chạy bộ.",
+     "tok": [
+      "我",
+      "每天",
+      "早上",
+      "六点",
+      "去",
+      "公园",
+      "跑步"
+     ],
+     "exp": ""
+    }
+   ],
+   "texts": [
+    {
+     "id": "t1",
+     "title": "第一课文：早上的生活",
+     "viTitle": "Bài khóa 1: Cuộc sống buổi sáng",
+     "scene": "Tiểu Minh và bạn nói chuyện về thói quen buổi sáng.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "小明，你每天几点起床？",
+       "p": "Xiǎo Míng, nǐ měitiān jǐ diǎn qǐchuáng?",
+       "vi": "Tiểu Minh, mỗi ngày bạn mấy giờ thức dậy?"
+      },
+      {
+       "s": "B",
+       "h": "我每天六点起床。",
+       "p": "Wǒ měitiān liù diǎn qǐchuáng.",
+       "vi": "Mỗi ngày tôi dậy lúc sáu giờ."
+      },
+      {
+       "s": "A",
+       "h": "起床以后，你做什么？",
+       "p": "Qǐchuáng yǐhòu, nǐ zuò shénme?",
+       "vi": "Sau khi dậy, bạn làm gì?"
+      },
+      {
+       "s": "B",
+       "h": "起床以后，我先刷牙，然后吃早饭。",
+       "p": "Qǐchuáng yǐhòu, wǒ xiān shuāyá, ránhòu chī zǎofàn.",
+       "vi": "Sau khi dậy, tôi đánh răng trước, sau đó ăn sáng."
+      },
+      {
+       "s": "A",
+       "h": "你早上跑步吗？",
+       "p": "Nǐ zǎoshang pǎobù ma?",
+       "vi": "Buổi sáng bạn có chạy bộ không?"
+      },
+      {
+       "s": "B",
+       "h": "对，我每天早上六点半去公园跑步。",
+       "p": "Duì, wǒ měitiān zǎoshang liù diǎn bàn qù gōngyuán pǎobù.",
+       "vi": "Có, mỗi sáng sáu rưỡi tôi ra công viên chạy bộ."
+      },
+      {
+       "s": "A",
+       "h": "跑步的时候，你听音乐吗？",
+       "p": "Pǎobù de shíhou, nǐ tīng yīnyuè ma?",
+       "vi": "Lúc chạy bộ, bạn có nghe nhạc không?"
+      },
+      {
+       "s": "B",
+       "h": "是的，我常常听音乐。",
+       "p": "Shì de, wǒ chángcháng tīng yīnyuè.",
+       "vi": "Có, tôi thường nghe nhạc."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "小明每天几点起床？",
+       "o": [
+        "六点",
+        "五点",
+        "七点"
+       ],
+       "a": 0,
+       "exp": "我每天六点起床。"
+      },
+      {
+       "q": "起床以后，他先做什么？",
+       "o": [
+        "刷牙",
+        "吃早饭",
+        "跑步"
+       ],
+       "a": 0,
+       "exp": "我先刷牙，然后吃早饭。"
+      },
+      {
+       "q": "跑步的时候，他常常做什么？",
+       "o": [
+        "看书",
+        "听音乐",
+        "吃早饭"
+       ],
+       "a": 1,
+       "exp": "我常常听音乐。"
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "title": "第二课文：她生病了",
+     "viTitle": "Bài khóa 2: Cô ấy bị ốm",
+     "scene": "Hai bạn cùng lớp nói về bạn Tiểu Hồng không đi học.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "小红今天没来上课，你知道吗？",
+       "p": "Xiǎo Hóng jīntiān méi lái shàngkè, nǐ zhīdào ma?",
+       "vi": "Hôm nay Tiểu Hồng không đến lớp, bạn biết không?"
+      },
+      {
+       "s": "B",
+       "h": "我知道，她生病了。",
+       "p": "Wǒ zhīdào, tā shēngbìng le.",
+       "vi": "Tôi biết, cô ấy bị ốm."
+      },
+      {
+       "s": "A",
+       "h": "她要吃药吗？",
+       "p": "Tā yào chī yào ma?",
+       "vi": "Cô ấy có phải uống thuốc không?"
+      },
+      {
+       "s": "B",
+       "h": "要。医生说她每天要吃三次药。",
+       "p": "Yào. Yīshēng shuō tā měitiān yào chī sān cì yào.",
+       "vi": "Có. Bác sĩ nói mỗi ngày cô ấy phải uống thuốc ba lần."
+      },
+      {
+       "s": "A",
+       "h": "她是不是还要多休息？",
+       "p": "Tā shì bu shì hái yào duō xiūxi?",
+       "vi": "Có phải cô ấy còn phải nghỉ ngơi nhiều không?"
+      },
+      {
+       "s": "B",
+       "h": "对，医生说她要多休息。",
+       "p": "Duì, yīshēng shuō tā yào duō xiūxi.",
+       "vi": "Đúng, bác sĩ nói cô ấy phải nghỉ ngơi nhiều."
+      },
+      {
+       "s": "A",
+       "h": "下课以后，我们去看她，好吗？",
+       "p": "Xiàkè yǐhòu, wǒmen qù kàn tā, hǎo ma?",
+       "vi": "Tan học xong, chúng ta đi thăm cô ấy nhé?"
+      },
+      {
+       "s": "B",
+       "h": "好啊！",
+       "p": "Hǎo a!",
+       "vi": "Được chứ!"
+      }
+     ],
+     "quiz": [
+      {
+       "q": "小红今天为什么没来上课？",
+       "o": [
+        "她很忙",
+        "她去公园了",
+        "她生病了"
+       ],
+       "a": 2,
+       "exp": "她生病了。"
+      },
+      {
+       "q": "医生说她每天吃几次药？",
+       "o": [
+        "一次",
+        "三次",
+        "两次"
+       ],
+       "a": 1,
+       "exp": "每天要吃三次药。"
+      },
+      {
+       "q": "他们什么时候去看她？",
+       "o": [
+        "下课以后",
+        "明天早上",
+        "中午"
+       ],
+       "a": 0,
+       "exp": "下课以后，我们去看她。"
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "title": "第三课文：出院以后",
+     "viTitle": "Bài khóa 3: Sau khi xuất viện",
+     "scene": "Học trò hỏi thăm thầy Vương, thầy sắp xuất viện.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "王老师，您的身体好了吗？",
+       "p": "Wáng lǎoshī, nín de shēntǐ hǎo le ma?",
+       "vi": "Thầy Vương, sức khỏe thầy đã khá hơn chưa?"
+      },
+      {
+       "s": "B",
+       "h": "好了，我明天出院。",
+       "p": "Hǎo le, wǒ míngtiān chūyuàn.",
+       "vi": "Khỏe rồi, mai tôi xuất viện."
+      },
+      {
+       "s": "A",
+       "h": "太好了！出院以后，您想做什么？",
+       "p": "Tài hǎo le! Chūyuàn yǐhòu, nín xiǎng zuò shénme?",
+       "vi": "Tốt quá! Sau khi xuất viện, thầy muốn làm gì?"
+      },
+      {
+       "s": "B",
+       "h": "我想先回家休息，然后去公园。",
+       "p": "Wǒ xiǎng xiān huí jiā xiūxi, ránhòu qù gōngyuán.",
+       "vi": "Tôi muốn về nhà nghỉ trước, sau đó ra công viên."
+      },
+      {
+       "s": "A",
+       "h": "医生说您还要吃药吗？",
+       "p": "Yīshēng shuō nín hái yào chī yào ma?",
+       "vi": "Bác sĩ nói thầy còn phải uống thuốc không?"
+      },
+      {
+       "s": "B",
+       "h": "要，每天早上和晚上都要吃。",
+       "p": "Yào, měitiān zǎoshang hé wǎnshang dōu yào chī.",
+       "vi": "Có, mỗi sáng và tối đều phải uống."
+      },
+      {
+       "s": "A",
+       "h": "您要多休息，别太忙。",
+       "p": "Nín yào duō xiūxi, bié tài máng.",
+       "vi": "Thầy nhớ nghỉ ngơi nhiều, đừng bận quá."
+      },
+      {
+       "s": "B",
+       "h": "谢谢你，我知道了。",
+       "p": "Xièxie nǐ, wǒ zhīdào le.",
+       "vi": "Cảm ơn em, thầy biết rồi."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "王老师什么时候出院？",
+       "o": [
+        "今天",
+        "下个星期",
+        "明天"
+       ],
+       "a": 2,
+       "exp": "我明天出院。"
+      },
+      {
+       "q": "出院以后，他先做什么？",
+       "o": [
+        "回家休息",
+        "上课",
+        "去公园"
+       ],
+       "a": 0,
+       "exp": "我想先回家休息，然后去公园。"
+      },
+      {
+       "q": "他每天什么时候吃药？",
+       "o": [
+        "中午",
+        "早上和晚上",
+        "只有早上"
+       ],
+       "a": 1,
+       "exp": "每天早上和晚上都要吃。"
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "title": "第四课文：你多高？",
+     "viTitle": "Bài khóa 4: Bạn cao bao nhiêu?",
+     "scene": "Hai người bạn làm quen và nói về tuổi, chiều cao, sức khỏe.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你多大？",
+       "p": "Nǐ duō dà?",
+       "vi": "Bạn bao nhiêu tuổi?"
+      },
+      {
+       "s": "B",
+       "h": "我十六岁。",
+       "p": "Wǒ shíliù suì.",
+       "vi": "Tôi mười sáu tuổi."
+      },
+      {
+       "s": "A",
+       "h": "你多高？",
+       "p": "Nǐ duō gāo?",
+       "vi": "Bạn cao bao nhiêu?"
+      },
+      {
+       "s": "B",
+       "h": "我一米七。",
+       "p": "Wǒ yì mǐ qī.",
+       "vi": "Tôi cao một mét bảy."
+      },
+      {
+       "s": "A",
+       "h": "你爸爸呢？他多高？",
+       "p": "Nǐ bàba ne? Tā duō gāo?",
+       "vi": "Còn bố bạn? Bố cao bao nhiêu?"
+      },
+      {
+       "s": "B",
+       "h": "他一米八几。",
+       "p": "Tā yì mǐ bā jǐ.",
+       "vi": "Bố tôi cao một mét tám mấy."
+      },
+      {
+       "s": "A",
+       "h": "你很少生病，是不是喜欢运动？",
+       "p": "Nǐ hěn shǎo shēngbìng, shì bu shì xǐhuan yùndòng?",
+       "vi": "Bạn rất ít ốm, có phải thích thể thao không?"
+      },
+      {
+       "s": "B",
+       "h": "对，我每天早上都跑步。",
+       "p": "Duì, wǒ měitiān zǎoshang dōu pǎobù.",
+       "vi": "Đúng, mỗi sáng tôi đều chạy bộ."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "B 今年多大？",
+       "o": [
+        "十七岁",
+        "十六岁",
+        "十五岁"
+       ],
+       "a": 1,
+       "exp": "我十六岁。"
+      },
+      {
+       "q": "B 的爸爸多高？",
+       "o": [
+        "一米七",
+        "一米六几",
+        "一米八几"
+       ],
+       "a": 2,
+       "exp": "他一米八几。"
+      },
+      {
+       "q": "B 为什么很少生病？",
+       "o": [
+        "他喜欢运动",
+        "他常常吃药",
+        "他很忙"
+       ],
+       "a": 0,
+       "exp": "我每天早上都跑步。"
+      }
+     ]
+    }
+   ],
+   "groups": {
+    "1": "Nhóm ôn 1",
+    "2": "Nhóm ôn 2"
+   },
+   "homework": [
+    "Viết mỗi từ mới ít nhất 3 lần (chụp hình gửi)",
+    "Đọc lại 4 đoạn văn (第一～第四课文), che pinyin và quay video"
+   ]
+  }
+ ]
+}
