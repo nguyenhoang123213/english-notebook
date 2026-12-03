@@ -1,0 +1,2918 @@
+{
+ "format": "len-trinh-pack",
+ "version": 1,
+ "grammar": [
+  {
+   "id": "gm-modals",
+   "title": "Modal verbs",
+   "vi": "Động từ khuyết thiếu",
+   "band": "A2–C1",
+   "intro": "Đầy đủ công thức, cách dùng, so sánh và bài tập có giải thích. Làm bài theo từng bài nhỏ, bấm Kiểm tra để xem đáp án và lời giải thích.",
+   "theory": [
+    {
+     "t": "h",
+     "x": "Động từ khuyết thiếu (Modal verbs) là gì?"
+    },
+    {
+     "t": "p",
+     "x": "Động từ khuyết thiếu (Modal verbs) được dùng để thể hiện quan điểm, thái độ của người nói, người viết như sự chắc chắn, khả năng, sự sẵn lòng, sự bắt buộc, cần thiết."
+    },
+    {
+     "t": "list",
+     "items": [
+      "can",
+      "could",
+      "may",
+      "might",
+      "shall",
+      "will",
+      "would",
+      "should",
+      "must",
+      "ought to",
+      "have to",
+      "need",
+      "dare",
+      "had better",
+      "be able to",
+      "manage to"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "1. Phân loại theo ý nghĩa"
+    },
+    {
+     "t": "p",
+     "x": "Xét về ý nghĩa, động từ khuyết thiếu chia thành 4 nhóm: (1.1) Khả năng xảy ra, (1.2) Năng lực, (1.3) Nghĩa vụ và sự cần thiết, (1.4) Các ý nghĩa khác (xin phép, yêu cầu, đề nghị, lời khuyên)."
+    },
+    {
+     "t": "h3",
+     "x": "1.1. Khả năng (mức độ chắc chắn của người nói)"
+    },
+    {
+     "t": "p",
+     "x": "Thể hiện mức độ chắc chắn của người nói về một sự việc trong hiện tại, quá khứ hoặc tương lai. Từ chắc chắn nhất đến ít chắc chắn nhất: will / must / can’t → should / ought to → may / might / could."
+    },
+    {
+     "t": "group",
+     "x": "Chắc chắn sẽ (không) xảy ra"
+    },
+    {
+     "t": "rule",
+     "tag": "will (not)",
+     "x": "Chắc chắn sẽ xảy ra / không xảy ra (dự đoán chắc).",
+     "ex": [
+      [
+       "My birthday will fall on Monday this year.",
+       "Sinh nhật của mình sẽ rơi vào thứ Hai năm nay."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "shall (not)",
+     "x": "Chắc chắn sẽ xảy ra (trang trọng, đi với I/we).",
+     "ex": [
+      [
+       "I shall have plenty to tell you when I see you.",
+       "Mình sẽ có rất nhiều thứ để nói cho bạn khi chúng ta gặp nhau."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "must",
+     "x": "Suy luận gần như chắc chắn là đúng (dựa trên bằng chứng).",
+     "ex": [
+      [
+       "The cakes must be ready soon. They’ve been in the oven for an hour.",
+       "Những chiếc bánh sẽ chín sớm thôi. Chúng đã được nướng trong lò gần 1 tiếng rồi."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "can’t",
+     "x": "Suy luận chắc chắn KHÔNG thể đúng.",
+     "ex": [
+      [
+       "You can’t be hungry. You had a huge lunch.",
+       "Con không thể đói được. Con đã ăn rất nhiều trong bữa trưa mà."
+      ]
+     ]
+    },
+    {
+     "t": "group",
+     "x": "Rất có thể xảy ra"
+    },
+    {
+     "t": "rule",
+     "tag": "should / ought to",
+     "x": "Rất có thể xảy ra, kỳ vọng sẽ xảy ra.",
+     "ex": [
+      [
+       "The traffic isn’t heavy. We should/ought to be there in an hour.",
+       "Đường đang không bị tắc. Chúng ta sẽ đến đó trong một tiếng nữa."
+      ]
+     ]
+    },
+    {
+     "t": "group",
+     "x": "Có thể xảy ra"
+    },
+    {
+     "t": "rule",
+     "tag": "may / might",
+     "x": "Có thể xảy ra (might ít chắc hơn may).",
+     "ex": [
+      [
+       "She may be a friend of Richard’s.",
+       "Cô ấy có thể là một người bạn của Richard."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "can / could",
+     "x": "Có thể xảy ra.",
+     "ex": [
+      [
+       "The storm could get worse.",
+       "Cơn bão có thể chuyển biến xấu hơn."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "1.2. Năng lực (ability)"
+    },
+    {
+     "t": "rule",
+     "tag": "can / could",
+     "x": "Nói về khả năng làm được việc gì: can (hiện tại), could (quá khứ).",
+     "ex": [
+      [
+       "Can you swim underwater?",
+       "Bạn có thể bơi dưới nước không?"
+      ],
+      [
+       "I could play much better ten years ago.",
+       "10 năm trước tôi có thể chơi giỏi hơn bây giờ nhiều."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "be able to",
+     "x": "Có thể làm được (dùng được ở mọi thì).",
+     "ex": [
+      [
+       "He wasn’t able to find his passport.",
+       "Anh ấy đã không thể tìm thấy hộ chiếu."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "manage to",
+     "x": "Xoay xở để làm được (việc khó).",
+     "ex": [
+      [
+       "Have you managed to fix your water tap?",
+       "Bạn đã sửa được vòi nước chưa?"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "1.3. Nghĩa vụ và sự cần thiết"
+    },
+    {
+     "t": "group",
+     "x": "Nghĩa vụ (mức độ cao)"
+    },
+    {
+     "t": "rule",
+     "tag": "must",
+     "x": "Bắt buộc, mạnh.",
+     "ex": [
+      [
+       "You must arrive at 6 to pick up the tickets.",
+       "Em phải đến lúc 6 giờ để lấy vé."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "have to",
+     "x": "Phải (do quy định, hoàn cảnh bên ngoài).",
+     "ex": [
+      [
+       "I have to go up to the hospital twice a week.",
+       "Tôi phải đến bệnh viện hai lần một tuần."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "need to",
+     "x": "Cần phải.",
+     "ex": [
+      [
+       "We need to win this game to get into the final.",
+       "Chúng ta phải thắng trận này để vào chung kết."
+      ]
+     ]
+    },
+    {
+     "t": "group",
+     "x": "Nghĩa vụ (mức độ thấp)"
+    },
+    {
+     "t": "rule",
+     "tag": "should / ought to",
+     "x": "Nên (có thể có sự lựa chọn).",
+     "ex": [
+      [
+       "You should/ought to finish your homework before going out to play.",
+       "Con cần làm xong bài tập trước khi ra ngoài chơi."
+      ]
+     ]
+    },
+    {
+     "t": "group",
+     "x": "Không có nghĩa vụ"
+    },
+    {
+     "t": "rule",
+     "tag": "needn’t / don’t need to",
+     "x": "Không cần.",
+     "ex": [
+      [
+       "I needn’t/don’t need to do it now. I’ll do it later.",
+       "Tôi chưa cần làm nó ngay bây giờ. Tôi sẽ làm sau."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "don’t have to",
+     "x": "Không cần phải (nhưng không bị cấm).",
+     "ex": [
+      [
+       "I don’t have to go to school on Sundays.",
+       "Tôi không cần phải đến trường vào Chủ nhật."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "1.4. Các ý nghĩa khác"
+    },
+    {
+     "t": "group",
+     "x": "(Không) cho phép"
+    },
+    {
+     "t": "rule",
+     "tag": "can(not)",
+     "x": "Xin phép / cho phép / không cho phép (thân mật).",
+     "ex": [
+      [
+       "Can we go out now?",
+       "Giờ chúng em có thể ra ngoài được không ạ?"
+      ],
+      [
+       "You can go now if you’ve finished.",
+       "Nếu làm xong rồi thì các em có thể đi."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "may (not)",
+     "x": "Xin phép / cho phép (trang trọng).",
+     "ex": [
+      [
+       "May I borrow a chair?",
+       "Bác cho cháu mượn một cái ghế được không ạ?"
+      ],
+      [
+       "You may not enter while the exam is in progress.",
+       "Bạn không thể vào khi đang kiểm tra."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "could",
+     "x": "Xin phép lịch sự.",
+     "ex": [
+      [
+       "Could we borrow the car?",
+       "Chúng mình có thể mượn chiếc xe được không?"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "might",
+     "x": "Xin phép RẤT trang trọng (ít dùng).",
+     "ex": [
+      [
+       "Might we have a little more time to finish the exam?",
+       "Chúng em có thể xin thêm chút thời gian để làm nốt bài kiểm tra được không ạ?"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "must not",
+     "x": "Cấm đoán.",
+     "ex": [
+      [
+       "You must not leave your bike in front of the fire exit.",
+       "Bạn không được phép để xe đạp trước lối thoát hỏa hoạn."
+      ]
+     ]
+    },
+    {
+     "t": "group",
+     "x": "Yêu cầu"
+    },
+    {
+     "t": "rule",
+     "tag": "will / would",
+     "x": "Nhờ ai làm gì (would lịch sự hơn).",
+     "ex": [
+      [
+       "Will/Would you close the door?",
+       "Bạn đóng cửa được không?"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "could",
+     "x": "Nhờ lịch sự.",
+     "ex": [
+      [
+       "Could you help us with this?",
+       "Bạn giúp chúng tôi cái này được không?"
+      ]
+     ]
+    },
+    {
+     "t": "group",
+     "x": "Đề nghị"
+    },
+    {
+     "t": "rule",
+     "tag": "will",
+     "x": "Đề nghị giúp, quyết định tức thời.",
+     "ex": [
+      [
+       "I’ll get it. You stay there.",
+       "Để tôi lấy cho. Bạn đứng ở đó đi."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "shall",
+     "x": "Đề nghị hoặc xin ý kiến (đi với I/we).",
+     "ex": [
+      [
+       "Shall I go and make dinner?",
+       "Tôi đi làm bữa tối nhé?"
+      ]
+     ]
+    },
+    {
+     "t": "group",
+     "x": "Lời khuyên / gợi ý"
+    },
+    {
+     "t": "rule",
+     "tag": "should",
+     "x": "Nên làm gì.",
+     "ex": [
+      [
+       "You should apply for that job.",
+       "Bạn nên ứng tuyển cho công việc đó."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2. Cách sử dụng"
+    },
+    {
+     "t": "h3",
+     "x": "2.1. Đặc điểm chung"
+    },
+    {
+     "t": "p",
+     "x": "<b>① Không thay đổi dạng thức</b> (không có -ing, -ed, không đứng sau “to”). Để thể hiện thời gian hoặc đảm bảo cấu trúc ngữ pháp, ta dùng cách diễn đạt khác thay thế (be able to, have to…)."
+    },
+    {
+     "t": "ex",
+     "en": "I’d love to be able to see the Taj Mahal one day.",
+     "vi": "Tôi muốn chiêm ngưỡng đền Taj Mahal một ngày nào đó.",
+     "no": "I’d love to can see …"
+    },
+    {
+     "t": "ex",
+     "en": "They had to sell their house.",
+     "vi": "Họ phải bán nhà.",
+     "no": "They musted sell their house."
+    },
+    {
+     "t": "p",
+     "x": "<b>② Đứng sau chủ ngữ, trước động từ nguyên thể không “to” (Vinf).</b> Sau động từ khuyết thiếu có thể là động từ chính hoặc trợ động từ (be, have)."
+    },
+    {
+     "t": "ex",
+     "en": "We thought he might sell the house.",
+     "vi": "Chúng tôi nghĩ rằng anh ta có thể bán ngôi nhà đó.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>③ Phủ định:</b> thêm <b>not</b> ngay sau động từ khuyết thiếu (trừ have to), không dùng don’t/doesn’t/didn’t. <b>Câu hỏi:</b> đảo chính động từ khuyết thiếu lên trước chủ ngữ."
+    },
+    {
+     "t": "ex",
+     "en": "We can’t hear very well at the back.",
+     "vi": "Chúng tôi ngồi dưới đó không nghe rõ lắm.",
+     "no": "We don’t can hear …"
+    },
+    {
+     "t": "ex",
+     "en": "Could you help me?",
+     "vi": "Bạn có thể giúp tôi được không?",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>④ Dùng trong câu hỏi đuôi:</b>"
+    },
+    {
+     "t": "ex",
+     "en": "You can’t live like that, can you?",
+     "vi": "Bạn không thể sống như vậy đúng không?",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "It could be any of those things, couldn’t it?",
+     "vi": "Nó có thể là bất kỳ cái nào trong số kia đúng không?",
+     "no": null
+    },
+    {
+     "t": "form",
+     "lines": [
+      "(+) S + modal + Vinf",
+      "(–) S + modal + not + Vinf",
+      "(?) Modal + S + Vinf ?"
+     ],
+     "ex": [
+      [
+       "She can swim.",
+       "Cô ấy biết bơi."
+      ],
+      [
+       "She can’t swim.",
+       "Cô ấy không biết bơi."
+      ],
+      [
+       "Can she swim?",
+       "Cô ấy biết bơi không?"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "2.2. Can và Could"
+    },
+    {
+     "t": "cmp",
+     "head": [
+      "",
+      "Can (có thể)",
+      "Could (có thể)"
+     ],
+     "rows": [
+      [
+       "Khả năng (possibility)",
+       [
+        "Điều người nói cho là sự thật hiển nhiên, thể hiện sự chắc chắn.",
+        "It can be very dangerous to cycle in the city.",
+        "Lái xe trong thành phố có thể rất nguy hiểm."
+       ],
+       [
+        "Thể hiện sự không chắc chắn về sự kiện có thể xảy ra ở hiện tại.",
+        "I could travel in July because my exams will probably be finished at the beginning of that month.",
+        "Tôi có thể sẽ đi du lịch vào tháng 7 vì đầu tháng đó chắc tôi đã hoàn thành hết các bài kiểm tra rồi."
+       ]
+      ],
+      [
+       "Cho phép (permission)",
+       [
+        "Dùng để xin phép, cho phép, từ chối cho phép.",
+        "Can I ask you a question? – No, you can’t.",
+        "Cho tớ hỏi câu này được không? – Không được."
+       ],
+       [
+        "Chỉ dùng để xin phép (trang trọng hơn can).",
+        "Could I use your phone?",
+        "Tôi có thể sử dụng điện thoại của ông không?"
+       ]
+      ],
+      [
+       "Năng lực (ability)",
+       [
+        "Năng lực trong hiện tại.",
+        "He can speak English.",
+        "Anh ta có thể nói tiếng Anh."
+       ],
+       [
+        "Năng lực trong quá khứ, hoặc trong tình huống không có thực.",
+        "I could speak English when I was a kid.",
+        "Tôi có thể nói tiếng Anh khi tôi còn nhỏ.",
+        "If we had more money, we could buy a new car.",
+        "Nếu chúng ta có nhiều tiền hơn, chúng ta có thể mua một chiếc ô tô mới."
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "2.3. May và Might"
+    },
+    {
+     "t": "cmp",
+     "head": [
+      "",
+      "May (có thể)",
+      "Might (có thể)"
+     ],
+     "rows": [
+      [
+       "Khả năng",
+       [
+        "Diễn tả khả năng điều gì xảy ra ở hiện tại hoặc tương lai.",
+        "I think I may go to the doctor today and try to get some antibiotics.",
+        "Tôi nghĩ tôi có thể đến gặp bác sĩ hôm nay và xin ít thuốc kháng sinh."
+       ],
+       [
+        "Cũng diễn tả khả năng hiện tại/tương lai (không phải dạng quá khứ của may ở đây), nhưng ít chắc chắn hơn may.",
+        "The dog might bark when we pass by the gate.",
+        "Con chó có thể sủa khi chúng ta đi qua cổng."
+       ]
+      ],
+      [
+       "Xin phép",
+       [
+        "Xin phép, cho phép, không cho phép (trang trọng hơn can, could).",
+        "May I leave the room? – Yes, you may.",
+        "Em xin phép ra ngoài được không ạ? – Được em."
+       ],
+       [
+        "Xin phép (nhưng ít được sử dụng).",
+        "Might I interrupt you for a moment?",
+        "Tôi có thể xen vào một chút được không?"
+       ]
+      ],
+      [
+       "Lời chúc / gợi ý",
+       [
+        "Dùng trong những lời chúc trang trọng.",
+        "May all your dreams come true!",
+        "Mong tất cả những ước mơ của bạn đều trở thành hiện thực!"
+       ],
+       [
+        "Khuyên nhủ, gợi ý lịch sự, thường dùng với like, prefer, want.",
+        "You might like to try one of our wonderful desserts.",
+        "Bạn có thể sẽ thích thử một trong số những món điểm tâm ngon tuyệt của chúng tôi."
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "2.4. Must và Have to"
+    },
+    {
+     "t": "h3",
+     "x": "2.4.1. Must (phải)"
+    },
+    {
+     "t": "p",
+     "x": "<b>① Diễn tả sự cần thiết, bắt buộc</b> phải làm gì (hiện tại và tương lai)."
+    },
+    {
+     "t": "ex",
+     "en": "I must talk to you about the new project.",
+     "vi": "Tôi phải nói cho bạn về dự án mới.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Seat belts must be worn even in the back of the car.",
+     "vi": "Phải thắt dây an toàn kể cả khi ngồi phía sau xe.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Lưu ý 1:</b> Để thể hiện sự bắt buộc trong TƯƠNG LAI, <b>will have to</b> thường được dùng hơn must."
+    },
+    {
+     "t": "ex",
+     "en": "He’ll have to wait five weeks for his eye operation.",
+     "vi": "Anh ta sẽ phải đợi 5 tuần cho ca phẫu thuật mắt.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Lưu ý 2:</b> Để diễn tả sự bắt buộc trong QUÁ KHỨ, dùng <b>had to</b> thay vì must."
+    },
+    {
+     "t": "ex",
+     "en": "Last year, teachers had to make a report on each child every week.",
+     "vi": "Năm ngoái, giáo viên tuần nào cũng phải làm báo cáo cho mỗi học sinh.",
+     "no": "Last year, teachers must make …"
+    },
+    {
+     "t": "p",
+     "x": "<b>② Yêu cầu chủ quan của người nói, lời mời, lời khuyên:</b>"
+    },
+    {
+     "t": "ex",
+     "en": "You must try some of this chocolate cake. It’s delicious.",
+     "vi": "Bạn phải thử cái bánh sôcôla này. Nó siêu ngon!",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "You must come and see us soon.",
+     "vi": "Bạn phải tới thăm chúng tôi sớm nhé.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>③ Suy luận, phỏng đoán chắc chắn</b> (dựa vào sự thật nào đó):"
+    },
+    {
+     "t": "ex",
+     "en": "He’s so small. He must be no more than four years old.",
+     "vi": "Thằng bé rất nhỏ. Nó hẳn là chưa tới bốn tuổi.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "A: He falls asleep in class every morning. – B: He must be out late every night or maybe he works at night.",
+     "vi": "A: Sáng nào cậu ta cũng ngủ trong lớp. – B: Cậu ta hẳn là tối nào cũng về muộn hoặc phải làm việc buổi tối.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Lưu ý 3:</b> Để phủ định một suy luận (điều gì KHÔNG thể xảy ra), dùng <b>can’t / cannot</b>, KHÔNG dùng mustn’t."
+    },
+    {
+     "t": "ex",
+     "en": "It just can’t be true. He can’t have left his job.",
+     "vi": "Đó không thể là thật được. Không thể nào có chuyện anh ta bỏ việc.",
+     "no": "It mustn’t be true."
+    },
+    {
+     "t": "ex",
+     "en": "That cannot be his sister. She looks so different.",
+     "vi": "Đó không thể nào là em gái cậu ta được. Con bé trông khác quá.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Lưu ý 4:</b> <b>Must not (mustn’t)</b> mang nghĩa “không được phép làm gì”, dùng để chỉ sự cấm đoán."
+    },
+    {
+     "t": "ex",
+     "en": "You must not make noise after 9 o’clock.",
+     "vi": "Bạn không được phép làm ồn sau 9h.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.4.2. Have to (phải)"
+    },
+    {
+     "t": "form",
+     "lines": [
+      "(+) S + have to + Vinf",
+      "(–) S + do/does/did not + have to + Vinf",
+      "(?) Do/Does/Did + S + have to + Vinf ?"
+     ],
+     "ex": [
+      [
+       "You have to try these cakes.",
+       "Bạn phải thử những chiếc bánh này."
+      ],
+      [
+       "We don’t have to pay for the food.",
+       "Chúng ta không phải trả tiền đồ ăn."
+      ],
+      [
+       "Do we have to take our shoes off?",
+       "Chúng ta có phải cởi giày không?"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "<b>① Have to</b> có nghĩa gần giống must, diễn tả sự cần thiết, bắt buộc."
+    },
+    {
+     "t": "ex",
+     "en": "You’ve got to drive more slowly! We’re in a 30-mile-an-hour zone.",
+     "vi": "Bạn phải lái chậm lại! Chúng ta đang trong khu vực giới hạn tốc độ 30 dặm/giờ.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>② Have to dùng được ở nhiều dạng</b> nên thay thế must ở thì tương lai, tiếp diễn, quá khứ, hoàn thành, nguyên thể, danh động từ:"
+    },
+    {
+     "t": "ex",
+     "en": "I will have to study for the exam tomorrow.",
+     "vi": "Tôi sẽ phải ôn tập cho bài kiểm tra ngày mai.",
+     "no": "I’ll must study …"
+    },
+    {
+     "t": "ex",
+     "en": "She had to go to school yesterday.",
+     "vi": "Hôm qua cô ấy phải đến trường.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "No one likes having to do household chores.",
+     "vi": "Không ai thích phải làm việc nhà.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>③ Phủ định “not have to”</b> mang nghĩa “không cần phải làm gì” (không cần thiết)."
+    },
+    {
+     "t": "ex",
+     "en": "You don’t have to worry about it. I’ll take care of it.",
+     "vi": "Bạn không cần phải lo về việc đó. Để tôi lo.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.4.3. Phân biệt Must và Have to"
+    },
+    {
+     "t": "cmp",
+     "head": [
+      "",
+      "Must",
+      "Have to"
+     ],
+     "rows": [
+      [
+       "Nguồn gốc của sự bắt buộc",
+       [
+        "Yêu cầu chủ quan, xuất phát từ mong muốn của người nói.",
+        "I must buy some new clothes. Mine look so old.",
+        "Tôi phải mua quần áo mới. Đồ của tôi cũ quá rồi."
+       ],
+       [
+        "Quy định, luật pháp, không xuất phát từ mong muốn của người nói.",
+        "I’m starting a new job as a teacher and we have to wear formal clothes.",
+        "Tôi sắp làm công việc mới là giáo viên và chúng tôi phải ăn mặc lịch sự. (quy định của trường)"
+       ]
+      ],
+      [
+       "Phủ định",
+       [
+        "mustn’t = KHÔNG ĐƯỢC PHÉP (cấm).",
+        "You mustn’t cheat during exams.",
+        "Bạn không được gian lận trong giờ thi."
+       ],
+       [
+        "not have to = KHÔNG CẦN PHẢI (= needn’t), không bị cấm.",
+        "You don’t have to wear a uniform to work.",
+        "Bạn không cần mặc đồng phục đi làm."
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Mẹo nhớ:</b> mustn’t ≠ don’t have to. “You mustn’t smoke here” = cấm hút thuốc. “You don’t have to smoke here” = bạn không cần hút (nhưng hút cũng không sao)."
+    },
+    {
+     "t": "h3",
+     "x": "2.5. Should và Ought to"
+    },
+    {
+     "t": "h3",
+     "x": "2.5.1. Should (nên)"
+    },
+    {
+     "t": "p",
+     "x": "<b>① Lời khuyên và gợi ý:</b>"
+    },
+    {
+     "t": "ex",
+     "en": "You should tell him what you think.",
+     "vi": "Bạn nên nói cho anh ta suy nghĩ của mình.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "We should leave it until tomorrow; it’s late now.",
+     "vi": "Chúng ta nên để mai hẵng làm; giờ đã muộn rồi.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>② Kỳ vọng, hoặc khả năng rất có thể xảy ra trong tương lai:</b>"
+    },
+    {
+     "t": "ex",
+     "en": "There should be a very big crowd at the party. Mary has so many friends.",
+     "vi": "Chắc là sẽ có rất nhiều người ở bữa tiệc. Mary có rất nhiều bạn.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Shall we start? Luke’s delayed but he says he should be here in ten minutes.",
+     "vi": "Chúng ta bắt đầu nhé? Luke đang bị trễ nhưng anh ta nói sẽ có mặt trong 10 phút nữa.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>③ Bổn phận, nghĩa vụ nhưng không mạnh bằng must</b> (với should có thể có sự lựa chọn, còn must thì buộc phải làm theo):"
+    },
+    {
+     "t": "ex",
+     "en": "The assignment should be turned in by 8 p.m. tomorrow.",
+     "vi": "Bài luận phải được nộp trước 8 giờ tối mai.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>④ Trong câu điều kiện</b>, có thể nằm ở mệnh đề chính (thay will, would) hoặc trong mệnh đề if:"
+    },
+    {
+     "t": "ex",
+     "en": "If you should bump into Carol, can you tell her I’m looking for her?",
+     "vi": "Nếu bạn tình cờ gặp Carol, bạn có thể nói với cô ấy là tôi đang tìm cô ấy không?",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "If you could send me the report, I should be very grateful.",
+     "vi": "Nếu bạn gửi cho tôi bản báo cáo, tôi sẽ rất cảm kích.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.5.2. Ought to (nên)"
+    },
+    {
+     "t": "form",
+     "lines": [
+      "(+) S + ought to + Vinf",
+      "(–) S + ought not to + Vinf",
+      "(?) Ought + S + to + Vinf ?"
+     ],
+     "ex": [
+      [
+       "We ought to do more exercise.",
+       "Chúng ta nên tập thể dục nhiều hơn."
+      ],
+      [
+       "We ought not to have ordered so much food.",
+       "Lẽ ra chúng ta không nên gọi nhiều đồ ăn thế."
+      ],
+      [
+       "Ought she to call the police?",
+       "Cô ấy có nên gọi cảnh sát không?"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Hình thức phủ định và nghi vấn của ought to thường ít được sử dụng. Thay vào đó, người ta thường dùng <b>should</b> cho hai loại câu này."
+    },
+    {
+     "t": "p",
+     "x": "<b>① Ought to nói về kỳ vọng, mong đợi:</b>"
+    },
+    {
+     "t": "ex",
+     "en": "They ought to have more parks in the city centre.",
+     "vi": "Họ nên có nhiều công viên hơn ở trung tâm thành phố.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "We ought to eat lots of fruit and vegetables every day.",
+     "vi": "Chúng ta nên ăn nhiều trái cây và rau xanh hằng ngày.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>② Diễn tả khả năng việc gì có thể xảy ra:</b>"
+    },
+    {
+     "t": "ex",
+     "en": "There ought to be some good films at the cinema this weekend.",
+     "vi": "Chắc sẽ có vài bộ phim hay ở rạp cuối tuần này.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The concert ought to only take about two hours so we’ll be home by 12 pm.",
+     "vi": "Buổi hòa nhạc chắc sẽ chỉ diễn ra trong 2 tiếng nên chúng ta sẽ về nhà trước 12 giờ.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.5.3. Phân biệt Should và Ought to"
+    },
+    {
+     "t": "p",
+     "x": "Should và ought to có nghĩa gần tương tự nhau. Ought to mang nghĩa trang trọng hơn nhưng ít được sử dụng hơn should."
+    },
+    {
+     "t": "ex",
+     "en": "We should/ought to clean up the garden.",
+     "vi": "Chúng ta nên dọn vườn.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "Should được dùng nhiều trong câu phủ định và câu hỏi hơn ought to:"
+    },
+    {
+     "t": "ex",
+     "en": "Should we keep a seat for Margaret?",
+     "vi": "Chúng ta có nên giữ chỗ cho Margaret không?",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "He shouldn’t speak to his parents in that way.",
+     "vi": "Anh ta không nên nói chuyện với cha mẹ mình như vậy.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "Should được dùng trong câu hỏi đuôi của mệnh đề chứa ought to:"
+    },
+    {
+     "t": "ex",
+     "en": "There ought to be a speed limit here, shouldn’t there?",
+     "vi": "Nên có một giới hạn tốc độ ở đây, đúng không?",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.6. Need"
+    },
+    {
+     "t": "p",
+     "x": "Need (cần) diễn tả sự cần thiết."
+    },
+    {
+     "t": "ex",
+     "en": "We needn’t spend much time on this topic. It’s not going to be in the exam.",
+     "vi": "Chúng ta không cần dành nhiều thời gian cho chủ đề này. Nó sẽ không xuất hiện trong bài kiểm tra.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Cans of soup needn’t be kept in the fridge.",
+     "vi": "Các hộp súp không cần để trong tủ lạnh.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Lưu ý:</b> Need có thể là động từ khuyết thiếu hoặc động từ chính, nghĩa như nhau. Khi là động từ chính, need chia theo chủ ngữ, thì…"
+    },
+    {
+     "t": "cmp",
+     "head": [
+      "Need là động từ khuyết thiếu",
+      "Need là động từ chính"
+     ],
+     "rows": [
+      [
+       [
+        "Need it be so dark in here?",
+        "Trong này có cần phải tối vậy không?"
+       ],
+       [
+        "Does it need to be so dark in here?",
+        "Trong này có cần phải tối vậy không?"
+       ]
+      ],
+      [
+       [
+        "You needn’t mention this to your father.",
+        "Con không cần nói chuyện này với bố."
+       ],
+       [
+        "You don’t need to mention this to your father.",
+        "Con không cần nói chuyện này với bố."
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Khi theo sau need là cụm danh từ hoặc V-ing, need luôn là <b>động từ chính</b>:"
+    },
+    {
+     "t": "ex",
+     "en": "You don’t need an umbrella.",
+     "vi": "Bạn không cần một cái ô.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "My hair doesn’t need cutting for at least another month.",
+     "vi": "Tóc tôi không cần cắt trong ít nhất là 1 tháng nữa.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.7. Will, Would và Shall"
+    },
+    {
+     "t": "h3",
+     "x": "2.7.1. Will"
+    },
+    {
+     "t": "p",
+     "x": "Diễn tả khả năng chắc chắn sẽ xảy ra, dự đoán, quyết định tức thời, yêu cầu, đề nghị, lời hứa, mệnh lệnh… (xem lại thì Tương lai đơn)."
+    },
+    {
+     "t": "ex",
+     "en": "It’s all wool. It’ll shrink if you wash it in hot water.",
+     "vi": "Nó được làm bằng len. Nó sẽ co lại nếu được giặt bằng nước nóng.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I think I’ll have some orange juice, actually.",
+     "vi": "Tôi nghĩ là tôi sẽ uống chút nước cam.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "This tastes good. Will you give me the recipe?",
+     "vi": "Món này ngon quá. Bạn cho tôi công thức được không?",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.7.2. Would"
+    },
+    {
+     "t": "p",
+     "x": "Diễn tả giả định về tình huống có thể xảy ra, tương lai trong quá khứ, thói quen trong quá khứ, yêu cầu, đề nghị… (xem lại thì Quá khứ đơn)."
+    },
+    {
+     "t": "ex",
+     "en": "When I broke my leg, I thought I would never dance again.",
+     "vi": "Khi tôi bị gãy chân, tôi nghĩ mình sẽ không bao giờ nhảy múa được nữa.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Would you make dinner?",
+     "vi": "Cậu nấu bữa tối được không?",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>Would like/love/prefer/hate + (not) to Vinf:</b> thể hiện mong muốn một cách lịch sự."
+    },
+    {
+     "t": "ex",
+     "en": "I’d prefer not to give you my name.",
+     "vi": "Tôi không muốn cho bạn biết tên tôi.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "We would love to hear you sing.",
+     "vi": "Chúng tôi rất muốn nghe bạn hát.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>Would you like to Vinf…?</b> dùng để đưa ra lời mời, yêu cầu lịch sự:"
+    },
+    {
+     "t": "ex",
+     "en": "Would you like to go to the park with me?",
+     "vi": "Bạn có muốn tới công viên với mình không?",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>Would you mind + V-ing…?</b> hoặc <b>Would you + Vinf…?</b> dùng để yêu cầu, đề nghị lịch sự:"
+    },
+    {
+     "t": "ex",
+     "en": "Would you mind closing the window for me, please?",
+     "vi": "Phiền bạn đóng cửa sổ giúp tôi với.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Would you close the window for me, please?",
+     "vi": "Bạn đóng cửa sổ giúp tôi với.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>Would rather Vinf (than Vinf):</b> thích làm gì hơn (làm gì)."
+    },
+    {
+     "t": "ex",
+     "en": "I’d rather stay at home than go out tonight.",
+     "vi": "Tôi thích ở nhà hơn là ra ngoài tối nay.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I’d rather not go out tonight.",
+     "vi": "Tôi thà không ra ngoài tối nay.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.7.3. Shall"
+    },
+    {
+     "t": "p",
+     "x": "<b>① Đưa ra yêu cầu, đề nghị và xin ý kiến</b> (chủ yếu với I, we):"
+    },
+    {
+     "t": "ex",
+     "en": "Shall I carry your bag?",
+     "vi": "Để tôi xách túi cho bạn nhé?",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Shall I call again on Thursday?",
+     "vi": "Tôi gọi lại vào thứ Năm được không?",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "What shall we do with this?",
+     "vi": "Chúng ta nên làm gì với thứ này?",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>② Dự đoán, thể hiện dự định</b> (chỉ dùng với I, we, trang trọng). Với cách dùng này, will ít trang trọng hơn và được dùng nhiều hơn."
+    },
+    {
+     "t": "ex",
+     "en": "We shall remember this day forever.",
+     "vi": "Chúng tôi sẽ nhớ mãi ngày này.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The new business cards will be ready at the end of the month.",
+     "vi": "Danh thiếp mới sẽ sẵn sàng vào cuối tháng này.",
+     "no": "The new business cards shall be ready …"
+    },
+    {
+     "t": "p",
+     "x": "<b>③ Mệnh lệnh, yêu cầu</b> (bối cảnh rất trang trọng, văn bản quy định):"
+    },
+    {
+     "t": "ex",
+     "en": "This door shall be kept closed at all times.",
+     "vi": "Cánh cửa này phải luôn được đóng.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.8. Một số cách diễn đạt khác"
+    },
+    {
+     "t": "h3",
+     "x": "2.8.1. Be able to"
+    },
+    {
+     "t": "p",
+     "x": "<b>Be able to + Vinf</b> (có thể) nói về khả năng (tạm thời trong một khoảng thời gian), trang trọng hơn can, thường dùng thay can khi đứng sau một động từ khuyết thiếu khác (vì hai modal không đi liền nhau)."
+    },
+    {
+     "t": "ex",
+     "en": "She won’t be able to concentrate.",
+     "vi": "Cô ấy sẽ không thể tập trung được.",
+     "no": "She won’t can concentrate."
+    },
+    {
+     "t": "ex",
+     "en": "I am very sorry but I am not able to give you that information.",
+     "vi": "Tôi rất xin lỗi nhưng tôi không thể cho bạn biết thông tin đó.",
+     "no": null
+    },
+    {
+     "t": "cmp",
+     "head": [
+      "Can / Could",
+      "Be able to"
+     ],
+     "rows": [
+      [
+       [
+        "Năng lực chung, cố định, tích lũy theo thời gian (see, hear, understand, speak, swim…).",
+        "I can speak Vietnamese.",
+        "Tôi có thể nói tiếng Việt."
+       ],
+       [
+        "Năng lực cụ thể trong một tình huống nhất định, hoặc khả năng đạt được sau nỗ lực.",
+        "I was able to finish the test on time.",
+        "Tôi đã có thể hoàn thành bài kiểm tra đúng giờ."
+       ]
+      ],
+      [
+       [
+        "Could diễn tả khả năng chung trong quá khứ.",
+        "When I was a kid, I could speak English fluently.",
+        "Khi còn nhỏ, tôi có thể nói tiếng Anh trôi chảy."
+       ],
+       [
+        "Was/were able to nói về thành tựu cụ thể trong quá khứ (thiên về sự thật đã xảy ra).",
+        "Only one person was able to beat the record.",
+        "Chỉ một người đã phá được kỷ lục."
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "not",
+     "x": "Only one person could beat the record.  (sai: dùng could cho một thành tựu cụ thể đã xảy ra, phải dùng was able to)"
+    },
+    {
+     "t": "p",
+     "x": "<b>Couldn’t</b> và <b>wasn’t/weren’t able to</b> (trang trọng hơn) thay thế được cho nhau trong câu phủ định:"
+    },
+    {
+     "t": "ex",
+     "en": "We couldn’t/weren’t able to finish the marathon in under four hours.",
+     "vi": "Chúng tôi đã không thể hoàn thành cuộc chạy marathon trong dưới 4 tiếng.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.8.2. Be supposed to"
+    },
+    {
+     "t": "p",
+     "x": "<b>Be supposed to + Vinf</b> dùng để nói về yêu cầu, dự định, sắp xếp:"
+    },
+    {
+     "t": "ex",
+     "en": "Where were you? You were supposed to be at the party!",
+     "vi": "Bạn đã ở đâu? Lẽ ra bạn phải có mặt ở bữa tiệc!",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "You’re supposed to have an hour for lunch. That’s the law.",
+     "vi": "Bạn được quyền có một tiếng để ăn trưa. Đó là luật.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "Cũng diễn tả mong đợi, hoặc niềm tin về điều gì đó:"
+    },
+    {
+     "t": "ex",
+     "en": "What am I supposed to do? (= What do you expect me to do?)",
+     "vi": "(Bạn muốn) tôi phải làm gì bây giờ?",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I thought we were supposed to be paid today.",
+     "vi": "Tôi tưởng hôm nay chúng ta sẽ được trả lương.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.8.3. Manage to và Succeed in"
+    },
+    {
+     "t": "p",
+     "x": "<b>Manage to + Vinf</b> diễn tả việc thành công thực hiện hoặc vượt qua một nhiệm vụ khó khăn:"
+    },
+    {
+     "t": "ex",
+     "en": "A small dog had somehow managed to survive the fire.",
+     "vi": "Chú chó nhỏ bằng cách nào đó đã sống sót sau trận hỏa hoạn.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I only just managed to finish on time.",
+     "vi": "Tôi chỉ vừa kịp hoàn thành đúng giờ.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>Succeed in + V-ing</b> diễn tả việc đạt được một mục tiêu, kế hoạch với kết quả như mong đợi:"
+    },
+    {
+     "t": "ex",
+     "en": "The campaign has certainly succeeded in raising public awareness of the issue.",
+     "vi": "Chiến dịch chắc chắn đã thành công trong việc nâng cao nhận thức của cộng đồng về vấn đề này.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "2.9. Bổ sung: Had better và Dare"
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "Hai động từ này có trong danh sách ở đầu bài nhưng tài liệu gốc chưa giải thích, nên phần này là phần bổ sung."
+    },
+    {
+     "t": "rule",
+     "tag": "had better + Vinf",
+     "x": "Tốt hơn là nên (lời khuyên mạnh, có hậu quả nếu không làm). Dạng ngắn: ’d better. Phủ định: had better not. Luôn dùng had, ngay cả khi nói về hiện tại/tương lai.",
+     "ex": [
+      [
+       "You’d better take an umbrella. It’s going to rain.",
+       "Bạn nên mang ô đi. Trời sắp mưa."
+      ],
+      [
+       "We’d better not be late.",
+       "Tốt hơn là chúng ta đừng đến muộn."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "dare (to) + Vinf",
+     "x": "Dám làm gì. Chủ yếu dùng trong câu phủ định và nghi vấn (modal: daren’t, Dare he…?). Khi là động từ thường thì chia theo chủ ngữ: He doesn’t dare to speak.",
+     "ex": [
+      [
+       "I daren’t tell him the truth.",
+       "Tôi không dám nói sự thật với anh ấy."
+      ],
+      [
+       "How dare you speak to me like that!",
+       "Sao bạn dám nói chuyện với tôi như vậy!"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3. Động từ khuyết thiếu hoàn thành (Modal perfect)"
+    },
+    {
+     "t": "p",
+     "x": "Dạng hoàn thành của động từ khuyết thiếu dùng để mô tả những gì đã xảy ra trong quá khứ."
+    },
+    {
+     "t": "form",
+     "lines": [
+      "S + modal verb + have + VP2 (quá khứ phân từ)"
+     ],
+     "ex": [
+      [
+       "He must have studied hard.",
+       "Chắc hẳn anh ấy đã học rất chăm chỉ."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "3.1. Must have VP2"
+    },
+    {
+     "t": "p",
+     "x": "Nghĩa “chắc hẳn là”: suy đoán (dựa vào thực tế) điều gì gần như chắc chắn đã xảy ra trong quá khứ."
+    },
+    {
+     "t": "ex",
+     "en": "He passed the test with flying colors. He must have studied hard.",
+     "vi": "Anh ta đã qua bài kiểm tra với số điểm cao. Chắc hẳn anh ta đã học rất chăm chỉ.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I made a lot of noise when I came home yesterday. You must have heard me.",
+     "vi": "Hôm qua lúc về nhà tôi đã gây khá nhiều tiếng ồn. Chắc hẳn bạn đã nghe thấy tôi.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "3.2. Can’t / Couldn’t have VP2"
+    },
+    {
+     "t": "p",
+     "x": "Là dạng phủ định của must have VP2: suy đoán điều gì chắc chắn KHÔNG thể đã xảy ra."
+    },
+    {
+     "t": "ex",
+     "en": "You can’t have seen Susan. She died last month.",
+     "vi": "Không thể nào bạn nhìn thấy Susan được. Bà ấy đã qua đời vào tháng trước.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "3.3. Could have VP2"
+    },
+    {
+     "t": "p",
+     "x": "<b>Nghĩa 1:</b> giống may/might have VP2, diễn tả phỏng đoán về một việc có thể đã xảy ra nhưng không chắc chắn."
+    },
+    {
+     "t": "ex",
+     "en": "The book is no longer on the table. My mom could have taken it.",
+     "vi": "Quyển sách không ở trên bàn nữa. Chắc là mẹ tôi đã lấy nó đi.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "<b>Nghĩa 2:</b> điều gì ĐÃ CÓ THỂ xảy ra nhưng lại không xảy ra trong quá khứ."
+    },
+    {
+     "t": "ex",
+     "en": "The fire could have been worse. It could have spread upstairs.",
+     "vi": "Đám cháy có thể đã tệ hơn. Nó có thể đã lan lên cả các tầng trên.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I could have woken up early, but I decided to sleep in.",
+     "vi": "Lẽ ra tôi đã có thể dậy sớm, nhưng tôi quyết định ngủ nướng.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "3.4. May / Might have VP2"
+    },
+    {
+     "t": "p",
+     "x": "Phỏng đoán điều gì có thể đã (không) xảy ra trong quá khứ (không chắc chắn)."
+    },
+    {
+     "t": "ex",
+     "en": "Tom didn’t go to school yesterday. He may/might have been ill.",
+     "vi": "Hôm qua Tom không tới trường. Chắc là nó đã bị ốm.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "It may have rained last night, but I’m not sure.",
+     "vi": "Tối qua có thể trời đã mưa, nhưng tôi không chắc.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "3.5. Should(n’t) have VP2"
+    },
+    {
+     "t": "p",
+     "x": "Diễn tả điều gì lẽ ra (không) nên xảy ra trong quá khứ, thể hiện sự hối hận, tiếc nuối."
+    },
+    {
+     "t": "ex",
+     "en": "We should have listened more carefully (but we didn’t).",
+     "vi": "Chúng ta đáng ra nên nghe cẩn thận hơn (nhưng chúng ta đã không làm vậy).",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I shouldn’t have stayed up late last night. Now I’m tired.",
+     "vi": "Đáng ra tối qua tôi không nên thức khuya. Bây giờ tôi mệt quá.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "3.6. Bổ sung: Needn’t have VP2 (không cần làm nhưng đã làm)"
+    },
+    {
+     "t": "rule",
+     "tag": "needn’t have + VP2",
+     "x": "Đã làm một việc nhưng thực ra không cần thiết.",
+     "ex": [
+      [
+       "You needn’t have bought so much food. We only have three guests.",
+       "Bạn không cần mua nhiều đồ ăn thế. Chúng ta chỉ có ba khách thôi."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "So sánh: <b>didn’t need to</b> + Vinf = không cần làm (và có thể đã không làm). <b>needn’t have</b> + VP2 = đã làm rồi nhưng hóa ra không cần."
+    }
+   ],
+   "summary": [
+    [
+     "Chắc chắn đúng / sẽ xảy ra",
+     "will, shall, must",
+     "The cakes must be ready soon."
+    ],
+    [
+     "Chắc chắn KHÔNG đúng",
+     "can’t / cannot",
+     "You can’t be hungry."
+    ],
+    [
+     "Rất có thể",
+     "should, ought to",
+     "We should be there in an hour."
+    ],
+    [
+     "Có thể",
+     "may, might, could, can",
+     "She may be a friend of Richard’s."
+    ],
+    [
+     "Năng lực",
+     "can, could, be able to, manage to",
+     "I could play much better ten years ago."
+    ],
+    [
+     "Bắt buộc (mạnh)",
+     "must, have to, need to",
+     "You must arrive at 6."
+    ],
+    [
+     "Nên (nhẹ)",
+     "should, ought to, had better",
+     "You should apply for that job."
+    ],
+    [
+     "Không cần",
+     "needn’t, don’t need to, don’t have to",
+     "I don’t have to go to school on Sundays."
+    ],
+    [
+     "Cấm",
+     "mustn’t, can’t, may not",
+     "You must not leave your bike here."
+    ],
+    [
+     "Xin phép",
+     "can < could < may < might (trang trọng dần)",
+     "May I borrow a chair?"
+    ],
+    [
+     "Yêu cầu",
+     "will, would, could",
+     "Could you help us with this?"
+    ],
+    [
+     "Đề nghị",
+     "will, shall",
+     "Shall I go and make dinner?"
+    ],
+    [
+     "Quá khứ (suy đoán)",
+     "must / can’t / may / might / could + have + VP2",
+     "He must have studied hard."
+    ],
+    [
+     "Quá khứ (hối tiếc)",
+     "should(n’t) have + VP2",
+     "I shouldn’t have stayed up late."
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: Mức độ chắc chắn (will / must / can’t / should / may / might / could)",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "The cakes have been in the oven for an hour. They ____ be ready soon.",
+       "o": [
+        "must",
+        "can’t",
+        "might not",
+        "needn’t"
+       ],
+       "a": 0,
+       "exp": "Có bằng chứng (nướng gần 1 tiếng) nên suy luận gần như chắc chắn: must."
+      },
+      {
+       "t": "mcq",
+       "q": "You ____ be hungry. You had a huge lunch just an hour ago.",
+       "o": [
+        "must",
+        "can’t",
+        "should",
+        "may"
+       ],
+       "a": 1,
+       "exp": "Suy luận chắc chắn KHÔNG thể đúng: can’t (không dùng mustn’t)."
+      },
+      {
+       "t": "mcq",
+       "q": "The traffic isn’t heavy. We ____ be there in an hour.",
+       "o": [
+        "should",
+        "shall not",
+        "can’t",
+        "mustn’t"
+       ],
+       "a": 0,
+       "exp": "Kỳ vọng, rất có thể xảy ra: should (hoặc ought to)."
+      },
+      {
+       "t": "mcq",
+       "q": "Look at those dark clouds. It ____ rain later, but I’m not sure.",
+       "o": [
+        "will definitely",
+        "can’t",
+        "might",
+        "must"
+       ],
+       "a": 2,
+       "exp": "“but I’m not sure” cho thấy không chắc chắn: might (hoặc may/could)."
+      },
+      {
+       "t": "mcq",
+       "q": "He’s been working since 5 a.m. He ____ be exhausted.",
+       "o": [
+        "can’t",
+        "ought not",
+        "must",
+        "needn’t"
+       ],
+       "a": 2,
+       "exp": "Dựa vào sự thật (làm việc từ 5 giờ sáng) nên suy luận chắc chắn: must be."
+      },
+      {
+       "t": "mcq",
+       "q": "That ____ be Tom’s sister. Tom doesn’t have a sister.",
+       "o": [
+        "might to",
+        "must",
+        "should",
+        "can’t"
+       ],
+       "a": 3,
+       "exp": "Tom không có chị/em gái, nên điều này chắc chắn KHÔNG đúng: can’t."
+      },
+      {
+       "t": "mcq",
+       "q": "Which sentence shows the HIGHEST certainty that something is true?",
+       "o": [
+        "She might be at home.",
+        "She must be at home.",
+        "She could be at home.",
+        "She may be at home."
+       ],
+       "a": 1,
+       "exp": "Must (suy luận) chắc chắn nhất; may/might/could chỉ là khả năng, might ít chắc nhất."
+      },
+      {
+       "t": "mcq",
+       "q": "My birthday ____ fall on Monday this year. I checked the calendar.",
+       "o": [
+        "might",
+        "ought",
+        "could",
+        "will"
+       ],
+       "a": 3,
+       "exp": "Đã kiểm tra lịch nên chắc chắn: will."
+      },
+      {
+       "t": "mcq",
+       "q": "Which modal is the LEAST certain?",
+       "o": [
+        "will",
+        "must",
+        "should",
+        "might"
+       ],
+       "a": 3,
+       "exp": "Thang chắc chắn: will/must/can’t > should/ought to > may > might/could."
+      },
+      {
+       "t": "mcq",
+       "q": "“Chắc hẳn anh ấy là bác sĩ” (suy luận mạnh) nói là:",
+       "o": [
+        "He needn’t be a doctor.",
+        "He must be a doctor.",
+        "He mustn’t be a doctor.",
+        "He should to be a doctor."
+       ],
+       "a": 1,
+       "exp": "Suy luận khẳng định dùng must + be. Không có “to” sau should/must."
+      },
+      {
+       "t": "mcq",
+       "q": "“Không thể nào cô ấy đã đi rồi” (phủ định suy luận) → dùng:",
+       "o": [
+        "She can’t be gone.",
+        "She shouldn’t be gone.",
+        "She mustn’t be gone.",
+        "She doesn’t can be gone."
+       ],
+       "a": 0,
+       "exp": "Phủ định của suy luận “must” là can’t. Mustn’t có nghĩa là cấm."
+      },
+      {
+       "t": "mcq",
+       "q": "Her phone is switched off. She ____ be on the plane now.",
+       "o": [
+        "shall",
+        "may",
+        "ought",
+        "mustn’t"
+       ],
+       "a": 1,
+       "exp": "Chỉ là phỏng đoán có thể xảy ra: may (hoặc might/could)."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Can / Could / May / Might (khả năng, năng lực, xin phép)",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "I ____ play the piano when I was five.",
+       "o": [
+        "may",
+        "could",
+        "can",
+        "might"
+       ],
+       "a": 1,
+       "exp": "Năng lực chung trong quá khứ: could."
+      },
+      {
+       "t": "mcq",
+       "q": "“____ I borrow your pen?” (xin phép trang trọng)",
+       "o": [
+        "Are",
+        "Am",
+        "Do",
+        "May"
+       ],
+       "a": 3,
+       "exp": "May là cách xin phép trang trọng hơn can/could."
+      },
+      {
+       "t": "mcq",
+       "q": "Which sentence is the MOST formal way to ask for permission?",
+       "o": [
+        "Can I interrupt you?",
+        "Might I interrupt you for a moment?",
+        "Could I interrupt you?",
+        "May I interrupt you?"
+       ],
+       "a": 1,
+       "exp": "Might I… cực kỳ trang trọng (ít dùng). Thứ tự trang trọng: can < could < may < might."
+      },
+      {
+       "t": "mcq",
+       "q": "“Can I ask you a question?” – “No, you ____.”",
+       "o": [
+        "not can",
+        "can’t",
+        "don’t can",
+        "mustn’t to"
+       ],
+       "a": 1,
+       "exp": "Từ chối cho phép: can’t. Không dùng don’t can."
+      },
+      {
+       "t": "mcq",
+       "q": "If we had more money, we ____ buy a new car.",
+       "o": [
+        "can",
+        "must",
+        "could",
+        "may"
+       ],
+       "a": 2,
+       "exp": "Tình huống không có thực (câu điều kiện loại 2): could."
+      },
+      {
+       "t": "mcq",
+       "q": "It ____ be very dangerous to cycle in the city. (sự thật hiển nhiên)",
+       "o": [
+        "may to",
+        "must to",
+        "might to",
+        "can"
+       ],
+       "a": 3,
+       "exp": "Điều người nói cho là hiển nhiên, chắc chắn: can."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ travel in July, but I’m not sure yet.",
+       "o": [
+        "will definitely",
+        "could",
+        "can’t",
+        "must"
+       ],
+       "a": 1,
+       "exp": "Không chắc chắn: could (hoặc may/might)."
+      },
+      {
+       "t": "mcq",
+       "q": "Which sentence is correct?",
+       "o": [
+        "You may to go now.",
+        "You may going now.",
+        "You mays go now.",
+        "You may go now."
+       ],
+       "a": 3,
+       "exp": "Modal + Vinf không “to”, không thêm -s, không -ing."
+      },
+      {
+       "t": "mcq",
+       "q": "“Mong tất cả ước mơ của bạn thành hiện thực!”",
+       "o": [
+        "Must all your dreams come true!",
+        "Might all your dreams to come true!",
+        "May all your dreams come true!",
+        "Can all your dreams come true!"
+       ],
+       "a": 2,
+       "exp": "May dùng trong lời chúc trang trọng."
+      },
+      {
+       "t": "mcq",
+       "q": "You ____ like to try one of our desserts. (gợi ý lịch sự của nhân viên nhà hàng)",
+       "o": [
+        "might",
+        "can’t",
+        "must",
+        "shall"
+       ],
+       "a": 0,
+       "exp": "Might like to… = gợi ý lịch sự (thường với like, prefer, want)."
+      },
+      {
+       "t": "mcq",
+       "q": "Which one is a request for permission?",
+       "o": [
+        "We could borrow the car yesterday.",
+        "The car could be broken.",
+        "Could we borrow the car?",
+        "We could swim when we were five."
+       ],
+       "a": 2,
+       "exp": "Chỉ câu đầu là hỏi xin phép. Các câu còn lại: khả năng/năng lực quá khứ."
+      },
+      {
+       "t": "mcq",
+       "q": "The dog ____ bark when we pass the gate. It does that sometimes.",
+       "o": [
+        "ought",
+        "might",
+        "must",
+        "needn’t"
+       ],
+       "a": 1,
+       "exp": "Khả năng có thể xảy ra (ít chắc chắn): might."
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: Must / Have to / Mustn’t / Don’t have to",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Last year, teachers ____ write a report on each child every week.",
+       "o": [
+        "musted",
+        "had to",
+        "must",
+        "have to"
+       ],
+       "a": 1,
+       "exp": "Quá khứ của bắt buộc dùng had to; must không có dạng quá khứ."
+      },
+      {
+       "t": "mcq",
+       "q": "He ____ wait five weeks for his eye operation. (tương lai)",
+       "o": [
+        "will must",
+        "must to",
+        "will have to",
+        "will has to"
+       ],
+       "a": 2,
+       "exp": "Tương lai: will have to. Không dùng will must."
+      },
+      {
+       "t": "mcq",
+       "q": "You ____ cheat during the exam. It is strictly forbidden.",
+       "o": [
+        "can’t to",
+        "mustn’t",
+        "needn’t",
+        "don’t have to"
+       ],
+       "a": 1,
+       "exp": "Cấm đoán: mustn’t."
+      },
+      {
+       "t": "mcq",
+       "q": "You ____ wear a uniform to work. It’s optional.",
+       "o": [
+        "can’t",
+        "mustn’t",
+        "shouldn’t to",
+        "don’t have to"
+       ],
+       "a": 3,
+       "exp": "Không bắt buộc (nhưng không bị cấm): don’t have to."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m starting a new job and we ____ wear formal clothes. (quy định của công ty)",
+       "o": [
+        "mustn’t",
+        "ought",
+        "have to",
+        "may"
+       ],
+       "a": 2,
+       "exp": "Quy định từ bên ngoài, không phải ý muốn của người nói: have to."
+      },
+      {
+       "t": "mcq",
+       "q": "I look so old in these clothes. I ____ buy some new ones. (mong muốn của chính tôi)",
+       "o": [
+        "mustn’t",
+        "must",
+        "don’t have to",
+        "had to"
+       ],
+       "a": 1,
+       "exp": "Yêu cầu chủ quan, xuất phát từ mong muốn người nói: must."
+      },
+      {
+       "t": "mcq",
+       "q": "Which sentence has the SAME meaning as “You needn’t come.”?",
+       "o": [
+        "You don’t have to come.",
+        "You can’t come.",
+        "You shouldn’t to come.",
+        "You mustn’t come."
+       ],
+       "a": 0,
+       "exp": "needn’t = don’t have to = không cần."
+      },
+      {
+       "t": "mcq",
+       "q": "Which sentence means “it is forbidden”?",
+       "o": [
+        "You didn’t need to park here.",
+        "You needn’t park here.",
+        "You don’t have to park here.",
+        "You mustn’t park here."
+       ],
+       "a": 3,
+       "exp": "mustn’t = cấm. Các câu còn lại nghĩa là không cần thiết."
+      },
+      {
+       "t": "mcq",
+       "q": "____ we take our shoes off?",
+       "o": [
+        "Have… to",
+        "Are… have to",
+        "Do… have to",
+        "Must… to"
+       ],
+       "a": 2,
+       "exp": "Nghi vấn của have to dùng trợ động từ: Do we have to take…?"
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ pay for the food. It’s free.",
+       "o": [
+        "haven’t to",
+        "mustn’t to",
+        "don’t have to",
+        "not have to"
+       ],
+       "a": 2,
+       "exp": "Phủ định have to: do/does/did + not + have to."
+      },
+      {
+       "t": "mcq",
+       "q": "Seat belts ____ be worn even in the back of the car.",
+       "o": [
+        "might",
+        "must",
+        "would",
+        "can"
+       ],
+       "a": 1,
+       "exp": "Quy định bắt buộc (câu bị động): must be worn."
+      },
+      {
+       "t": "mcq",
+       "q": "She ____ go to school yesterday, although she was ill.",
+       "o": [
+        "must",
+        "has to",
+        "have to",
+        "had to"
+       ],
+       "a": 3,
+       "exp": "Quá khứ: had to."
+      },
+      {
+       "t": "mcq",
+       "q": "No one likes ____ do household chores.",
+       "o": [
+        "to must",
+        "having to",
+        "must",
+        "have to"
+       ],
+       "a": 1,
+       "exp": "Sau like dùng V-ing; must không có dạng V-ing nên dùng having to."
+      },
+      {
+       "t": "mcq",
+       "q": "You ____ try this chocolate cake. It’s delicious! (lời khuyên/mời nhiệt tình)",
+       "o": [
+        "must",
+        "shall to",
+        "mustn’t",
+        "don’t have"
+       ],
+       "a": 0,
+       "exp": "Must dùng để mời/khuyên một cách nhiệt tình theo ý người nói."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: Should / Ought to / Need",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "You ____ apply for that job. You’d be perfect for it.",
+       "o": [
+        "must to",
+        "needn’t",
+        "dare",
+        "should"
+       ],
+       "a": 3,
+       "exp": "Lời khuyên: should."
+      },
+      {
+       "t": "mcq",
+       "q": "There ____ be a big crowd at the party. Mary has so many friends.",
+       "o": [
+        "ought",
+        "should",
+        "can’t",
+        "mustn’t"
+       ],
+       "a": 1,
+       "exp": "Kỳ vọng/khả năng cao: should. (Ought thiếu “to”)"
+      },
+      {
+       "t": "mcq",
+       "q": "Which sentence is correct?",
+       "o": [
+        "We oughts to do more exercise.",
+        "We ought do more exercise.",
+        "We ought to doing more exercise.",
+        "We ought to do more exercise."
+       ],
+       "a": 3,
+       "exp": "ought to + Vinf."
+      },
+      {
+       "t": "mcq",
+       "q": "Which is the more common negative form for “ought to”?",
+       "o": [
+        "shouldn’t",
+        "ought not to",
+        "don’t ought to",
+        "oughtn’t to"
+       ],
+       "a": 0,
+       "exp": "Phủ định/nghi vấn của ought to ít dùng; người ta thường dùng should."
+      },
+      {
+       "t": "mcq",
+       "q": "There ought to be a speed limit here, ____?",
+       "o": [
+        "shouldn’t there",
+        "oughtn’t it",
+        "doesn’t there",
+        "ought there"
+       ],
+       "a": 0,
+       "exp": "Câu hỏi đuôi của ought to dùng should: shouldn’t there?"
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ spend much time on this topic. It’s not in the exam.",
+       "o": [
+        "oughtn’t to",
+        "needn’t",
+        "don’t can",
+        "mustn’t"
+       ],
+       "a": 1,
+       "exp": "Không cần thiết: needn’t = don’t need to."
+      },
+      {
+       "t": "mcq",
+       "q": "Which sentence uses “need” as a MAIN verb?",
+       "o": [
+        "You needn’t mention this.",
+        "Does it need to be so dark in here?",
+        "Need we go now?",
+        "Need it be so dark in here?"
+       ],
+       "a": 1,
+       "exp": "Need là động từ chính khi có do/does và to: Does it need to…?"
+      },
+      {
+       "t": "mcq",
+       "q": "You ____ an umbrella. It’s sunny all day.",
+       "o": [
+        "mustn’t",
+        "don’t need",
+        "needs not",
+        "needn’t"
+       ],
+       "a": 1,
+       "exp": "Sau need là danh từ (an umbrella) thì need là động từ chính: don’t need + N."
+      },
+      {
+       "t": "mcq",
+       "q": "My hair doesn’t ____ cutting for another month.",
+       "o": [
+        "must",
+        "need",
+        "needn’t",
+        "needs"
+       ],
+       "a": 1,
+       "exp": "Need + V-ing, là động từ chính nên sau doesn’t giữ nguyên: need."
+      },
+      {
+       "t": "mcq",
+       "q": "“Bạn nên đến gặp bác sĩ.” Chọn câu đúng.",
+       "o": [
+        "You should seeing a doctor.",
+        "You should see a doctor.",
+        "You should to see a doctor.",
+        "You shoulds see a doctor."
+       ],
+       "a": 1,
+       "exp": "should + Vinf, không to, không -ing, không -s."
+      },
+      {
+       "t": "mcq",
+       "q": "He ____ speak to his parents like that. It’s rude.",
+       "o": [
+        "doesn’t should",
+        "not should",
+        "shouldn’t",
+        "shouldn’t to"
+       ],
+       "a": 2,
+       "exp": "Phủ định của should: shouldn’t."
+      },
+      {
+       "t": "mcq",
+       "q": "“Chúng ta có nên giữ chỗ cho Margaret không?” Chọn câu đúng.",
+       "o": [
+        "Should we to keep a seat?",
+        "Do we should keep a seat?",
+        "Are we should keep a seat?",
+        "Should we keep a seat for Margaret?"
+       ],
+       "a": 3,
+       "exp": "Câu hỏi của modal: đảo modal lên trước chủ ngữ."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: Will / Would / Shall và các cách nói lịch sự",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "“____ I carry your bag?” (đề nghị giúp)",
+       "o": [
+        "Shall",
+        "Ought",
+        "Must",
+        "Will"
+       ],
+       "a": 0,
+       "exp": "Shall I…? dùng để đề nghị hoặc xin ý kiến."
+      },
+      {
+       "t": "mcq",
+       "q": "The new business cards ____ be ready at the end of the month. (ít trang trọng, phổ biến)",
+       "o": [
+        "will",
+        "shan’t to",
+        "shall",
+        "would to"
+       ],
+       "a": 0,
+       "exp": "Với nghĩa dự đoán thông thường, will phổ biến hơn shall."
+      },
+      {
+       "t": "mcq",
+       "q": "I’d rather ____ at home than go out tonight.",
+       "o": [
+        "to stay",
+        "stay",
+        "stayed",
+        "staying"
+       ],
+       "a": 1,
+       "exp": "would rather + Vinf (không to)."
+      },
+      {
+       "t": "mcq",
+       "q": "Which is the most polite request?",
+       "o": [
+        "Close the window.",
+        "You close the window.",
+        "Will close you window?",
+        "Would you mind closing the window?"
+       ],
+       "a": 3,
+       "exp": "Would you mind + V-ing là cách nhờ rất lịch sự."
+      },
+      {
+       "t": "mcq",
+       "q": "“Would you mind ____ the window?”",
+       "o": [
+        "close",
+        "closing",
+        "to close",
+        "closed"
+       ],
+       "a": 1,
+       "exp": "mind + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "We would love ____ you sing.",
+       "o": [
+        "hear",
+        "hears",
+        "to hear",
+        "hearing"
+       ],
+       "a": 2,
+       "exp": "would love + to Vinf."
+      },
+      {
+       "t": "mcq",
+       "q": "When I broke my leg, I thought I ____ never dance again.",
+       "o": [
+        "shall",
+        "will",
+        "must",
+        "would"
+       ],
+       "a": 3,
+       "exp": "Tương lai trong quá khứ: would."
+      },
+      {
+       "t": "mcq",
+       "q": "“I’ll get it. You stay there.” Câu này diễn tả:",
+       "o": [
+        "sự suy luận chắc chắn",
+        "đề nghị / quyết định tức thời",
+        "lời cấm",
+        "thói quen trong quá khứ"
+       ],
+       "a": 1,
+       "exp": "I’ll… dùng khi đưa ra quyết định tức thời hoặc đề nghị giúp."
+      },
+      {
+       "t": "mcq",
+       "q": "“This door ____ be kept closed at all times.” (văn bản quy định rất trang trọng)",
+       "o": [
+        "might",
+        "dare",
+        "ought",
+        "shall"
+       ],
+       "a": 3,
+       "exp": "Shall dùng trong quy định, mệnh lệnh trang trọng."
+      },
+      {
+       "t": "mcq",
+       "q": "Với nghĩa đề nghị hoặc xin ý kiến, shall chủ yếu đi với chủ ngữ nào?",
+       "o": [
+        "you only",
+        "I / we",
+        "he / she",
+        "they only"
+       ],
+       "a": 1,
+       "exp": "Shall dùng để đề nghị/xin ý kiến chủ yếu với I và we: Shall I…? Shall we…?"
+      }
+     ]
+    },
+    {
+     "title": "Bài 6: Be able to / Manage to / Be supposed to / Succeed in",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "She won’t ____ concentrate in this noise.",
+       "o": [
+        "could to",
+        "able to",
+        "can",
+        "be able to"
+       ],
+       "a": 3,
+       "exp": "Hai modal không đi liền nhau: will + can sai, dùng will be able to."
+      },
+      {
+       "t": "mcq",
+       "q": "I was ____ finish the test on time. (một lần cụ thể)",
+       "o": [
+        "could to",
+        "able to",
+        "can",
+        "able"
+       ],
+       "a": 1,
+       "exp": "Thành tựu cụ thể trong quá khứ: was/were able to."
+      },
+      {
+       "t": "mcq",
+       "q": "Only one person ____ beat the record.",
+       "o": [
+        "can",
+        "could",
+        "might to",
+        "was able to"
+       ],
+       "a": 3,
+       "exp": "Thành tựu cụ thể đã xảy ra: was able to (không dùng could)."
+      },
+      {
+       "t": "mcq",
+       "q": "When I was a kid, I ____ speak English fluently.",
+       "o": [
+        "could",
+        "was able for",
+        "can",
+        "managed"
+       ],
+       "a": 0,
+       "exp": "Khả năng chung trong quá khứ: could."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ finish the marathon in under four hours. (phủ định, quá khứ)",
+       "o": [
+        "didn’t could",
+        "not can",
+        "mustn’t",
+        "couldn’t"
+       ],
+       "a": 3,
+       "exp": "Phủ định quá khứ: couldn’t hoặc weren’t able to."
+      },
+      {
+       "t": "mcq",
+       "q": "“You ____ be at the party!” (lẽ ra bạn phải có mặt)",
+       "o": [
+        "supposed to",
+        "are suppose to",
+        "were supposed to",
+        "were suppose"
+       ],
+       "a": 2,
+       "exp": "be supposed to dùng cho yêu cầu/dự định không thành: were supposed to be."
+      },
+      {
+       "t": "mcq",
+       "q": "A small dog somehow ____ to survive the fire.",
+       "o": [
+        "could",
+        "succeeded",
+        "managed",
+        "was manage"
+       ],
+       "a": 2,
+       "exp": "manage to + Vinf = xoay xở được (việc khó). Succeed thì đi với in + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "The campaign has succeeded ____ raising public awareness.",
+       "o": [
+        "for",
+        "at",
+        "to",
+        "in"
+       ],
+       "a": 3,
+       "exp": "succeed in + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "I thought we ____ be paid today. (tôi tưởng chúng ta sẽ được trả lương)",
+       "o": [
+        "must",
+        "could to",
+        "were manage to",
+        "were supposed to"
+       ],
+       "a": 3,
+       "exp": "be supposed to diễn tả mong đợi/kế hoạch."
+      },
+      {
+       "t": "mcq",
+       "q": "Which sentence is correct?",
+       "o": [
+        "Did you managed to fix your tap?",
+        "Have you managed to fix your tap?",
+        "Have you managed fixing your tap?",
+        "Have you manage to fix your tap?"
+       ],
+       "a": 1,
+       "exp": "manage to + Vinf; thì hiện tại hoàn thành dùng managed (VP2)."
+      }
+     ]
+    },
+    {
+     "title": "Bài 7: Động từ khuyết thiếu hoàn thành (modal perfect)",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "He passed the test with flying colors. He ____ studied hard.",
+       "o": [
+        "should have",
+        "must",
+        "must have",
+        "can’t have"
+       ],
+       "a": 2,
+       "exp": "Suy luận chắc chắn về quá khứ: must have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "You ____ seen Susan. She died last month.",
+       "o": [
+        "don’t have",
+        "shouldn’t",
+        "mustn’t have",
+        "can’t have"
+       ],
+       "a": 3,
+       "exp": "Chắc chắn không thể đã xảy ra: can’t/couldn’t have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "Tom didn’t go to school yesterday. He ____ been ill. (không chắc)",
+       "o": [
+        "should",
+        "might have",
+        "must",
+        "shall have"
+       ],
+       "a": 1,
+       "exp": "Phỏng đoán không chắc: may/might/could have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ stayed up so late. Now I’m tired. (hối hận)",
+       "o": [
+        "mustn’t have",
+        "can’t have",
+        "couldn’t",
+        "shouldn’t have"
+       ],
+       "a": 3,
+       "exp": "Hối tiếc về việc đã làm: shouldn’t have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ listened more carefully (but we didn’t).",
+       "o": [
+        "can’t have",
+        "may have",
+        "must have",
+        "should have"
+       ],
+       "a": 3,
+       "exp": "Lẽ ra nên làm nhưng đã không làm: should have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "The fire ____ been worse. It could have spread upstairs.",
+       "o": [
+        "could have",
+        "should had",
+        "must have",
+        "can’t have"
+       ],
+       "a": 0,
+       "exp": "Điều đã có thể xảy ra nhưng không xảy ra: could have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "The book isn’t on the table. My mom ____ taken it. (phỏng đoán)",
+       "o": [
+        "could had",
+        "could have",
+        "must to have",
+        "can have"
+       ],
+       "a": 1,
+       "exp": "Phỏng đoán không chắc chắn: could/may/might have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "Which is the correct structure for modal perfect?",
+       "o": [
+        "modal + had + V-ing",
+        "modal + to have + V",
+        "modal + has + VP2",
+        "modal + have + VP2"
+       ],
+       "a": 3,
+       "exp": "Cấu trúc: S + modal + have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ woken up early, but I decided to sleep in.",
+       "o": [
+        "must have",
+        "can’t have",
+        "could have",
+        "should to"
+       ],
+       "a": 2,
+       "exp": "Lẽ ra đã có thể (nhưng không làm): could have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "You ____ bought so much food. We only have three guests. (đã mua, nhưng không cần)",
+       "o": [
+        "can’t have",
+        "don’t need",
+        "mustn’t have",
+        "needn’t have"
+       ],
+       "a": 3,
+       "exp": "needn’t have + VP2: đã làm nhưng không cần thiết."
+      },
+      {
+       "t": "mcq",
+       "q": "It ____ rained last night, but I’m not sure.",
+       "o": [
+        "can’t have",
+        "must have",
+        "may have",
+        "should have"
+       ],
+       "a": 2,
+       "exp": "“I’m not sure” → may/might have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "I made a lot of noise when I came home. You ____ heard me.",
+       "o": [
+        "can’t have",
+        "needn’t",
+        "must have",
+        "shouldn’t have"
+       ],
+       "a": 2,
+       "exp": "Gần như chắc chắn: must have + VP2."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu SAI:",
+       "o": [
+        "He must has finished it.",
+        "He can’t have finished it.",
+        "He might have finished it.",
+        "He must have finished it."
+       ],
+       "a": 0,
+       "exp": "Sau modal phải là have (không phải has): must have + VP2."
+      }
+     ]
+    },
+    {
+     "title": "Bài 8: Tìm câu đúng (hình thức: phủ định, nghi vấn, câu hỏi đuôi, lỗi thường gặp)",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Chọn câu ĐÚNG:",
+       "o": [
+        "We can’t to hear very well at the back.",
+        "We don’t can hear very well at the back.",
+        "We can’t hear very well at the back.",
+        "We cannot hearing very well at the back."
+       ],
+       "a": 2,
+       "exp": "Phủ định: modal + not + Vinf; không dùng don’t."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu ĐÚNG:",
+       "o": [
+        "I’d love to be able to see the Taj Mahal.",
+        "I’d love to can see the Taj Mahal.",
+        "I’d love can see the Taj Mahal.",
+        "I’d love to must see the Taj Mahal."
+       ],
+       "a": 0,
+       "exp": "Sau to phải dùng be able to vì can không có dạng nguyên mẫu “to can”."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu ĐÚNG:",
+       "o": [
+        "They had to sell their house.",
+        "They had sell their house.",
+        "They must sold their house.",
+        "They musted sell their house."
+       ],
+       "a": 0,
+       "exp": "must không có quá khứ; dùng had to."
+      },
+      {
+       "t": "mcq",
+       "q": "You can’t live like that, ____?",
+       "o": [
+        "do you",
+        "don’t you",
+        "can you",
+        "can’t you"
+       ],
+       "a": 2,
+       "exp": "Câu hỏi đuôi: vế phủ định thì đuôi khẳng định, dùng chính modal: can you?"
+      },
+      {
+       "t": "mcq",
+       "q": "It could be any of those things, ____?",
+       "o": [
+        "couldn’t it",
+        "doesn’t it",
+        "isn’t it",
+        "can’t it"
+       ],
+       "a": 0,
+       "exp": "Đuôi dùng chính modal ở thể phủ định: couldn’t it?"
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu ĐÚNG:",
+       "o": [
+        "Could you to help me?",
+        "You could help me?",
+        "Could you help me?",
+        "Do you could help me?"
+       ],
+       "a": 2,
+       "exp": "Câu hỏi: đưa modal lên trước chủ ngữ."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu ĐÚNG:",
+       "o": [
+        "She can swims very well.",
+        "She can swim very well.",
+        "She cans swim very well.",
+        "She can to swim very well."
+       ],
+       "a": 1,
+       "exp": "Modal không thêm -s ở ngôi thứ ba và theo sau là Vinf."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu ĐÚNG:",
+       "o": [
+        "Last night I musted work late.",
+        "Last night I have to work late.",
+        "Last night I must work late.",
+        "Last night I had to work late."
+       ],
+       "a": 3,
+       "exp": "Quá khứ: had to."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu ĐÚNG:",
+       "o": [
+        "I will has to study for the exam tomorrow.",
+        "I will must study for the exam tomorrow.",
+        "I’ll must study for the exam tomorrow.",
+        "I will have to study for the exam tomorrow."
+       ],
+       "a": 3,
+       "exp": "Tương lai của bắt buộc: will have to."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu ĐÚNG:",
+       "o": [
+        "That mustn’t to be his sister.",
+        "That mustn’t be his sister.",
+        "That cannot be his sister.",
+        "That doesn’t must be his sister."
+       ],
+       "a": 2,
+       "exp": "Phủ định của suy luận: can’t/cannot, không dùng mustn’t."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu ĐÚNG:",
+       "o": [
+        "You’d better not be late.",
+        "You’d better don’t be late.",
+        "You’d better to not be late.",
+        "You better not to be late."
+       ],
+       "a": 0,
+       "exp": "Phủ định của had better: had better not + Vinf."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu ĐÚNG:",
+       "o": [
+        "I daren’t tell him the truth.",
+        "I don’t daren’t tell him the truth.",
+        "I dare not telling him.",
+        "I daren’t to telling him the truth."
+       ],
+       "a": 0,
+       "exp": "dare dùng như modal chủ yếu ở phủ định: daren’t + Vinf."
+      }
+     ]
+    },
+    {
+     "title": "Bài 9: Điền từ (tự gõ đáp án)",
+     "items": [
+      {
+       "t": "fill",
+       "q": "Last year, teachers ____ (must) make a report every week.",
+       "a": [
+        "had to"
+       ],
+       "exp": "Quá khứ của must là had to.",
+       "hint": "Một cụm gồm 2 từ + to"
+      },
+      {
+       "t": "fill",
+       "q": "You ____ be hungry! You had a huge lunch. (chắc chắn không)",
+       "a": [
+        "can’t",
+        "cannot"
+       ],
+       "exp": "Suy luận phủ định: can’t.",
+       "hint": "Viết dạng rút gọn"
+      },
+      {
+       "t": "fill",
+       "q": "He passed with high marks. He ____ ____ studied hard. (chắc hẳn)",
+       "a": [
+        "must have"
+       ],
+       "exp": "Suy luận chắc chắn về quá khứ: must have + VP2.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "I ____ ____ ____ finish the test on time. (was able to, 1 lần cụ thể)",
+       "a": [
+        "was able to"
+       ],
+       "exp": "Thành tựu cụ thể quá khứ: was able to.",
+       "hint": "3 từ"
+      },
+      {
+       "t": "fill",
+       "q": "You ____ smoke in the hospital. It is forbidden.",
+       "a": [
+        "mustn’t",
+        "must not"
+       ],
+       "exp": "Cấm đoán: mustn’t (must not).",
+       "hint": "Dạng rút gọn"
+      },
+      {
+       "t": "fill",
+       "q": "You ____ ____ ____ come early. It starts at ten. (không cần)",
+       "a": [
+        "don’t have to",
+        "do not have to",
+        "needn’t",
+        "don’t need to"
+       ],
+       "exp": "Không bắt buộc: don’t have to (hoặc needn’t).",
+       "hint": "3 từ"
+      },
+      {
+       "t": "fill",
+       "q": "We ____ ____ listened more carefully, but we didn’t. (lẽ ra nên)",
+       "a": [
+        "should have",
+        "ought to have"
+       ],
+       "exp": "Lẽ ra nên làm nhưng đã không: should have + VP2.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "____ I open the window for you? (đề nghị giúp, bắt đầu bằng S)",
+       "a": [
+        "Shall"
+       ],
+       "exp": "Shall I…? dùng để đề nghị/xin ý kiến.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "She won’t ____ ____ ____ concentrate in this noise.",
+       "a": [
+        "be able to"
+       ],
+       "exp": "Sau will không dùng can; dùng be able to.",
+       "hint": "3 từ"
+      },
+      {
+       "t": "fill",
+       "q": "We would love ____ hear you sing.",
+       "a": [
+        "to"
+       ],
+       "exp": "would love + to Vinf.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "I’d rather ____ at home than go out. (stay)",
+       "a": [
+        "stay"
+       ],
+       "exp": "would rather + Vinf không to.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "He’ll ____ ____ wait five weeks for his operation. (tương lai, bắt buộc)",
+       "a": [
+        "have to"
+       ],
+       "exp": "Tương lai của bắt buộc: will have to.",
+       "hint": "2 từ"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

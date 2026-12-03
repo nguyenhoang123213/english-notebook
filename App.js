@@ -14,7 +14,7 @@ const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'chu-de';
 
 /* ---------- Dữ liệu ---------- */
-const blank = () => ({ topics: [], noted: [], articles: [], artRead: {}, journal: {}, dict: {}, placed: {}, writingTasks: [], lessons: [], lcRes: {}, listenTests: [], speaking: [], ltRes: {}, spRes: {}, writingSubs: {}, wDraft: {}, log: {}, day: {}, shadow: {}, settings: { newPerDay: 15, newSent: 8, sentGoal: 20, rate: 0.85, voice: '', goalDays: 5 } });
+const blank = () => ({ grammar: [], gmRes: {}, topics: [], noted: [], articles: [], artRead: {}, journal: {}, dict: {}, placed: {}, writingTasks: [], lessons: [], lcRes: {}, listenTests: [], speaking: [], ltRes: {}, spRes: {}, writingSubs: {}, wDraft: {}, log: {}, day: {}, shadow: {}, settings: { newPerDay: 15, newSent: 8, sentGoal: 20, rate: 0.85, voice: '', goalDays: 5 } });
 function load() { try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && Array.isArray(j.topics)) { const b = blank(); const r = Object.assign(b, j, { settings: Object.assign(b.settings, j.settings || {}) }); migrate(r); return r; } } catch (e) { } return blank(); }
 function migrate(st) {
   if (st.srsV2) return; const MP = { 1: 4, 2: 5, 3: 6, 4: 6, 5: 7, 6: 7 }, fix = x => { if (!x || !x.b) return; x.b = MP[x.b] || 4; x.due = typeof x.due === 'string' ? new Date(x.due + 'T00:00:00').getTime() : (x.due || Date.now()); };
@@ -131,11 +131,13 @@ function importPack(j) {
   let list = Array.isArray(j) ? j : j.topics ? j.topics : (j.words ? [j] : null);
   const lss = !Array.isArray(j) && Array.isArray(j.lessons) ? j.lessons : [];
   lss.forEach(t => { if (!t.id || !Array.isArray(t.paras)) return; S.lessons = S.lessons || []; const i = S.lessons.findIndex(x => x.id === t.id); if (i >= 0) S.lessons[i] = t; else S.lessons.push(t); });
+  const gms = !Array.isArray(j) && Array.isArray(j.grammar) ? j.grammar : [];
+  gms.forEach(g => { if (!g.id || !Array.isArray(g.theory)) return; S.grammar = S.grammar || []; const i = S.grammar.findIndex(x => x.id === g.id); if (i >= 0) S.grammar[i] = g; else S.grammar.push(g); });
   const lts = !Array.isArray(j) && Array.isArray(j.listenTests) ? j.listenTests : [], sps = !Array.isArray(j) && Array.isArray(j.speaking) ? j.speaking : [];
   lts.forEach(t => { if (!t.id || !Array.isArray(t.qs) || !Array.isArray(t.script)) return; S.listenTests = S.listenTests || []; const i = S.listenTests.findIndex(x => x.id === t.id); if (i >= 0) S.listenTests[i] = t; else S.listenTests.push(t); });
   sps.forEach(t => { if (!t.id || !Array.isArray(t.lines)) return; S.speaking = S.speaking || []; const i = S.speaking.findIndex(x => x.id === t.id); if (i >= 0) S.speaking[i] = t; else S.speaking.push(t); });
   const arts = !Array.isArray(j) && Array.isArray(j.articles) ? j.articles : [], wts = !Array.isArray(j) && Array.isArray(j.writingTasks) ? j.writingTasks : [];
-  if ((!list || !list.length) && !arts.length && !wts.length && !lts.length && !sps.length && !lss.length) return { err: 'Không thấy chủ đề hay bài báo nào. File cần có mục "topics" (hoặc "words") hoặc "articles".' };
+  if ((!list || !list.length) && !arts.length && !wts.length && !lts.length && !sps.length && !lss.length && !gms.length) return { err: 'Không thấy chủ đề hay bài báo nào. File cần có mục "topics" (hoặc "words") hoặc "articles".' };
   list = list || [];
   const rep = { topics: 0, wNew: 0, wUp: 0, pas: 0, sen: 0, wr: 0, art: 0, warn: [] };
   wts.forEach(w => { if (!w.id || !w.prompt || !w.title) { return; } const o = Object.assign({ task: 1, kind: '', minWords: 80, minutes: 20, promptVi: '', tips: [], vocab: [], outline: [], model: '' }, w); const i = S.writingTasks.findIndex(x => x.id === o.id); if (i >= 0) S.writingTasks[i] = o; else S.writingTasks.push(o); rep.wt = (rep.wt || 0) + 1; });
@@ -206,7 +208,7 @@ async function fillIpa() {
 /* ---------- Giao diện chung ---------- */
 const VIEWS = {};
 function nav() {
-  const c = counts(), G = [['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['lc', '🎬', 'Nghe hiểu', 0], ['dict', '⌨️', 'Chép chính tả', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
+  const c = counts(), G = [['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents], ['gm', '📐', 'Ngữ pháp', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['lc', '🎬', 'Nghe hiểu', 0], ['dict', '⌨️', 'Chép chính tả', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
   $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
@@ -1414,7 +1416,81 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
 
 
 /* Tự nạp sẵn các gói dữ liệu nằm cạnh index.html (không cần nhập tay; chạy cả trên Vercel/điện thoại) */
-const SEED_PACKS = ['pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
+
+/* ---------- Ngữ pháp: lý thuyết + bài tập có giải thích ---------- */
+(function () {
+  ui.gm = { id: null, tab: 'theory', set: 0, ans: {}, chk: false, mix: null };
+  const safe = t => esc(t).replace(/&lt;(\/?)(b|i)&gt;/g, '<$1$2>');
+  const curG = () => (S.grammar || []).find(x => x.id === ui.gm.id);
+  const exHtml = (en, vi, no) => `<div class="gex"><div><span class="gen">${esc(en)}</span> ${spk(en)}</div>${vi ? `<div class="gvi">${esc(vi)}</div>` : ''}${no ? `<div class="gno">✘ ${esc(no)}</div>` : ''}</div>`;
+  const pairs = a => { let o = ''; for (let i = 0; i + 1 < a.length; i += 2) o += exHtml(a[i], a[i + 1]); return o; };
+  const cell = c => typeof c === 'string' ? `<b>${esc(c)}</b>` : (c.length % 2 ? `<p class="gp" style="margin:0 0 6px">${safe(c[0])}</p>${pairs(c.slice(1))}` : pairs(c));
+  const block = (b, i) => {
+    switch (b.t) {
+      case 'h': return `<h2 class="gh" id="gmh${i}">${esc(b.x)}</h2>`;
+      case 'h3': return `<h3 class="gh3">${esc(b.x)}</h3>`;
+      case 'p': return `<p class="gp">${safe(b.x)}</p>`;
+      case 'group': return `<div class="ggroup">${esc(b.x)}</div>`;
+      case 'list': return `<div class="row">${b.items.map(x => `<span class="chip t">${esc(x)}</span>`).join('')}</div>`;
+      case 'note': return `<div class="gnote ${esc(b.k)}">${b.k === 'not' ? '✘ ' : b.k === 'tip' ? '💡 ' : '⚠ '}${safe(b.x)}</div>`;
+      case 'rule': return `<div class="grule"><div class="gtag">${esc(b.tag)}</div><div class="gbody"><div class="gp" style="margin:0 0 4px">${safe(b.x)}</div>${b.ex.map(e => exHtml(e[0], e[1])).join('')}</div></div>`;
+      case 'ex': return exHtml(b.en, b.vi, b.no);
+      case 'form': return `<div class="gform">${b.lines.map(l => `<div class="gf">${esc(l)}</div>`).join('')}${b.ex.map(e => exHtml(e[0], e[1])).join('')}</div>`;
+      case 'cmp': return `<div class="gtab"><table><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${b.rows.map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    } return '';
+  };
+  const norm = t => String(t || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;]+$/g, '').replace(/\s+/g, ' ').trim();
+  const itemsOf = g => ui.gm.tab === 'mix' ? (ui.gm.mix || []) : (g.sets[ui.gm.set] || { items: [] }).items;
+  const okOf = (q, i) => { const v = ui.gm.ans[i]; if (v === undefined || v === '') return false; return q.t === 'fill' ? q.a.some(a => norm(a) === norm(v)) : +v === q.a; };
+  const qHtml = (q, i) => {
+    const chk = ui.gm.chk, v = ui.gm.ans[i], ok = chk && okOf(q, i); let body = '';
+    if (q.t === 'mcq') body = `<div class="gopts">${q.o.map((o, oi) => `<label class="gopt ${chk ? (oi === q.a ? 'right' : (+v === oi ? 'wrong' : '')) : ''}"><input type="radio" name="gq${i}" data-gq="${i}" value="${oi}" ${v !== undefined && +v === oi ? 'checked' : ''} ${chk ? 'disabled' : ''}> <span>${esc(o)}</span></label>`).join('')}</div>`;
+    else body = `<div class="row"><input type="text" class="gfill" data-gf="${i}" value="${esc(v || '')}" placeholder="Gõ đáp án" autocomplete="off" autocapitalize="off" spellcheck="false" ${chk ? 'disabled' : ''} style="max-width:260px"></div>${q.hint && !chk ? `<div class="small muted">Gợi ý: ${esc(q.hint)}</div>` : ''}`;
+    const ans = q.t === 'fill' ? q.a[0] : q.o[q.a];
+    return `<div class="gq ${chk ? (ok ? 'ok' : 'bad') : ''}"><div class="gqq"><b>${i + 1}.</b> ${esc(q.q)}</div>${body}${chk ? `<div class="gexp"><b>${ok ? '✔ Đúng.' : (v === undefined || v === '' ? '○ Bạn chưa trả lời.' : '✘ Chưa đúng.')}</b> Đáp án: <b>${esc(ans)}</b>${q.t === 'fill' && q.a.length > 1 ? ` <span class="muted small">(cũng chấp nhận: ${esc(q.a.slice(1).join(' / '))})</span>` : ''}<br>${safe(q.exp)}</div>` : ''}</div>`;
+  };
+  VIEWS.gm = () => {
+    const all = S.grammar || [], G = ui.gm;
+    if (!all.length) return `<h1>Ngữ pháp</h1><div class="panel"><p>Chưa có bài ngữ pháp. Gói <code>pack_grammar_modals_lentrinh.json</code> sẽ tự nạp khi bạn mở web qua mạng, hoặc nhập thủ công ở trang Chủ đề.</p></div>`;
+    const g = curG();
+    if (!g) {
+      return `<h1>Ngữ pháp</h1><p class="muted" style="margin-top:0">Lý thuyết đầy đủ công thức kèm ví dụ, bảng so sánh và bài tập có giải thích từng đáp án.</p>${all.map(x => { const r = (S.gmRes || {})[x.id] || {}, done = Object.keys(r).length, tot = (x.sets || []).length; return `<button class="ltcard" data-act="gmOpen" data-id="${esc(x.id)}" style="text-align:left"><span class="secb">${esc(x.band || '')}</span><b style="font-size:18px">${esc(x.title)}</b><div class="muted">${esc(x.vi || '')}</div><div class="small muted" style="margin-top:6px">${esc(x.intro || '')}</div><div class="small" style="margin-top:6px">${tot} bài tập · đã làm ${done}/${tot}</div></button>`; }).join('')}`;
+    }
+    const tabs = [['theory', '📖 Lý thuyết'], ['sum', '🗂 Bảng tóm tắt'], ['ex', '✏️ Bài tập'], ['mix', '🎲 Ôn tổng hợp']].map(t => `<button class="${G.tab === t[0] ? 'on' : ''}" data-act="gmTab" data-t="${t[0]}">${t[1]}</button>`).join('');
+    const head = `<div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="gmBack">← Danh sách</button></div><h1 style="margin-bottom:2px">${esc(g.title)}</h1><p class="muted" style="margin-top:0">${esc(g.vi || '')}</p><div class="bt" style="margin-bottom:14px">${tabs}</div>`;
+    if (G.tab === 'theory') {
+      const toc = g.theory.map((b, i) => b.t === 'h' ? `<button class="btn sm" data-act="gmJump" data-i="${i}">${esc(b.x.replace(/^\d+\.\s*/, '').slice(0, 34))}</button>` : '').join('');
+      return head + `<div class="panel"><div class="small muted" style="margin-bottom:6px">Nhảy tới mục:</div><div class="row">${toc}</div></div><div class="panel gth">${g.theory.map(block).join('')}</div>`;
+    }
+    if (G.tab === 'sum') return head + `<div class="panel"><div class="gtab"><table><tr><th>Ý nghĩa</th><th>Động từ</th><th>Ví dụ</th></tr>${(g.summary || []).map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])} ${spk(r[2])}</td></tr>`).join('')}</table></div></div>`;
+    let qs = itemsOf(g), setTabs = '';
+    if (G.tab === 'ex') { const R = (S.gmRes || {})[g.id] || {}; setTabs = `<div class="bt" style="margin-bottom:10px">${g.sets.map((s, i) => `<button class="${G.set === i ? 'on' : ''}" data-act="gmSet" data-i="${i}">${i + 1}${R[i] != null ? ' · ' + R[i] + '%' : ''}</button>`).join('')}</div><p><b>${esc(g.sets[G.set].title)}</b></p>`; }
+    else if (!qs.length) return head + `<div class="panel"><p>Ôn tổng hợp: 20 câu ngẫu nhiên trộn từ mọi bài tập.</p><button class="btn pri big" data-act="gmMix">▶ Bắt đầu</button></div>`;
+    else setTabs = `<p><b>Ôn tổng hợp: 20 câu ngẫu nhiên</b></p>`;
+    const sc = qs.filter((q, i) => okOf(q, i)).length, pct = qs.length ? Math.round(100 * sc / qs.length) : 0;
+    return head + setTabs + qs.map(qHtml).join('') + `<div class="row" style="margin:14px 0">${G.chk ? `<b style="font-size:18px">Kết quả: ${sc}/${qs.length} (${pct}%)</b><button class="btn" data-act="gmReset">↻ Làm lại</button>${G.tab === 'ex' && G.set < g.sets.length - 1 ? '<button class="btn pri" data-act="gmNext">Bài tiếp theo →</button>' : ''}${G.tab === 'mix' ? '<button class="btn pri" data-act="gmMix">🎲 Bộ 20 câu mới</button>' : ''}` : `<button class="btn pri big" data-act="gmCheck">Kiểm tra đáp án</button><span class="small muted">Đã trả lời ${Object.keys(G.ans).filter(k => G.ans[k] !== '').length}/${qs.length}</span>`}</div>`;
+  };
+  const reset = () => { ui.gm.ans = {}; ui.gm.chk = false; };
+  Object.assign(ACT, {
+    gmOpen: el => { Object.assign(ui.gm, { id: el.dataset.id, tab: 'theory', set: 0, mix: null }); reset(); render(); window.scrollTo(0, 0); },
+    gmBack: () => { ui.gm.id = null; render(); },
+    gmTab: el => { ui.gm.tab = el.dataset.t; reset(); ui.gm.mix = null; render(); window.scrollTo(0, 0); },
+    gmSet: el => { ui.gm.set = +el.dataset.i; reset(); render(); },
+    gmNext: () => { ui.gm.set++; reset(); render(); window.scrollTo(0, 0); },
+    gmReset: () => { reset(); if (ui.gm.tab === 'mix') { /* giữ bộ câu hiện tại */ } render(); window.scrollTo(0, 0); },
+    gmMix: () => { const g = curG(); const pool = g.sets.flatMap(s => s.items); ui.gm.mix = shuffle(pool).slice(0, 20); reset(); render(); window.scrollTo(0, 0); },
+    gmJump: el => { const t = document.getElementById('gmh' + el.dataset.i); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+    gmCheck: () => {
+      const g = curG(), qs = itemsOf(g); ui.gm.chk = true; const pct = Math.round(100 * qs.filter((q, i) => okOf(q, i)).length / qs.length);
+      if (ui.gm.tab === 'ex') { S.gmRes = S.gmRes || {}; const r = S.gmRes[g.id] = S.gmRes[g.id] || {}; r[ui.gm.set] = Math.max(r[ui.gm.set] || 0, pct); }
+      try { bump('gm'); } catch (e) { } save(); render(); window.scrollTo(0, 0);
+    },
+  });
+  document.addEventListener('change', e => { const d = e.target.dataset || {}; if (d.gq != null) ui.gm.ans[d.gq] = e.target.value; });
+  document.addEventListener('input', e => { const d = e.target.dataset || {}; if (d.gf != null) ui.gm.ans[d.gf] = e.target.value; });
+})();
+
+const SEED_PACKS = ['pack_grammar_modals_lentrinh.json', 'pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
 (async function seedPacks() {
   if (!/^https?:/.test(location.protocol)) return;
   S.seeded = S.seeded || {}; let changed = false;
