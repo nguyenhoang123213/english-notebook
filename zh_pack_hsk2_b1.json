@@ -372,6 +372,49 @@
        "vi": "Cuốn sách này bao nhiêu tiền?"
       }
      ]
+    },
+    {
+     "id": "g4",
+     "title": "又……又……: vừa … vừa …",
+     "formula": "S + 又 + Adj/V 1 + 又 + Adj/V 2",
+     "notes": [
+      "Diễn tả hai đặc điểm (hoặc hai hành động) cùng tồn tại một lúc, nghĩa là “vừa … vừa …”.",
+      "Hai vế thường cùng sắc thái: cùng tốt (又大又漂亮) hoặc cùng xấu (又冷又湿).",
+      "Đứng trước tính từ nên KHÔNG thêm 很: nói 又大又漂亮, không nói 很又大又漂亮.",
+      "Dùng được với động từ: 又唱又跳 (vừa hát vừa nhảy)."
+     ],
+     "examples": [
+      {
+       "h": "她的眼睛又大又漂亮。",
+       "p": "Tā de yǎnjing yòu dà yòu piàoliang.",
+       "vi": "Mắt cô ấy vừa to vừa đẹp."
+      },
+      {
+       "h": "这个菜又好吃又便宜。",
+       "p": "Zhège cài yòu hǎochī yòu piányi.",
+       "vi": "Món này vừa ngon vừa rẻ."
+      },
+      {
+       "h": "这只猫又可爱又聪明。",
+       "p": "Zhè zhī māo yòu kě’ài yòu cōngming.",
+       "vi": "Con mèo này vừa đáng yêu vừa thông minh."
+      },
+      {
+       "h": "他又高又帅。",
+       "p": "Tā yòu gāo yòu shuài.",
+       "vi": "Anh ấy vừa cao vừa đẹp trai."
+      },
+      {
+       "h": "我的新椅子又大又舒服。",
+       "p": "Wǒ de xīn yǐzi yòu dà yòu shūfu.",
+       "vi": "Cái ghế mới của tôi vừa to vừa thoải mái."
+      },
+      {
+       "h": "孩子们又唱又跳。",
+       "p": "Háizimen yòu chàng yòu tiào.",
+       "vi": "Bọn trẻ vừa hát vừa nhảy."
+      }
+     ]
     }
    ],
    "sentences": [
@@ -434,6 +477,11 @@
      "h": "我想去北京旅游。",
      "p": "Wǒ xiǎng qù Běijīng lǚyóu.",
      "vi": "Tôi muốn đến Bắc Kinh du lịch."
+    },
+    {
+     "h": "这个菜又好吃又便宜。",
+     "p": "Zhège cài yòu hǎochī yòu piányi.",
+     "vi": "Món này vừa ngon vừa rẻ."
     }
    ],
    "exercises": [
@@ -726,6 +774,85 @@
       "在",
       "桌子",
       "旁边"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "mcq",
+     "q": "她的眼睛____大____漂亮。(vừa to vừa đẹp)",
+     "o": [
+      "又……又……",
+      "也……也……",
+      "最……最……"
+     ],
+     "a": 0,
+     "exp": "又 + Adj1 + 又 + Adj2 = vừa … vừa …"
+    },
+    {
+     "t": "mcq",
+     "q": "这个菜____好吃____便宜。(vừa ngon vừa rẻ)",
+     "o": [
+      "又……又……",
+      "很……很……",
+      "几……几……"
+     ],
+     "a": 0,
+     "exp": "又……又…… nối hai đặc điểm cùng lúc."
+    },
+    {
+     "t": "mcq",
+     "q": "“Con mèo vừa đáng yêu vừa thông minh” nói thế nào?",
+     "o": [
+      "这只猫又可爱又聪明",
+      "这只猫又可爱聪明",
+      "这只猫可爱又聪明又"
+     ],
+     "a": 0,
+     "exp": "Mỗi tính từ có một chữ 又 đứng ngay trước."
+    },
+    {
+     "t": "mcq",
+     "q": "Câu nào đúng?",
+     "o": [
+      "他又高又帅",
+      "他很又高又帅",
+      "他又高帅又"
+     ],
+     "a": 0,
+     "exp": "Không dùng 很 trước 又……又……"
+    },
+    {
+     "t": "mcq",
+     "q": "孩子们____唱____跳。(vừa hát vừa nhảy)",
+     "o": [
+      "又……又……",
+      "不……不……",
+      "要……要……"
+     ],
+     "a": 0,
+     "exp": "又 cũng đi với động từ: 又唱又跳."
+    },
+    {
+     "t": "order",
+     "vi": "Món này vừa ngon vừa rẻ.",
+     "tok": [
+      "这个菜",
+      "又",
+      "好吃",
+      "又",
+      "便宜"
+     ],
+     "exp": ""
+    },
+    {
+     "t": "order",
+     "vi": "Anh ấy vừa cao vừa đẹp trai.",
+     "tok": [
+      "他",
+      "又",
+      "高",
+      "又",
+      "帅"
      ],
      "exp": ""
     }
