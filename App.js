@@ -1436,6 +1436,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
       case 'rule': return `<div class="grule"><div class="gtag">${esc(b.tag)}</div><div class="gbody"><div class="gp" style="margin:0 0 4px">${safe(b.x)}</div>${b.ex.map(e => exHtml(e[0], e[1])).join('')}</div></div>`;
       case 'ex': return exHtml(b.en, b.vi, b.no);
       case 'form': return `<div class="gform">${b.lines.map(l => `<div class="gf">${esc(l)}</div>`).join('')}${b.ex.map(e => exHtml(e[0], e[1])).join('')}</div>`;
+      case 'tbl': return `<div class="gtab"><table><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${b.rows.map(r => `<tr>${r.map((c, ci) => `<td>${ci === 0 && b.head[0] === '' ? `<b>${safe(c)}</b>` : safe(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
       case 'cmp': return `<div class="gtab"><table><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${b.rows.map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
     } return '';
   };
@@ -1490,7 +1491,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
   document.addEventListener('input', e => { const d = e.target.dataset || {}; if (d.gf != null) ui.gm.ans[d.gf] = e.target.value; });
 })();
 
-const SEED_PACKS = ['pack_grammar_modals_lentrinh.json', 'pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
+const SEED_PACKS = ['pack_grammar_modals_lentrinh.json', 'pack_grammar_present_lentrinh.json', 'pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
 (async function seedPacks() {
   if (!/^https?:/.test(location.protocol)) return;
   S.seeded = S.seeded || {}; let changed = false;

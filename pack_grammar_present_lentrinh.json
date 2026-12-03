@@ -1,0 +1,2823 @@
+{
+ "format": "len-trinh-pack",
+ "version": 1,
+ "grammar": [
+  {
+   "id": "gm-present-simple",
+   "title": "Present Simple",
+   "vi": "Thì Hiện tại đơn",
+   "band": "A1–B1",
+   "intro": "To be và động từ thường, quy tắc -s/es, 6 cách dùng, dấu hiệu nhận biết.",
+   "theory": [
+    {
+     "t": "h",
+     "x": "1. Cấu trúc"
+    },
+    {
+     "t": "h3",
+     "x": "1.1. Với động từ “to be”"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "",
+      "Chủ ngữ",
+      "To be",
+      "Phần còn lại"
+     ],
+     "rows": [
+      [
+       "Khẳng định",
+       "I",
+       "am",
+       "N/Adj"
+      ],
+      [
+       "",
+       "he / she / it",
+       "is",
+       "N/Adj"
+      ],
+      [
+       "",
+       "you / we / they",
+       "are",
+       "N/Adj"
+      ],
+      [
+       "Phủ định",
+       "I",
+       "am not",
+       "N/Adj"
+      ],
+      [
+       "",
+       "he / she / it",
+       "is not (isn’t)",
+       "N/Adj"
+      ],
+      [
+       "",
+       "you / we / they",
+       "are not (aren’t)",
+       "N/Adj"
+      ],
+      [
+       "Nghi vấn",
+       "Am",
+       "I",
+       "N/Adj ?"
+      ],
+      [
+       "",
+       "Is",
+       "he / she / it",
+       "N/Adj ?"
+      ],
+      [
+       "",
+       "Are",
+       "you / we / they",
+       "N/Adj ?"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "You are a student.",
+     "vi": "Bạn là học sinh.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I am not a doctor.",
+     "vi": "Tôi không phải là bác sĩ.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Is she beautiful?",
+     "vi": "Cô ấy có đẹp không?",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "Với “to be” KHÔNG dùng do/does. Phủ định thêm not sau to be; nghi vấn đảo to be lên trước chủ ngữ."
+    },
+    {
+     "t": "h3",
+     "x": "1.2. Với động từ thường"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "",
+      "Chủ ngữ",
+      "Cấu trúc"
+     ],
+     "rows": [
+      [
+       "Khẳng định",
+       "I / you / we / they",
+       "V-inf"
+      ],
+      [
+       "",
+       "he / she / it",
+       "V-s/es"
+      ],
+      [
+       "Phủ định",
+       "I / you / we / they",
+       "do not (don’t) + V-inf"
+      ],
+      [
+       "",
+       "he / she / it",
+       "does not (doesn’t) + V-inf"
+      ],
+      [
+       "Nghi vấn",
+       "Do + I / you / we / they",
+       "+ V-inf ?"
+      ],
+      [
+       "",
+       "Does + he / she / it",
+       "+ V-inf ?"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "She plays volleyball.",
+     "vi": "Cô ấy chơi bóng chuyền.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "She doesn’t play volleyball.",
+     "vi": "Cô ấy không chơi bóng chuyền.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Do you play volleyball?",
+     "vi": "Bạn có chơi bóng chuyền không?",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Sau does/doesn’t, động từ luôn ở dạng nguyên mẫu (không thêm -s): She <b>doesn’t play</b>, NOT She doesn’t plays."
+    },
+    {
+     "t": "h3",
+     "x": "1.3. Cách thêm -s/-es sau động từ thường"
+    },
+    {
+     "t": "p",
+     "x": "Với chủ ngữ là đại từ ngôi thứ ba số ít (he, she, it), danh từ số ít hoặc danh từ không đếm được, cần thêm -s/es vào sau động từ ở thì Hiện tại đơn."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Động từ có tận cùng là",
+      "Cách chia",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "o, s, x, z, ch, sh",
+       "thêm -es",
+       "go → goes · watch → watches · pass → passes"
+      ],
+      [
+       "phụ âm + y",
+       "đổi -y thành -i rồi thêm -es",
+       "carry → carries · try → tries · hurry → hurries"
+      ],
+      [
+       "nguyên âm + y",
+       "thêm -s",
+       "stay → stays · enjoy → enjoys"
+      ],
+      [
+       "còn lại",
+       "thêm -s",
+       "read → reads · sing → sings"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Bổ sung:</b> have → <b>has</b> (bất quy tắc): She has a car. Cách đọc đuôi -s/-es: /s/ sau âm vô thanh (stops, works), /z/ sau âm hữu thanh và nguyên âm (plays, lives), /ɪz/ sau s, z, ʃ, ʒ, tʃ, dʒ (watches, washes)."
+    },
+    {
+     "t": "h",
+     "x": "2. Cách sử dụng"
+    },
+    {
+     "t": "p",
+     "x": "Thì Hiện tại đơn (Present simple) được dùng để:"
+    },
+    {
+     "t": "rule",
+     "tag": "① Thói quen",
+     "x": "Diễn tả thói quen hoặc những hành động lặp đi lặp lại.",
+     "ex": [
+      [
+       "He gets up at 6 a.m. and eats sandwiches for breakfast most days.",
+       "Anh ấy dậy vào lúc 6 giờ sáng và ăn sáng với bánh mì kẹp gần như mỗi ngày."
+      ],
+      [
+       "I play sports just about every day.",
+       "Tôi chơi thể thao gần như mỗi ngày."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Lưu ý:</b> từ chỉ tần suất và thời điểm thường dùng: always, generally, normally, usually, often, sometimes, rarely, never, every day, every evening…"
+    },
+    {
+     "t": "rule",
+     "tag": "② Cố định",
+     "x": "Diễn tả sự việc mang tính cố định.",
+     "ex": [
+      [
+       "He lives in Hanoi.",
+       "Anh ta sống ở Hà Nội."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Sự thật",
+     "x": "Diễn tả sự thật hiển nhiên, chân lý.",
+     "ex": [
+      [
+       "The sun rises in the East and sets in the West.",
+       "Mặt trời mọc ở đằng Đông và lặn ở đằng Tây."
+      ],
+      [
+       "Water boils at 100 degrees Celsius.",
+       "Nước sôi ở 100 độ C."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Lưu ý:</b> các từ thường dùng khi nói về sự thật được hầu hết mọi người chấp nhận: generally, mainly, normally, usually, traditionally."
+    },
+    {
+     "t": "rule",
+     "tag": "④ Tương lai (lịch trình)",
+     "x": "Diễn tả sự việc sẽ xảy ra trong tương lai, thường nói về thời gian biểu, chương trình, kế hoạch đã cố định theo thời gian biểu.",
+     "ex": [
+      [
+       "The lesson starts at 9.30 tomorrow instead of 10.30.",
+       "Lớp học sẽ bắt đầu lúc 9h30 ngày mai thay vì 10h30."
+      ],
+      [
+       "The train leaves Hanoi at 1.30 and arrives in Hue at 13.45.",
+       "Xe lửa sẽ rời Hà Nội lúc 1h30 và đến Huế lúc 13h45."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑤ Chỉ dẫn",
+     "x": "Đưa ra chỉ dẫn.",
+     "ex": [
+      [
+       "To get to the stadium, you turn left at the corner and then go straight.",
+       "Để đến sân vận động, bạn rẽ trái ở góc đường rồi đi thẳng."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑥ Kể chuyện / bình luận",
+     "x": "Diễn tả một chuỗi hành động, thường để kể chuyện, nói về nội dung phim, sách, kịch hoặc bình luận thể thao.",
+     "ex": [
+      [
+       "In the book, the girl falls in love with a vampire.",
+       "Trong cuốn sách này, cô gái yêu một ma cà rồng."
+      ],
+      [
+       "Habsi takes the free kick, and Caicedo shoots. O’Brien blocks.",
+       "Habsi thực hiện quả đá phạt, và Caicedo sút. O’Brien chặn bóng."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3. Dấu hiệu nhận biết"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Dấu hiệu",
+      "Ví dụ / nghĩa"
+     ],
+     "rows": [
+      [
+       "Trạng từ chỉ tần suất",
+       "always (luôn luôn), often (thường), usually (thường thường), seldom (hiếm khi), sometimes (thỉnh thoảng), hardly ever (hầu như không bao giờ)…"
+      ],
+      [
+       "Every + khoảng thời gian",
+       "every day / every week / every month / every year (mỗi ngày, mỗi tuần, mỗi tháng, mỗi năm)"
+      ],
+      [
+       "Once / twice / three times… + khoảng thời gian",
+       "once a day / twice a week / three times a month… (một lần / hai lần / ba lần… một ngày / tuần / tháng)"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Bổ sung: vị trí trạng từ tần suất.</b> Đứng SAU to be (She is <b>always</b> late) và TRƯỚC động từ thường (He <b>usually</b> gets up at six). Sometimes, often, usually còn có thể đứng đầu câu."
+    }
+   ],
+   "summary": [
+    [
+     "Thói quen",
+     "V-s/es + always, usually, every day…",
+     "He gets up at 6 a.m."
+    ],
+    [
+     "Cố định",
+     "V-s/es",
+     "He lives in Hanoi."
+    ],
+    [
+     "Sự thật",
+     "V-s/es",
+     "Water boils at 100 degrees Celsius."
+    ],
+    [
+     "Lịch trình",
+     "V-s/es + mốc giờ",
+     "The train leaves at 1.30."
+    ],
+    [
+     "Chỉ dẫn",
+     "V-inf",
+     "You turn left and go straight."
+    ],
+    [
+     "Kể chuyện",
+     "V-s/es",
+     "The girl falls in love with a vampire."
+    ],
+    [
+     "Phủ định",
+     "do/does + not + V-inf",
+     "She doesn’t play volleyball."
+    ],
+    [
+     "Nghi vấn",
+     "Do/Does + S + V-inf?",
+     "Do you play volleyball?"
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: To be (am / is / are)",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "She ____ a doctor.",
+       "o": [
+        "is",
+        "am",
+        "does",
+        "are"
+       ],
+       "a": 0,
+       "exp": "Chủ ngữ she dùng is."
+      },
+      {
+       "t": "mcq",
+       "q": "They ____ at home now.",
+       "o": [
+        "do",
+        "are",
+        "is",
+        "am"
+       ],
+       "a": 1,
+       "exp": "They dùng are."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ not tired.",
+       "o": [
+        "is",
+        "am",
+        "are",
+        "do"
+       ],
+       "a": 1,
+       "exp": "I đi với am."
+      },
+      {
+       "t": "mcq",
+       "q": "____ you a student?",
+       "o": [
+        "Does",
+        "Is",
+        "Are",
+        "Do"
+       ],
+       "a": 2,
+       "exp": "Nghi vấn với to be: đảo to be lên trước chủ ngữ. You dùng are."
+      },
+      {
+       "t": "mcq",
+       "q": "He ____ late. (phủ định)",
+       "o": [
+        "isn’t",
+        "doesn’t",
+        "aren’t",
+        "don’t"
+       ],
+       "a": 0,
+       "exp": "to be phủ định: is not = isn’t. Không dùng doesn’t với to be."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "Does she beautiful?",
+        "Is she be beautiful?",
+        "Are she beautiful?",
+        "Is she beautiful?"
+       ],
+       "a": 3,
+       "exp": "Nghi vấn to be: Is + she + Adj? Không dùng does, không có hai động từ to be."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ hungry. (phủ định)",
+       "o": [
+        "amn’t",
+        "aren’t",
+        "don’t",
+        "isn’t"
+       ],
+       "a": 1,
+       "exp": "We dùng are: aren’t (are not)."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu SAI:",
+       "o": [
+        "I is a teacher.",
+        "I am a teacher.",
+        "She is a teacher.",
+        "They are teachers."
+       ],
+       "a": 0,
+       "exp": "I phải đi với am: I am a teacher."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu nghi vấn đúng:",
+       "o": [
+        "Is I late?",
+        "Do I am late?",
+        "Am I late?",
+        "Am I be late?"
+       ],
+       "a": 2,
+       "exp": "Am + I + Adj?"
+      },
+      {
+       "t": "mcq",
+       "q": "____ it cold today?",
+       "o": [
+        "Are",
+        "Is",
+        "Does",
+        "Do"
+       ],
+       "a": 1,
+       "exp": "it dùng is."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Động từ thường (khẳng định, phủ định, nghi vấn)",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "She ____ volleyball.",
+       "o": [
+        "play",
+        "is play",
+        "plays",
+        "playing"
+       ],
+       "a": 2,
+       "exp": "she + V-s: plays."
+      },
+      {
+       "t": "mcq",
+       "q": "Do you ____ volleyball?",
+       "o": [
+        "plays",
+        "playing",
+        "to play",
+        "play"
+       ],
+       "a": 3,
+       "exp": "Sau do/does dùng động từ nguyên mẫu."
+      },
+      {
+       "t": "mcq",
+       "q": "He doesn’t ____ coffee.",
+       "o": [
+        "drinking",
+        "drinks",
+        "drink",
+        "drank"
+       ],
+       "a": 2,
+       "exp": "Sau doesn’t dùng V-inf (không -s)."
+      },
+      {
+       "t": "mcq",
+       "q": "____ she like pizza?",
+       "o": [
+        "Is",
+        "Does",
+        "Do",
+        "Are"
+       ],
+       "a": 1,
+       "exp": "she → Does + V-inf."
+      },
+      {
+       "t": "mcq",
+       "q": "They ____ in Hanoi.",
+       "o": [
+        "is live",
+        "live",
+        "living",
+        "lives"
+       ],
+       "a": 1,
+       "exp": "they dùng V-inf."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "Does he works here?",
+        "Do he work here?",
+        "Does he work here?",
+        "Is he work here?"
+       ],
+       "a": 2,
+       "exp": "Does + he + V-inf (không -s)."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "He not work on Sundays.",
+        "He don’t work on Sundays.",
+        "He doesn’t work on Sundays.",
+        "He doesn’t works on Sundays."
+       ],
+       "a": 2,
+       "exp": "Phủ định: he + doesn’t + V-inf."
+      },
+      {
+       "t": "mcq",
+       "q": "My brother ____ English at school.",
+       "o": [
+        "study",
+        "studys",
+        "studyes",
+        "studies"
+       ],
+       "a": 3,
+       "exp": "Phụ âm + y → bỏ y thêm -ies: studies. Chủ ngữ số ít nên cần -s/es."
+      },
+      {
+       "t": "mcq",
+       "q": "Water ____ at 100 degrees Celsius.",
+       "o": [
+        "is boil",
+        "boil",
+        "boils",
+        "boiling"
+       ],
+       "a": 2,
+       "exp": "Sự thật hiển nhiên; water (không đếm được) như ngôi thứ ba số ít: boils."
+      },
+      {
+       "t": "mcq",
+       "q": "Her mother ____ in a bank.",
+       "o": [
+        "works",
+        "are work",
+        "working",
+        "work"
+       ],
+       "a": 0,
+       "exp": "her mother là danh từ số ít → works."
+      },
+      {
+       "t": "mcq",
+       "q": "My parents ____ in Hue.",
+       "o": [
+        "live",
+        "does live",
+        "lives",
+        "is living"
+       ],
+       "a": 0,
+       "exp": "my parents là số nhiều → V-inf."
+      },
+      {
+       "t": "mcq",
+       "q": "She ____ a new car. (have)",
+       "o": [
+        "has",
+        "haves",
+        "have",
+        "is have"
+       ],
+       "a": 0,
+       "exp": "have → has ở ngôi thứ ba số ít (bất quy tắc)."
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: Quy tắc thêm -s / -es",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "go → she ____",
+       "o": [
+        "goies",
+        "goes",
+        "gos",
+        "go"
+       ],
+       "a": 1,
+       "exp": "Tận cùng -o thêm -es."
+      },
+      {
+       "t": "mcq",
+       "q": "watch → he ____",
+       "o": [
+        "watchies",
+        "watchs",
+        "watchis",
+        "watches"
+       ],
+       "a": 3,
+       "exp": "Tận cùng -ch thêm -es."
+      },
+      {
+       "t": "mcq",
+       "q": "pass → it ____",
+       "o": [
+        "pases",
+        "passs",
+        "pass",
+        "passes"
+       ],
+       "a": 3,
+       "exp": "Tận cùng -s thêm -es."
+      },
+      {
+       "t": "mcq",
+       "q": "carry → she ____",
+       "o": [
+        "carries",
+        "carry",
+        "carryes",
+        "carrys"
+       ],
+       "a": 0,
+       "exp": "Phụ âm + y: đổi y thành i + es."
+      },
+      {
+       "t": "mcq",
+       "q": "try → he ____",
+       "o": [
+        "trys",
+        "tryes",
+        "tris",
+        "tries"
+       ],
+       "a": 3,
+       "exp": "Phụ âm + y: tries."
+      },
+      {
+       "t": "mcq",
+       "q": "hurry → it ____",
+       "o": [
+        "hurries",
+        "hurrie",
+        "hurrys",
+        "hurryes"
+       ],
+       "a": 0,
+       "exp": "Phụ âm + y: hurries."
+      },
+      {
+       "t": "mcq",
+       "q": "stay → she ____",
+       "o": [
+        "staies",
+        "stais",
+        "stays",
+        "stayes"
+       ],
+       "a": 2,
+       "exp": "Nguyên âm + y: chỉ thêm -s."
+      },
+      {
+       "t": "mcq",
+       "q": "enjoy → he ____",
+       "o": [
+        "enjoy",
+        "enjoyes",
+        "enjoys",
+        "enjoies"
+       ],
+       "a": 2,
+       "exp": "Nguyên âm (o) + y: enjoys."
+      },
+      {
+       "t": "mcq",
+       "q": "read → she ____",
+       "o": [
+        "readies",
+        "reads",
+        "reades",
+        "read"
+       ],
+       "a": 1,
+       "exp": "Còn lại: thêm -s."
+      },
+      {
+       "t": "mcq",
+       "q": "fix → he ____",
+       "o": [
+        "fixs",
+        "fix",
+        "fixies",
+        "fixes"
+       ],
+       "a": 3,
+       "exp": "Tận cùng -x thêm -es."
+      },
+      {
+       "t": "mcq",
+       "q": "wash → she ____",
+       "o": [
+        "washs",
+        "washies",
+        "washes",
+        "wash"
+       ],
+       "a": 2,
+       "exp": "Tận cùng -sh thêm -es."
+      },
+      {
+       "t": "mcq",
+       "q": "buy → he ____",
+       "o": [
+        "buys",
+        "buy",
+        "buies",
+        "buyes"
+       ],
+       "a": 0,
+       "exp": "u là nguyên âm trước y: buys."
+      },
+      {
+       "t": "mcq",
+       "q": "do → she ____",
+       "o": [
+        "doies",
+        "do",
+        "does",
+        "dos"
+       ],
+       "a": 2,
+       "exp": "Tận cùng -o thêm -es: does."
+      },
+      {
+       "t": "mcq",
+       "q": "Cách đọc đuôi -es của “watches” là:",
+       "o": [
+        "/t/",
+        "/z/",
+        "/s/",
+        "/ɪz/"
+       ],
+       "a": 3,
+       "exp": "Sau âm tʃ (ch) đọc /ɪz/."
+      },
+      {
+       "t": "mcq",
+       "q": "Cách đọc đuôi -s của “plays” là:",
+       "o": [
+        "/ɪz/",
+        "/s/",
+        "/z/",
+        "/ʃ/"
+       ],
+       "a": 2,
+       "exp": "Sau nguyên âm/âm hữu thanh đọc /z/."
+      },
+      {
+       "t": "mcq",
+       "q": "Cách đọc đuôi -s của “works” là:",
+       "o": [
+        "/ks/",
+        "/ɪz/",
+        "/z/",
+        "/s/"
+       ],
+       "a": 3,
+       "exp": "Sau âm vô thanh /k/ đọc /s/."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: Cách dùng của thì Hiện tại đơn",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "“The sun rises in the East.” diễn tả:",
+       "o": [
+        "kế hoạch tương lai",
+        "hành động đang xảy ra",
+        "thói quen",
+        "sự thật hiển nhiên"
+       ],
+       "a": 3,
+       "exp": "Chân lý, sự thật khoa học."
+      },
+      {
+       "t": "mcq",
+       "q": "“The train leaves at 7.30 tomorrow.” diễn tả:",
+       "o": [
+        "hành động đang xảy ra",
+        "lịch trình trong tương lai",
+        "sự thật hiển nhiên",
+        "thói quen"
+       ],
+       "a": 1,
+       "exp": "Thời gian biểu cố định: dùng Hiện tại đơn cho tương lai."
+      },
+      {
+       "t": "mcq",
+       "q": "“He lives in Hanoi.” diễn tả:",
+       "o": [
+        "hành động tạm thời",
+        "sự việc cố định",
+        "lịch trình",
+        "kế hoạch"
+       ],
+       "a": 1,
+       "exp": "Trạng thái cố định."
+      },
+      {
+       "t": "mcq",
+       "q": "“I play sports every day.” diễn tả:",
+       "o": [
+        "thói quen",
+        "kể chuyện",
+        "chỉ dẫn",
+        "chân lý"
+       ],
+       "a": 0,
+       "exp": "every day → hành động lặp lại."
+      },
+      {
+       "t": "mcq",
+       "q": "“To get to the stadium, you turn left and go straight.” diễn tả:",
+       "o": [
+        "sự thật khoa học",
+        "lịch trình",
+        "thói quen",
+        "chỉ dẫn"
+       ],
+       "a": 3,
+       "exp": "Đưa ra chỉ dẫn đường đi."
+      },
+      {
+       "t": "mcq",
+       "q": "“In the book, the girl falls in love with a vampire.” diễn tả:",
+       "o": [
+        "thói quen",
+        "lịch trình",
+        "kể nội dung sách / chuỗi hành động",
+        "chân lý"
+       ],
+       "a": 2,
+       "exp": "Kể chuyện, tóm tắt nội dung sách, phim."
+      },
+      {
+       "t": "mcq",
+       "q": "Câu nào dùng Hiện tại đơn để nói về TƯƠNG LAI đúng?",
+       "o": [
+        "She goes shopping at the moment.",
+        "I am hungry tomorrow.",
+        "The film starts at 5 p.m. tomorrow.",
+        "He plays football now."
+       ],
+       "a": 2,
+       "exp": "Chỉ câu đầu nói về lịch chiếu cố định trong tương lai."
+      },
+      {
+       "t": "mcq",
+       "q": "Câu nào SAI?",
+       "o": [
+        "She go to school every day.",
+        "He gets up at six.",
+        "She goes to school every day.",
+        "They watch TV in the evening."
+       ],
+       "a": 0,
+       "exp": "she cần V-s/es: goes."
+      },
+      {
+       "t": "mcq",
+       "q": "Water ____ at 0°C.",
+       "o": [
+        "froze",
+        "freeze",
+        "freezes",
+        "is freezing"
+       ],
+       "a": 2,
+       "exp": "Sự thật khoa học → Hiện tại đơn, water → freezes."
+      },
+      {
+       "t": "mcq",
+       "q": "She ____ (never) eats meat. Vị trí đúng của “never”:",
+       "o": [
+        "She eats meat never.",
+        "She never eats meat.",
+        "Never she eats meat.",
+        "She eats never meat."
+       ],
+       "a": 1,
+       "exp": "Trạng từ tần suất đứng trước động từ thường."
+      },
+      {
+       "t": "mcq",
+       "q": "She ____ late. (always)",
+       "o": [
+        "always is",
+        "is always",
+        "does always",
+        "always does"
+       ],
+       "a": 1,
+       "exp": "Trạng từ tần suất đứng sau to be: is always."
+      },
+      {
+       "t": "mcq",
+       "q": "“Twice a week” là dấu hiệu của thì:",
+       "o": [
+        "Tương lai đơn",
+        "Quá khứ đơn",
+        "Hiện tại tiếp diễn",
+        "Hiện tại đơn"
+       ],
+       "a": 3,
+       "exp": "once/twice… + khoảng thời gian: tần suất, Hiện tại đơn."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: Điền từ (tự gõ đáp án)",
+     "items": [
+      {
+       "t": "fill",
+       "q": "She ____ (watch) TV every evening.",
+       "a": [
+        "watches"
+       ],
+       "exp": "watch tận cùng -ch → watches.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "My brother ____ (not like) coffee.",
+       "a": [
+        "doesn’t like",
+        "does not like"
+       ],
+       "exp": "Phủ định ngôi thứ ba: doesn’t + V-inf.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "____ you ____ (play) volleyball? Điền từ đầu tiên:",
+       "a": [
+        "Do"
+       ],
+       "exp": "you → Do you play…?",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "He ____ (try) to learn English every day.",
+       "a": [
+        "tries"
+       ],
+       "exp": "Phụ âm + y → tries.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "The sun ____ (rise) in the East.",
+       "a": [
+        "rises"
+       ],
+       "exp": "Sự thật hiển nhiên → rises.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "We ____ (not be) hungry now. (viết dạng rút gọn)",
+       "a": [
+        "aren’t"
+       ],
+       "exp": "We + are not = aren’t.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "The train ____ (leave) at 9 o’clock tomorrow.",
+       "a": [
+        "leaves"
+       ],
+       "exp": "Lịch trình cố định → Hiện tại đơn.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "She ____ (have) two brothers.",
+       "a": [
+        "has"
+       ],
+       "exp": "have → has.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "____ she ____ (live) in Hue? Điền từ đầu tiên:",
+       "a": [
+        "Does"
+       ],
+       "exp": "she → Does she live…?",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "Water ____ (boil) at 100 degrees Celsius.",
+       "a": [
+        "boils"
+       ],
+       "exp": "Sự thật hiển nhiên.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "My father ____ (fix) bikes. ",
+       "a": [
+        "fixes"
+       ],
+       "exp": "Tận cùng -x → fixes.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "He ____ (go) to school by bike. ",
+       "a": [
+        "goes"
+       ],
+       "exp": "Tận cùng -o → goes.",
+       "hint": "1 từ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gm-present-continuous",
+   "title": "Present Continuous",
+   "vi": "Thì Hiện tại tiếp diễn · so sánh với Hiện tại đơn · động từ trạng thái · There is/are",
+   "band": "A1–B1",
+   "intro": "Cấu trúc, quy tắc -ing, 6 cách dùng, phân biệt với Hiện tại đơn, stative verbs và There is/are.",
+   "theory": [
+    {
+     "t": "h",
+     "x": "1. Cấu trúc"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "",
+      "Chủ ngữ",
+      "To be",
+      "V-ing"
+     ],
+     "rows": [
+      [
+       "Khẳng định",
+       "I",
+       "am",
+       "V-ing"
+      ],
+      [
+       "",
+       "he / she / it",
+       "is",
+       "V-ing"
+      ],
+      [
+       "",
+       "you / we / they",
+       "are",
+       "V-ing"
+      ],
+      [
+       "Phủ định",
+       "I",
+       "am not",
+       "V-ing"
+      ],
+      [
+       "",
+       "he / she / it",
+       "is not (isn’t)",
+       "V-ing"
+      ],
+      [
+       "",
+       "you / we / they",
+       "are not (aren’t)",
+       "V-ing"
+      ],
+      [
+       "Nghi vấn",
+       "Am",
+       "I",
+       "V-ing ?"
+      ],
+      [
+       "",
+       "Is",
+       "he / she / it",
+       "V-ing ?"
+      ],
+      [
+       "",
+       "Are",
+       "you / we / they",
+       "V-ing ?"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "He is going to school.",
+     "vi": "Anh ấy đang đi học.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "They aren’t going to school.",
+     "vi": "Họ không đi học.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Are we going to school?",
+     "vi": "Chúng ta có đang đi học không?",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "Cách thêm -ing sau động từ"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Động từ",
+      "Quy tắc",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "kết thúc bằng -e",
+       "bỏ -e, thêm -ing",
+       "drive → driving · take → taking"
+      ],
+      [
+       "kết thúc bằng -ee",
+       "thêm -ing",
+       "see → seeing · agree → agreeing"
+      ],
+      [
+       "kết thúc bằng -ie",
+       "đổi -ie → y, thêm -ing",
+       "die → dying · lie → lying"
+      ],
+      [
+       "1 âm tiết, kết thúc bằng nguyên âm + phụ âm (trừ y, w, x)",
+       "gấp đôi phụ âm, thêm -ing",
+       "stop → stopping · plan → planning"
+      ],
+      [
+       "từ 2 âm tiết trở lên, kết thúc bằng nguyên âm + phụ âm (trừ y, w, x), trọng âm ở âm tiết thứ 2",
+       "gấp đôi phụ âm, thêm -ing",
+       "control → controlling · begin → beginning · BUT remember → remembering, cover → covering (trọng âm không rơi vào âm tiết cuối nên không gấp đôi)"
+      ],
+      [
+       "còn lại",
+       "thêm -ing",
+       "visit → visiting · open → opening · play → playing"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Lưu ý:</b> remember → remembering (không gấp đôi) vì trọng âm rơi vào âm tiết thứ nhất; control → controlling vì trọng âm ở âm tiết thứ hai (con-TROL)."
+    },
+    {
+     "t": "h",
+     "x": "2. Cách sử dụng"
+    },
+    {
+     "t": "p",
+     "x": "Thì Hiện tại tiếp diễn (Present continuous) được dùng để:"
+    },
+    {
+     "t": "rule",
+     "tag": "① Đang diễn ra",
+     "x": "Diễn tả hành động đang diễn ra tại thời điểm nói.",
+     "ex": [
+      [
+       "He is speaking on the phone now.",
+       "Anh ấy đang nói chuyện điện thoại."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Xung quanh hiện tại",
+     "x": "Diễn tả hành động đang diễn ra nhưng không nhất thiết là tại thời điểm nói.",
+     "ex": [
+      [
+       "She is writing a book this year.",
+       "Năm nay cô ấy đang viết một cuốn sách. (Không có nghĩa là lúc này cô ấy đang ngồi viết.)"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Lưu ý:</b> at the moment, currently, now, this week/month/year thường dùng cho hai cách dùng trên."
+    },
+    {
+     "t": "rule",
+     "tag": "③ Tạm thời",
+     "x": "Nói về sự việc mang tính tạm thời.",
+     "ex": [
+      [
+       "I often go to school by bike, but today I am walking to school because my bike is broken.",
+       "Bình thường tôi hay đến trường bằng xe đạp nhưng hôm nay xe tôi bị hỏng nên tôi đi bộ."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "④ Kế hoạch tương lai gần",
+     "x": "Kế hoạch, dự định trong tương lai gần (thường đã xác định thời gian và địa điểm), thường kết hợp với trạng từ chỉ thời gian tương lai: tomorrow, next week, at 5 p.m.…",
+     "ex": [
+      [
+       "We are going to Mexico next year.",
+       "Năm tới chúng tôi sẽ đi Mexico."
+      ],
+      [
+       "We’re moving to Cambridge in July.",
+       "Chúng tôi sẽ chuyển tới Cambridge vào tháng 7."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑤ Xu hướng đang thay đổi",
+     "x": "Diễn tả xu hướng hoặc tình huống đang dần thay đổi.",
+     "ex": [
+      [
+       "Maria is getting better and doctors are optimistic she will make a full recovery.",
+       "Maria đang dần khá lên và các bác sĩ tin rằng cô ấy sẽ hồi phục hoàn toàn."
+      ],
+      [
+       "Recent evidence suggests that the economic situation is improving.",
+       "Bằng chứng gần đây cho thấy tình hình kinh tế đang dần cải thiện."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑥ Phàn nàn",
+     "x": "Hành động lặp đi lặp lại gây khó chịu cho người nói.",
+     "ex": [
+      [
+       "He is always forgetting his homework.",
+       "Anh ta lúc nào cũng quên mang bài tập."
+      ],
+      [
+       "I’m continually making silly mistakes.",
+       "Tôi cứ phạm những lỗi ngớ ngẩn mãi."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Lưu ý:</b> thường dùng với always, constantly, continually, forever."
+    },
+    {
+     "t": "h3",
+     "x": "Dấu hiệu nhận biết thì Hiện tại tiếp diễn"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Dấu hiệu",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "Now, right now, at the moment, at present",
+       "Bây giờ, hiện tại"
+      ],
+      [
+       "Look! / Watch!",
+       "Nhìn kìa!"
+      ],
+      [
+       "Listen!",
+       "Nghe này!"
+      ],
+      [
+       "Keep silent!",
+       "Hãy giữ im lặng!"
+      ],
+      [
+       "Watch out! = Look out!",
+       "Coi chừng!"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "My mom is cooking dinner at the moment.",
+     "vi": "Bây giờ mẹ tôi đang nấu cơm.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Watch out! The kettle is boiling.",
+     "vi": "Cẩn thận, cái ấm nước đang sôi.",
+     "no": null
+    },
+    {
+     "t": "h",
+     "x": "3. Phân biệt Hiện tại đơn và Hiện tại tiếp diễn"
+    },
+    {
+     "t": "cmp",
+     "head": [
+      "",
+      "Hiện tại đơn",
+      "Hiện tại tiếp diễn"
+     ],
+     "rows": [
+      [
+       "Cố định ↔ Tạm thời",
+       [
+        "Trạng thái cố định.",
+        "My mother lives in the U.S.",
+        "Mẹ tôi sống ở Mỹ."
+       ],
+       [
+        "Trạng thái tạm thời.",
+        "Today she is staying at our house.",
+        "Hôm nay cô ấy ở lại nhà chúng tôi."
+       ]
+      ],
+      [
+       "Thói quen ↔ Đang diễn ra",
+       [
+        "Hành động lặp lại, thói quen.",
+        "She usually plays volleyball after school.",
+        "Cô ấy thường chơi bóng chuyền sau giờ học."
+       ],
+       [
+        "Hành động đang diễn ra tại/xung quanh thời điểm nói.",
+        "We are cooking lunch at the moment.",
+        "Chúng tôi đang nấu bữa trưa."
+       ]
+      ],
+      [
+       "Lịch trình ↔ Kế hoạch",
+       [
+        "Lịch trình, chương trình.",
+        "The movie starts at 5 p.m.",
+        "Bộ phim bắt đầu lúc 5 giờ chiều."
+       ],
+       [
+        "Kế hoạch được định trước.",
+        "She is visiting her parents this summer.",
+        "Hè này cô ấy sẽ đến thăm ba mẹ."
+       ]
+      ],
+      [
+       "Sự thật ↔ Phàn nàn",
+       [
+        "Sự thật hiển nhiên.",
+        "The Sun rises in the East.",
+        "Mặt trời mọc ở đằng Đông."
+       ],
+       [
+        "Phàn nàn.",
+        "He is always arriving late.",
+        "Anh ta lúc nào cũng đến muộn."
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4. Động từ trạng thái (Stative verbs)"
+    },
+    {
+     "t": "p",
+     "x": "Hiện tại tiếp diễn KHÔNG được dùng với động từ trạng thái, vì những từ này chỉ sự thật, trạng thái, tính chất hơn là hành động tạm thời. Chúng miêu tả suy nghĩ, cảm xúc, cảm giác từ các giác quan, sự sở hữu."
+    },
+    {
+     "t": "rule",
+     "tag": "Suy nghĩ",
+     "x": "agree, assume, believe, disagree, forget, hope, know, regret, remember, suppose, think, understand",
+     "ex": [
+      [
+       "Do you suppose (that) he will come?",
+       "Cô có nghĩ là anh ta sẽ đến không?"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "Cảm xúc",
+     "x": "adore, desire, dislike, enjoy, feel, hate, like, love, mind, prefer, want",
+     "ex": [
+      [
+       "I like playing football.",
+       "Tôi thích chơi bóng đá."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "Giác quan",
+     "x": "feel, hear, see, smell, taste",
+     "ex": [
+      [
+       "This cake tastes delicious!",
+       "Cái bánh này có vị ngon thật!"
+      ],
+      [
+       "I can hear someone screaming.",
+       "Tôi có thể nghe thấy ai đó đang hét."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "Để nói về hành động đang diễn ra với hear, see…, dùng <b>can</b>: I can hear / I can see (không nói I am hearing)."
+    },
+    {
+     "t": "rule",
+     "tag": "Sở hữu",
+     "x": "have, own, belong",
+     "ex": [
+      [
+       "This book belongs to Sarah.",
+       "Cuốn sách này thuộc về Sarah."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Một số động từ vừa là động từ trạng thái vừa là động từ hành động. Khi là trạng thái thì không có dạng tiếp diễn, nên phải dựa vào ngữ cảnh để chia."
+    },
+    {
+     "t": "cmp",
+     "head": [
+      "Verb",
+      "Stative verbs (không tiếp diễn)",
+      "Action verbs (có tiếp diễn)"
+     ],
+     "rows": [
+      [
+       "think",
+       [
+        "tin rằng, nghĩ rằng",
+        "I think you are right.",
+        "Tôi nghĩ rằng bạn nói đúng."
+       ],
+       [
+        "xem xét, cân nhắc",
+        "I’m thinking of going to London.",
+        "Tôi đang cân nhắc việc đi London."
+       ]
+      ],
+      [
+       "feel",
+       [
+        "cảm thấy",
+        "I feel tired.",
+        "Tôi thấy mệt."
+       ],
+       [
+        "chạm vào, sờ vào (~ touch)",
+        "I’m feeling the clothes.",
+        "Tôi đang sờ vào quần áo."
+       ]
+      ],
+      [
+       "see",
+       [
+        "hiểu",
+        "I see your point.",
+        "Tôi hiểu ý bạn."
+       ],
+       [
+        "gặp (~ meet)",
+        "Lan is seeing me this morning.",
+        "Sáng nay Lan sẽ gặp tôi."
+       ]
+      ],
+      [
+       "taste",
+       [
+        "có vị",
+        "The cake tastes good.",
+        "Chiếc bánh có vị rất ngon."
+       ],
+       [
+        "nếm",
+        "Megan is tasting the cake.",
+        "Megan đang nếm thử cái bánh."
+       ]
+      ],
+      [
+       "smell",
+       [
+        "có mùi",
+        "This flower smells nice.",
+        "Bông hoa này có mùi thơm."
+       ],
+       [
+        "ngửi",
+        "We are smelling the flowers.",
+        "Chúng tôi đang ngửi hoa."
+       ]
+      ],
+      [
+       "look",
+       [
+        "trông có vẻ",
+        "You look good today.",
+        "Hôm nay trông bạn thật tuyệt."
+       ],
+       [
+        "nhìn vào",
+        "He is looking at the sky.",
+        "Anh ấy đang nhìn trời."
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Bổ sung:</b> have cũng có hai nghĩa: sở hữu (I have a car, không tiếp diễn) và hành động như ăn, uống, tắm, họp (I am having lunch, có tiếp diễn)."
+    },
+    {
+     "t": "h",
+     "x": "5. Cấu trúc There is / There are"
+    },
+    {
+     "t": "p",
+     "x": "Cấu trúc “There is/are …” mang nghĩa “Có …” để nói rằng điều gì đó tồn tại."
+    },
+    {
+     "t": "form",
+     "lines": [
+      "There is + N số ít / N không đếm được",
+      "There are + N số nhiều"
+     ],
+     "ex": [
+      [
+       "There is an oak tree in my garden.",
+       "Có một cây sồi trong vườn nhà tôi."
+      ],
+      [
+       "There are some great movies at the cinema.",
+       "Có một số bộ phim hay đang chiếu ở rạp."
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "There is an oak tree in my garden.",
+     "vi": "Có một cây sồi trong vườn nhà tôi.",
+     "no": "It is an oak tree in my garden. / There have an oak tree."
+    },
+    {
+     "t": "ex",
+     "en": "There are some great movies at the cinema.",
+     "vi": "Có một số bộ phim hay đang chiếu ở rạp.",
+     "no": "They are some great movies."
+    },
+    {
+     "t": "p",
+     "x": "“There is/are …” dùng để đưa <b>thông tin mới</b>. Để nói về thông tin <b>đã được nhắc tới</b>, dùng “It is …” hoặc “They are …”."
+    },
+    {
+     "t": "ex",
+     "en": "There is a present for you on the table.",
+     "vi": "Có một món quà cho bạn ở trên bàn. (lần đầu món quà được nhắc đến)",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "A: Who are those girls? – B: They are my friends.",
+     "vi": "A: Những cô gái đó là ai? – B: Họ là bạn của tôi. (các cô gái đã được nhắc tới)",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Bổ sung:</b> phủ định: There isn’t / aren’t (any)… · nghi vấn: Is there…? / Are there…? Với danh sách, động từ hòa hợp với danh từ đứng ngay sau: There is a pen and two books."
+    }
+   ],
+   "summary": [
+    [
+     "Đang diễn ra",
+     "am/is/are + V-ing (now, at the moment)",
+     "He is speaking on the phone now."
+    ],
+    [
+     "Xung quanh hiện tại",
+     "am/is/are + V-ing (this year)",
+     "She is writing a book this year."
+    ],
+    [
+     "Tạm thời",
+     "am/is/are + V-ing",
+     "Today I am walking to school."
+    ],
+    [
+     "Kế hoạch gần",
+     "am/is/are + V-ing + mốc tương lai",
+     "We are going to Mexico next year."
+    ],
+    [
+     "Xu hướng",
+     "am/is/are + V-ing",
+     "Maria is getting better."
+    ],
+    [
+     "Phàn nàn",
+     "is always + V-ing",
+     "He is always forgetting his homework."
+    ],
+    [
+     "Không dùng tiếp diễn",
+     "know, like, love, want, believe, belong, hear, see…",
+     "I like playing football."
+    ],
+    [
+     "There is / are",
+     "There is + số ít / không đếm được; There are + số nhiều",
+     "There are some great movies."
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: Quy tắc thêm -ing",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "drive → ____",
+       "o": [
+        "driving",
+        "drivning",
+        "drivving",
+        "driveing"
+       ],
+       "a": 0,
+       "exp": "Tận cùng -e: bỏ e thêm -ing."
+      },
+      {
+       "t": "mcq",
+       "q": "take → ____",
+       "o": [
+        "taking",
+        "takeing",
+        "tak",
+        "takking"
+       ],
+       "a": 0,
+       "exp": "Bỏ -e, thêm -ing."
+      },
+      {
+       "t": "mcq",
+       "q": "see → ____",
+       "o": [
+        "seying",
+        "seeeing",
+        "seeing",
+        "seing"
+       ],
+       "a": 2,
+       "exp": "Tận cùng -ee: giữ nguyên, thêm -ing."
+      },
+      {
+       "t": "mcq",
+       "q": "agree → ____",
+       "o": [
+        "agreeeing",
+        "agree",
+        "agreing",
+        "agreeing"
+       ],
+       "a": 3,
+       "exp": "Tận cùng -ee: thêm -ing."
+      },
+      {
+       "t": "mcq",
+       "q": "die → ____",
+       "o": [
+        "dyeing",
+        "diing",
+        "dying",
+        "dieing"
+       ],
+       "a": 2,
+       "exp": "Tận cùng -ie: đổi thành y rồi thêm -ing."
+      },
+      {
+       "t": "mcq",
+       "q": "lie → ____",
+       "o": [
+        "liing",
+        "lyeing",
+        "lying",
+        "lieing"
+       ],
+       "a": 2,
+       "exp": "-ie → y + ing."
+      },
+      {
+       "t": "mcq",
+       "q": "stop → ____",
+       "o": [
+        "stopeping",
+        "stoping",
+        "stopping",
+        "stopeing"
+       ],
+       "a": 2,
+       "exp": "1 âm tiết nguyên âm + phụ âm: gấp đôi p."
+      },
+      {
+       "t": "mcq",
+       "q": "plan → ____",
+       "o": [
+        "planning",
+        "plan",
+        "planing",
+        "planeing"
+       ],
+       "a": 0,
+       "exp": "Gấp đôi n."
+      },
+      {
+       "t": "mcq",
+       "q": "control → ____",
+       "o": [
+        "control",
+        "controlling",
+        "controleing",
+        "controling"
+       ],
+       "a": 1,
+       "exp": "2 âm tiết, trọng âm ở âm tiết thứ hai (con-TROL): gấp đôi l."
+      },
+      {
+       "t": "mcq",
+       "q": "remember → ____",
+       "o": [
+        "rememberring",
+        "remembring",
+        "remembering",
+        "rememmbering"
+       ],
+       "a": 2,
+       "exp": "Trọng âm không ở âm tiết cuối (re-MEM-ber) nên không gấp đôi."
+      },
+      {
+       "t": "mcq",
+       "q": "visit → ____",
+       "o": [
+        "visitng",
+        "visiting",
+        "visiteing",
+        "visitting"
+       ],
+       "a": 1,
+       "exp": "Trọng âm ở âm tiết đầu: không gấp đôi."
+      },
+      {
+       "t": "mcq",
+       "q": "play → ____",
+       "o": [
+        "plaing",
+        "plaiing",
+        "playying",
+        "playing"
+       ],
+       "a": 3,
+       "exp": "Tận cùng nguyên âm + y: giữ y, thêm -ing."
+      },
+      {
+       "t": "mcq",
+       "q": "begin → ____",
+       "o": [
+        "begineing",
+        "begining",
+        "beginning",
+        "begin"
+       ],
+       "a": 2,
+       "exp": "Trọng âm ở âm tiết thứ hai (be-GIN): gấp đôi n."
+      },
+      {
+       "t": "mcq",
+       "q": "swim → ____",
+       "o": [
+        "swim",
+        "swimming",
+        "swimeing",
+        "swiming"
+       ],
+       "a": 1,
+       "exp": "1 âm tiết nguyên âm + phụ âm: gấp đôi m."
+      },
+      {
+       "t": "mcq",
+       "q": "write → ____",
+       "o": [
+        "writing",
+        "writeing",
+        "writ",
+        "writting"
+       ],
+       "a": 0,
+       "exp": "Bỏ -e rồi thêm -ing."
+      },
+      {
+       "t": "mcq",
+       "q": "open → ____",
+       "o": [
+        "openeing",
+        "openning",
+        "open",
+        "opening"
+       ],
+       "a": 3,
+       "exp": "Trọng âm ở âm tiết đầu (O-pen): không gấp đôi."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Cấu trúc (khẳng định, phủ định, nghi vấn)",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "He ____ going to school.",
+       "o": [
+        "is",
+        "am",
+        "does",
+        "are"
+       ],
+       "a": 0,
+       "exp": "He + is + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "They ____ going to school. (phủ định)",
+       "o": [
+        "isn’t",
+        "aren’t",
+        "don’t",
+        "doesn’t"
+       ],
+       "a": 1,
+       "exp": "They + are not + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "____ we going to school?",
+       "o": [
+        "Does",
+        "Do",
+        "Is",
+        "Are"
+       ],
+       "a": 3,
+       "exp": "Nghi vấn: Are + we + V-ing?"
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ not working today.",
+       "o": [
+        "do",
+        "am",
+        "is",
+        "are"
+       ],
+       "a": 1,
+       "exp": "I + am not + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "She does reading a book.",
+        "She reading a book.",
+        "She is read a book.",
+        "She is reading a book."
+       ],
+       "a": 3,
+       "exp": "Cần to be + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu SAI:",
+       "o": [
+        "Am I sleeping?",
+        "Are she sleeping?",
+        "Are they sleeping?",
+        "Is she sleeping?"
+       ],
+       "a": 1,
+       "exp": "she đi với Is: Is she sleeping?"
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "What are you doing?",
+        "What do you doing?",
+        "What are you do?",
+        "What you are doing?"
+       ],
+       "a": 0,
+       "exp": "Wh-word + to be + S + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu phủ định đúng:",
+       "o": [
+        "He doesn’t watching TV.",
+        "He isn’t watches TV.",
+        "He not watching TV.",
+        "He isn’t watching TV."
+       ],
+       "a": 3,
+       "exp": "to be + not + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "Maria ____ better and better.",
+       "o": [
+        "gets getting",
+        "is getting",
+        "is get",
+        "are getting"
+       ],
+       "a": 1,
+       "exp": "to be + V-ing: is getting."
+      },
+      {
+       "t": "mcq",
+       "q": "The children ____ in the garden now.",
+       "o": [
+        "are playing",
+        "plays",
+        "is playing",
+        "are play"
+       ],
+       "a": 0,
+       "exp": "The children (số nhiều) → are playing."
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: Cách dùng của Hiện tại tiếp diễn",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "“He is speaking on the phone now.” diễn tả:",
+       "o": [
+        "thói quen",
+        "sự thật hiển nhiên",
+        "hành động đang diễn ra lúc nói",
+        "lịch trình"
+       ],
+       "a": 2,
+       "exp": "now → đang xảy ra tại thời điểm nói."
+      },
+      {
+       "t": "mcq",
+       "q": "“She is writing a book this year.” có nghĩa:",
+       "o": [
+        "cô ấy sẽ viết sách năm sau",
+        "lúc này cô ấy đang ngồi viết",
+        "cô ấy luôn viết sách",
+        "đang viết sách trong năm nay, không nhất thiết lúc này"
+       ],
+       "a": 3,
+       "exp": "Hành động diễn ra xung quanh thời điểm nói."
+      },
+      {
+       "t": "mcq",
+       "q": "“Today I am walking to school because my bike is broken.” diễn tả:",
+       "o": [
+        "sự thật hiển nhiên",
+        "sự việc cố định",
+        "lịch trình",
+        "sự việc tạm thời"
+       ],
+       "a": 3,
+       "exp": "Bình thường đi xe đạp, hôm nay (tạm thời) đi bộ."
+      },
+      {
+       "t": "mcq",
+       "q": "“We are going to Mexico next year.” diễn tả:",
+       "o": [
+        "kế hoạch đã sắp xếp",
+        "thói quen",
+        "sự thật",
+        "hành động ở quá khứ"
+       ],
+       "a": 0,
+       "exp": "Kế hoạch tương lai gần, có mốc thời gian."
+      },
+      {
+       "t": "mcq",
+       "q": "“Maria is getting better.” diễn tả:",
+       "o": [
+        "lịch trình",
+        "thói quen",
+        "xu hướng đang thay đổi",
+        "sự thật"
+       ],
+       "a": 2,
+       "exp": "Tình huống đang dần thay đổi."
+      },
+      {
+       "t": "mcq",
+       "q": "“He is always forgetting his homework.” diễn tả:",
+       "o": [
+        "sự phàn nàn",
+        "sự thật hiển nhiên",
+        "kế hoạch",
+        "lịch trình"
+       ],
+       "a": 0,
+       "exp": "always + tiếp diễn = hành động lặp lại gây khó chịu."
+      },
+      {
+       "t": "mcq",
+       "q": "Dấu hiệu nào KHÔNG đi với Hiện tại tiếp diễn?",
+       "o": [
+        "right now",
+        "every day",
+        "Look!",
+        "at the moment"
+       ],
+       "a": 1,
+       "exp": "every day là dấu hiệu của Hiện tại đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "Look! The baby ____.",
+       "o": [
+        "smile",
+        "does smiling",
+        "smiles",
+        "is smiling"
+       ],
+       "a": 3,
+       "exp": "Look! → hành động đang diễn ra."
+      },
+      {
+       "t": "mcq",
+       "q": "Listen! Someone ____ at the door.",
+       "o": [
+        "knock",
+        "is knocking",
+        "knocks",
+        "is knock"
+       ],
+       "a": 1,
+       "exp": "Listen! → Hiện tại tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "Watch out! The kettle ____.",
+       "o": [
+        "is boiling",
+        "boils",
+        "boil",
+        "are boiling"
+       ],
+       "a": 0,
+       "exp": "Watch out! → đang xảy ra."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: Phân biệt Hiện tại đơn và Hiện tại tiếp diễn",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "My mother ____ in the U.S.",
+       "o": [
+        "lives",
+        "live",
+        "are living",
+        "is living"
+       ],
+       "a": 0,
+       "exp": "Trạng thái cố định → Hiện tại đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "Today she ____ at our house.",
+       "o": [
+        "is staying",
+        "stay",
+        "stays",
+        "does stay"
+       ],
+       "a": 0,
+       "exp": "Tạm thời (today) → tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "She usually ____ volleyball after school.",
+       "o": [
+        "play",
+        "is playing",
+        "are playing",
+        "plays"
+       ],
+       "a": 3,
+       "exp": "usually → thói quen → Hiện tại đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ lunch at the moment.",
+       "o": [
+        "are cooking",
+        "cooks",
+        "is cooking",
+        "cook"
+       ],
+       "a": 0,
+       "exp": "at the moment → tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "The movie ____ at 5 p.m.",
+       "o": [
+        "are starting",
+        "start",
+        "starts",
+        "is starting"
+       ],
+       "a": 2,
+       "exp": "Lịch trình chiếu cố định → Hiện tại đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "She ____ her parents this summer. (kế hoạch đã sắp xếp)",
+       "o": [
+        "does visit",
+        "visits",
+        "visit",
+        "is visiting"
+       ],
+       "a": 3,
+       "exp": "Kế hoạch đã định → tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "The Sun ____ in the East.",
+       "o": [
+        "rises",
+        "is rising",
+        "rise",
+        "are rising"
+       ],
+       "a": 0,
+       "exp": "Sự thật hiển nhiên."
+      },
+      {
+       "t": "mcq",
+       "q": "He ____ late all the time! (phàn nàn)",
+       "o": [
+        "always is arriving",
+        "always arrives",
+        "does always arrive",
+        "is always arriving"
+       ],
+       "a": 3,
+       "exp": "Phàn nàn: always + tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "I often go to school by bike, but today I ____.",
+       "o": [
+        "am walking",
+        "am walk",
+        "walks",
+        "walk"
+       ],
+       "a": 0,
+       "exp": "Hôm nay (tạm thời) → tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "What ____ you usually do on Sundays?",
+       "o": [
+        "are",
+        "do",
+        "are doing",
+        "does"
+       ],
+       "a": 1,
+       "exp": "usually → Hiện tại đơn: What do you do?"
+      },
+      {
+       "t": "mcq",
+       "q": "He ____ to the gym every Monday.",
+       "o": [
+        "is going",
+        "are going",
+        "goes",
+        "go"
+       ],
+       "a": 2,
+       "exp": "every Monday → thói quen."
+      },
+      {
+       "t": "mcq",
+       "q": "Listen! Someone ____ in the next room.",
+       "o": [
+        "is singing",
+        "sings",
+        "sang",
+        "sing"
+       ],
+       "a": 0,
+       "exp": "Listen! → tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "Water ____ at 100°C.",
+       "o": [
+        "boiled",
+        "boils",
+        "boil",
+        "is boiling"
+       ],
+       "a": 1,
+       "exp": "Sự thật khoa học."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ to Cambridge in July. (đã quyết định)",
+       "o": [
+        "are moving",
+        "is moving",
+        "moves",
+        "move"
+       ],
+       "a": 0,
+       "exp": "Kế hoạch đã sắp xếp: tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "The train ____ at 9.00 tomorrow.",
+       "o": [
+        "leave",
+        "is leaving at",
+        "leaves",
+        "are leaving"
+       ],
+       "a": 2,
+       "exp": "Lịch trình tàu → Hiện tại đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "Quick! The bus ____.",
+       "o": [
+        "is coming",
+        "come",
+        "comes",
+        "does come"
+       ],
+       "a": 0,
+       "exp": "Quick! → đang xảy ra."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: Động từ trạng thái (stative verbs)",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "I ____ the answer.",
+       "o": [
+        "know",
+        "am knowing",
+        "is knowing",
+        "knowing"
+       ],
+       "a": 0,
+       "exp": "know là động từ trạng thái: không dùng tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ tired today.",
+       "o": [
+        "feel",
+        "am feel",
+        "feeling",
+        "am feeling the"
+       ],
+       "a": 0,
+       "exp": "feel = cảm thấy (trạng thái). (Sờ vào: am feeling the …)"
+      },
+      {
+       "t": "mcq",
+       "q": "This cake ____ delicious!",
+       "o": [
+        "is tasting",
+        "are tasting",
+        "tastes",
+        "taste"
+       ],
+       "a": 2,
+       "exp": "taste = có vị (trạng thái)."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ someone screaming.",
+       "o": [
+        "hearing",
+        "hear am",
+        "can hear",
+        "am hearing"
+       ],
+       "a": 2,
+       "exp": "Với hear/see, dùng can để nói hành động đang xảy ra."
+      },
+      {
+       "t": "mcq",
+       "q": "This book ____ to Sarah.",
+       "o": [
+        "is belonging",
+        "are belonging",
+        "belongs",
+        "belong"
+       ],
+       "a": 2,
+       "exp": "belong (sở hữu): không tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ you are right.",
+       "o": [
+        "is thinking",
+        "thinking",
+        "am thinking",
+        "think"
+       ],
+       "a": 3,
+       "exp": "think = tin rằng (trạng thái)."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ of going to London. (đang cân nhắc)",
+       "o": [
+        "think",
+        "thinks",
+        "am thinking",
+        "thinking"
+       ],
+       "a": 2,
+       "exp": "think = cân nhắc (hành động) có dạng tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "Megan ____ the cake now. (đang nếm)",
+       "o": [
+        "taste",
+        "are tasting",
+        "is tasting",
+        "tastes"
+       ],
+       "a": 2,
+       "exp": "taste = nếm (hành động)."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ the flowers. (đang ngửi)",
+       "o": [
+        "are smelling",
+        "smells",
+        "is smelling",
+        "smell"
+       ],
+       "a": 0,
+       "exp": "smell = ngửi (hành động)."
+      },
+      {
+       "t": "mcq",
+       "q": "This flower ____ nice.",
+       "o": [
+        "smell",
+        "are smelling",
+        "is smelling",
+        "smells"
+       ],
+       "a": 3,
+       "exp": "smell = có mùi (trạng thái)."
+      },
+      {
+       "t": "mcq",
+       "q": "You ____ good today.",
+       "o": [
+        "look",
+        "is looking",
+        "looks",
+        "are looking"
+       ],
+       "a": 0,
+       "exp": "look = trông có vẻ (trạng thái)."
+      },
+      {
+       "t": "mcq",
+       "q": "He ____ at the sky.",
+       "o": [
+        "look",
+        "are looking",
+        "looks",
+        "is looking"
+       ],
+       "a": 3,
+       "exp": "look at = nhìn vào (hành động)."
+      },
+      {
+       "t": "mcq",
+       "q": "Lan ____ me this morning. (sẽ gặp)",
+       "o": [
+        "see",
+        "is seeing",
+        "sees",
+        "are seeing"
+       ],
+       "a": 1,
+       "exp": "see = gặp (hành động), kế hoạch tương lai."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ your point. (hiểu)",
+       "o": [
+        "see",
+        "seeing",
+        "is seeing",
+        "am seeing"
+       ],
+       "a": 0,
+       "exp": "see = hiểu (trạng thái)."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu SAI:",
+       "o": [
+        "I like this song.",
+        "I hate this song.",
+        "I love this song.",
+        "I am liking this song."
+       ],
+       "a": 3,
+       "exp": "like/love/hate là động từ trạng thái, không dùng tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ lunch now. (have = ăn)",
+       "o": [
+        "has",
+        "is having",
+        "have",
+        "are having"
+       ],
+       "a": 3,
+       "exp": "have = ăn: hành động, có tiếp diễn. (have = sở hữu thì không)."
+      }
+     ]
+    },
+    {
+     "title": "Bài 6: There is / There are",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "There ____ an oak tree in my garden.",
+       "o": [
+        "have",
+        "has",
+        "is",
+        "are"
+       ],
+       "a": 2,
+       "exp": "There is + N số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "There ____ some great movies at the cinema.",
+       "o": [
+        "are",
+        "have",
+        "is",
+        "has"
+       ],
+       "a": 0,
+       "exp": "There are + N số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "There ____ some water in the bottle.",
+       "o": [
+        "have",
+        "is",
+        "were",
+        "are"
+       ],
+       "a": 1,
+       "exp": "water là danh từ không đếm được → There is."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "There is an oak tree in my garden.",
+        "They are an oak tree in my garden.",
+        "It is an oak tree in my garden.",
+        "There have an oak tree in my garden."
+       ],
+       "a": 0,
+       "exp": "“Có …” → There is/are."
+      },
+      {
+       "t": "mcq",
+       "q": "A: Who are those girls? B: ____ my friends.",
+       "o": [
+        "There are",
+        "It is",
+        "There is",
+        "They are"
+       ],
+       "a": 3,
+       "exp": "Nói về những người đã được nhắc tới → They are."
+      },
+      {
+       "t": "mcq",
+       "q": "There is a present for you. ____ from Tom.",
+       "o": [
+        "There are",
+        "It’s",
+        "They’re",
+        "There’s"
+       ],
+       "a": 1,
+       "exp": "Món quà đã nhắc tới → It is."
+      },
+      {
+       "t": "mcq",
+       "q": "____ any milk in the fridge?",
+       "o": [
+        "Is there",
+        "Does there",
+        "Have there",
+        "Are there"
+       ],
+       "a": 0,
+       "exp": "milk không đếm được → Is there any milk…?"
+      },
+      {
+       "t": "mcq",
+       "q": "There ____ three people in the room.",
+       "o": [
+        "is",
+        "have",
+        "are",
+        "has"
+       ],
+       "a": 2,
+       "exp": "three people là số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "There ____ any chairs in the room. (phủ định)",
+       "o": [
+        "haven’t",
+        "isn’t",
+        "doesn’t have",
+        "aren’t"
+       ],
+       "a": 3,
+       "exp": "chairs số nhiều → There aren’t any chairs."
+      },
+      {
+       "t": "mcq",
+       "q": "“Có vài cuốn sách trên bàn.”",
+       "o": [
+        "There are some books on the table.",
+        "It is some books on the table.",
+        "They are some books on the table.",
+        "There is some books on the table."
+       ],
+       "a": 0,
+       "exp": "books số nhiều → There are."
+      }
+     ]
+    },
+    {
+     "title": "Bài 7: Điền từ (chia động từ trong ngoặc)",
+     "items": [
+      {
+       "t": "fill",
+       "q": "My dad ____ (cook) dinner at the moment.",
+       "a": [
+        "is cooking"
+       ],
+       "exp": "at the moment → tiếp diễn.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "The train ____ (leave) at 9 o’clock tomorrow.",
+       "a": [
+        "leaves"
+       ],
+       "exp": "Lịch trình → Hiện tại đơn.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "Look! It ____ (rain).",
+       "a": [
+        "is raining"
+       ],
+       "exp": "Look! → đang xảy ra.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "He ____ (always lose) his keys! (phàn nàn; viết: is always …)",
+       "a": [
+        "is always losing"
+       ],
+       "exp": "Phàn nàn: is always + V-ing.",
+       "hint": "3 từ"
+      },
+      {
+       "t": "fill",
+       "q": "I ____ (not understand) this. (understand là stative)",
+       "a": [
+        "don’t understand",
+        "do not understand"
+       ],
+       "exp": "understand là động từ trạng thái → Hiện tại đơn.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "The weather ____ (get) warmer these days.",
+       "a": [
+        "is getting"
+       ],
+       "exp": "Xu hướng đang thay đổi.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "We ____ (move) to Cambridge in July.",
+       "a": [
+        "are moving"
+       ],
+       "exp": "Kế hoạch đã sắp xếp.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "She ____ (not work) today. She is on holiday.",
+       "a": [
+        "isn’t working",
+        "is not working"
+       ],
+       "exp": "today (tạm thời) → tiếp diễn phủ định.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "Water ____ (freeze) at 0°C.",
+       "a": [
+        "freezes"
+       ],
+       "exp": "Sự thật khoa học.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "I ____ (think) you are right.",
+       "a": [
+        "think"
+       ],
+       "exp": "think = tin rằng (trạng thái): Hiện tại đơn.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "____ there any milk? (Is / Are)",
+       "a": [
+        "Is"
+       ],
+       "exp": "milk không đếm được.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "They ____ (swim) in the pool right now.",
+       "a": [
+        "are swimming"
+       ],
+       "exp": "swim → gấp đôi m: swimming.",
+       "hint": "2 từ"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
