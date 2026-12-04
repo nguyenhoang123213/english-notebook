@@ -32,17 +32,17 @@
   if (window.AI && AI.cfg) AI.cfg.onResult = (q, user, ok, title) => { IELTS.res({ src: 'ai', ref: title, cat: 'AI luyện thêm', skill: 'AI' }, q, user, ok); save(); };
 
   /* ---- bộ làm bài chung (overlay) ---- */
-  let Q = null;
+  let Q = null; IELTS.state = () => Q;
   IELTS.quiz = opt => {
-    Q = { items: opt.items, i: 0, sc: 0, sel: null, val: '', chk: false, ok: null, title: opt.title, done: opt.onDone, pass: opt.pass };
+    Q = { items: opt.items, i: 0, sc: 0, sel: null, val: '', chk: false, ok: null, title: opt.title, done: opt.onDone, pass: opt.pass, passage: opt.passage || null, audio: opt.audio || null, script: opt.script || null, plays: 0 };
     let o = document.getElementById('iqo'); if (!o) { o = document.createElement('div'); o.id = 'iqo'; document.body.appendChild(o); } o.className = 'vxo vx-en'; document.body.style.overflow = 'hidden'; qDraw();
   };
   const qClose = () => { const fin = Q && Q.fin; const o = document.getElementById('iqo'); if (o) o.remove(); document.body.style.overflow = ''; const cb = Q && Q.done; const r = Q && Q.i >= Q.items.length ? Math.round(100 * Q.sc / Q.items.length) : null; Q = null; if (cb && r !== null) cb(r); render(); };
   function qDraw() {
     const o = document.getElementById('iqo'); if (!o || !Q) return;
-    if (Q.i >= Q.items.length) { const pct = Math.round(100 * Q.sc / Q.items.length), msg = Q.pass ? (pct >= Q.pass ? `✔ Đạt (≥ ${Q.pass}%). ${Q.passMsg || ''}` : `Chưa đạt ngưỡng ${Q.pass}%. Hãy học bài rồi thử lại.`) : (pct >= 85 ? 'Rất tốt!' : pct >= 60 ? 'Khá ổn, ôn lại các câu sai.' : 'Cần ôn thêm.'); o.innerHTML = `<div class="vx-w"><div class="vx-top"><b>${esc(Q.title)}</b><span class="vx-sp"></span></div><div class="vx-card" style="text-align:center"><div class="vx-score">${pct}%</div><h2>${Q.sc}/${Q.items.length} câu đúng</h2><p class="vx-mut">${esc(msg)}</p><button class="vx-btn pri big" data-iq="close">Đóng</button></div></div>`; return; }
+    if (Q.i >= Q.items.length) { const pct = Math.round(100 * Q.sc / Q.items.length), msg = Q.pass ? (pct >= Q.pass ? `✔ Đạt (≥ ${Q.pass}%). ${Q.passMsg || ''}` : `Chưa đạt ngưỡng ${Q.pass}%. Hãy học bài rồi thử lại.`) : (pct >= 85 ? 'Rất tốt!' : pct >= 60 ? 'Khá ổn, ôn lại các câu sai.' : 'Cần ôn thêm.'); o.innerHTML = `<div class="vx-w"><div class="vx-top"><b>${esc(Q.title)}</b><span class="vx-sp"></span></div><div class="vx-card" style="text-align:center"><div class="vx-score">${pct}%</div><h2>${Q.sc}/${Q.items.length} câu đúng</h2><p class="vx-mut">${esc(msg)}</p>${Q.script ? `<details style="text-align:left;margin:10px 0"><summary><b>Xem kịch bản bài nghe</b></summary><p class="vx-sm" style="white-space:pre-wrap">${esc(Q.script)}</p></details>` : ''}<button class="vx-btn pri big" data-iq="close">Đóng</button></div></div>`; return; }
     const q = Q.items[Q.i], ch = Q.chk;
-    let h = `<div class="vx-kind">${q.t === 'mcq' ? 'Trắc nghiệm' : 'Điền đáp án'}</div><div class="vx-p">${esc(q.q)}</div>`;
+    let h = (Q.passage ? `<details open style="margin-bottom:12px"><summary><b>Bài đọc</b> (bấm để thu/mở)</summary><div class="vx-sm" style="white-space:pre-wrap;max-height:34vh;overflow:auto;line-height:1.6;padding:8px;border:1px solid var(--line,#ddd);border-radius:8px">${esc(Q.passage)}</div></details>` : '') + (Q.audio ? `<div style="margin-bottom:12px"><button class="vx-btn pri" data-iq="audio">🔊 ${Q.plays ? 'Nghe lại' : 'Phát bài nghe'}</button> <span class="vx-sm vx-mut">đã nghe ${Q.plays} lần (thi thật chỉ nghe 1 lần)</span></div>` : '') + `<div class="vx-kind">${q.t === 'mcq' ? 'Trắc nghiệm' : 'Điền đáp án'}</div><div class="vx-p">${esc(q.q)}</div>`;
     h += q.t === 'mcq' ? `<div class="vx-opts">${q.o.map((x, i) => `<button class="vx-opt ${ch ? (i === q.a ? 'right' : (Q.sel === i ? 'wrong' : '')) : (Q.sel === i ? 'sel' : '')}" data-iq="opt" data-i="${i}" ${ch ? 'disabled' : ''}><kbd>${i + 1}</kbd> ${esc(x)}</button>`).join('')}</div>` : `<input class="vx-in" id="iqin" value="${esc(Q.val)}" ${ch ? 'disabled' : ''} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ đáp án rồi nhấn Enter">`;
     if (ch) h += `<div class="vx-fb ${Q.ok ? 'ok' : 'bad'}"><b>${Q.ok ? '✔ Chính xác!' : '✘ Chưa đúng.'}</b> Đáp án: <b>${esc(q.t === 'mcq' ? q.o[q.a] : q.a[0])}</b>${q.t === 'fill' && q.a.length > 1 ? `<div class="vx-sm">Cũng chấp nhận: ${esc(q.a.slice(1).join(' / '))}</div>` : ''}<div class="vx-sm" style="margin-top:6px">${esc(q.exp || '')}</div></div>`;
     o.innerHTML = `<div class="vx-w"><div class="vx-top"><b>${esc(Q.title)}</b><span class="vx-mut vx-sm">Câu ${Q.i + 1}/${Q.items.length} · đúng ${Q.sc}</span><span class="vx-sp"></span><button class="vx-btn sm" data-iq="close">✕ Dừng</button></div><div class="vx-bar"><i style="width:${Math.round(100 * Q.i / Q.items.length)}%"></i></div><div class="vx-card">${h}<div class="vx-row" style="margin-top:14px">${ch ? `<button class="vx-btn pri big" data-iq="next">${Q.i + 1 >= Q.items.length ? 'Xem kết quả' : 'Câu tiếp theo →'} <kbd>Enter</kbd></button>` : `<button class="vx-btn pri big" data-iq="check">Kiểm tra <kbd>Enter</kbd></button>`}</div></div></div>`;
@@ -55,7 +55,7 @@
   }
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-iq]'); if (!el || !Q) return; const a = el.dataset.iq;
-    if (a === 'close') qClose(); else if (a === 'opt') { if (!Q.chk) { Q.sel = +el.dataset.i; qDraw(); } } else if (a === 'check') qCheck();
+    if (a === 'close') qClose(); else if (a === 'opt') { if (!Q.chk) { Q.sel = +el.dataset.i; qDraw(); } } else if (a === 'check') qCheck(); else if (a === 'audio') { Q.plays++; speak(Q.audio.replace(/^\s*[AB]:\s*/gm, ''), 0.9); qDraw(); }
     else if (a === 'next') { if (!Q.chk) return; Q.i++; Q.sel = null; Q.val = ''; Q.chk = false; Q.ok = null; qDraw(); }
   });
   document.addEventListener('input', e => { if (e.target.id === 'iqin' && Q) Q.val = e.target.value; });
@@ -134,6 +134,12 @@
     return { total, fresh, learned, due, ret: reps >= 10 ? Math.round(100 * (reps - laps) / reps) : null };
   }
   function listeningBand() { const v = Object.values(S.ltRes || {}).map(x => +x.band).filter(x => x > 0); return v.length ? { b: (Math.round(v.reduce((a, b) => a + b, 0) / v.length * 2) / 2).toFixed(1), n: v.length } : null; }
+  function skillBands() {
+    const lb = listeningBand(), h = S.iskill || {}, nm = { w: 'Viết', s: 'Nói', r: 'Đọc', l: 'Nghe' }, out = [], got = {};
+    ['w', 's', 'r', 'l'].forEach(k => { const v = (h[k] || []).slice(0, 3).map(x => x.overall).filter(x => typeof x === 'number'); if (v.length) { got[k] = Math.round(v.reduce((a, b) => a + b, 0) / v.length * 2) / 2; out.push(`<b>${nm[k]} ≈ ${got[k].toFixed(1)}</b> (${v.length} bài gần nhất)`); } });
+    const miss = ['w', 's', 'r', 'l'].filter(k => !got[k]).map(k => nm[k]);
+    return 'Band ước tính theo bài đã làm trong “Luyện 4 kỹ năng”: ' + (out.length ? out.join(' · ') : 'chưa có') + (miss.length ? '. Chưa có dữ liệu: ' + miss.join(', ') : '') + '. Đây là ước lượng của AI/quy đổi thô, không phải điểm thi thật.' + (lb ? ` Nghe chép: ≈ ${lb.b} (${lb.n} bài).` : '');
+  }
   VIEWS.dash = () => {
     const c = counts(), vs = vocabStats(), st = streak(), g = P().goal, B = Object.values(E()), open = B.filter(e => !e.mastered), done = S.log[today()] || 0, nx = nextLesson();
     const gms = (S.grammar || []).map(x => gmProg(x.id)), gmDone = gms.filter(x => x.done).length, ex = (ui.dashShow = ui.dashShow || {});
@@ -148,7 +154,7 @@
     const wk = Object.entries(cnt).map(([k, f]) => [k, f()]);
     return `<h1>Dashboard</h1><p class="muted" style="margin-top:0">Số liệu lấy từ dữ liệu học thật của bạn trên thiết bị này.</p>
     <div class="panel"><div class="row"><b>🎯 Mục tiêu IELTS:</b><label>Band <select data-ipg="band">${['5.0', '5.5', '6.0', '6.5', '7.0', '7.5', '8.0', '8.5'].map(b => `<option ${g.band === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label><label>Ngày thi dự kiến <input type="date" data-ipg="date" value="${esc(g.date)}"></label>${dleft !== null ? `<span class="chip ${dleft < 30 ? 'y' : ''}">${dleft >= 0 ? 'Còn ' + dleft + ' ngày' : 'Đã qua ' + (-dleft) + ' ngày'}</span>` : ''}</div>
-    <div class="small muted" style="margin-top:6px">Band ước tính: ${lb ? `<b>Nghe ≈ ${lb.b}</b> (trung bình ${lb.n} bài nghe chép đã làm). ` : ''}Đọc, Viết, Nói: <b>chưa đủ dữ liệu</b>. Cần phân hệ Mock Test (sẽ làm ở phase sau) mới ước tính được, em không đoán số.</div></div>
+    <div class="small muted" style="margin-top:6px">${skillBands()}</div></div>
     <div class="panel"><h2 style="margin-top:0">📌 Hôm nay nên làm gì</h2>${recs.length ? recs.map((r, i) => `<div class="row" style="padding:7px 0;${i ? 'border-top:1px solid var(--line)' : ''}"><span style="font-size:20px">${r[0]}</span><span style="flex:1">${esc(r[1])}</span><button class="btn sm pri" data-act="ipRec" data-to="${r[2]}">Làm ngay</button></div>`).join('') : '<p>🎉 Hôm nay bạn đã xong mọi việc đến hạn. Có thể học thêm bài mới trong Lộ trình.</p>'}</div>
     <div class="grid g4"><div class="stat"><b>${st}</b><span>ngày học liên tiếp 🔥</span></div><div class="stat"><b>${done}</b><span>lượt học hôm nay</span></div><div class="stat"><b>${act14}/14</b><span>ngày có học (14 ngày)</span></div><div class="stat"><b>${open.length}</b><span>lỗi chưa thuộc</span></div></div>
     <div class="grid g2"><div class="panel" style="margin:0"><h2 style="margin-top:0">📚 Từ vựng</h2><div class="small">Tổng <b>${vs.total}</b> từ · đã học <b>${vs.learned}</b> · chưa học <b>${vs.fresh}</b> · đến hạn ôn <b>${vs.due}</b></div>${bar(vs.total ? vs.learned / vs.total : 0)}<div class="small muted">Tỉ lệ nhớ ước tính: ${vs.ret === null ? 'chưa đủ dữ liệu (cần ≥ 10 lượt chấm)' : '<b>' + vs.ret + '%</b> (lượt chấm không phải Again)'}</div></div>

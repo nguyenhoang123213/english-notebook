@@ -20,6 +20,13 @@
       D.usd += j.usd || 0; D.n++; save(); return j;
     } catch (e) { A.err = e.message; return null; } finally { A.busy = false; }
   }
+  A.api = async body => {
+    if (!D.pass) throw new Error('Chưa nhập mã bí mật. Vào “Trợ lý AI → Cài đặt” để nhập.');
+    const r = await fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json', 'x-passcode': D.pass }, body: JSON.stringify(Object.assign({ lang: 'en' }, body)) });
+    let j = {}; try { j = await r.json(); } catch (e) { }
+    if (!r.ok) throw new Error(j.error || ('Lỗi ' + r.status + (r.status === 404 ? ' – chưa có /api/ai (chưa deploy lên Vercel hoặc đang mở file cục bộ).' : '')));
+    D.usd += j.usd || 0; D.n++; save(); return j;
+  };
   function parseQuiz(t) {
     const m = t.match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về JSON hợp lệ.'); const j = JSON.parse(m[0]); const items = (j.items || []).filter(q => q && q.q && q.exp && ((q.t === 'mcq' && Array.isArray(q.o) && q.o.length >= 2 && Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length) || (q.t === 'fill' && Array.isArray(q.a) && q.a.length)));
     if (!items.length) throw new Error('Đề AI sinh ra không đúng định dạng, hãy thử lại.'); return { title: j.title || 'Đề do AI soạn', items, ans: {}, chk: false };

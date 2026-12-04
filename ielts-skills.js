@@ -1,0 +1,146 @@
+'use strict';
+/* IELTS Master – Phase 2: luyện 4 kỹ năng với AI (Writing, Speaking, Reading, Listening).
+   Dùng AI.api() (ai.js) → /api/ai. Mọi điểm band là ƯỚC TÍNH của AI, không phải điểm chính thức. */
+(function () {
+  if (!window.AI || !window.IELTS) return;
+  const K = window.IKS = { tab: 'w', w: { kind: 'w2', title: '', prompt: '', text: '', t0: 0, busy: false, err: '', res: null }, s: { kind: 's1', set: null, i: 0, ans: [], busy: false, err: '', res: null, rec: false, prep: 0 }, r: { busy: false, err: '' }, l: { busy: false, err: '', plays: 0 }, hv: null };
+  const H = () => { const h = S.iskill = S.iskill || {}; ['w', 's', 'r', 'l'].forEach(k => h[k] = h[k] || []); return h; };
+  const bar = p => `<div class="bar" style="margin:6px 0"><i style="width:${Math.round(100 * Math.max(0, Math.min(1, p)))}%"></i></div>`;
+  const half = x => Math.round(x * 2) / 2;
+  const avg = a => { const v = a.filter(x => typeof x === 'number' && x >= 0); return v.length ? half(v.reduce((p, c) => p + c, 0) / v.length) : null; };
+  const wc = t => (String(t).trim().match(/[A-Za-z0-9'’-]+/g) || []).length;
+  const clamp = x => Math.max(0, Math.min(9, half(+x)));
+  const RD = [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4]];
+  const LS = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4]];
+  const toBand = (pct, tb) => { const r = Math.round(pct * 40 / 100); const m = tb.find(x => r >= x[0]); return m ? m[1] : 3.5; };
+  const parse = t => { const m = String(t).match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về JSON hợp lệ, hãy thử lại.'); return JSON.parse(m[0]); };
+  const fixQ = it => (it.t === 'mcq' && Array.isArray(it.o) && it.o.length >= 2 && Number.isInteger(it.a) && it.a >= 0 && it.a < it.o.length && it.q && it.exp) || (it.t === 'fill' && Array.isArray(it.a) && it.a.length && it.q && it.exp);
+  const ask = async (mode, text, extra) => { const j = await AI.api(Object.assign({ task: 'ielts', mode, text: String(text).slice(0, 4800) }, extra || {})); return parse(j.text); };
+  const rerender = () => { if (ui.view === 'skills') render(); };
+  const mdl = () => '';
+  const bandCls = b => b >= 7 ? 'go' : b >= 6 ? 'pri' : 'bad';
+  const bandBox = (lab, v) => `<div class="stat"><b>${v === null || v === undefined ? '—' : v.toFixed(1)}</b><span>${lab}</span></div>`;
+
+  function resultHtml(r, labs) {
+    const b = r.bands || {}; return `<div class="grid g4">${Object.keys(labs).map(k => bandBox(labs[k], b[k] === null ? null : clamp(b[k]))).join('')}<div class="stat" style="border-color:var(--go,#16a34a)"><b>${r.overall === null ? '—' : r.overall.toFixed(1)}</b><span>Band tổng (ước tính)</span></div></div>
+    ${r.note ? `<p class="small muted">⚠️ ${esc(r.note)}</p>` : ''}
+    ${(r.strengths || []).length ? `<div class="panel"><h3 style="margin-top:0">👍 Điểm tốt</h3><ul>${r.strengths.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    ${(r.errors || []).length ? `<div class="panel"><h3 style="margin-top:0">✏️ Lỗi cần sửa</h3>${r.errors.map(e => `<div style="padding:7px 0;border-top:1px solid var(--line)"><div class="small" style="color:var(--bad)">✘ ${esc(e.orig)}</div><div class="small" style="color:var(--go)">✔ ${esc(e.fix)}</div><div class="small muted">${esc(e.why)}</div></div>`).join('')}</div>` : ''}
+    ${r.improved ? `<div class="panel"><h3 style="margin-top:0">⬆️ Bản nâng cấp</h3><p style="white-space:pre-wrap">${esc(r.improved)}</p></div>` : ''}
+    ${(r.next || []).length ? `<div class="panel"><h3 style="margin-top:0">🎯 Nên luyện tiếp</h3><ul>${r.next.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}`;
+  }
+  const normRes = (r, keys) => { r.bands = r.bands || {}; keys.forEach(k => { r.bands[k] = r.bands[k] === null || r.bands[k] === undefined ? null : clamp(r.bands[k]); }); r.overall = avg(keys.map(k => r.bands[k])); return r; };
+  const record = (k, o) => { const h = H(); h[k].unshift(Object.assign({ ts: Date.now() }, o)); h[k] = h[k].slice(0, 20); bump('skill'); save(); };
+  const hist = (k, labs) => { const h = H()[k]; if (!h.length) return ''; return `<div class="panel"><h3 style="margin-top:0">🕘 Lịch sử gần đây</h3>${h.slice(0, 6).map((x, i) => `<div class="row small" style="padding:6px 0;border-top:1px solid var(--line)"><span class="muted" style="width:54px">${new Date(x.ts).getDate()}/${new Date(x.ts).getMonth() + 1}</span><span style="flex:1">${esc(x.title || '')}</span><b>${x.overall === null || x.overall === undefined ? (x.pct !== undefined ? x.pct + '%' : '—') : x.overall.toFixed(1)}</b>${x.res ? `<button class="btn sm" data-act="iksHv" data-k="${k}" data-i="${i}">${K.hv && K.hv.k === k && K.hv.i === i ? 'Ẩn' : 'Xem'}</button>` : ''}</div>`).join('')}${K.hv && K.hv.k === k && h[K.hv.i] && h[K.hv.i].res ? `<div style="margin-top:10px">${resultHtml(h[K.hv.i].res, labs)}</div>` : ''}</div>`; };
+
+  /* ---------------- WRITING ---------------- */
+  const WL = { TR: 'Task Response', CC: 'Coherence', LR: 'Lexical', GRA: 'Grammar' };
+  const wTimer = () => { const w = K.w, el = document.getElementById('iksT'); if (!el) return; if (!w.t0) { el.textContent = '⏱ chưa bắt đầu'; return; } const s = Math.floor((Date.now() - w.t0) / 1000), lim = (w.kind === 'w1' ? 20 : 40) * 60; el.textContent = '⏱ ' + String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0') + ' / ' + lim / 60 + ':00'; el.style.color = s > lim ? 'var(--bad)' : ''; };
+  setInterval(wTimer, 1000);
+  function writingView() {
+    const w = K.w, min = w.kind === 'w1' ? 150 : 250, n = wc(w.text), own = (S.writingTasks || []).filter(t => (t.task === 1) === (w.kind === 'w1'));
+    let h = `<div class="panel"><div class="row"><label>Loại bài <select data-ik="w.kind"><option value="w2" ${w.kind === 'w2' ? 'selected' : ''}>Task 2 – Essay (40 phút, ≥250 từ)</option><option value="w1" ${w.kind === 'w1' ? 'selected' : ''}>Task 1 – Mô tả số liệu (20 phút, ≥150 từ)</option></select></label><button class="btn pri" data-act="iksWgen" ${w.busy ? 'disabled' : ''}>🤖 AI ra đề mới</button></div>
+    ${own.length ? `<div class="row" style="margin-top:8px"><label>Hoặc đề có sẵn trong máy <select data-ik="w.own"><option value="">— chọn —</option>${own.map(t => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('')}</select></label></div>` : ''}
+    <label class="small muted" style="display:block;margin-top:8px">Đề bài (có thể tự dán/sửa)</label><textarea data-ik="w.prompt" rows="5" style="width:100%" placeholder="Bấm “AI ra đề mới” hoặc dán đề bài vào đây">${esc(w.prompt)}</textarea></div>
+    <div class="panel"><div class="row"><b>Bài làm</b><span class="sp"></span><span id="iksT" class="small"></span><span id="iksW" class="chip ${n >= min ? 't' : 'y'}">${n}/${min} từ</span></div><textarea id="iksTx" data-ik="w.text" rows="16" style="width:100%;margin-top:8px" placeholder="Viết bài của bạn ở đây. Đồng hồ tự chạy khi bạn gõ ký tự đầu tiên." ${w.busy ? 'disabled' : ''}>${esc(w.text)}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn pri big" data-act="iksWgrade" ${w.busy ? 'disabled' : ''}>${w.busy ? '⏳ AI đang chấm…' : '📝 Nộp bài cho AI chấm'}</button><button class="btn" data-act="iksWclear">Làm lại bài mới</button></div>${w.err ? `<p class="ai-err" style="color:var(--bad)">${esc(w.err)}</p>` : ''}<p class="small muted">Mỗi lần chấm tốn khoảng 1.000–2.000đ. Điểm band là ước tính của AI theo 4 tiêu chí, nên coi là tham khảo, không phải điểm thi thật.</p></div>`;
+    if (w.res) h += `<h2>Kết quả chấm</h2>` + resultHtml(w.res, WL);
+    return h + hist('w', WL);
+  }
+  async function wGrade() {
+    const w = K.w, min = w.kind === 'w1' ? 150 : 250; if (w.prompt.trim().length < 20) { w.err = 'Hãy nhập hoặc tạo đề bài trước.'; return rerender(); } if (wc(w.text) < 40) { w.err = 'Bài quá ngắn (cần ít nhất 40 từ để chấm).'; return rerender(); }
+    w.busy = true; w.err = ''; rerender();
+    try {
+      const r = normRes(await ask('w_grade', `Loại bài: IELTS Writing ${w.kind === 'w1' ? 'Task 1 (Academic)' : 'Task 2'} (tối thiểu ${min} từ; bài có ${wc(w.text)} từ; thời gian làm: ${w.t0 ? Math.round((Date.now() - w.t0) / 60000) : '?'} phút).\n\nĐỀ BÀI:\n${w.prompt}\n\nBÀI LÀM:\n${w.text}`), ['TR', 'CC', 'LR', 'GRA']);
+      w.res = r; record('w', { title: (w.title || (w.kind === 'w1' ? 'Task 1' : 'Task 2')), overall: r.overall, bands: r.bands, words: wc(w.text), res: r });
+    } catch (e) { w.err = e.message; } finally { w.busy = false; rerender(); }
+  }
+
+  /* ---------------- SPEAKING ---------------- */
+  const SL = { FC: 'Fluency', LR: 'Lexical', GRA: 'Grammar', PR: 'Pronunciation' };
+  const FALL = { s1: { title: 'Part 1 – Chủ đề quen thuộc', questions: ['Do you work or are you a student?', 'What do you like most about your job or studies?', 'Do you prefer to study or work in the morning or at night? Why?', 'How do you usually spend your weekends?', 'Is there any place in your hometown you would recommend to visitors?', 'Do you enjoy cooking? Why or why not?'] }, s2: { title: 'Part 2 + 3 – Describe a useful skill', cue: 'Describe a skill you learned that has been useful to you.\nYou should say:\n- what the skill is\n- when and how you learned it\n- why you learned it\n- and explain how it has been useful to you.', followups: ['Which skills are most important for young people today?', 'Do you think schools should teach practical skills?', 'How might the skills people need change in the future?'] } };
+  const S_ = () => K.s;
+  const sItems = s => s.kind === 's1' ? s.set.questions.map(q => ({ q, part: 'Part 1' })) : [{ q: s.set.cue, part: 'Part 2', cue: 1 }].concat(s.set.followups.map(q => ({ q, part: 'Part 3' })));
+  let recog = null;
+  const stopRec = () => { const s = K.s; s.rec = false; if (recog) { try { recog.onend = null; recog.stop(); } catch (e) { } recog = null; } };
+  function startRec() {
+    const s = K.s, SRC = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SRC) { toast('Trình duyệt này không có nhận dạng giọng nói. Hãy dùng Chrome/Edge hoặc gõ câu trả lời.'); return; }
+    stopRec(); const r = recog = new SRC(); r.lang = 'en-US'; r.continuous = true; r.interimResults = true; let base = (s.ans[s.i] || '') + ((s.ans[s.i] || '') ? ' ' : '');
+    r.onresult = e => { let fin = '', tmp = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t + ' '; else tmp += t; } if (fin) base += fin; s.ans[s.i] = (base + tmp).trim(); const ta = document.getElementById('iksSa'); if (ta) ta.value = s.ans[s.i]; };
+    r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') toast('Lỗi micro: ' + e.error + '. Kiểm tra quyền micro của trình duyệt.'); stopRec(); rerender(); };
+    r.onend = () => { if (s.rec) { try { r.start(); } catch (e) { stopRec(); rerender(); } } };
+    s.rec = true; try { r.start(); } catch (e) { s.rec = false; } rerender();
+  }
+  let prepT = null;
+  function speakingView() {
+    const s = K.s; let h = `<div class="panel"><div class="row"><label>Phần thi <select data-ik="s.kind"><option value="s1" ${s.kind === 's1' ? 'selected' : ''}>Part 1 (6 câu hỏi ngắn)</option><option value="s2" ${s.kind === 's2' ? 'selected' : ''}>Part 2 + 3 (cue card + 3 câu thảo luận)</option></select></label><button class="btn pri" data-act="iksSgen" ${s.busy ? 'disabled' : ''}>🤖 AI ra bộ câu hỏi</button><button class="btn" data-act="iksSfall">Dùng bộ có sẵn</button></div>
+    <p class="small muted">Nói vào micro (Chrome/Edge). Bản ghi chữ có thể sai chút do nhận dạng giọng, bạn được sửa lại trước khi nộp. <b>AI chấm từ bản ghi chữ nên không chấm được Phát âm</b>, chỉ chấm Fluency, Lexical, Grammar.</p></div>`;
+    if (!s.set) return h + hist('s', SL);
+    const it = sItems(s), cur = it[s.i];
+    if (s.res) { h += `<h2>Kết quả chấm</h2>` + resultHtml(s.res, SL) + `<button class="btn" data-act="iksSreset">Làm bộ khác</button>`; return h + hist('s', SL); }
+    const tot = it.length;
+    h += `<div class="panel"><div class="row"><b>${esc(s.set.title || '')}</b><span class="sp"></span><span class="chip">Câu ${s.i + 1}/${tot} · ${cur.part}</span></div>${bar((s.i) / tot)}<p style="font-size:18px;white-space:pre-wrap;margin:12px 0"><b>${esc(cur.q)}</b></p>
+    <div class="row"><button class="btn sm" data-act="iksSsay">🔊 Nghe câu hỏi</button>${cur.cue ? `<button class="btn sm" data-act="iksSprep">⏳ Chuẩn bị 1 phút${s.prep ? ' (' + s.prep + 's)' : ''}</button>` : ''}<button class="btn ${s.rec ? 'bad' : 'pri'}" data-act="iksSrec">${s.rec ? '⏹ Dừng ghi âm' : '🎤 Bắt đầu nói'}</button></div>
+    <textarea id="iksSa" data-ik="s.ans" rows="${cur.cue ? 9 : 6}" style="width:100%;margin-top:10px" placeholder="Bản ghi chữ câu trả lời sẽ hiện ở đây (có thể gõ/sửa tay)">${esc(s.ans[s.i] || '')}</textarea><div class="small muted" id="iksSw">${wc(s.ans[s.i] || '')} từ${cur.cue ? ' · Part 2 nên nói khoảng 1,5–2 phút (≈ 150–220 từ)' : ' · Part 1 nên trả lời 2–3 câu (≈ 25–50 từ)'}</div>
+    <div class="row" style="margin-top:10px">${s.i > 0 ? `<button class="btn" data-act="iksSprev">← Trước</button>` : ''}${s.i + 1 < tot ? `<button class="btn pri" data-act="iksSnext">Câu tiếp →</button>` : `<button class="btn pri big" data-act="iksSgrade" ${s.busy ? 'disabled' : ''}>${s.busy ? '⏳ AI đang chấm…' : '📝 Nộp bài cho AI chấm'}</button>`}</div>${s.err ? `<p style="color:var(--bad)">${esc(s.err)}</p>` : ''}</div>`;
+    return h + hist('s', SL);
+  }
+  async function sGrade() {
+    const s = K.s; stopRec(); const it = sItems(s), got = it.map((x, i) => ({ x, a: (s.ans[i] || '').trim() })).filter(z => z.a);
+    const total = got.reduce((a, z) => a + wc(z.a), 0); if (total < 40) { s.err = 'Bạn mới nói/gõ ' + total + ' từ, cần ít nhất 40 từ để chấm.'; return rerender(); }
+    s.busy = true; s.err = ''; rerender();
+    try {
+      const txt = got.map((z, i) => `[${z.x.part}] Q: ${z.x.q.replace(/\n/g, ' ')}\nA: ${z.a}`).join('\n\n');
+      const r = normRes(await ask('s_grade', 'Transcript thí sinh (nhận dạng giọng nói, có thể sai chính tả nhẹ):\n\n' + txt), ['FC', 'LR', 'GRA']); r.bands.PR = null; s.res = r;
+      record('s', { title: s.set.title, overall: r.overall, bands: r.bands, words: total, res: r });
+    } catch (e) { s.err = e.message; } finally { s.busy = false; rerender(); }
+  }
+
+  /* ---------------- READING / LISTENING ---------------- */
+  const readingView = () => { const r = K.r; return `<div class="panel"><p>AI soạn một bài đọc học thuật (~450 từ) kèm <b>10 câu</b>: trắc nghiệm, True/False/Not Given, điền từ. Bài được <b>chấm tự động ngay trên máy</b> (không tốn thêm tiền); câu sai tự vào Sổ lỗi, nhóm “Reading”.</p><div class="row"><label>Chủ đề (tùy chọn) <input data-ik="r.topic" value="${esc(r.topic || '')}" placeholder="vd: urban farming, sleep, renewable energy"></label><button class="btn pri big" data-act="iksRgen" ${r.busy ? 'disabled' : ''}>${r.busy ? '⏳ AI đang soạn đề…' : '📖 Tạo bài Reading'}</button></div>${r.err ? `<p style="color:var(--bad)">${esc(r.err)}</p>` : ''}<p class="small muted">Điểm band quy đổi từ 10 câu sang thang 40 câu rồi tra bảng Academic Reading: chỉ là ước lượng thô. Đề do AI soạn nên có thể có câu chưa chuẩn; nếu thấy đáp án sai, hãy bỏ qua và báo em.</p></div>${hist('r', {})}`; };
+  const listeningView = () => { const l = K.l; return `<div class="panel"><p>AI soạn một đoạn nghe (~250 từ) kèm <b>8 câu</b> (trắc nghiệm + điền từ). Máy đọc to bằng giọng tiếng Anh của trình duyệt, kịch bản bị ẩn cho đến khi bạn nộp bài. Chấm tự động trên máy, câu sai vào Sổ lỗi nhóm “Listening”.</p><div class="row"><label>Chủ đề (tùy chọn) <input data-ik="l.topic" value="${esc(l.topic || '')}" placeholder="vd: booking a hotel, a university lecture"></label><button class="btn pri big" data-act="iksLgen" ${l.busy ? 'disabled' : ''}>${l.busy ? '⏳ AI đang soạn đề…' : '🎧 Tạo bài Listening'}</button></div>${l.err ? `<p style="color:var(--bad)">${esc(l.err)}</p>` : ''}<p class="small muted">Giọng đọc phụ thuộc trình duyệt (Chrome/Edge trên máy tính nghe tự nhiên nhất). Khác thi thật: không có nhiều giọng/âm vùng miền. Band quy đổi chỉ là ước lượng thô.</p></div>${hist('l', {})}`; };
+  async function genSkill(k) {
+    const o = K[k]; o.busy = true; o.err = ''; rerender();
+    try {
+      const j = await ask(k === 'r' ? 'r_gen' : 'l_gen', o.topic ? 'Chủ đề: ' + o.topic : 'Chọn một chủ đề ngẫu nhiên phù hợp IELTS (khác nhau mỗi lần).', { quality: 'best' });
+      const items = (j.items || []).filter(fixQ); if (items.length < 6 || !(j.passage || j.script)) throw new Error('Đề AI sinh ra chưa đủ câu hỏi hợp lệ, hãy bấm tạo lại.');
+      const cat = k === 'r' ? 'Reading' : 'Listening', title = j.title || cat;
+      items.forEach(q => q._meta = { src: 'iks' + k, ref: title, cat, skill: cat });
+      o.busy = false; const meta = { title, k };
+      IELTS.quiz({ title: (k === 'r' ? 'Reading: ' : 'Listening: ') + title, items, passage: k === 'r' ? j.passage : null, audio: k === 'l' ? j.script : null, script: k === 'l' ? j.script : null, onDone: pct => { const b = toBand(pct, k === 'r' ? RD : LS); record(k, { title, pct, overall: b }); S.iskill[k][0].note = 'ước lượng'; save(); } });
+    } catch (e) { o.err = e.message; } finally { o.busy = false; rerender(); }
+  }
+
+  /* ---------------- VIEW + EVENTS ---------------- */
+  const TABS = [['w', '✍️ Writing'], ['s', '🎤 Speaking'], ['r', '📖 Reading'], ['l', '🎧 Listening']];
+  VIEWS.skills = () => `<h1>Luyện 4 kỹ năng IELTS</h1><p class="muted" style="margin-top:0">Có AI chấm (Writing, Speaking) và chấm tự động (Reading, Listening). Cần nhập mã bí mật ở “Trợ lý AI → Cài đặt” (đã làm một lần là dùng được).</p><div class="row" style="margin:8px 0">${TABS.map(t => `<button class="btn ${K.tab === t[0] ? 'pri' : ''}" data-act="iksTab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>` + (K.tab === 'w' ? writingView() : K.tab === 's' ? speakingView() : K.tab === 'r' ? readingView() : listeningView());
+  const setPath = (path, v) => { const [a, b] = path.split('.'); K[a][b] = v; };
+  document.addEventListener('input', e => {
+    const d = e.target.dataset || {}; if (!d.ik) return; const p = d.ik;
+    if (p === 'w.text') { const w = K.w; if (!w.t0 && e.target.value.trim()) w.t0 = Date.now(); w.text = e.target.value; const n = wc(w.text), min = w.kind === 'w1' ? 150 : 250, el = document.getElementById('iksW'); if (el) { el.textContent = n + '/' + min + ' từ'; el.className = 'chip ' + (n >= min ? 't' : 'y'); } }
+    else if (p === 's.ans') { K.s.ans[K.s.i] = e.target.value; const el = document.getElementById('iksSw'); if (el) el.firstChild.textContent = wc(e.target.value) + ' từ'; }
+    else setPath(p, e.target.value);
+  });
+  document.addEventListener('change', e => {
+    const d = e.target.dataset || {}; if (!d.ik) return;
+    if (d.ik === 'w.kind') { K.w.kind = e.target.value; render(); } else if (d.ik === 's.kind') { stopRec(); Object.assign(K.s, { kind: e.target.value, set: null, i: 0, ans: [], res: null }); render(); }
+    else if (d.ik === 'w.own') { const t = (S.writingTasks || []).find(x => x.id === e.target.value); if (t) { K.w.prompt = t.prompt; K.w.title = t.title; render(); } }
+  });
+  Object.assign(ACT, {
+    iksTab: el => { stopRec(); K.tab = el.dataset.t; render(); },
+    iksHv: el => { const k = el.dataset.k, i = +el.dataset.i; K.hv = K.hv && K.hv.k === k && K.hv.i === i ? null : { k, i }; render(); },
+    iksWclear: () => { Object.assign(K.w, { text: '', t0: 0, res: null, err: '' }); render(); },
+    iksWgen: async () => { const w = K.w; w.busy = true; w.err = ''; render(); try { const j = await ask('prompt', 'kind=' + w.kind + '. Soạn một đề mới, khác các lần trước (ngẫu nhiên chủ đề).'); w.prompt = j.prompt || ''; w.title = j.title || ''; w.text = ''; w.t0 = 0; w.res = null; } catch (e) { w.err = e.message; } finally { w.busy = false; render(); } },
+    iksWgrade: () => wGrade(),
+    iksSgen: async () => { const s = K.s; s.busy = true; s.err = ''; render(); try { const j = await ask('prompt', 'kind=' + s.kind + '. Soạn bộ câu hỏi mới, chủ đề ngẫu nhiên.'); const ok = s.kind === 's1' ? Array.isArray(j.questions) && j.questions.length >= 3 : j.cue && Array.isArray(j.followups) && j.followups.length >= 2; if (!ok) throw new Error('AI trả về bộ câu hỏi chưa đúng, thử lại.'); Object.assign(s, { set: j, i: 0, ans: [], res: null }); } catch (e) { s.err = e.message; } finally { s.busy = false; render(); } },
+    iksSfall: () => { stopRec(); Object.assign(K.s, { set: FALL[K.s.kind], i: 0, ans: [], res: null, err: '' }); render(); },
+    iksSreset: () => { Object.assign(K.s, { set: null, i: 0, ans: [], res: null }); render(); },
+    iksSsay: () => { const c = sItems(K.s)[K.s.i]; speak(c.q.replace(/\n/g, '. ')); },
+    iksSrec: () => { if (K.s.rec) { stopRec(); render(); } else startRec(); },
+    iksSprep: () => { clearInterval(prepT); const s = K.s; s.prep = 60; render(); prepT = setInterval(() => { s.prep--; if (s.prep <= 0) { clearInterval(prepT); s.prep = 0; toast('Hết 1 phút chuẩn bị, bắt đầu nói!'); } rerender(); }, 1000); },
+    iksSnext: () => { stopRec(); clearInterval(prepT); K.s.prep = 0; K.s.i++; render(); window.scrollTo(0, 0); },
+    iksSprev: () => { stopRec(); K.s.i--; render(); },
+    iksSgrade: () => sGrade(),
+    iksRgen: () => genSkill('r'), iksLgen: () => genSkill('l')
+  });
+})();
