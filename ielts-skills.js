@@ -16,10 +16,14 @@
   const parse = t => { const m = String(t).match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về JSON hợp lệ, hãy thử lại.'); return JSON.parse(m[0]); };
   const fixQ = it => (it.t === 'mcq' && Array.isArray(it.o) && it.o.length >= 2 && Number.isInteger(it.a) && it.a >= 0 && it.a < it.o.length && it.q && it.exp) || (it.t === 'fill' && Array.isArray(it.a) && it.a.length && it.q && it.exp);
   const RS = () => S.settings.aiResearch !== false;
-  const ask = async (mode, text, extra) => { const j = await AI.api(Object.assign({ task: 'ielts', mode, text: String(text).slice(0, 4800) }, extra || {})); const o = parse(j.text); o._refs = j.refs || []; return o; };
+  const LV = [['b5', 'Band 4.5–5.5 (nền tảng)', 'Mục tiêu IELTS band 5.0: từ vựng thông dụng, câu hỏi trực tiếp, tốc độ vừa phải, ít từ gây nhiễu.'], ['b6', 'Band 6.0–6.5 (trung cấp)', 'Mục tiêu IELTS band 6.5: từ vựng học thuật cơ bản, diễn đạt đổi cách nói (paraphrase), có chi tiết gây nhiễu.'], ['b7', 'Band 7.0+ (nâng cao)', 'Mục tiêu IELTS band 7.5: từ vựng học thuật nâng cao, ý ẩn, paraphrase mạnh, câu hỏi suy luận, bẫy tinh vi.']];
+  const lvId = () => { const v = (S.settings || {}).iksLv; return LV.some(x => x[0] === v) ? v : 'b6'; };
+  const lvTxt = () => LV.find(x => x[0] === lvId())[2];
+  const lvBox = () => `<label class="small">Trình độ <select data-ik="lv">${LV.map(x => `<option value="${x[0]}" ${lvId() === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label>`;
+  const ask = async (mode, text, extra) => { const gradeM = /_grade$/.test(mode); const j = await AI.api(Object.assign({ task: 'ielts', mode, text: String((gradeM ? '' : lvTxt() + '\n') + text).slice(0, 4800) }, extra || {})); const o = parse(j.text); o._refs = j.refs || []; return o; };
   const resBox = () => `<label class="genp-chk"><input type="checkbox" data-aires="1" ${RS() ? 'checked' : ''}> Tham khảo tài liệu IELTS trên mạng rồi biến tấu thành đề mới <span class="muted">(chậm hơn 10–20 giây, tốn thêm khoảng 500–1.500đ)</span></label>`;
   const refs = r => window.AIX ? AIX.refLine(r) : '';
-  const rerender = () => { if (ui.view === 'skills') render(); };
+  const VW = ['iw', 'is', 'ir', 'il'], rerender = () => { if (VW.includes(ui.view)) render(); };
   const mdl = () => '';
   const bandCls = b => b >= 7 ? 'go' : b >= 6 ? 'pri' : 'bad';
   const bandBox = (lab, v) => `<div class="stat"><b>${v === null || v === undefined ? '—' : v.toFixed(1)}</b><span>${lab}</span></div>`;
@@ -42,7 +46,7 @@
   setInterval(wTimer, 1000);
   function writingView() {
     const w = K.w, min = w.kind === 'w1' ? 150 : 250, n = wc(w.text), own = (S.writingTasks || []).filter(t => (t.task === 1) === (w.kind === 'w1'));
-    let h = `<div class="panel"><div class="row"><label>Loại bài <select data-ik="w.kind"><option value="w2" ${w.kind === 'w2' ? 'selected' : ''}>Task 2 – Essay (40 phút, ≥250 từ)</option><option value="w1" ${w.kind === 'w1' ? 'selected' : ''}>Task 1 – Mô tả số liệu (20 phút, ≥150 từ)</option></select></label><button class="btn pri" data-act="iksWgen" ${w.busy ? 'disabled' : ''}>${w.busy && !w.text ? '⏳ AI đang soạn…' : '🤖 AI ra đề mới'}</button></div>${resBox()}${refs(w.refs)}
+    let h = `<div class="panel"><div class="row">${lvBox()}<label>Loại bài <select data-ik="w.kind"><option value="w2" ${w.kind === 'w2' ? 'selected' : ''}>Task 2 – Essay (40 phút, ≥250 từ)</option><option value="w1" ${w.kind === 'w1' ? 'selected' : ''}>Task 1 – Mô tả số liệu (20 phút, ≥150 từ)</option></select></label>${w.kind === 'w1' ? `<label class="small">Hình thức <select data-ik="w.gt"><option value="" ${w.gt ? '' : 'selected'}>Academic (biểu đồ)</option><option value="1" ${w.gt ? 'selected' : ''}>General (thư)</option></select></label>` : ''}<button class="btn pri" data-act="iksWgen" ${w.busy ? 'disabled' : ''}>${w.busy && !w.text ? '⏳ AI đang soạn…' : '🤖 AI ra đề mới'}</button></div>${resBox()}${refs(w.refs)}
     <label class="small muted" style="display:block;margin-top:8px">Đề bài do AI soạn (bạn có thể sửa hoặc tự dán đề khác)</label><textarea data-ik="w.prompt" rows="5" style="width:100%" placeholder="Bấm “AI ra đề mới” hoặc dán đề bài vào đây">${esc(w.prompt)}</textarea></div>
     <div class="panel"><div class="row"><b>Bài làm</b><span class="sp"></span><span id="iksT" class="small"></span><span id="iksW" class="chip ${n >= min ? 't' : 'y'}">${n}/${min} từ</span></div><textarea id="iksTx" data-ik="w.text" rows="16" style="width:100%;margin-top:8px" placeholder="Viết bài của bạn ở đây. Đồng hồ tự chạy khi bạn gõ ký tự đầu tiên." ${w.busy ? 'disabled' : ''}>${esc(w.text)}</textarea>
     <div class="row" style="margin-top:8px"><button class="btn pri big" data-act="iksWgrade" ${w.busy ? 'disabled' : ''}>${w.busy ? '⏳ AI đang chấm…' : '📝 Nộp bài cho AI chấm'}</button><button class="btn" data-act="iksWclear">Làm lại bài mới</button></div>${w.err ? `<p class="ai-err" style="color:var(--bad)">${esc(w.err)}</p>` : ''}<p class="small muted">Mỗi lần chấm tốn khoảng 1.000–2.000đ. Điểm band là ước tính của AI theo 4 tiêu chí, nên coi là tham khảo, không phải điểm thi thật.</p></div>`;
@@ -53,7 +57,7 @@
     const w = K.w, min = w.kind === 'w1' ? 150 : 250; if (w.prompt.trim().length < 20) { w.err = 'Hãy nhập hoặc tạo đề bài trước.'; return rerender(); } if (wc(w.text) < 40) { w.err = 'Bài quá ngắn (cần ít nhất 40 từ để chấm).'; return rerender(); }
     w.busy = true; w.err = ''; rerender();
     try {
-      const r = normRes(await ask('w_grade', `Loại bài: IELTS Writing ${w.kind === 'w1' ? 'Task 1 (Academic)' : 'Task 2'} (tối thiểu ${min} từ; bài có ${wc(w.text)} từ; thời gian làm: ${w.t0 ? Math.round((Date.now() - w.t0) / 60000) : '?'} phút).\n\nĐỀ BÀI:\n${w.prompt}\n\nBÀI LÀM:\n${w.text}`), ['TR', 'CC', 'LR', 'GRA']);
+      const r = normRes(await ask('w_grade', `Loại bài: IELTS Writing ${w.kind === 'w1' ? (w.gt ? 'Task 1 (General Training – viết thư)' : 'Task 1 (Academic)') : 'Task 2'} (tối thiểu ${min} từ; bài có ${wc(w.text)} từ; thời gian làm: ${w.t0 ? Math.round((Date.now() - w.t0) / 60000) : '?'} phút).\n\nĐỀ BÀI:\n${w.prompt}\n\nBÀI LÀM:\n${w.text}`), ['TR', 'CC', 'LR', 'GRA']);
       w.res = r; record('w', { title: (w.title || (w.kind === 'w1' ? 'Task 1' : 'Task 2')), overall: r.overall, bands: r.bands, words: wc(w.text), res: r });
     } catch (e) { w.err = e.message; } finally { w.busy = false; rerender(); }
   }
@@ -75,7 +79,7 @@
   }
   let prepT = null;
   function speakingView() {
-    const s = K.s; let h = `<div class="panel"><div class="row"><label>Phần thi <select data-ik="s.kind"><option value="s1" ${s.kind === 's1' ? 'selected' : ''}>Part 1 (6 câu hỏi ngắn)</option><option value="s2" ${s.kind === 's2' ? 'selected' : ''}>Part 2 + 3 (cue card + 3 câu thảo luận)</option></select></label><button class="btn pri" data-act="iksSgen" ${s.busy ? 'disabled' : ''}>🤖 AI ra bộ câu hỏi</button></div>${resBox()}${refs(s.refs)}
+    const s = K.s; let h = `<div class="panel"><div class="row">${lvBox()}<label>Phần thi <select data-ik="s.kind"><option value="s1" ${s.kind === 's1' ? 'selected' : ''}>Part 1 (6 câu hỏi ngắn)</option><option value="s2" ${s.kind === 's2' ? 'selected' : ''}>Part 2 + 3 (cue card + 3 câu thảo luận)</option></select></label><button class="btn pri" data-act="iksSgen" ${s.busy ? 'disabled' : ''}>🤖 AI ra bộ câu hỏi</button></div>${resBox()}${refs(s.refs)}
     <p class="small muted">Nói vào micro (Chrome/Edge). Bản ghi chữ có thể sai chút do nhận dạng giọng, bạn được sửa lại trước khi nộp. <b>AI chấm từ bản ghi chữ nên không chấm được Phát âm</b>, chỉ chấm Fluency, Lexical, Grammar.</p></div>`;
     if (!s.set) return h + `<div class="panel"><p class="muted" style="margin:0">Bấm “AI ra bộ câu hỏi” để bắt đầu. Mỗi lần AI soạn một bộ mới.</p></div>` + hist('s', SL);
     const it = sItems(s), cur = it[s.i];
@@ -99,13 +103,14 @@
   }
 
   /* ---------------- READING / LISTENING ---------------- */
-  const readingView = () => { const r = K.r; return `<div class="panel"><p>AI soạn một bài đọc học thuật (~450 từ) kèm <b>10 câu</b>: trắc nghiệm, True/False/Not Given, điền từ. Bài được <b>chấm tự động ngay trên máy</b> (không tốn thêm tiền); câu sai tự vào Sổ lỗi, nhóm “Reading”.</p><div class="row"><label>Chủ đề (tùy chọn) <input data-ik="r.topic" value="${esc(r.topic || '')}" placeholder="vd: urban farming, sleep, renewable energy"></label><button class="btn pri big" data-act="iksRgen" ${r.busy ? 'disabled' : ''}>${r.busy ? '⏳ AI đang soạn đề…' : '📖 Tạo bài Reading'}</button></div>${r.err ? `<p style="color:var(--bad)">${esc(r.err)}</p>` : ''}${resBox()}<p class="small muted">Điểm band quy đổi từ 10 câu sang thang 40 câu rồi tra bảng Academic Reading: chỉ là ước lượng thô. Đề do AI soạn nên có thể có câu chưa chuẩn; nếu thấy đáp án sai, hãy bỏ qua và báo em.</p></div>${hist('r', {})}`; };
-  const listeningView = () => { const l = K.l; return `<div class="panel"><p>AI soạn một đoạn nghe (~250 từ) kèm <b>8 câu</b> (trắc nghiệm + điền từ). Máy đọc to bằng giọng tiếng Anh của trình duyệt, kịch bản bị ẩn cho đến khi bạn nộp bài. Chấm tự động trên máy, câu sai vào Sổ lỗi nhóm “Listening”.</p><div class="row"><label>Chủ đề (tùy chọn) <input data-ik="l.topic" value="${esc(l.topic || '')}" placeholder="vd: booking a hotel, a university lecture"></label><button class="btn pri big" data-act="iksLgen" ${l.busy ? 'disabled' : ''}>${l.busy ? '⏳ AI đang soạn đề…' : '🎧 Tạo bài Listening'}</button></div>${l.err ? `<p style="color:var(--bad)">${esc(l.err)}</p>` : ''}<p class="small muted">Giọng đọc phụ thuộc trình duyệt (Chrome/Edge trên máy tính nghe tự nhiên nhất). Khác thi thật: không có nhiều giọng/âm vùng miền. Band quy đổi chỉ là ước lượng thô.</p></div>${hist('l', {})}`; };
+  const secSel = (k, n, lab) => `<label class="small">${lab} <select data-ik="${k}.n">${[1, 2, 3, 4].slice(0, k === 'r' ? 3 : 4).map(i => `<option value="${i}" ${(K[k].n || 1) == i ? 'selected' : ''}>${lab} ${i}</option>`).join('')}</select></label>`;
+  const readingView = () => { const r = K.r; return `<div class="panel"><h3 style="margin-top:0">📖 IELTS Academic Reading</h3><p class="small muted">Thi thật: 60 phút, 3 passage, 40 câu (Passage 1 dễ nhất, Passage 3 khó nhất). Dạng câu hỏi: Matching Headings, True/False/Not Given, Multiple Choice, Sentence/Summary Completion. Mỗi lần luyện = 1 passage 13 câu, bạn tự bấm giờ 20 phút.</p><p>AI soạn <b>một passage</b> (550–700 từ, đoạn có nhãn A, B, C…) kèm <b>13 câu</b> theo đúng dạng đề thật. Bài được <b>chấm tự động ngay trên máy</b> (không tốn thêm tiền); câu sai tự vào Sổ lỗi, nhóm “Reading”.</p><div class="row">${lvBox()}${secSel('r', 3, 'Passage')}<label>Chủ đề (tùy chọn) <input data-ik="r.topic" value="${esc(r.topic || '')}" placeholder="vd: urban farming, sleep, renewable energy"></label><button class="btn pri big" data-act="iksRgen" ${r.busy ? 'disabled' : ''}>${r.busy ? '⏳ AI đang soạn đề…' : '📖 Tạo bài Reading'}</button></div>${r.err ? `<p style="color:var(--bad)">${esc(r.err)}</p>` : ''}${resBox()}<p class="small muted">Điểm band quy đổi từ 10 câu sang thang 40 câu rồi tra bảng Academic Reading: chỉ là ước lượng thô. Đề do AI soạn nên có thể có câu chưa chuẩn; nếu thấy đáp án sai, hãy bỏ qua và báo em.</p></div>${hist('r', {})}`; };
+  const listeningView = () => { const l = K.l; return `<div class="panel"><h3 style="margin-top:0">🎧 IELTS Listening</h3><p class="small muted">Thi thật: ~30 phút nghe + 10 phút chép đáp án, 4 section, 40 câu (Section 1 hội thoại đời sống → Section 4 bài giảng học thuật), chỉ nghe MỘT lần. Mỗi lần luyện = 1 section 10 câu.</p><p>AI soạn <b>một section</b> kèm <b>10 câu</b> đúng dạng đề thật (form completion, multiple choice, matching, note completion). Máy đọc to bằng giọng tiếng Anh của trình duyệt, kịch bản bị ẩn cho đến khi bạn nộp bài. Chấm tự động trên máy, câu sai vào Sổ lỗi nhóm “Listening”.</p><div class="row">${lvBox()}${secSel('l', 4, 'Section')}<label>Chủ đề (tùy chọn) <input data-ik="l.topic" value="${esc(l.topic || '')}" placeholder="vd: booking a hotel, a university lecture"></label><button class="btn pri big" data-act="iksLgen" ${l.busy ? 'disabled' : ''}>${l.busy ? '⏳ AI đang soạn đề…' : '🎧 Tạo bài Listening'}</button></div>${l.err ? `<p style="color:var(--bad)">${esc(l.err)}</p>` : ''}<p class="small muted">Giọng đọc phụ thuộc trình duyệt (Chrome/Edge trên máy tính nghe tự nhiên nhất). Khác thi thật: không có nhiều giọng/âm vùng miền. Band quy đổi chỉ là ước lượng thô.</p></div>${hist('l', {})}`; };
   async function genSkill(k) {
     const o = K[k]; o.busy = true; o.err = ''; rerender();
     try {
-      const j = await ask(k === 'r' ? 'r_gen' : 'l_gen', o.topic ? 'Chủ đề: ' + o.topic : 'Chọn một chủ đề ngẫu nhiên phù hợp IELTS (khác nhau mỗi lần).', { quality: 'best', research: RS() });
-      const items = (j.items || []).filter(fixQ); if (items.length < 6 || !(j.passage || j.script)) throw new Error('Đề AI sinh ra chưa đủ câu hỏi hợp lệ, hãy bấm tạo lại.');
+      const j = await ask(k === 'r' ? 'r_gen' : 'l_gen', (k === 'r' ? 'Passage số ' : 'Section số ') + (o.n || 1) + '. ' + (o.topic ? 'Chủ đề: ' + o.topic : 'Chọn một chủ đề ngẫu nhiên phù hợp IELTS (khác nhau mỗi lần).'), { quality: 'best', research: RS() });
+      const items = (j.items || []).filter(fixQ); if (items.length < 8 || !(j.passage || j.script)) throw new Error('Đề AI sinh ra chưa đủ câu hỏi hợp lệ, hãy bấm tạo lại.');
       const cat = k === 'r' ? 'Reading' : 'Listening', title = j.title || cat;
       items.forEach(q => q._meta = { src: 'iks' + k, ref: title, cat, skill: cat });
       o.busy = false; const meta = { title, k };
@@ -114,13 +119,16 @@
   }
 
   /* ---------------- VIEW + EVENTS ---------------- */
-  const TABS = [['w', '✍️ Writing'], ['s', '🎤 Speaking'], ['r', '📖 Reading']];
-  VIEWS.skills = () => `<h1>Luyện Viết · Nói · Đọc</h1><p class="muted" style="margin-top:0">Có AI chấm (Writing, Speaking) và chấm tự động (Reading). Kỹ năng Nghe nằm ở mục <b>Nghe chép</b>. Cần nhập mã bí mật ở “Trợ lý AI → Cài đặt” (đã làm một lần là dùng được).</p><div class="row" style="margin:8px 0">${TABS.map(t => `<button class="btn ${K.tab === t[0] ? 'pri' : ''}" data-act="iksTab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>` + (K.tab === 'w' ? writingView() : K.tab === 's' ? speakingView() : readingView());
-  const setPath = (path, v) => { const [a, b] = path.split('.'); K[a][b] = v; };
+  const HEAD = { il: ['Listening', 'Nghe một section, làm 10 câu, chấm tự động; câu sai vào Sổ lỗi.'], ir: ['Reading', 'Đọc một passage học thuật, làm 13 câu đúng dạng đề thật; chấm tự động.'], iw: ['Writing', 'Task 1 và Task 2 có đếm giờ, đếm từ; AI chấm 4 tiêu chí và sửa lỗi.'], is: ['Speaking', 'Part 1, Part 2 (cue card + 1 phút chuẩn bị) và Part 3; AI chấm từ bản ghi lời nói.'] };
+  const mk = (v, tab, fn) => { VIEWS[v] = () => { K.tab = tab; return `<h1>${HEAD[v][0]}</h1><p class="muted" style="margin-top:0">${HEAD[v][1]} Cần nhập mã bí mật ở “Trợ lý AI → Cài đặt” (làm một lần).</p>` + fn(); }; };
+  mk('il', 'l', listeningView); mk('ir', 'r', readingView); mk('iw', 'w', writingView); mk('is', 's', speakingView);
+  VIEWS.skills = VIEWS.iw;
+  const setPath = (path, v) => { const [a, b] = path.split('.'); if (K[a]) K[a][b] = v; };
   document.addEventListener('input', e => {
     const d = e.target.dataset || {}; if (!d.ik) return; const p = d.ik;
     if (p === 'w.text') { const w = K.w; if (!w.t0 && e.target.value.trim()) w.t0 = Date.now(); w.text = e.target.value; const n = wc(w.text), min = w.kind === 'w1' ? 150 : 250, el = document.getElementById('iksW'); if (el) { el.textContent = n + '/' + min + ' từ'; el.className = 'chip ' + (n >= min ? 't' : 'y'); } }
     else if (p === 's.ans') { K.s.ans[K.s.i] = e.target.value; const el = document.getElementById('iksSw'); if (el) el.firstChild.textContent = wc(e.target.value) + ' từ'; }
+    else if (p === 'lv') { S.settings.iksLv = e.target.value; save(); }
     else setPath(p, e.target.value);
   });
   document.addEventListener('change', e => {
@@ -129,10 +137,10 @@
     else if (d.ik === 'w.own') { const t = (S.writingTasks || []).find(x => x.id === e.target.value); if (t) { K.w.prompt = t.prompt; K.w.title = t.title; render(); } }
   });
   Object.assign(ACT, {
-    iksTab: el => { stopRec(); K.tab = el.dataset.t; render(); },
+    iksTab: el => { stopRec(); render(); },
     iksHv: el => { const k = el.dataset.k, i = +el.dataset.i; K.hv = K.hv && K.hv.k === k && K.hv.i === i ? null : { k, i }; render(); },
     iksWclear: () => { Object.assign(K.w, { text: '', t0: 0, res: null, err: '' }); render(); },
-    iksWgen: async () => { const w = K.w; w.busy = true; w.err = ''; render(); try { const j = await ask('prompt', 'kind=' + w.kind + '. Soạn một đề mới, khác các lần trước. Chủ đề gợi ý ngẫu nhiên: ' + ['giáo dục', 'công nghệ', 'môi trường', 'sức khỏe', 'đô thị', 'công việc', 'văn hóa', 'du lịch', 'truyền thông', 'gia đình'][Math.floor(Math.random() * 10)], { research: RS() }); w.prompt = j.prompt || ''; w.title = j.title || ''; w.refs = j._refs; w.text = ''; w.t0 = 0; w.res = null; } catch (e) { w.err = e.message; } finally { w.busy = false; render(); } },
+    iksWgen: async () => { const w = K.w; w.busy = true; w.err = ''; render(); try { const j = await ask('prompt', 'kind=' + (w.kind === 'w1' && w.gt ? 'w1g' : w.kind) + '. Soạn một đề mới, khác các lần trước. Chủ đề gợi ý ngẫu nhiên: ' + ['giáo dục', 'công nghệ', 'môi trường', 'sức khỏe', 'đô thị', 'công việc', 'văn hóa', 'du lịch', 'truyền thông', 'gia đình'][Math.floor(Math.random() * 10)], { research: RS() }); w.prompt = j.prompt || ''; w.title = j.title || ''; w.refs = j._refs; w.text = ''; w.t0 = 0; w.res = null; } catch (e) { w.err = e.message; } finally { w.busy = false; render(); } },
     iksWgrade: () => wGrade(),
     iksSgen: async () => { const s = K.s; s.busy = true; s.err = ''; render(); try { const j = await ask('prompt', 'kind=' + s.kind + '. Soạn bộ câu hỏi mới, chủ đề ngẫu nhiên khác các lần trước.', { research: RS() }); const ok = s.kind === 's1' ? Array.isArray(j.questions) && j.questions.length >= 3 : j.cue && Array.isArray(j.followups) && j.followups.length >= 2; if (!ok) throw new Error('AI trả về bộ câu hỏi chưa đúng, thử lại.'); Object.assign(s, { set: j, i: 0, ans: [], res: null, refs: j._refs }); } catch (e) { s.err = e.message; } finally { s.busy = false; render(); } },
     iksSfall: () => { stopRec(); Object.assign(K.s, { set: FALL[K.s.kind], i: 0, ans: [], res: null, err: '' }); render(); },
