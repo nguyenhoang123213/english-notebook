@@ -208,7 +208,7 @@ async function fillIpa() {
 /* ---------- Giao diện chung ---------- */
 const VIEWS = {};
 function nav() {
-  const c = counts(), G = [['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents], ['gm', '📐', 'Ngữ pháp', 0], ['vx', '🧩', 'Bài tập từ vựng', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['lc', '🎬', 'Nghe hiểu', 0], ['dict', '⌨️', 'Chép chính tả', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
+  const c = counts(), G = [['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents], ['gm', '📐', 'Ngữ pháp', 0], ['vx', '🧩', 'Bài tập từ vựng', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['lc', '🎬', 'Nghe hiểu', 0], ['dict', '⌨️', 'Chép chính tả', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
   $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
@@ -1511,4 +1511,5 @@ if (window.VX) {
   VX.init({ lang: 'en', say: t => speak(t), rerender: () => { if (ui.view === 'vx') render(); }, items: () => S.topics.flatMap(tp => tp.words.map(w => ({ id: tp.id + '|' + w.w, grp: tp.id, grpName: tp.name, t: w.w, r: w.ipa || '', m: w.vi, pos: w.pos || '', ex: w.ex || '', exR: '', exM: w.exVi || '', note: '' }))) });
   VIEWS.vx = () => VX.launcher();
 }
+if (window.AI) { AI.init({ lang: 'en', rerender: () => { if (ui.view === 'ai') { const s = window.scrollY; render(); window.scrollTo(0, s); } } }); VIEWS.ai = () => AI.view(); }
 if (window.SRS) { SRS.onReady(() => { try { render(); } catch (e) { } }); SRS.onFail(() => { try { render(); } catch (e) { } }); }

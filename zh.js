@@ -38,7 +38,7 @@ async function seed() {
 }
 
 /* ---------- khung ---------- */
-const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '🃏 Thẻ từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['ex', '✏️ Bài tập'], ['vx', '🧩 Bài tập từ vựng']];
+const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '🃏 Thẻ từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['ex', '✏️ Bài tập'], ['vx', '🧩 Bài tập từ vựng'], ['ai', '🤖 Trợ lý AI']];
 function go(v, lid) { stopSay(); ui.playing = false; if (lid) ui.lid = lid; ui.view = v; if (v === 'cards') ui.cs = null; if (v === 'ex') ui.ex = null; render(); window.scrollTo(0, 0); }
 function render() {
   clearTimeout(ui.wt);
@@ -230,4 +230,5 @@ if (window.VX) {
   VX.init({ lang: 'zh', say: t => say(t), rerender: () => { if (ui.view === 'vx') render(); }, items: () => L().flatMap(l => l.vocab.map(w => ({ id: cid(l, w), grp: l.id, grpName: 'Buổi ' + l.no + ': ' + (l.viTitle || l.title), t: w.h, r: w.p, m: w.m, pos: w.pos || '', ex: w.ex ? w.ex.h : '', exR: w.ex ? w.ex.p : '', exM: w.ex ? w.ex.vi : '', note: w.note || '' }))) });
   VIEWS.vx = bar => VX.launcher();
 }
+if (window.AI) { AI.init({ lang: 'zh', rerender: () => { if (ui.view === 'ai') { const s = window.scrollY; render(); window.scrollTo(0, s); } } }); VIEWS.ai = bar => AI.view(); }
 if (window.SRS) { SRS.onReady(() => { try { render(); } catch (e) { } }); SRS.onFail(() => { try { render(); } catch (e) { } }); }
