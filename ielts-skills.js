@@ -47,7 +47,7 @@
   function writingView() {
     const w = K.w, min = w.kind === 'w1' ? 150 : 250, n = wc(w.text), own = (S.writingTasks || []).filter(t => (t.task === 1) === (w.kind === 'w1'));
     let h = `<div class="panel"><div class="row">${lvBox()}<label>Loại bài <select data-ik="w.kind"><option value="w2" ${w.kind === 'w2' ? 'selected' : ''}>Task 2 – Essay (40 phút, ≥250 từ)</option><option value="w1" ${w.kind === 'w1' ? 'selected' : ''}>Task 1 – Mô tả số liệu (20 phút, ≥150 từ)</option></select></label>${w.kind === 'w1' ? `<label class="small">Hình thức <select data-ik="w.gt"><option value="" ${w.gt ? '' : 'selected'}>Academic (biểu đồ)</option><option value="1" ${w.gt ? 'selected' : ''}>General (thư)</option></select></label>` : ''}<button class="btn pri" data-act="iksWgen" ${w.busy ? 'disabled' : ''}>${w.busy && !w.text ? '⏳ AI đang soạn…' : '🤖 AI ra đề mới'}</button></div>${resBox()}${refs(w.refs)}
-    <label class="small muted" style="display:block;margin-top:8px">Đề bài do AI soạn (bạn có thể sửa hoặc tự dán đề khác)</label><textarea data-ik="w.prompt" rows="5" style="width:100%" placeholder="Bấm “AI ra đề mới” hoặc dán đề bài vào đây">${esc(w.prompt)}</textarea></div>
+    <label class="small muted" style="display:block;margin-top:8px">Đề bài (bạn có thể sửa hoặc tự dán đề khác)</label><textarea data-ik="w.prompt" rows="5" style="width:100%" placeholder="Bấm “AI ra đề mới” hoặc dán đề bài vào đây">${esc(w.prompt)}</textarea></div>
     <div class="panel"><div class="row"><b>Bài làm</b><span class="sp"></span><span id="iksT" class="small"></span><span id="iksW" class="chip ${n >= min ? 't' : 'y'}">${n}/${min} từ</span></div><textarea id="iksTx" data-ik="w.text" rows="16" style="width:100%;margin-top:8px" placeholder="Viết bài của bạn ở đây. Đồng hồ tự chạy khi bạn gõ ký tự đầu tiên." ${w.busy ? 'disabled' : ''}>${esc(w.text)}</textarea>
     <div class="row" style="margin-top:8px"><button class="btn pri big" data-act="iksWgrade" ${w.busy ? 'disabled' : ''}>${w.busy ? '⏳ AI đang chấm…' : '📝 Nộp bài cho AI chấm'}</button><button class="btn" data-act="iksWclear">Làm lại bài mới</button></div>${w.err ? `<p class="ai-err" style="color:var(--bad)">${esc(w.err)}</p>` : ''}<p class="small muted">Mỗi lần chấm tốn khoảng 1.000–2.000đ. Điểm band là ước tính của AI theo 4 tiêu chí, nên coi là tham khảo, không phải điểm thi thật.</p></div>`;
     if (w.res) h += `<h2>Kết quả chấm</h2>` + resultHtml(w.res, WL);
@@ -106,21 +106,32 @@
   const secSel = (k, n, lab) => `<label class="small">${lab} <select data-ik="${k}.n">${[1, 2, 3, 4].slice(0, k === 'r' ? 3 : 4).map(i => `<option value="${i}" ${(K[k].n || 1) == i ? 'selected' : ''}>${lab} ${i}</option>`).join('')}</select></label>`;
   const readingView = () => { const r = K.r; return `<div class="panel"><h3 style="margin-top:0">📖 IELTS Academic Reading</h3><p class="small muted">Thi thật: 60 phút, 3 passage, 40 câu (Passage 1 dễ nhất, Passage 3 khó nhất). Dạng câu hỏi: Matching Headings, True/False/Not Given, Multiple Choice, Sentence/Summary Completion. Mỗi lần luyện = 1 passage 13 câu, bạn tự bấm giờ 20 phút.</p><p>AI soạn <b>một passage</b> (550–700 từ, đoạn có nhãn A, B, C…) kèm <b>13 câu</b> theo đúng dạng đề thật. Bài được <b>chấm tự động ngay trên máy</b> (không tốn thêm tiền); câu sai tự vào Sổ lỗi, nhóm “Reading”.</p><div class="row">${lvBox()}${secSel('r', 3, 'Passage')}<label>Chủ đề (tùy chọn) <input data-ik="r.topic" value="${esc(r.topic || '')}" placeholder="vd: urban farming, sleep, renewable energy"></label><button class="btn pri big" data-act="iksRgen" ${r.busy ? 'disabled' : ''}>${r.busy ? '⏳ AI đang soạn đề…' : '📖 Tạo bài Reading'}</button></div>${r.err ? `<p style="color:var(--bad)">${esc(r.err)}</p>` : ''}${resBox()}<p class="small muted">Điểm band quy đổi từ 10 câu sang thang 40 câu rồi tra bảng Academic Reading: chỉ là ước lượng thô. Đề do AI soạn nên có thể có câu chưa chuẩn; nếu thấy đáp án sai, hãy bỏ qua và báo em.</p></div>${hist('r', {})}`; };
   const listeningView = () => { const l = K.l; return `<div class="panel"><h3 style="margin-top:0">🎧 IELTS Listening</h3><p class="small muted">Thi thật: ~30 phút nghe + 10 phút chép đáp án, 4 section, 40 câu (Section 1 hội thoại đời sống → Section 4 bài giảng học thuật), chỉ nghe MỘT lần. Mỗi lần luyện = 1 section 10 câu.</p><p>AI soạn <b>một section</b> kèm <b>10 câu</b> đúng dạng đề thật (form completion, multiple choice, matching, note completion). Máy đọc to bằng giọng tiếng Anh của trình duyệt, kịch bản bị ẩn cho đến khi bạn nộp bài. Chấm tự động trên máy, câu sai vào Sổ lỗi nhóm “Listening”.</p><div class="row">${lvBox()}${secSel('l', 4, 'Section')}<label>Chủ đề (tùy chọn) <input data-ik="l.topic" value="${esc(l.topic || '')}" placeholder="vd: booking a hotel, a university lecture"></label><button class="btn pri big" data-act="iksLgen" ${l.busy ? 'disabled' : ''}>${l.busy ? '⏳ AI đang soạn đề…' : '🎧 Tạo bài Listening'}</button></div>${l.err ? `<p style="color:var(--bad)">${esc(l.err)}</p>` : ''}<p class="small muted">Giọng đọc phụ thuộc trình duyệt (Chrome/Edge trên máy tính nghe tự nhiên nhất). Khác thi thật: không có nhiều giọng/âm vùng miền. Band quy đổi chỉ là ước lượng thô.</p></div>${hist('l', {})}`; };
+  /* ---------- KHO ĐỀ NHẬP CỨNG (ielts-data.js): AI chỉ chữa bài ---------- */
+  const GO = () => !!(window.AIM && AIM.gradeOnly), DATA = () => window.IDATA || {};
+  const KEYS = { il: 'listening', ir: 'reading', iw: 'writing', is: 'speaking' };
+  function bank(v) {
+    const arr = DATA()[KEYS[v]] || [], tab = { il: 'l', ir: 'r', iw: 'w', is: 's' }[v];
+    const rows = arr.map((x, i) => { const n = tab === 'r' || tab === 'l' ? (x.items || []).length + ' câu' : tab === 'w' ? (x.kind === 'w1' ? 'Task 1' + (x.gt ? ' (thư)' : '') : 'Task 2') : (x.kind === 's1' ? 'Part 1' : 'Part 2 + 3'); return `<button class="btn" data-act="iksPick" data-v="${v}" data-i="${i}" style="display:flex;width:100%;text-align:left;gap:8px;margin:6px 0;align-items:center"><span style="flex:1"><b>${esc(x.title || ('Đề ' + (i + 1)))}</b><br><span class="small muted">${n}${x.section ? ' · Section ' + esc(x.section) : ''}${x.passage_no ? ' · Passage ' + esc(x.passage_no) : ''}</span></span>${x.band ? `<span class="chip">Band ${esc(x.band)}</span>` : ''}<span>▶</span></button>`; }).join('');
+    return `<div class="panel"><h3 style="margin-top:0">📚 Kho đề (${arr.length})</h3>${arr.length ? `<p class="small muted" style="margin-top:0">Chọn một đề để làm. ${tab === 'w' || tab === 's' ? 'Làm xong bấm nút chấm, AI sẽ chữa bài.' : 'Bài được chấm tự động; câu sai vào Sổ lỗi.'}</p>${rows}` : '<p class="muted">Chưa có đề nào. Gửi đề cho Claude (dán chữ, ảnh hoặc file), Claude sẽ nhập cứng vào file <b>ielts-data.js</b>.</p>'}</div>`;
+  }
+  function launch(k, j, fixed) {
+    const items = (j.items || []).map(q => Object.assign({}, q, { exp: q.exp || 'Xem lại ' + (k === 'r' ? 'đoạn văn' : 'bài nghe') + ' để tìm căn cứ cho đáp án.' })).filter(fixQ); if (items.length < (fixed ? 1 : 8) || !(j.passage || j.script)) throw new Error('Đề chưa đủ câu hỏi hợp lệ.');
+    const cat = k === 'r' ? 'Reading' : 'Listening', title = j.title || cat;
+    items.forEach(q => q._meta = { src: 'iks' + k, ref: title, cat, skill: cat });
+    IELTS.quiz({ title: (k === 'r' ? 'Reading: ' : 'Listening: ') + title, items, passage: k === 'r' ? j.passage : null, audio: k === 'l' ? j.script : null, script: k === 'l' ? j.script : null, onDone: pct => { const b = toBand(pct, k === 'r' ? RD : LS); record(k, { title, pct, overall: b }); S.iskill[k][0].note = 'ước lượng'; save(); } });
+  }
   async function genSkill(k) {
     const o = K[k]; o.busy = true; o.err = ''; rerender();
     try {
       const j = await ask(k === 'r' ? 'r_gen' : 'l_gen', (k === 'r' ? 'Passage số ' : 'Section số ') + (o.n || 1) + '. ' + (o.topic ? 'Chủ đề: ' + o.topic : 'Chọn một chủ đề ngẫu nhiên phù hợp IELTS (khác nhau mỗi lần).'), { quality: 'best', research: RS() });
-      const items = (j.items || []).filter(fixQ); if (items.length < 8 || !(j.passage || j.script)) throw new Error('Đề AI sinh ra chưa đủ câu hỏi hợp lệ, hãy bấm tạo lại.');
-      const cat = k === 'r' ? 'Reading' : 'Listening', title = j.title || cat;
-      items.forEach(q => q._meta = { src: 'iks' + k, ref: title, cat, skill: cat });
-      o.busy = false; const meta = { title, k };
-      IELTS.quiz({ title: (k === 'r' ? 'Reading: ' : 'Listening: ') + title, items, passage: k === 'r' ? j.passage : null, audio: k === 'l' ? j.script : null, script: k === 'l' ? j.script : null, onDone: pct => { const b = toBand(pct, k === 'r' ? RD : LS); record(k, { title, pct, overall: b }); S.iskill[k][0].note = 'ước lượng'; save(); } });
+      o.busy = false; launch(k, j, false);
     } catch (e) { o.err = e.message; } finally { o.busy = false; rerender(); }
   }
 
   /* ---------------- VIEW + EVENTS ---------------- */
   const HEAD = { il: ['Listening', 'Nghe một section, làm 10 câu, chấm tự động; câu sai vào Sổ lỗi.'], ir: ['Reading', 'Đọc một passage học thuật, làm 13 câu đúng dạng đề thật; chấm tự động.'], iw: ['Writing', 'Task 1 và Task 2 có đếm giờ, đếm từ; AI chấm 4 tiêu chí và sửa lỗi.'], is: ['Speaking', 'Part 1, Part 2 (cue card + 1 phút chuẩn bị) và Part 3; AI chấm từ bản ghi lời nói.'] };
-  const mk = (v, tab, fn) => { VIEWS[v] = () => { K.tab = tab; return `<h1>${HEAD[v][0]}</h1><p class="muted" style="margin-top:0">${HEAD[v][1]} Cần nhập mã bí mật ở “Trợ lý AI → Cài đặt” (làm một lần).</p>` + fn(); }; };
+  const strip = h => h.replace(/<button[^>]*data-act="(?:iksWgen|iksSgen|iksSfall)"[\s\S]*?<\/button>/g, '').replace(/<label class="genp-chk">[\s\S]*?<\/label>/g, '').replace(/<label class="small">Trình độ <select data-ik="lv">[\s\S]*?<\/select><\/label>/g, '');
+  const mk = (v, tab, fn) => { VIEWS[v] = () => { K.tab = tab; const sub = GO() && (v === 'iw' || v === 'is') ? 'Chọn đề trong kho (hoặc tự dán đề) rồi làm bài; AI chấm và chữa bài.' : HEAD[v][1]; const pre = `<h1>${HEAD[v][0]}</h1><p class="muted" style="margin-top:0">${sub} Cần nhập mã bí mật ở “Trợ lý AI → Cài đặt” (làm một lần).</p>`; if (!GO()) return pre + fn(); if (v === 'il' || v === 'ir') return pre + bank(v); return pre + bank(v) + strip(fn()); }; };
   mk('il', 'l', listeningView); mk('ir', 'r', readingView); mk('iw', 'w', writingView); mk('is', 's', speakingView);
   VIEWS.skills = VIEWS.iw;
   const setPath = (path, v) => { const [a, b] = path.split('.'); if (K[a]) K[a][b] = v; };
@@ -151,6 +162,14 @@
     iksSnext: () => { stopRec(); clearInterval(prepT); K.s.prep = 0; K.s.i++; render(); window.scrollTo(0, 0); },
     iksSprev: () => { stopRec(); K.s.i--; render(); },
     iksSgrade: () => sGrade(),
-    iksRgen: () => genSkill('r'), iksLgen: () => genSkill('l')
+    iksRgen: () => genSkill('r'), iksLgen: () => genSkill('l'),
+    iksPick: el => {
+      const v = el.dataset.v, x = (DATA()[KEYS[v]] || [])[+el.dataset.i]; if (!x) return;
+      try {
+        if (v === 'ir') launch('r', x, true); else if (v === 'il') launch('l', x, true);
+        else if (v === 'iw') { Object.assign(K.w, { kind: x.kind === 'w1' ? 'w1' : 'w2', gt: !!x.gt, title: x.title || '', prompt: x.prompt || '', text: '', t0: 0, res: null, err: '' }); render(); window.scrollTo(0, 0); }
+        else { stopRec(); const set = x.kind === 's1' ? { title: x.title, questions: x.questions || [] } : { title: x.title, cue: x.cue, followups: x.followups || [] }; Object.assign(K.s, { kind: x.kind === 's1' ? 's1' : 's2', set, i: 0, ans: [], res: null, err: '' }); render(); window.scrollTo(0, 0); }
+      } catch (e) { toast(e.message); }
+    }
   });
 })();

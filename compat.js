@@ -34,6 +34,10 @@
     out = out.replace(/,\s*([}\]])/g, '$1');
     try { return JSON.parse(out); } catch (e) { const m = /position (\d+)/.exec(e.message), p = m ? +m[1] : 0; throw new Error('AI trả về dữ liệu lỗi, hãy bấm tạo lại. (' + e.message.slice(0, 60) + ' … ' + out.slice(Math.max(0, p - 40), p + 40).replace(/\s+/g, ' ') + ')'); }
   };
+  /* Chế độ "AI chỉ chữa bài": nội dung (đề, bài học) do bạn nhập cứng; AI chỉ chấm và sửa bài. Đổi true → false để bật lại các nút AI soạn đề. */
+  window.AIM = { gradeOnly: true };
+  document.documentElement.classList.toggle('aimg', AIM.gradeOnly);
+  const st = document.createElement('style'); st.textContent = '.aimg [data-aiex],.aimg .genp{display:none!important}'; document.head.appendChild(st);
   window.MODS = { need: ['IELTS', 'IKS', 'AIX', 'CHAT'] };
   window.addEventListener('load', () => {
     const miss = MODS.need.filter(k => !window[k]);

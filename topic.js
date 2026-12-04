@@ -28,6 +28,7 @@
     { id: 'ai', ic: '🤖', t: 'AI ra bài cho bộ thẻ' },
     { id: 'story', ic: '📖', t: 'AI: Đọc đoạn văn có từ vựng' }
   ];
+  if (window.AIM && AIM.gradeOnly) for (let i = SECS.length - 1; i >= 0; i--) if (SECS[i].id === 'ai' || SECS[i].id === 'story') SECS.splice(i, 1);
   const T = () => S.topics.find(t => t.id === (ui.tp && ui.tp.id));
   const stat = () => { try { return (JSON.parse(localStorage.getItem('vx.v1') || '{}').w) || {}; } catch (e) { return {}; } };
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };

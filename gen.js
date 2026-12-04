@@ -49,9 +49,11 @@
       return head + pnl() + recent(k) + `<details class="fixedset"><summary>Đề có sẵn trong gói (cố định, không do AI soạn)</summary>${rest}</details>`;
     };
   };
+  if (!(window.AIM && AIM.gradeOnly)) {
   wrap('lt', () => !(ui.lt.id && (S.listenTests || []).some(x => x.id === ui.lt.id)), ltPanel, 'lt', 'listenTests');
   wrap('shadow', () => !(ui.sp.id && (S.speaking || []).some(x => x.id === ui.sp.id)), spPanel, 'sp', 'speaking');
   wrap('news', () => !ui.nw.paste && !(ui.nw.id && S.articles.some(x => x.id === ui.nw.id)), nwPanel, 'nw', 'articles');
+  }
   /* link nguồn trong bài đọc báo */
   const _n = VIEWS.news; VIEWS.news = () => {
     const h = _n(), a = ui.nw.id && S.articles.find(x => x.id === ui.nw.id); if (!a || !a.url) return h;

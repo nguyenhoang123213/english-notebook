@@ -79,7 +79,7 @@
   /* khung ở trang chủ điểm ngữ pháp */
   const _gm = VIEWS.gm;
   VIEWS.gm = () => {
-    const h = _gm(), g = ui.gm && ui.gm.id && (S.grammar || []).find(x => x.id === ui.gm.id); if (!g) return h;
+    const h = _gm(); if (window.AIM && AIM.gradeOnly) return h; const g = ui.gm && ui.gm.id && (S.grammar || []).find(x => x.id === ui.gm.id); if (!g) return h;
     const nErr = Object.values(S.enb || {}).filter(e => (e.src === 'gm' || e.src === 'aig') && e.ref === g.id && !e.mastered).length;
     const box = `<div class="genp" style="margin:10px 0 14px"><div class="genp-h"><span class="genp-ic">🤖</span><div><b>AI ra bài tập riêng cho chủ điểm này</b><div class="small muted">AI viết câu mới dựa trên lý thuyết của bạn ở bài này (không tự thêm quy tắc), nhắm vào các lỗi bạn từng sai${nErr ? ' (hiện có ' + nErr + ' lỗi chưa thuộc)' : ''}. Mỗi câu có đáp án, giải thích tiếng Việt, độ khó và mục tiêu học.</div></div></div><div class="row" style="margin-top:10px"><label class="small">Số câu <select id="aiexN"><option>6</option><option selected>8</option><option>12</option></select></label><button class="btn pri" data-aiex="gram" data-id="${esc(g.id)}">🤖 Soạn bài tập</button></div></div>`;
     const i = h.indexOf('</p>', h.indexOf('<h1')); return i > 0 ? h.slice(0, i + 4) + box + h.slice(i + 4) : box + h;
