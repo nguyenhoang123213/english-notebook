@@ -31,7 +31,18 @@ Schema: {"title":"...","passage":"bài đọc học thuật 380–480 từ, chia
 Đúng 10 câu: 4 mcq 4 lựa chọn, 4 True/False/Not Given (phải có đủ cả 3 loại đáp án), 2 fill. Mỗi câu chỉ có MỘT đáp án đúng, kiểm chứng kỹ với bài đọc. "a" mcq là chỉ số từ 0.`,
   l_gen: `Bạn soạn bài IELTS Listening cho học viên người Việt. ${J}
 Schema: {"title":"...","script":"kịch bản nghe 230–300 từ, độc thoại hoặc hội thoại 2 người, ghi rõ người nói bằng 'A:' 'B:' nếu có, có chi tiết như số, tên, ngày, địa điểm để hỏi","items":[{"t":"mcq","q":"...","o":["A","B","C"],"a":0,"exp":"..."},{"t":"fill","q":"Complete the note: ... ___ (ONE WORD AND/OR A NUMBER)","a":["đáp án"],"exp":"..."}]}
-Đúng 8 câu: 4 mcq (3 lựa chọn), 4 fill. Đáp án phải xuất hiện đúng trong kịch bản, mỗi câu chỉ một đáp án đúng. Câu hỏi theo thứ tự xuất hiện trong bài.`
+Đúng 8 câu: 4 mcq (3 lựa chọn), 4 fill. Đáp án phải xuất hiện đúng trong kịch bản, mỗi câu chỉ một đáp án đúng. Câu hỏi theo thứ tự xuất hiện trong bài.`,
+  sent_chk: `Bạn kiểm tra MỘT câu do học viên người Việt đặt, trong ngôn ngữ được nêu. Xét: có dùng đúng từ yêu cầu không, ngữ pháp, tự nhiên. ${J}
+Schema: {"ok":true,"fix":"câu đã sửa (để trống nếu câu đã đúng và tự nhiên)","why":"giải thích ngắn bằng tiếng Việt, tối đa 2 câu"}`,
+  lt_gen: `Bạn soạn đề IELTS Listening (dạng điền chỗ trống / trắc nghiệm) cho học viên người Việt theo ĐÚNG cấp độ yêu cầu (A1–A2: từ vựng đơn giản, câu ngắn, nói chậm; B1–B2: tự nhiên, có chi tiết gây nhiễu; C1–C2: học thuật, diễn đạt gián tiếp, đáp án bị đổi cách nói). ${J}
+Schema: {"title":"tiêu đề tiếng Việt ngắn","sec":"1","intro":"1–2 câu tiếng Việt mô tả tình huống và yêu cầu (mỗi chỗ trống một từ hoặc một số)","spk":["tên/vai người nói 1","vai người nói 2"],"script":[{"s":0,"t":"câu thoại tiếng Anh"},{"s":1,"t":"..."}],"qs":[{"t":"f","q":"Tên: ____","a":"đáp án","alt":["cách viết khác"]},{"t":"m","q":"câu hỏi","o":["A","B","C"],"a":1}],"minutes":10}
+Quy tắc: sec "1" = hội thoại đời thường có điền form (tên, số, ngày, địa chỉ); "2" = độc thoại đời thường; "3" = thảo luận học thuật; "4" = bài giảng. Kịch bản 220–320 từ, 18–28 lượt thoại ngắn (độc thoại thì tách thành các câu, s luôn 0). Đúng 8 câu hỏi (6 điền + 2 trắc nghiệm), theo thứ tự xuất hiện. Đáp án điền là MỘT từ hoặc một số, xuất hiện nguyên văn trong kịch bản. "a" của "m" là chỉ số từ 0. Số và ngày viết bằng chữ số trong đáp án, thêm cách đọc bằng chữ vào "alt".`,
+  sp_gen: `Bạn soạn bài Shadowing (nhại giọng) tiếng Anh cho học viên người Việt theo ĐÚNG cấp độ yêu cầu (A1–A2: câu ngắn 5–9 từ; B1–B2: câu 10–16 từ có từ nối; C1–C2: câu dài, cấu trúc phức, ngôn ngữ học thuật). ${J}
+Schema: {"title":"tiêu đề tiếng Anh","kind":"monologue","goal":"mục tiêu luyện tập bằng tiếng Việt, 1 câu","cue":"(chỉ có khi kind là part2) Describe ... You should say: ...","lines":[{"en":"câu tiếng Anh, đặt dấu * quanh các từ nên NHẤN, ví dụ I *wake* up at *six*.","vi":"dịch tiếng Việt tự nhiên","tip":"mẹo nhấn/ngữ điệu bằng tiếng Việt"}]}
+kind là một trong "monologue" (độc thoại đời thường), "part2" (bài mẫu Speaking Part 2 kèm cue), "read" (đọc diễn cảm). Đúng 10 câu liền mạch thành một bài hoàn chỉnh.`,
+  news_gen: `Bạn là biên tập viên giáo dục. DÙNG CÔNG CỤ TÌM KIẾM để tìm tin MỚI từ các nguồn báo uy tín (ví dụ BBC, Reuters, AP, The Guardian, NPR, Al Jazeera, Nature News, Scientific American), chọn 1 tin phù hợp trình độ học viên, rồi VIẾT LẠI bằng lời văn của bạn (tuyệt đối không chép nguyên văn câu chữ của bài gốc, không trích dài), nêu đúng sự kiện và số liệu có trong nguồn, không bịa. Độ khó theo cấp độ: A1–A2 = 100–140 từ, câu ngắn, từ phổ biến; B1–B2 = 160–220 từ; C1–C2 = 240–320 từ, văn phong báo chí. ${J}
+Schema: {"title":"tiêu đề tiếng Anh","source":"Tên báo, ngày đăng","url":"đường dẫn bài gốc đã tìm thấy","level":"B1-B2","summary":"tóm tắt 1 câu tiếng Việt","tags":["chủ đề"],"paragraphs":[[{"en":"câu tiếng Anh","vi":"dịch tiếng Việt"}]]}
+Chia 3–5 đoạn, mỗi đoạn 2–4 câu; mỗi câu có bản dịch tiếng Việt tự nhiên. Chỉ trả JSON ở cuối cùng sau khi đã tìm xong.`
 };
 module.exports = async (req, res) => {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -42,17 +53,27 @@ module.exports = async (req, res) => {
   const ip = String(req.headers['x-forwarded-for'] || 'x').split(',')[0], now = Date.now(), arr = (hits.get(ip) || []).filter(t => now - t < 60000);
   if (arr.length >= 12) return res.status(429).json({ error: 'Bạn gọi quá nhanh, thử lại sau 1 phút.' }); arr.push(now); hits.set(ip, arr);
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } } b = b || {};
-  const task = ['grade', 'explain', 'gen', 'ielts'].includes(b.task) ? b.task : 'explain', mode = task === 'ielts' && IELTS[b.mode] ? b.mode : null; if (task === 'ielts' && !mode) return res.status(400).json({ error: 'Chế độ IELTS không hợp lệ.' }), lang = b.lang === 'zh' ? 'zh' : 'en';
+  const task = ['grade', 'explain', 'gen', 'ielts'].includes(b.task) ? b.task : 'explain', mode = task === 'ielts' && IELTS[b.mode] ? b.mode : null; const lang = b.lang === 'zh' ? 'zh' : 'en'; if (task === 'ielts' && !mode) return res.status(400).json({ error: 'Chế độ IELTS không hợp lệ.' });
   const text = String(b.text || '').slice(0, task === 'grade' || task === 'ielts' ? 5000 : 1500); if (!text.trim()) return res.status(400).json({ error: 'Thiếu nội dung.' });
   const n = Math.min(Math.max(+b.n || 10, 3), 15), level = String(b.level || 'trung cấp').slice(0, 40);
   const model = task === 'ielts' ? (b.quality === 'fast' ? 'claude-haiku-5-5' : 'claude-sonnet-5-5') : b.quality === 'fast' ? 'claude-haiku-5-5' : (task === 'explain' ? 'claude-haiku-5-5' : 'claude-sonnet-5-5');
   const system = task === 'ielts' ? IELTS[mode] : task === 'grade' ? SYS.grade(lang, b.kind === 'ielts' ? 'ielts' : 'general') : task === 'gen' ? SYS.gen(lang, n, level) : SYS.explain(lang);
   const user = task === 'ielts' ? text : task === 'gen' ? `Chủ đề / yêu cầu: ${text}` : text;
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify({ model, max_tokens: task === 'ielts' ? (mode === 'r_gen' || mode === 'l_gen' ? 5000 : 2500) : task === 'gen' ? 4500 : 1800, system, messages: [{ role: 'user', content: user }] }) });
-    const j = await r.json(); if (!r.ok) return res.status(502).json({ error: 'API trả lỗi: ' + ((j.error && j.error.message) || r.status) });
-    const out = (j.content || []).filter(x => x.type === 'text').map(x => x.text).join(''), u = j.usage || {}, p = PRICE[model];
-    const usd = ((u.input_tokens || 0) * p[0] + (u.output_tokens || 0) * p[1]) / 1e6;
-    return res.status(200).json({ text: out, model, usd, tokens: [u.input_tokens || 0, u.output_tokens || 0] });
+    const isNews = mode === 'news_gen', maxTok = task === 'ielts' ? (isNews ? 6000 : mode === 'r_gen' || mode === 'l_gen' || mode === 'lt_gen' ? 5000 : mode === 'sent_chk' ? 400 : 2500) : task === 'gen' ? 4500 : 1800;
+    const base = { model, max_tokens: maxTok, system, messages: [{ role: 'user', content: user }] };
+    if (isNews) base.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }];
+    let msgs = base.messages, tin = 0, tout = 0, searches = 0, out = '';
+    for (let round = 0; round < 4; round++) {
+      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify(Object.assign({}, base, { messages: msgs })) });
+      const j = await r.json(); if (!r.ok) return res.status(502).json({ error: 'API trả lỗi: ' + ((j.error && j.error.message) || r.status) });
+      const u = j.usage || {}; tin += (u.input_tokens || 0); tout += (u.output_tokens || 0); searches += ((u.server_tool_use || {}).web_search_requests || 0);
+      out = (j.content || []).filter(x => x.type === 'text').map(x => x.text).join('');
+      if (j.stop_reason === 'pause_turn') { msgs = msgs.concat([{ role: 'assistant', content: j.content }]); continue; }
+      break;
+    }
+    const p = PRICE[model], usd = (tin * p[0] + tout * p[1]) / 1e6 + searches * 0.01;
+    return res.status(200).json({ text: out, model, usd, tokens: [tin, tout], searches });
   } catch (e) { return res.status(500).json({ error: 'Lỗi kết nối: ' + e.message }); }
 };
+module.exports.config = { maxDuration: 60 };

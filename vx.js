@@ -60,6 +60,9 @@
   T.en.listenType = it => ({ it, kind: 'Nghe – gõ', type: 'type', p: 'Nghe rồi gõ lại từ:', big: '🔊', audio: it.t, auto: 1, sub: `${it.t.length} ký tự`, acc: [it.t] });
   T.en.scramble = it => { if (!/^[a-z]{4,14}$/i.test(it.t)) return null; let s = it.t; for (let k = 0; k < 8 && s === it.t; k++)s = shuffle(it.t.split('')).join(''); if (s === it.t) return null; return { it, kind: 'Xếp chữ', type: 'type', p: 'Sắp xếp các chữ cái thành từ đúng:', big: s.split('').join(' '), sub: `Nghĩa: ${it.m}`, acc: [it.t] }; };
   T.en.trans = (it, pool) => { if (!it.ex || !it.exM) return null; const ds = shuffle(pool.filter(x => x.id !== it.id && x.exM && x.exM !== it.exM)).slice(0, 3).map(x => x.exM); if (ds.length < 2) return null; const o = shuffle([it.exM, ...ds]); return { it, kind: 'Hiểu câu', type: 'mcq', p: 'Câu nào là bản dịch đúng?', big: it.ex, audio: it.ex, o, a: o.indexOf(it.exM) }; };
+  const mkHas = (txt, w, zh) => { txt = String(txt).toLowerCase(); w = String(w).toLowerCase().replace(/\(.*?\)/g, '').trim(); if (!w) return true; if (zh) return txt.includes(w); return w.split(/[\s/]+/).filter(x => x.length > 1).every(p => { const st = p.length <= 3 ? p : p.slice(0, Math.max(3, p.length - 2)); return txt.split(/[^a-z'’-]+/).some(t => t.startsWith(st)); }); };
+  V.mkOk = (q, v) => { v = v.trim(); const zh = V.cfg.lang === 'zh'; return (zh ? v.length >= 6 : v.split(/\s+/).filter(Boolean).length >= 4) && mkHas(v, q.it.t, zh); };
+  T.en.make = it => ({ it, kind: 'Đặt câu', type: 'type', mk: 1, p: 'Đặt một câu tiếng Anh (từ 4 từ trở lên) có dùng từ / cụm từ này:', big: it.t, sub: `${it.pos ? it.pos + ' · ' : ''}${it.m}`, acc: [it.ex || it.t] });
   T.en.pos = it => { const v = posVi('en', it.pos); if (!v) return null; const o = shuffle([v, ...shuffle(Object.values(POSV).filter(x => x !== v)).slice(0, 3)]); return { it, kind: 'Từ loại', type: 'mcq', p: 'Từ này thuộc từ loại nào?', big: it.t, o, a: o.indexOf(v) }; };
   T.en.tf = (it, pool) => tf(it, 'Đúng / Sai', pool, s => `“${it.t}” có nghĩa là “${s}”.`);
   T.en.spell = it => { const ty = typo(it.t); if (ty.length < 2) return null; const o = shuffle([it.t, ...ty.slice(0, 3)]); return { it, kind: 'Chính tả', type: 'mcq', p: 'Chọn cách viết ĐÚNG:', big: it.m, o, a: o.indexOf(it.t) }; };
@@ -76,6 +79,7 @@
   T.zh.trans = (it, pool) => { if (!it.ex || !it.exM) return null; const ds = shuffle(pool.filter(x => x.id !== it.id && x.exM && x.exM !== it.exM)).slice(0, 3).map(x => x.exM); if (ds.length < 2) return null; const o = shuffle([it.exM, ...ds]); return { it, kind: 'Hiểu câu', type: 'mcq', p: 'Câu nào là bản dịch đúng?', big: it.ex, sub: it.exR, audio: it.ex, o, a: o.indexOf(it.exM) }; };
   T.zh.pos = it => { const v = posVi('zh', it.pos); if (!v) return null; const o = shuffle([v, ...shuffle(POSZ.filter(x => x !== v)).slice(0, 3)]); return { it, kind: 'Từ loại', type: 'mcq', p: 'Từ này thuộc từ loại nào?', big: it.t, o, a: o.indexOf(v) }; };
   T.zh.tf = (it, pool) => tf(it, 'Đúng / Sai', pool, s => `“${it.t}” (${it.r}) có nghĩa là “${s}”.`);
+  T.zh.make = it => ({ it, kind: 'Đặt câu', type: 'type', mk: 1, p: 'Đặt một câu tiếng Trung (từ 6 chữ trở lên) có dùng từ này:', big: it.t, sub: `${it.r ? it.r + ' · ' : ''}${it.m}`, acc: [it.ex || it.t] });
   T.zh.order = it => { if (!it.ex) return null; const m = it.ex.match(/^(.*?)([，。？！、,.?!\s]*)$/), body = m[1].replace(/[，。？！、,.?!\s]/g, ''), end = m[2].replace(/\s/g, ''); if (body.length < 3 || body.length > 12) return null; const tok = shuffle(body.split('').map((t, i) => ({ t, i }))); return { it, kind: 'Xếp câu', type: 'order', p: 'Chạm các chữ theo đúng thứ tự để tạo thành câu:', big: it.exM || '', tok, ans: body, end, sub: it.exR ? '(Pinyin gợi ý: ' + it.exR + ')' : '' }; };
 
   function genFor(it, pool, kinds, lang) { const out = []; const G = T[lang]; (kinds || Object.keys(G)).forEach(k => { let q = null; try { q = G[k](it, pool); } catch (e) { q = null; } if (q) { q.gk = k; out.push(q); } }); return out; }
@@ -105,6 +109,7 @@
   function judge(q, S) {
     if (q.type === 'mcq') return S.sel === q.a;
     if (q.type === 'order') return S.ord.map(i => q.tok.find(x => x.i === i).t).join('') === q.ans;
+    if (q.mk) return V.mkOk(q, S.val);
     const v = S.val.trim(); if (q.py) return pyKeep(v) === pyKeep(q.acc[0]);
     const n = s => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.!?。！？,，]+$/, '');
     return q.acc.some(a => n(a) === n(v));
@@ -115,8 +120,14 @@
     if (q.type === 'mcq' && S.sel == null) return; if (q.type === 'type' && !S.val.trim()) return; if (q.type === 'order' && S.ord.length < q.tok.length) return;
     S.checked = true; S.ok = judge(q, S); if (S.ok) S.score++; else S.wrong.push(q); record(q, S.ok); try { if (V.cfg.onResult) V.cfg.onResult(q, S.ok, S); } catch (e) { } draw();
   }
-  function next() { const S = V.S; if (!S.checked) return; S.i++; S.sel = null; S.val = ''; S.ord = []; S.checked = false; S.ok = null; draw(); if (S.i < S.qs.length) autoplay(); }
+  async function aiCheck() {
+    const S = V.S, q = S.qs[S.i]; if (!q || !q.mk || (S.ai && S.ai.busy)) return; S.ai = { busy: true }; draw();
+    try { const j = await AI.api({ task: 'ielts', mode: 'sent_chk', quality: 'fast', lang: V.cfg.lang, text: `Ngôn ngữ: ${V.cfg.lang === 'zh' ? 'tiếng Trung' : 'tiếng Anh'}\nTừ cần dùng: ${q.it.t} (${q.it.m})\nCâu của học viên: ${S.val.trim()}` }); const m = j.text.match(/\{[\s\S]*\}/); S.ai = { d: JSON.parse(m[0]) }; }
+    catch (e) { S.ai = { err: e.message }; } draw();
+  }
+  function next() { const S = V.S; if (!S.checked) return; S.i++; S.sel = null; S.val = ''; S.ord = []; S.checked = false; S.ok = null; S.ai = null; draw(); if (S.i < S.qs.length) autoplay(); }
 
+  const it_ex = q => q.it.ex ? `<div class="vx-sm" style="margin-top:6px">Câu mẫu: <b class="${V.cfg.lang === 'zh' ? 'vx-cn' : ''}">${esc(q.it.ex)}</b></div>` : '';
   function qBody(q, S) {
     const z = V.cfg.lang === 'zh', ch = S.checked;
     let h = `<div class="vx-kind">${esc(q.kind)}</div><div class="vx-p">${esc(q.p)}</div>`;
@@ -126,6 +137,13 @@
     if (q.type === 'mcq') h += `<div class="vx-opts">${q.o.map((o, i) => `<button class="vx-opt ${ch ? (i === q.a ? 'right' : (S.sel === i ? 'wrong' : '')) : (S.sel === i ? 'sel' : '')} ${z && /[一-鿿]/.test(o) ? 'vx-cn' : ''}" data-vx="opt" data-i="${i}" ${ch ? 'disabled' : ''}><kbd>${i + 1}</kbd> ${esc(o)}</button>`).join('')}</div>`;
     else if (q.type === 'type') h += `<input class="vx-in" id="vxin" type="text" value="${esc(S.val)}" ${ch ? 'disabled' : ''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Gõ đáp án rồi nhấn Enter">`;
     else { const used = S.ord.map(i => q.tok.find(x => x.i === i)); h += `<div class="vx-ordans vx-cn">${used.map(x => `<button class="vx-tok" data-vx="un" data-i="${x.i}" ${ch ? 'disabled' : ''}>${esc(x.t)}</button>`).join('') || '<span class="vx-mut vx-sm">(chưa chọn chữ nào)</span>'}${esc(q.end)}</div><div class="vx-ordpool vx-cn">${q.tok.filter(x => !S.ord.includes(x.i)).map(x => `<button class="vx-tok" data-vx="tk" data-i="${x.i}" ${ch ? 'disabled' : ''}>${esc(x.t)}</button>`).join('')}</div>${ch ? '' : '<button class="vx-btn sm" data-vx="clr">↺ Xóa chọn</button>'}`; }
+    if (ch && q.mk) {
+      const r = S.ai;
+      h += `<div class="vx-fb ${S.ok ? 'ok' : 'bad'}"><b>${S.ok ? '✔ Câu có dùng đúng từ và đủ dài.' : '✘ Câu chưa dùng từ này hoặc còn quá ngắn.'}</b><div class="vx-sm">Máy chỉ kiểm tra có dùng từ và độ dài, <b>không chấm ngữ pháp</b>. Muốn biết câu đúng sai, bấm nút AI bên dưới.</div>${it_ex(q)}
+      <div class="vx-row" style="margin-top:8px">${window.AI && AI.api ? `<button class="vx-btn pri sm" data-vx="aichk" ${r && r.busy ? 'disabled' : ''}>${r && r.busy ? '⏳ AI đang xem…' : '🤖 AI chấm câu này (~100đ)'}</button>` : ''}</div>
+      ${r && r.err ? `<div class="vx-sm" style="color:var(--vr)">${esc(r.err)}</div>` : ''}${r && r.d ? `<div class="vx-info"><b>${r.d.ok ? '✔ Câu đúng' : '✘ Câu có lỗi'}</b>${r.d.fix ? `<div>Gợi ý sửa: <b>${esc(r.d.fix)}</b></div>` : ''}<div class="vx-sm">${esc(r.d.why || '')}</div></div>` : ''}${info(q.it)}</div>`;
+      return h;
+    }
     if (ch) {
       let ans; if (q.type === 'mcq') ans = q.o[q.a]; else if (q.type === 'order') ans = q.ans + q.end; else ans = q.acc[0];
       let note = ''; if (!S.ok && q.type === 'type') { const v = S.val.trim(); if (q.py) { note = strip(v) === strip(q.acc[0]) ? '⚠ Bạn gõ đúng âm nhưng sai/thiếu thanh điệu.' : ''; } else if (v && lev(v.toLowerCase(), q.acc[0].toLowerCase()) <= 2) note = '⚠ Gần đúng – sai chính tả.'; if (v) note += (note ? ' ' : '') + `Bạn gõ: “${v}”.`; }
@@ -172,6 +190,7 @@
     if (a === 'close') V.close();
     else if (a === 'opt') { if (!S.checked) { S.sel = +el.dataset.i; draw(); } }
     else if (a === 'check') check(); else if (a === 'next') next();
+    else if (a === 'aichk') aiCheck();
     else if (a === 'tk') { if (!S.checked) { S.ord.push(+el.dataset.i); draw(); } }
     else if (a === 'un') { if (!S.checked) { S.ord = S.ord.filter(i => i !== +el.dataset.i); draw(); } }
     else if (a === 'clr') { S.ord = []; draw(); }

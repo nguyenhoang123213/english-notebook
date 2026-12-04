@@ -22,7 +22,7 @@
   };
   /* Bài tập từ vựng (vx.js) → sổ lỗi, chỉ các dạng ôn lại được bằng chữ */
   if (window.VX && VX.cfg) VX.cfg.onResult = (q, ok, S0) => {
-    if (!q.it || /^listen/.test(q.gk) || (q.type !== 'mcq' && q.type !== 'type') || (q.type === 'type' && !q.acc)) return;
+    if (!q.it || q.mk || /^listen/.test(q.gk) || (q.type !== 'mcq' && q.type !== 'type') || (q.type === 'type' && !q.acc)) return;
     const it = q.it, exp = `${it.t}${it.r ? ' /' + it.r + '/' : ''} — ${it.m}.${it.ex ? ' Ví dụ: ' + it.ex + (it.exM ? ' (' + it.exM + ')' : '') : ''}`;
     const stem = (q.p + (q.big && q.big !== '🔊' ? ' ' + q.big : '') + (q.sub ? ' (' + q.sub + ')' : '')).trim();
     const item = q.type === 'mcq' ? { t: 'mcq', q: stem, o: q.o, a: q.a, exp: (q.why ? q.why + ' ' : '') + exp } : { t: 'fill', q: stem, a: q.acc, exp: (q.why ? q.why + ' ' : '') + exp };
@@ -74,12 +74,12 @@
       { k: 'vocab', id: 'gia-dinh-giao-duc-som' }, { k: 'shadow', n: 5, t: 'Shadowing: 5 câu đạt ≥ 70%', v: 'shadow' }] },
     { id: 's2', name: 'Giai đoạn 2 · Pre-IELTS', sub: 'Ngữ pháp nâng cao, từ vựng học thuật, kỹ năng nghe nền tảng', L: [
       { k: 'gm', id: 'gm-present-perfect' }, { k: 'gm', id: 'gm-present-perfect-continuous' }, { k: 'gm', id: 'gm-past-perfect' }, { k: 'gm', id: 'gm-past-perfect-continuous' }, { k: 'gm', id: 'gm-future' },
-      { k: 'vocab', id: 'phat-trien-tre-em' }, { k: 'lt', n: 3, t: 'Nghe chép: hoàn thành 3 bài', v: 'lt' }, { k: 'dict', n: 5, t: 'Chép chính tả: 5 bài', v: 'dict' }] },
+      { k: 'vocab', id: 'phat-trien-tre-em' }, { k: 'lt', n: 3, t: 'Nghe chép: hoàn thành 3 bài', v: 'lt' }] },
     { id: 's3', name: 'Giai đoạn 3 · IELTS Intermediate', sub: 'Dạng bài IELTS, chiến thuật và luyện kỹ năng', L: [
-      { k: 'vocab', id: 'du-lich-canh-quan' }, { k: 'vocab', id: 'che-do-dinh-duong-suc-khoe-tap-luyen' }, { k: 'lt', n: 8, t: 'Nghe chép: 8 bài', v: 'lt' }, { k: 'lc', n: 3, t: 'Nghe hiểu: 3 bài', v: 'lc' },
+      { k: 'vocab', id: 'du-lich-canh-quan' }, { k: 'vocab', id: 'che-do-dinh-duong-suc-khoe-tap-luyen' }, { k: 'lt', n: 8, t: 'Nghe chép: 8 bài', v: 'lt' }, 
       { k: 'write', n: 3, t: 'Writing: nộp 3 bài', v: 'write' }, { k: 'shadow', n: 15, t: 'Shadowing: 15 câu đạt ≥ 70%', v: 'shadow' }] },
     { id: 's4', name: 'Giai đoạn 4 · IELTS Advanced', sub: 'Nâng band: luyện đề, viết và nghe sâu', L: [
-      { k: 'lt', n: 15, t: 'Nghe chép: 15 bài', v: 'lt' }, { k: 'lc', n: 8, t: 'Nghe hiểu: 8 bài', v: 'lc' }, { k: 'write', n: 10, t: 'Writing: nộp 10 bài', v: 'write' },
+      { k: 'lt', n: 15, t: 'Nghe chép: 15 bài', v: 'lt' }, { k: 'write', n: 10, t: 'Writing: nộp 10 bài', v: 'write' },
       { k: 'soon', t: 'Ngữ pháp phức: mệnh đề quan hệ, điều kiện, bị động, đảo ngữ…', hint: 'Chưa có nội dung. Bạn gửi tài liệu, em soạn thành bài như các thì.' },
       { k: 'soon', t: 'Thi thử đầy đủ 4 kỹ năng (Mock Test)', hint: 'Thuộc Phase 3, chưa làm.' }] }
   ];
@@ -137,15 +137,15 @@
   function skillBands() {
     const lb = listeningBand(), h = S.iskill || {}, nm = { w: 'Viết', s: 'Nói', r: 'Đọc', l: 'Nghe' }, out = [], got = {};
     ['w', 's', 'r', 'l'].forEach(k => { const v = (h[k] || []).slice(0, 3).map(x => x.overall).filter(x => typeof x === 'number'); if (v.length) { got[k] = Math.round(v.reduce((a, b) => a + b, 0) / v.length * 2) / 2; out.push(`<b>${nm[k]} ≈ ${got[k].toFixed(1)}</b> (${v.length} bài gần nhất)`); } });
+    if (lb && !got.l) { got.l = +lb.b; out.push(`<b>Nghe ≈ ${lb.b}</b> (${lb.n} bài Nghe chép)`); }
     const miss = ['w', 's', 'r', 'l'].filter(k => !got[k]).map(k => nm[k]);
-    return 'Band ước tính theo bài đã làm trong “Luyện 4 kỹ năng”: ' + (out.length ? out.join(' · ') : 'chưa có') + (miss.length ? '. Chưa có dữ liệu: ' + miss.join(', ') : '') + '. Đây là ước lượng của AI/quy đổi thô, không phải điểm thi thật.' + (lb ? ` Nghe chép: ≈ ${lb.b} (${lb.n} bài).` : '');
+    return 'Band ước tính theo bài đã làm: ' + (out.length ? out.join(' · ') : 'chưa có') + (miss.length ? '. Chưa có dữ liệu: ' + miss.join(', ') : '') + '. Đây là ước lượng của AI/quy đổi thô, không phải điểm thi thật.';
   }
   VIEWS.dash = () => {
     const c = counts(), vs = vocabStats(), st = streak(), g = P().goal, B = Object.values(E()), open = B.filter(e => !e.mastered), done = S.log[today()] || 0, nx = nextLesson();
     const gms = (S.grammar || []).map(x => gmProg(x.id)), gmDone = gms.filter(x => x.done).length, ex = (ui.dashShow = ui.dashShow || {});
     const recs = [];
     if (c.cards) recs.push(['🃏', `Ôn ${c.cards} thẻ từ vựng đến hạn / mới hôm nay`, 'cards']);
-    if (c.sents) recs.push(['✍️', `Đặt ${c.sents} câu (Việt → Anh)`, 'sent']);
     if (open.length) recs.push(['📒', `Ôn ${Math.min(10, open.length)} lỗi chưa thuộc trong Sổ lỗi`, 'enb']);
     if (nx) recs.push(['🧭', `Học tiếp: ${nx.x.title} (${nx.st.name.split(' · ')[0]})`, 'next']);
     const days = []; for (let i = 13; i >= 0; i--) { const d = addDays(today(), -i); days.push({ d, n: S.log[d] || 0 }); } const mx = Math.max(5, ...days.map(x => x.n));
@@ -161,7 +161,7 @@
     <div class="panel" style="margin:0"><h2 style="margin-top:0">📐 Ngữ pháp</h2><div class="small">Thành thạo <b>${gmDone}/${gms.length}</b> chủ điểm</div>${bar(gms.length ? gmDone / gms.length : 0)}<div class="small muted">${gms.filter(x => !x.done && x.k > 0).length} chủ điểm đang làm dở</div></div></div>
     <div class="panel"><h2 style="margin-top:0">📈 Hoạt động 14 ngày</h2><div style="display:flex;align-items:flex-end;gap:4px;height:90px">${days.map(x => `<div title="${x.d}: ${x.n}" style="flex:1;background:${x.n ? 'var(--pri,#2f8df5)' : 'var(--line)'};height:${Math.max(4, Math.round(100 * x.n / mx))}%;border-radius:4px 4px 0 0"></div>`).join('')}</div><div class="small muted" style="display:flex;justify-content:space-between"><span>${days[0].d.slice(5)}</span><span>${days[13].d.slice(5)}</span></div></div>
     <div class="panel"><h2 style="margin-top:0">🧭 Tiến độ lộ trình</h2>${PATH.map(s => { const x = stageStat(s); return `<div class="small"><b>${esc(s.name)}</b> · ${x.done}/${x.tot} bài</div>${bar(x.p)}`; }).join('')}<button class="btn sm" data-act="ipRec" data-to="path">Mở lộ trình</button></div>
-    <div class="panel"><h2 style="margin-top:0">🎧✍️ Kỹ năng đã làm</h2><div class="small">Nghe chép <b>${cnt.lt()}</b> bài · Nghe hiểu <b>${cnt.lc()}</b> · Chép chính tả <b>${cnt.dict()}</b> · Writing nộp <b>${cnt.write()}</b> · Shadowing đạt ≥ 70% <b>${cnt.shadow()}</b> câu</div></div>`;
+    <div class="panel"><h2 style="margin-top:0">🎧✍️ Kỹ năng đã làm</h2><div class="small">Nghe chép <b>${cnt.lt()}</b> bài · Writing nộp <b>${cnt.write()}</b> · Shadowing đạt ≥ 70% <b>${cnt.shadow()}</b> câu</div></div>`;
   };
 
   /* ============ HÀNH ĐỘNG ============ */

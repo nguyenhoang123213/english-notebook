@@ -4,56 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hệ sinh thái của Hoàng Nguyên</title>
-<meta name="theme-color" content="#2f8df5">
+<meta name="theme-color" content="#101826">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Học đi">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef6ff;--card:#fff;--ink:#17325c;--muted:#5b7396;--line:#d3e5fb;--en:#2f8df5;--en2:#38bdf8;--zh:#e5484d;--zh2:#f5a524;--sh:0 10px 30px rgba(35,90,170,.12)}
-:root[data-theme=dark]{--bg:#0b1630;--card:#122246;--ink:#e8f1ff;--muted:#9bb2d6;--line:#22386a;--sh:0 10px 30px rgba(0,0,0,.35)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1630;--card:#122246;--ink:#e8f1ff;--muted:#9bb2d6;--line:#22386a;--sh:0 10px 30px rgba(0,0,0,.35)}}
+:root{--bg:#f4f5f7;--card:#fff;--ink:#141a24;--muted:#5f6b7e;--line:#e1e5ec;--en:#0a7f6e;--en2:#0d9480;--zh:#c8383d;--zh2:#e0832a;--brass:#b8893b;--sh:0 1px 0 rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);--serif:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif}
+:root[data-theme=dark]{--bg:#0b1019;--card:#131a27;--ink:#e8ecf3;--muted:#93a0b5;--line:#263146;--en:#35d0b4;--en2:#5be0c8;--zh:#ff7a7f;--zh2:#f2a65a;--brass:#d9b061;--sh:0 1px 3px rgba(0,0,0,.4)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1019;--card:#131a27;--ink:#e8ecf3;--muted:#93a0b5;--line:#263146;--en:#35d0b4;--en2:#5be0c8;--zh:#ff7a7f;--zh2:#f2a65a;--brass:#d9b061;--sh:0 1px 3px rgba(0,0,0,.4)}}
 *{box-sizing:border-box}html,body{margin:0}
-body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:radial-gradient(1100px 600px at 15% -10%,rgba(56,189,248,.28),transparent 60%),radial-gradient(900px 600px at 100% 0,rgba(245,165,36,.18),transparent 55%),var(--bg);min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,40px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800}.logo img{width:38px;height:38px;border-radius:10px}
-#th{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
-main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:clamp(10px,4vh,40px) clamp(16px,4vw,32px) 40px;text-align:center}
-.hello{color:var(--muted);font-weight:600;margin:0 0 8px;letter-spacing:.3px}
-h1{font-size:clamp(26px,5vw,44px);line-height:1.2;margin:0 0 10px;font-weight:800}
-h1 span{background:linear-gradient(90deg,var(--en),var(--zh));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ask{font-size:clamp(18px,3vw,24px);color:var(--muted);margin:0 0 34px;font-weight:600}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;text-align:left}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;display:flex;flex-direction:column;line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,4vw,44px)}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;font-family:var(--serif);font-size:18px}.logo img{width:38px;height:38px;border-radius:10px}
+#th{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:clamp(18px,7vh,72px) clamp(18px,4vw,32px) 48px}
+.hello{color:var(--muted);font-weight:500;margin:0 0 10px}
+h1{font-family:var(--serif);font-size:clamp(32px,5.4vw,56px);line-height:1.1;margin:0 0 14px;font-weight:600;letter-spacing:-.02em;max-width:16ch}
+.ask{font-size:clamp(17px,2.4vw,21px);color:var(--muted);margin:0 0 40px;font-weight:400;max-width:44ch}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;text-align:left}
 @media(max-width:720px){.opts{grid-template-columns:minmax(0,1fr)}}
-.opt{position:relative;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 26px 24px;box-shadow:var(--sh);overflow:hidden;transition:transform .2s,box-shadow .2s}
-.opt:hover,.opt:focus-visible{transform:translateY(-5px);box-shadow:0 18px 40px rgba(35,90,170,.22);outline:none}
-.opt::before{content:"";position:absolute;inset:0 0 auto 0;height:7px}
-.opt.en::before{background:linear-gradient(90deg,var(--en),var(--en2))}.opt.zh::before{background:linear-gradient(90deg,var(--zh),var(--zh2))}
-.big{font-size:56px;line-height:1;margin-bottom:12px;font-weight:800}
-.en .big{color:var(--en)}.zh .big{color:var(--zh);font-family:'Noto Sans TC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
-.opt h2{margin:0 0 4px;font-size:26px}.opt p{margin:0 0 16px;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}.tags span{font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 11px;background:rgba(47,141,245,.12);color:var(--en)}.zh .tags span{background:rgba(229,72,77,.12);color:var(--zh)}
-.stat{font-size:14px;font-weight:700;color:var(--muted);min-height:20px;margin-bottom:14px}
-.go{display:inline-block;border-radius:14px;padding:11px 20px;font-weight:800;color:#fff}
-.en .go{background:linear-gradient(135deg,var(--en),var(--en2))}.zh .go{background:linear-gradient(135deg,var(--zh),var(--zh2))}
-.soon{position:absolute;top:18px;right:18px;font-size:12px;font-weight:800;background:rgba(245,165,36,.2);color:#b86e00;border-radius:999px;padding:4px 10px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+.opt{position:relative;display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 28px 26px;box-shadow:var(--sh);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.opt:hover,.opt:focus-visible{box-shadow:0 14px 36px rgba(16,24,40,.12);outline:none}
+.opt.en:hover,.opt.en:focus-visible{border-color:var(--en)}.opt.zh:hover,.opt.zh:focus-visible{border-color:var(--zh)}
+.opt::before{content:"";position:absolute;left:28px;top:0;width:44px;height:4px;border-radius:0 0 4px 4px}
+.opt.en::before{background:var(--en)}.opt.zh::before{background:var(--zh)}
+.big{font-family:var(--serif);font-size:60px;line-height:1;margin-bottom:14px;font-weight:600}
+.en .big{color:var(--en)}.zh .big{color:var(--zh);font-family:'Noto Serif TC','Noto Serif SC','Songti SC','PMingLiU',serif}
+.opt h2{margin:0 0 4px;font-size:25px;font-family:var(--serif);font-weight:600}.opt p{margin:0 0 16px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}.tags span{font-size:13px;font-weight:500;border-radius:8px;padding:3px 10px;background:color-mix(in srgb,var(--en) 12%,transparent);color:var(--en)}.zh .tags span{background:color-mix(in srgb,var(--zh) 12%,transparent);color:var(--zh)}
+.stat{font-size:14px;font-weight:500;color:var(--muted);min-height:20px;margin-bottom:16px}
+.go{display:inline-block;border-radius:10px;padding:11px 20px;font-weight:600;color:#fff}
+.en .go{background:var(--en)}.zh .go{background:var(--zh)}
+:root[data-theme=dark] .en .go{color:#06241f}
+.soon{position:absolute;top:18px;right:18px;font-size:12.5px;font-weight:600;background:color-mix(in srgb,var(--brass) 18%,transparent);color:#7a5a1d;border-radius:8px;padding:3px 10px}
+:root[data-theme=dark] .soon{color:var(--brass)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+:focus-visible{outline:2px solid var(--en);outline-offset:2px}
 </style>
 </head>
 <body>
 <header><div class="logo"><img src="icon-192.png" alt=""><span>Hệ sinh thái Hoàng Nguyên</span></div><button id="th" type="button" aria-label="Đổi giao diện sáng/tối">🌓 Giao diện</button></header>
 <main>
   <p class="hello">Xin chào 👋</p>
-  <h1>Mừng bạn đến với <span>hệ sinh thái của Hoàng Nguyên</span></h1>
+  <h1>Mừng bạn đến với hệ sinh thái của Hoàng Nguyên</h1>
   <p class="ask">Hôm nay bạn muốn học gì?</p>
   <div class="opts">
     <a class="opt en" href="english.html">
       <div class="big">A<small style="font-size:.55em">a</small></div>
       <h2>Tiếng Anh</h2><p>English · Nguyên ơi học đi</p>
-      <div class="tags"><span>Từ vựng</span><span>Đặt câu</span><span>Nghe chép IELTS</span><span>Shadowing</span><span>Writing</span></div>
+      <div class="tags"><span>Từ vựng</span><span>Đọc báo</span><span>Nghe chép IELTS</span><span>Shadowing</span><span>Writing</span><span>Trợ lý AI</span></div>
       <div class="stat" id="enStat"></div><span class="go">Vào học tiếng Anh →</span>
     </a>
     <a class="opt zh" href="chinese.html">

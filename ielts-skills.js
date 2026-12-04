@@ -112,8 +112,8 @@
   }
 
   /* ---------------- VIEW + EVENTS ---------------- */
-  const TABS = [['w', '✍️ Writing'], ['s', '🎤 Speaking'], ['r', '📖 Reading'], ['l', '🎧 Listening']];
-  VIEWS.skills = () => `<h1>Luyện 4 kỹ năng IELTS</h1><p class="muted" style="margin-top:0">Có AI chấm (Writing, Speaking) và chấm tự động (Reading, Listening). Cần nhập mã bí mật ở “Trợ lý AI → Cài đặt” (đã làm một lần là dùng được).</p><div class="row" style="margin:8px 0">${TABS.map(t => `<button class="btn ${K.tab === t[0] ? 'pri' : ''}" data-act="iksTab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>` + (K.tab === 'w' ? writingView() : K.tab === 's' ? speakingView() : K.tab === 'r' ? readingView() : listeningView());
+  const TABS = [['w', '✍️ Writing'], ['s', '🎤 Speaking'], ['r', '📖 Reading']];
+  VIEWS.skills = () => `<h1>Luyện Viết · Nói · Đọc</h1><p class="muted" style="margin-top:0">Có AI chấm (Writing, Speaking) và chấm tự động (Reading). Kỹ năng Nghe nằm ở mục <b>Nghe chép</b>. Cần nhập mã bí mật ở “Trợ lý AI → Cài đặt” (đã làm một lần là dùng được).</p><div class="row" style="margin:8px 0">${TABS.map(t => `<button class="btn ${K.tab === t[0] ? 'pri' : ''}" data-act="iksTab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>` + (K.tab === 'w' ? writingView() : K.tab === 's' ? speakingView() : readingView());
   const setPath = (path, v) => { const [a, b] = path.split('.'); K[a][b] = v; };
   document.addEventListener('input', e => {
     const d = e.target.dataset || {}; if (!d.ik) return; const p = d.ik;

@@ -208,7 +208,7 @@ async function fillIpa() {
 /* ---------- Giao diện chung ---------- */
 const VIEWS = {};
 function nav() {
-  const c = counts(), G = [['IELTS Master', [['dash', '🏠', 'Dashboard', 0], ['path', '🧭', 'Lộ trình', 0], ['skills', '🎓', 'Luyện 4 kỹ năng', 0], ['enb', '📒', 'Sổ lỗi', Object.values(S.enb || {}).filter(e => !e.mastered).length]]], ['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents], ['gm', '📐', 'Ngữ pháp', 0], ['vx', '🧩', 'Bài tập từ vựng', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['lc', '🎬', 'Nghe hiểu', 0], ['dict', '⌨️', 'Chép chính tả', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
+  const c = counts(), G = [['IELTS Master', [['dash', '🏠', 'Dashboard', 0], ['path', '🧭', 'Lộ trình', 0], ['skills', '🎓', 'Viết · Nói · Đọc', 0], ['enb', '📒', 'Sổ lỗi', Object.values(S.enb || {}).filter(e => !e.mastered).length]]], ['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['gm', '📐', 'Ngữ pháp', 0], ['vx', '🧩', 'Bài tập từ vựng', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
   $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
@@ -224,7 +224,7 @@ const spk = (t, extra = '') => `<button class="ico" data-act="say" data-t="${esc
 const greet = () => { const h = new Date().getHours(); return h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối'; };
 function hero(c) {
   const done = S.log[today()] || 0, left = c.cards + c.sents, pct = done + left ? Math.round(100 * done / (done + left)) : (done ? 100 : 0), st = streak();
-  const go = c.cards ? ['cards', '🃏 Học ' + c.cards + ' thẻ ngay'] : c.sents ? ['sent', '✍️ Đặt ' + c.sents + ' câu ngay'] : (S.journal[today()] ? ['report', '📊 Xem báo cáo tuần'] : ['journal', '📔 Viết nhật ký hôm nay']);
+  const go = c.cards ? ['cards', '🃏 Học ' + c.cards + ' thẻ ngay'] : (S.journal[today()] ? ['report', '📊 Xem báo cáo tuần'] : ['journal', '📔 Viết nhật ký hôm nay']);
   const msg = !S.topics.length ? 'Nhập chủ đề đầu tiên để bắt đầu nhé.' : left ? `Hôm nay còn ${c.cards} thẻ và ${c.sents} câu đang chờ. Mỗi ngày một chút, đừng bỏ chuỗi ${st} ngày nhé.` : 'Bạn đã hoàn thành phần ôn hôm nay. Thử nghe chép hoặc viết nhật ký để luyện thêm.';
   return `<section class="hero"><div class="grow"><h1>${greet()}, Nguyên ơi! 👋</h1><p>${msg}</p><div class="row" style="margin-top:14px"><button class="btn big" data-act="go" data-v="${go[0]}">${go[1]}</button></div></div><div class="ring" style="--p:${pct}"><div><b>${pct}%</b><small>hôm nay</small></div></div></section>`;
 }
@@ -243,7 +243,7 @@ VIEWS.home = () => {
     return `<article class="panel tcard"><div class="row"><h3 style="margin:0">${esc(t.name)}</h3><span class="sp"></span><button class="btn sm" data-act="toggleOpen" data-tid="${t.id}">${open ? 'Ẩn từ' : 'Xem từ'}</button><button class="btn sm bad" data-act="delTopic" data-tid="${t.id}" aria-label="Xoá chủ đề ${esc(t.name)}">Xoá</button></div>
       <div style="margin:6px 0"><span class="chip">${n} từ</span><span class="chip ${t.passages.length ? 't' : 'r'}">${t.passages.length} đoạn văn</span><span class="chip ${t.sentences.length ? 't' : 'r'}">${t.sentences.length} câu đặt câu</span>${leech ? `<span class="chip y">⚠ ${leech} từ hay quên</span>` : ''}</div>
       <div class="bar" role="progressbar" aria-valuenow="${mst}" aria-valuemin="0" aria-valuemax="${n}"><i style="width:${n ? Math.round(100 * mst / n) : 0}%"></i></div><p class="small muted" style="margin:4px 0 10px">${mst}/${n} từ đã thuộc</p>
-      <div class="row"><button class="btn sm pri" data-act="startCards" data-tid="${t.id}">🃏 Thẻ</button><button class="btn sm" data-act="goT" data-v="passage" data-tid="${t.id}" ${t.passages.length ? '' : 'disabled'}>📖 Đọc</button><button class="btn sm" data-act="goT" data-v="sent" data-tid="${t.id}" ${t.sentences.length ? '' : 'disabled'}>✍️ Đặt câu</button><button class="btn sm" data-act="goT" data-v="shadow" data-tid="${t.id}" ${t.passages.length ? '' : 'disabled'}>🗣️ Shadowing</button></div>${rows}</article>`;
+      <div class="row"><button class="btn sm pri" data-act="startCards" data-tid="${t.id}">🃏 Thẻ</button><button class="btn sm" data-act="goT" data-v="shadow" data-tid="${t.id}" ${t.passages.length ? '' : 'disabled'}>🗣️ Shadowing</button></div>${rows}</article>`;
   }).join('');
   const voices = tts ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a)) : [];
   const set = `<div class="panel"><h2>Cài đặt và sao lưu</h2><div class="row"><label class="small" for="npd">Từ mới mỗi ngày</label><input id="npd" type="number" min="0" max="100" value="${S.settings.newPerDay}" data-chg="npd" style="width:80px"><label class="small" for="nsd">Mục tiêu đặt câu mỗi ngày</label><input id="nsd" type="number" min="1" max="200" value="${S.settings.sentGoal || 20}" data-chg="nsd" style="width:80px"></div>
@@ -586,10 +586,10 @@ async function copyText(t) {
 VIEWS.noted = () => {
   const f = (ui.nfilter || '').toLowerCase().trim();
   const rows = S.noted.map(x => { const t = (x.w + ' ' + x.vi).toLowerCase(); return `<div class="nrow" data-t="${esc(t)}" style="display:${!f || t.includes(f) ? 'block' : 'none'};padding:10px 6px;border-bottom:1px solid rgba(128,128,128,.25)"><div class="row"><b style="font-size:18px">${esc(x.w)}</b>${x.pos ? ` <span class="muted small">${esc(x.pos)}</span>` : ''}${x.ipa ? ` <span class="ipa">/${esc(x.ipa)}/</span>` : ''} ${spk(x.w)}<span class="sp"></span><button class="btn sm" data-act="noteEdit" data-w="${esc(x.w)}">✏️ Sửa nghĩa</button><button class="btn sm bad" data-act="noteDel" data-w="${esc(x.w)}" aria-label="Bỏ note ${esc(x.w)}">✕</button></div><div style="margin-top:4px">${x.vi ? esc(x.vi) : '<span class="muted">(chưa có nghĩa, bấm Sửa nghĩa để thêm)</span>'}</div>${x.ex ? `<div class="small" style="margin-top:4px">${esc(x.ex)} ${spk(x.ex)}${x.exVi ? `<br><span class="muted">${esc(x.exVi)}</span>` : ''}</div>` : ''}${x.ctx ? `<div class="small muted" style="margin-top:4px">Note khi làm câu: ${esc(x.ctx)}</div>` : ''}<div class="small muted" style="margin-top:4px">Đã note ngày ${esc(x.added)}</div></div>`; }).join('');
-  return `<h1>Từ vựng đã note</h1><p class="muted" style="margin-top:0">Ở phần Đặt câu, bấm vào từ vựng (nhãn vàng có dấu ＋) để note. Từ đã note được gom về đây để xem lại, nghe và ôn thẻ.</p>
+  return `<h1>Từ vựng đã note</h1><p class="muted" style="margin-top:0">Ở phần Đọc báo, bấm vào từ vựng (nhãn vàng có dấu ＋) để note. Từ đã note được gom về đây để xem lại, nghe và ôn thẻ.</p>
   <div class="panel"><div class="row"><input type="text" id="nfilter" placeholder="Tìm trong từ đã note..." value="${esc(ui.nfilter || '')}" style="max-width:260px" autocomplete="off" aria-label="Tìm từ đã note"><span class="sp"></span><span class="small muted">${S.noted.length} từ</span><button class="btn pri sm" data-act="noteReview" ${S.noted.length ? '' : 'disabled'}>🃏 Ôn thẻ các từ đã note</button><button class="btn sm" data-act="noteCopy" ${S.noted.length ? '' : 'disabled'}>📋 Sao chép danh sách</button></div>
   <div class="row" style="margin-top:10px"><input type="text" id="nw" placeholder="Thêm từ thủ công" style="max-width:200px" autocomplete="off" aria-label="Từ"><input type="text" id="nvi" placeholder="Nghĩa (không bắt buộc)" style="max-width:260px" autocomplete="off" aria-label="Nghĩa"><button class="btn sm" data-act="noteAdd">＋ Thêm</button></div></div>
-  <div class="panel">${rows || '<p class="muted">Chưa có từ nào. Vào phần Đặt câu và bấm vào từ vựng để note.</p>'}</div>`;
+  <div class="panel">${rows || '<p class="muted">Chưa có từ nào. Vào phần Đọc báo và bấm vào từ vựng để note.</p>'}</div>`;
 };
 
 /* ---------- Sự kiện ---------- */
@@ -1219,7 +1219,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
   };
   function ltList(all) {
     const L = ui.lt, list = all.filter(t => L.band === 'all' || t.band === L.band);
-    return `<h1>Nghe chép · đề IELTS Listening</h1><p class="muted" style="margin-top:0">Làm như thi thật: chọn band và Section, có thời gian đọc câu hỏi, <b>audio chỉ phát một lần</b>, có thời gian kiểm tra đáp án rồi chấm điểm và quy ra band ước tính. Muốn chép từng câu thì dùng mục <b>Chép chính tả</b>.</p>` + ltCtl() + tabs(L.band, 'ltBand') +
+    return `<h1>Nghe chép · đề IELTS Listening</h1><p class="muted" style="margin-top:0">Làm như thi thật: chọn band và Section, có thời gian đọc câu hỏi, <b>audio chỉ phát một lần</b>, có thời gian kiểm tra đáp án rồi chấm điểm và quy ra band ước tính.</p>` + ltCtl() + tabs(L.band, 'ltBand') +
       `<div class="ltg">${list.map(t => { const r = (S.ltRes || {})[t.id]; return `<button class="ltcard" data-act="ltOpen" data-id="${t.id}"><span class="secb">Section ${t.sec}</span> <span class="small muted">${t.band}</span><b>${esc(t.title)}</b><span class="small muted">${SECN[t.sec]} · ${t.qs.length} câu · ${t.minutes} phút</span>${r ? `<span class="small" style="margin-top:6px">Tốt nhất: <b>${r.c}/${r.n}</b> · Band ${r.band.toFixed(1)}</span>` : ''}</button>`; }).join('')}</div>`;
   }
   function ltQs(t, mode) {
@@ -1514,3 +1514,6 @@ if (window.VX) {
 }
 if (window.AI) { AI.init({ lang: 'en', rerender: () => { if (ui.view === 'ai') { const s = window.scrollY; render(); window.scrollTo(0, s); } } }); VIEWS.ai = () => AI.view(); }
 if (window.SRS) { SRS.onReady(() => { try { render(); } catch (e) { } }); SRS.onFail(() => { try { render(); } catch (e) { } }); }
+
+/* Đã gỡ khỏi menu: Đoạn văn, Đặt câu, Nghe hiểu, Chép chính tả (dữ liệu cũ vẫn được giữ nguyên trong máy). */
+['passage', 'sent', 'lc', 'dict'].forEach(k => { VIEWS[k] = () => { ui.view = 'dash'; return VIEWS.dash ? VIEWS.dash() : VIEWS.home(); }; });
