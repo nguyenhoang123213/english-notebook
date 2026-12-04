@@ -95,7 +95,7 @@
       let items = pool.filter(x => opt.grp === 'all' || x.grp === opt.grp);
       items = items.map(x => ({ x, s: (opt.weak ? pri(x.id) : 0) + Math.random() })).sort((a, b) => b.s - a.s).map(o => o.x);
       if (opt.size !== 'all') items = items.slice(0, +opt.size);
-      items.forEach(it => { const all = shuffle(genFor(it, pool, null, lang)); all.slice(0, +opt.per || 3).forEach(q => qs.push(q)); });
+      items.forEach(it => { const all = shuffle(genFor(it, pool, opt.kinds || null, lang)); all.slice(0, +opt.per || 3).forEach(q => qs.push(q)); });
       shuffle(qs);
     }
     if (!qs.length) { alert('Chưa có từ để luyện.'); return; }

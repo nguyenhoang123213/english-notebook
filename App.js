@@ -244,7 +244,7 @@ VIEWS.home = () => {
     return `<article class="panel tcard"><div class="row"><h3 style="margin:0">${esc(t.name)}</h3><span class="sp"></span><button class="btn sm" data-act="toggleOpen" data-tid="${t.id}">${open ? 'Ẩn từ' : 'Xem từ'}</button><button class="btn sm bad" data-act="delTopic" data-tid="${t.id}" aria-label="Xoá chủ đề ${esc(t.name)}">Xoá</button></div>
       <div style="margin:6px 0"><span class="chip">${n} từ</span><span class="chip ${t.passages.length ? 't' : 'r'}">${t.passages.length} đoạn văn</span><span class="chip ${t.sentences.length ? 't' : 'r'}">${t.sentences.length} câu đặt câu</span>${leech ? `<span class="chip y">⚠ ${leech} từ hay quên</span>` : ''}</div>
       <div class="bar" role="progressbar" aria-valuenow="${mst}" aria-valuemin="0" aria-valuemax="${n}"><i style="width:${n ? Math.round(100 * mst / n) : 0}%"></i></div><p class="small muted" style="margin:4px 0 10px">${mst}/${n} từ đã thuộc</p>
-      <div class="row"><button class="btn sm pri" data-act="startCards" data-tid="${t.id}">🃏 Thẻ</button><button class="btn sm" data-act="goT" data-v="shadow" data-tid="${t.id}" ${t.passages.length ? '' : 'disabled'}>🗣️ Shadowing</button></div>${rows}</article>`;
+      <div class="row"><button class="btn sm pri" data-act="openTp" data-tid="${t.id}">📚 Học chủ đề</button><button class="btn sm" data-act="startCards" data-tid="${t.id}">🃏 Thẻ</button><button class="btn sm" data-act="goT" data-v="shadow" data-tid="${t.id}" ${t.passages.length ? '' : 'disabled'}>🗣️ Shadowing</button></div>${rows}</article>`;
   }).join('');
   const voices = tts ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)).sort((a, b) => voiceScore(b) - voiceScore(a)) : [];
   const set = `<div class="panel"><h2>Cài đặt và sao lưu</h2><div class="row"><label class="small" for="npd">Từ mới mỗi ngày</label><input id="npd" type="number" min="0" max="100" value="${S.settings.newPerDay}" data-chg="npd" style="width:80px"><label class="small" for="nsd">Mục tiêu đặt câu mỗi ngày</label><input id="nsd" type="number" min="1" max="200" value="${S.settings.sentGoal || 20}" data-chg="nsd" style="width:80px"></div>
@@ -1510,7 +1510,7 @@ const SEED_PACKS = ['pack_grammar_modals_lentrinh.json', 'pack_grammar_present_l
 render();
 /* ---------- Bài tập từ vựng tự sinh (vx.js) ---------- */
 if (window.VX) {
-  VX.init({ lang: 'en', say: t => speak(t), rerender: () => { if (ui.view === 'vx') render(); }, items: () => S.topics.flatMap(tp => tp.words.map(w => ({ id: tp.id + '|' + w.w, grp: tp.id, grpName: tp.name, t: w.w, r: w.ipa || '', m: w.vi, pos: w.pos || '', ex: w.ex || '', exR: '', exM: w.exVi || '', note: '' }))) });
+  VX.init({ lang: 'en', say: t => speak(t), rerender: () => { if (ui.view === 'vx' || ui.view === 'tp') render(); }, items: () => S.topics.flatMap(tp => tp.words.map(w => ({ id: tp.id + '|' + w.w, grp: tp.id, grpName: tp.name, t: w.w, r: w.ipa || '', m: w.vi, pos: w.pos || '', ex: w.ex || '', exR: '', exM: w.exVi || '', note: '' }))) });
   VIEWS.vx = () => VX.launcher();
 }
 if (window.AI) { AI.init({ lang: 'en', rerender: () => { if (ui.view === 'ai') { const s = window.scrollY; render(); window.scrollTo(0, s); } } }); VIEWS.ai = () => AI.view(); }

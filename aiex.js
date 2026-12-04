@@ -20,7 +20,7 @@
   function clean(items, meta, kinds) {
     return (items || []).map(q => {
       if (!q || !isS(q.q) || !isS(q.exp)) return null;
-      const base = { kind: isS(q.kind) ? q.kind : (kinds || 'Bài tập'), q: q.q.trim(), exp: q.exp.trim(), diff: isS(q.diff) ? q.diff : '', obj: isS(q.obj) ? q.obj : '', _meta: Object.assign({}, meta) };
+      const base = { kind: isS(q.kind) ? q.kind : (kinds || 'Bài tập'), q: q.q.trim(), exp: q.exp.trim(), diff: isS(q.diff) ? q.diff : '', obj: isS(q.obj) ? q.obj : '', _meta: Object.assign({}, meta, meta.deck && isS(q.w) ? { ref: meta.deck + '|' + q.w.trim() } : {}) };
       if (q.t === 'mcq' && Array.isArray(q.o) && q.o.length >= 2 && Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length && new Set(q.o.map(x => String(x).trim().toLowerCase())).size === q.o.length) return Object.assign(base, { t: 'mcq', o: q.o.map(String), a: q.a });
       if (q.t === 'fill' && Array.isArray(q.a) && q.a.length && /_{2,}|\.\.\.|…/.test(q.q) || (q.t === 'fill' && Array.isArray(q.a) && q.a.length && q.kind === 'Biến đổi câu')) return Object.assign(base, { t: 'fill', a: q.a.map(String) });
       return null;
@@ -68,6 +68,7 @@
     go('AI ra bài: ' + g.title, 'gram_ex', `Số câu: ${n}\nChủ điểm: ${g.title} (${g.vi || ''}), band ${g.band || ''}\nGiới thiệu: ${cut(g.intro, 300)}\n\nLÝ THUYẾT CỦA NGƯỜI HỌC (nguồn sự thật, JSON rút gọn):\n${theory}\n\nBẢNG TÓM TẮT: ${sum}\n\nLỖI CỦA NGƯỜI HỌC:\n${gramWeak(g)}\n\nMã ngẫu nhiên: ${Math.random().toString(36).slice(2, 8)}`, { src: 'aig', ref: g.id, cat: g.title, skill: 'Ngữ pháp' }, n);
   }
 
+  window.AIEX = { go, vocabWeak };
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-aiex]'); if (!el) return; e.preventDefault(); e.stopPropagation();
     const k = el.dataset.aiex;
