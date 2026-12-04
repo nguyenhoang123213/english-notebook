@@ -16,6 +16,21 @@ Chỉ nhận xét dựa trên bài học viên viết, không bịa. Nếu bài 
 Quy tắc: đúng ${n} câu, trộn mcq và fill (khoảng 60% mcq). "a" của mcq là chỉ số (từ 0) của đáp án đúng, các lựa chọn sai phải hợp lý nhưng chắc chắn sai, mỗi câu chỉ có đúng MỘT đáp án đúng. "exp" là giải thích đầy đủ bằng tiếng Việt vì sao đúng và vì sao các đáp án khác sai. Không lặp câu.`
 };
 
+function fixJson(txt) {
+  const a = String(txt || ''); const i0 = a.indexOf('{'); if (i0 < 0) return null; let s = a.slice(i0); const e = s.lastIndexOf('}'); if (e > 0) s = s.slice(0, e + 1);
+  try { return JSON.stringify(JSON.parse(s)); } catch (x) { }
+  let out = '', inS = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (!inS) { out += c; if (c === '"') inS = true; continue; }
+    if (c === '\\') { out += c + (s[i + 1] || ''); i++; continue; }
+    if (c === '\n') { out += '\\n'; continue; } if (c === '\r') continue; if (c === '\t') { out += ' '; continue; }
+    if (c === '"') { let j = i + 1; while (j < s.length && /\s/.test(s[j])) j++; const n = s[j]; if (n === ',' || n === ':' || n === '}' || n === ']' || j >= s.length) { out += c; inS = false; } else out += '\\"'; continue; }
+    out += c;
+  }
+  out = out.replace(/,\s*([}\]])/g, '$1');
+  try { return JSON.stringify(JSON.parse(out)); } catch (x) { return null; }
+}
 const J = 'CHỈ trả về MỘT đối tượng JSON hợp lệ, không markdown, không văn bản ngoài JSON. Mọi nhận xét/giải thích viết bằng TIẾNG VIỆT; nội dung tiếng Anh (đề, đoạn văn) viết bằng tiếng Anh. QUAN TRỌNG về cú pháp JSON: bên trong giá trị chuỗi KHÔNG dùng dấu nháy kép \" (dùng nháy đơn \' hoặc nháy cong), xuống dòng trong chuỗi viết là \\n, không để dấu phẩy thừa.';
 const IELTS = {
   w_grade: `Bạn là giám khảo IELTS Writing giàu kinh nghiệm, chấm theo 4 tiêu chí chính thức (Task Achievement/Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy), thang 0–9 bước 0.5. Chấm nghiêm, thực tế, không nâng điểm; bài dưới số từ tối thiểu hoặc lạc đề phải bị trừ rõ. Chỉ nhận xét dựa trên bài viết, không bịa. ${J}
@@ -50,7 +65,10 @@ Các dạng ("kind") cần có: "Trắc nghiệm nghĩa", "Điền chỗ trống
   deck_ex: `Bạn là giáo viên tiếng Anh kiêm nhà thiết kế chương trình IELTS. Soạn MỘT BỘ bài tập cho cả BỘ THẺ (chủ đề) gồm nhiều từ vựng, DỰA TRÊN dữ liệu người học cung cấp (nguồn sự thật duy nhất).
 QUY TẮC BẮT BUỘC: (1) Không bịa hay đổi nghĩa, IPA, loại từ; chỉ dùng thông tin trong dữ liệu. (2) Được viết CÂU MỚI nhưng cách dùng từ phải đúng nghĩa trong dữ liệu; không chắc collocation thì không dùng. (3) Phân bổ câu hỏi đều cho các từ, ưu tiên các từ người học hay sai (xem phần lỗi). Một số câu có thể kết hợp 2 từ trong bộ thẻ vào cùng một câu. (4) Mỗi câu một đáp án đúng duy nhất, giải thích tiếng Việt chi tiết (vì sao đúng, vì sao các đáp án khác sai), độ khó, mục tiêu học tập. ${J}
 Schema: {"title":"tiêu đề ngắn","items":[{"w":"từ chính được kiểm tra (đúng như trong dữ liệu)","kind":"Trắc nghiệm nghĩa","t":"mcq","q":"...","o":["A","B","C","D"],"a":0,"exp":"...","diff":"dễ","obj":"mục tiêu học tập (1 câu tiếng Việt)"},{"w":"...","kind":"Điền chỗ trống","t":"fill","q":"câu tiếng Anh có ___","a":["đáp án","biến thể chấp nhận được"],"exp":"...","diff":"vừa","obj":"..."}]}
-Các dạng ("kind"): "Trắc nghiệm nghĩa", "Điền chỗ trống" (fill), "Dịch" (mcq: chọn bản dịch tiếng Anh đúng cho câu tiếng Việt), "Collocation" (mcq, CHỈ khi dữ liệu có ghi chú collocation), "Xây câu" (mcq: chọn câu đúng ngữ pháp có dùng từ), "Ngữ cảnh" (mcq: chọn câu dùng từ đúng nghĩa trong tình huống). Trộn các dạng. "diff" là "dễ","vừa" hoặc "khó". mcq có 4 phương án, "a" là chỉ số từ 0, phương án sai hợp lý nhưng chắc chắn sai. Đúng số câu được yêu cầu.`,
+Các dạng ("kind"): "Trắc nghiệm nghĩa", "Điền chỗ trống" (fill), "Dịch" (mcq: chọn bản dịch tiếng Anh đúng cho câu tiếng Việt), "Collocation" (mcq, CHỈ khi dữ liệu có ghi chú collocation), "Xây câu" (mcq: chọn câu đúng ngữ pháp có dùng từ), "Ngữ cảnh" (mcq: chọn câu dùng từ đúng nghĩa trong tình huống), "Sửa lỗi dùng từ" (mcq: một câu có lỗi dùng từ vựng trong bộ thẻ, chọn câu đã sửa đúng), "Phân biệt từ" (mcq: hai từ trong bộ thẻ dễ nhầm, chọn từ điền đúng chỗ trống), "Diễn đạt lại" (mcq: chọn câu có nghĩa gần nhất khi thay bằng từ của bộ thẻ). Trộn các dạng. "diff" là "dễ","vừa" hoặc "khó". mcq có 4 phương án, "a" là chỉ số từ 0, phương án sai hợp lý nhưng chắc chắn sai. Đúng số câu được yêu cầu.`,
+  deck_story: `Bạn là giáo viên tiếng Anh. Viết một ĐOẠN VĂN NGẮN (110–160 từ) tự nhiên, có mạch truyện hoặc tình huống rõ ràng, trong đó DÙNG TẤT CẢ các từ vựng người học cung cấp (mỗi từ ít nhất một lần, đúng nghĩa trong dữ liệu, có thể chia dạng). Rồi ra câu hỏi kiểm tra hiểu bài VÀ cách dùng từ trong ngữ cảnh. Không bịa nghĩa/IPA; không chắc collocation thì không dùng. Trình độ phù hợp với dữ liệu (đơn giản, rõ nghĩa). ${J}
+Schema: {"title":"...","passage":"đoạn văn tiếng Anh, văn xuôi, không ký hiệu markdown","items":[{"w":"từ liên quan (nếu có)","kind":"Hiểu nội dung","t":"mcq","q":"...","o":["A","B","C","D"],"a":0,"exp":"giải thích tiếng Việt, trích câu trong đoạn","diff":"dễ","obj":"mục tiêu học tập"},{"w":"từ","kind":"Từ trong ngữ cảnh","t":"mcq","q":"Trong đoạn văn, từ X có nghĩa gần nhất với...","o":[...],"a":1,"exp":"...","diff":"vừa","obj":"..."},{"w":"từ","kind":"Điền từ","t":"fill","q":"câu lấy ý từ đoạn văn có ___","a":["đáp án"],"exp":"...","diff":"vừa","obj":"..."}]}
+Đúng số câu yêu cầu: khoảng 40% hiểu nội dung, 30% từ trong ngữ cảnh, 30% điền từ. Mỗi câu một đáp án đúng duy nhất, "a" của mcq là chỉ số từ 0.`,
   gram_ex: `Bạn là giáo viên ngữ pháp tiếng Anh kiêm nhà thiết kế chương trình IELTS. Soạn bài tập luyện cho MỘT chủ điểm ngữ pháp, DỰA TRÊN lý thuyết do người học cung cấp (nguồn sự thật duy nhất).
 QUY TẮC BẮT BUỘC: (1) Không bịa quy tắc; mọi câu hỏi phải kiểm tra đúng điều có trong lý thuyết đã cho, không dùng ngoại lệ ngoài tài liệu. (2) Tự viết CÂU MỚI, tự nhiên, không trùng ví dụ trong lý thuyết. (3) CÁ NHÂN HÓA: nếu có phần "lỗi của người học", ra nhiều câu nhắm đúng các điểm họ hay sai (đổi câu chữ, giữ cùng điểm ngữ pháp). (4) Mỗi câu chỉ có MỘT đáp án đúng, giải thích tiếng Việt chi tiết (vì sao đúng, vì sao các lựa chọn khác sai, nêu quy tắc), độ khó và mục tiêu học tập. ${J}
 Schema: {"title":"...","items":[{"kind":"Sửa lỗi","t":"mcq","q":"Chọn câu đã được sửa đúng: ...","o":["...","...","...","..."],"a":0,"exp":"...","diff":"vừa","obj":"..."},{"kind":"Biến đổi câu","t":"fill","q":"Viết lại câu với ...: ...","a":["đáp án 1","đáp án 2"],"exp":"...","diff":"khó","obj":"..."}]}
@@ -76,7 +94,7 @@ module.exports = async (req, res) => {
   const system = task === 'chat' ? CHAT + (b.ctx ? '\n\nNGỮ CẢNH MÀN HÌNH HIỆN TẠI CỦA NGƯỜI HỌC: ' + String(b.ctx).slice(0, 600) : '') : task === 'ielts' ? IELTS[mode] : task === 'grade' ? SYS.grade(lang, b.kind === 'ielts' ? 'ielts' : 'general') : task === 'gen' ? SYS.gen(lang, n, level) : SYS.explain(lang);
   const user = task === 'ielts' ? text : task === 'gen' ? `Chủ đề / yêu cầu: ${text}` : text;
   try {
-    const isNews = mode === 'news_gen', research = b.research === true && ['lt_gen', 'sp_gen', 'r_gen', 'prompt'].includes(mode), refs = [], maxTok = task === 'chat' ? 1400 : task === 'ielts' ? (isNews ? 6000 : mode === 'r_gen' || mode === 'l_gen' || mode === 'lt_gen' ? 5000 : mode === 'sent_chk' ? 400 : mode === 'vocab_ex' ? 3500 : mode === 'gram_ex' || mode === 'deck_ex' ? 4500 : 2500) : task === 'gen' ? 4500 : 1800;
+    const isNews = mode === 'news_gen', research = b.research === true && ['lt_gen', 'sp_gen', 'r_gen', 'prompt'].includes(mode), refs = [], maxTok = task === 'chat' ? 1400 : task === 'ielts' ? (isNews ? 6000 : mode === 'r_gen' || mode === 'l_gen' || mode === 'lt_gen' ? 5000 : mode === 'sent_chk' ? 400 : mode === 'vocab_ex' ? 3500 : mode === 'gram_ex' || mode === 'deck_ex' || mode === 'deck_story' ? 4500 : 2500) : task === 'gen' ? 4500 : 1800;
     const RES = '\n\nQUAN TRỌNG – THAM KHẢO TRƯỚC KHI SOẠN: hãy DÙNG CÔNG CỤ TÌM KIẾM 1–2 lần để tham khảo tài liệu IELTS công khai (ví dụ IELTS.org, British Council, IDP, Cambridge, các trang luyện thi uy tín) về DẠNG đề, cách ra câu hỏi, chủ đề và độ khó đang gặp. Sau đó soạn một đề HOÀN TOÀN MỚI, biến tấu mạnh (đổi chủ đề, bối cảnh, nhân vật, số liệu, cách đặt câu hỏi). Tuyệt đối KHÔNG chép nguyên văn đề, đoạn văn hay câu hỏi của bất kỳ nguồn nào, và không nói đây là đề thật của kỳ thi. Chỉ trả JSON ở cuối cùng.';
     const base = { model, max_tokens: research ? maxTok + 1500 : maxTok, system: research ? system + RES : system, messages: chatMsgs || [{ role: 'user', content: user }] };
     if (isNews || research) base.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: isNews ? 3 : 2 }];
@@ -90,7 +108,13 @@ module.exports = async (req, res) => {
       if (j.stop_reason === 'pause_turn') { msgs = msgs.concat([{ role: 'assistant', content: j.content }]); continue; }
       break;
     }
-    const p = PRICE[model], usd = (tin * p[0] + tout * p[1]) / 1e6 + searches * 0.01;
+    let extra = 0;
+    if (task === 'ielts' && out) {
+      let fx = fixJson(out);
+      if (!fx) { try { const rr = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 7000, system: 'Bạn sửa lỗi cú pháp JSON. Nhận một đối tượng JSON bị lỗi (nháy kép chưa thoát, thiếu/thừa dấu phẩy, xuống dòng trong chuỗi). Trả về CHÍNH XÁC nội dung đó dưới dạng JSON hợp lệ, KHÔNG thay đổi, thêm hoặc bớt nội dung. Chỉ trả về JSON.', messages: [{ role: 'user', content: out.slice(0, 24000) }] }) }); const rj = await rr.json(); if (rr.ok) { const hu = rj.usage || {}, hp = PRICE['claude-haiku-5-5']; extra = ((hu.input_tokens || 0) * hp[0] + (hu.output_tokens || 0) * hp[1]) / 1e6; fx = fixJson((rj.content || []).filter(x => x.type === 'text').map(x => x.text).join('')); } } catch (e) { } }
+      if (fx) out = fx;
+    }
+    const p = PRICE[model], usd = (tin * p[0] + tout * p[1]) / 1e6 + searches * 0.01 + extra;
     return res.status(200).json({ text: out, model, usd, tokens: [tin, tout], searches, refs });
   } catch (e) { return res.status(500).json({ error: 'Lỗi kết nối: ' + e.message }); }
 };

@@ -68,7 +68,7 @@
     go('AI ra bài: ' + g.title, 'gram_ex', `Số câu: ${n}\nChủ điểm: ${g.title} (${g.vi || ''}), band ${g.band || ''}\nGiới thiệu: ${cut(g.intro, 300)}\n\nLÝ THUYẾT CỦA NGƯỜI HỌC (nguồn sự thật, JSON rút gọn):\n${theory}\n\nBẢNG TÓM TẮT: ${sum}\n\nLỖI CỦA NGƯỜI HỌC:\n${gramWeak(g)}\n\nMã ngẫu nhiên: ${Math.random().toString(36).slice(2, 8)}`, { src: 'aig', ref: g.id, cat: g.title, skill: 'Ngữ pháp' }, n);
   }
 
-  window.AIEX = { go, vocabWeak };
+  window.AIEX = { go, vocabWeak, clean, loading };
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-aiex]'); if (!el) return; e.preventDefault(); e.stopPropagation();
     const k = el.dataset.aiex;

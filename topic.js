@@ -23,7 +23,10 @@
     { id: 'listen', ic: '✏️', t: 'Nghe từ vựng', kinds: ['listenMcq', 'listenType'], per: 1, d: 'Nghe phát âm rồi chọn từ hoặc gõ lại từ nghe được. Dùng giọng đọc bạn chọn ở nút 🔊.' },
     { id: 'write', ic: '✏️', t: 'Dịch nghĩa / Điền từ', kinds: ['type', 'clozeType', 'scramble'], per: 1, d: 'Nhìn nghĩa tiếng Việt gõ lại từ tiếng Anh, điền từ vào câu (gõ), xếp lại chữ cái bị xáo trộn.' },
     { id: 'make', ic: '✏️', t: 'Đặt câu', kinds: ['make'], per: 1, d: 'Tự đặt câu có dùng từ. Máy kiểm tra có dùng từ chưa; bấm nút AI để được sửa ngữ pháp và độ tự nhiên.' },
-    { id: 'ai', ic: '🤖', t: 'AI ra bài cho bộ thẻ' }
+    { id: 'cloze', ic: '✏️', t: 'Điền đoạn văn (ngân hàng từ)' },
+    { id: 'speed', ic: '⚡', t: 'Nước rút 60 giây' },
+    { id: 'ai', ic: '🤖', t: 'AI ra bài cho bộ thẻ' },
+    { id: 'story', ic: '📖', t: 'AI: Đọc đoạn văn có từ vựng' }
   ];
   const T = () => S.topics.find(t => t.id === (ui.tp && ui.tp.id));
   const stat = () => { try { return (JSON.parse(localStorage.getItem('vx.v1') || '{}').w) || {}; } catch (e) { return {}; } };
@@ -31,6 +34,10 @@
   const weakWords = (t, n) => { const st = stat(); return t.words.map(w => { const x = st[t.id + '|' + w.w]; return { w, s: (!x || !x.n ? 1.5 : (x.ok / x.n < .7 ? 2 : 0)) + Math.random() }; }).sort((a, b) => b.s - a.s).slice(0, n).map(o => o.w); };
   const sel = (id, v, arr, lab) => `<label class="small">${lab} <select data-tpsel="${id}">${arr.map(x => `<option value="${x[0]}" ${String(v) === String(x[0]) ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label>`;
 
+  const clozeItems = (t, max) => {
+    const out = []; shuf(t.words).forEach(w => { if (out.length >= max || !w.ex || !w.w) return; const re = new RegExp('\\b' + w.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:s|es|ed|d|ing)?\\b', 'i'), m = w.ex.match(re); if (!m) return; const i = m.index; out.push({ pre: w.ex.slice(0, i), post: w.ex.slice(i + m[0].length), ans: m[0], w: w.w, vi: w.vi }); }); return out;
+  };
+  let spT = null;
   function head(t) {
     const st = stat(), n = t.words.length, prac = t.words.filter(w => st[t.id + '|' + w.w]).length, tot = t.words.reduce((a, w) => a + ((st[t.id + '|' + w.w] || {}).n || 0), 0), ok = t.words.reduce((a, w) => a + ((st[t.id + '|' + w.w] || {}).ok || 0), 0), mst = t.words.filter(w => w.srs && w.srs.r && w.srs.r.b >= 6).length;
     return `<div class="grid g4" style="margin-bottom:14px"><div class="stat"><b>${n}</b><span>từ trong bộ thẻ</span></div><div class="stat"><b>${mst}</b><span>đã thuộc lâu dài</span></div><div class="stat"><b>${prac}/${n}</b><span>từ đã luyện</span></div><div class="stat"><b>${tot ? Math.round(100 * ok / tot) + '%' : '–'}</b><span>tỉ lệ đúng</span></div></div>`;
@@ -45,6 +52,20 @@
       const R = M.rounds[M.r], ws = R.ws;
       return `<h2 style="margin-top:0">🧩 Tìm cặp – vòng ${M.r + 1}/${M.rounds.length}</h2><p class="small muted">Đã nối ${R.ok.length}/${ws.length} · sai ${M.miss} lần</p><div class="tpm"><div style="display:grid;gap:10px">${R.L.map(i => `<button data-act="tpPick" data-side="L" data-i="${i}" class="${R.ok.includes(i) ? 'ok' : R.sl === i ? 'sel' : ''} ${R.bad && R.bad[0] === i ? 'no' : ''}" ${R.ok.includes(i) ? 'disabled' : ''}><b>${esc(ws[i].w)}</b></button>`).join('')}</div><div style="display:grid;gap:10px">${R.R.map(i => `<button data-act="tpPick" data-side="R" data-i="${i}" class="${R.ok.includes(i) ? 'ok' : ''} ${R.bad && R.bad[1] === i ? 'no' : ''}" ${R.ok.includes(i) ? 'disabled' : ''}>${esc(ws[i].vi)}</button>`).join('')}</div></div><button class="btn sm" data-act="tpMatchEnd">Thoát</button>`;
     }
+    if (s.id === 'cloze') {
+      const C = P.c; if (!C) return `<h2 style="margin-top:0">🧩 Điền đoạn văn</h2><p>Có một ngân hàng từ và 6 câu bị khuyết từ (lấy từ ví dụ của chính bộ thẻ). Chọn từ trong ngân hàng rồi bấm vào chỗ trống phù hợp. Từ có thể cần chia dạng, nên đọc kỹ cả câu.</p>${head(t)}<button class="btn pri big" data-act="tpCloze" ${clozeItems(t, 3).length < 3 ? 'disabled' : ''}>▶ Bắt đầu</button>${clozeItems(t, 3).length < 3 ? '<p class="small muted">Cần ít nhất 3 từ có câu ví dụ chứa chính từ đó.</p>' : ''}`;
+      const left = C.bank.map((b, i) => ({ b, i })).filter(o => !Object.values(C.fill).includes(o.i));
+      return `<h2 style="margin-top:0">🧩 Điền đoạn văn</h2><div class="tpm" style="grid-template-columns:1fr">${C.items.map((it, k) => { const f = C.fill[k], ok = C.done && f !== undefined && C.bank[f].toLowerCase() === it.ans.toLowerCase(); return `<div style="padding:10px 12px;border:1px solid var(--line,#dde1e8);border-radius:12px;line-height:2">${k + 1}. ${esc(it.pre)}<button data-act="tpSlot" data-k="${k}" class="${C.done ? (ok ? 'ok' : 'no') : ''}" style="display:inline-block;min-width:96px;min-height:34px;padding:2px 10px;margin:0 4px;border-style:dashed">${f !== undefined ? esc(C.bank[f]) : '＿＿＿'}</button>${esc(it.post)}${C.done ? `<div class="small" style="margin-top:2px;color:${ok ? '#16a34a' : '#dc2626'}">${ok ? '✔ Đúng' : '✘ Đáp án: <b>' + esc(it.ans) + '</b>'} · ${esc(it.w)} = ${esc(it.vi)}</div>` : ''}</div>`; }).join('')}</div>
+      ${C.done ? `<p><b>${C.items.filter((it, k) => C.fill[k] !== undefined && C.bank[C.fill[k]].toLowerCase() === it.ans.toLowerCase()).length}/${C.items.length}</b> câu đúng.</p><div class="row"><button class="btn pri" data-act="tpCloze">Bộ khác</button><button class="btn" data-act="tpEnd">Thoát</button></div>` : `<div style="margin:8px 0"><b class="small">Ngân hàng từ</b><div class="row" style="margin-top:6px">${left.map(o => `<button class="btn ${C.sel === o.i ? 'pri' : ''}" data-act="tpBank" data-i="${o.i}">${esc(o.b)}</button>`).join('') || '<span class="small muted">Đã dùng hết từ</span>'}</div></div><div class="row"><button class="btn pri" data-act="tpCheck" ${Object.keys(C.fill).length < C.items.length ? 'disabled' : ''}>Kiểm tra</button><button class="btn" data-act="tpEnd">Thoát</button></div>`}`;
+    }
+    if (s.id === 'speed') {
+      const Z = P.z; if (!Z) return `<h2 style="margin-top:0">⚡ Nước rút 60 giây</h2><p>Hiện nghĩa tiếng Việt, bạn gõ từ tiếng Anh rồi bấm Enter. Trong 60 giây làm được bao nhiêu từ? Sai thì tính là bỏ qua và từ đó được ghi lại để ôn.</p>${head(t)}<button class="btn pri big" data-act="tpSpeed" ${t.words.length < 4 ? 'disabled' : ''}>▶ Bắt đầu</button>`;
+      if (Z.end) return `<h2 style="margin-top:0">⏱ Hết giờ!</h2><p><b>${Z.ok}</b> từ đúng, <b>${Z.bad.length}</b> sai/bỏ qua (chính xác ${Z.ok + Z.bad.length ? Math.round(100 * Z.ok / (Z.ok + Z.bad.length)) : 0}%).</p>${Z.bad.length ? `<div class="panel" style="margin:0 0 10px"><b>Ôn lại những từ này</b>${Z.bad.map(w => `<div class="small" style="padding:5px 0;border-top:1px solid var(--line,#dde1e8)"><b>${esc(w.w)}</b> ${w.ipa ? '/' + esc(w.ipa) + '/' : ''} — ${esc(w.vi)}</div>`).join('')}</div>` : ''}<div class="row"><button class="btn pri" data-act="tpSpeed">Chơi lại</button><button class="btn" data-act="tpEnd">Thoát</button></div>`;
+      const w = Z.q[Z.i % Z.q.length]; return `<h2 style="margin-top:0">⚡ Nước rút <span id="tpTm" class="chip y" style="font-size:16px">60s</span> <span class="chip t">✔ ${Z.ok}</span></h2><p style="font-size:22px;margin:18px 0 6px"><b>${esc(w.vi)}</b></p><p class="small muted">${w.pos ? esc(w.pos) + ' · ' : ''}${w.w.length} ký tự, bắt đầu bằng “${esc(w.w[0])}”</p><div class="row"><input id="tpSpIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ tiếng Anh rồi Enter" style="flex:1;font-size:18px;padding:10px"><button class="btn" data-act="tpSpSkip">Bỏ qua</button></div>`;
+    }
+    if (s.id === 'story') {
+      return `<h2 style="margin-top:0">📖 AI: Đọc đoạn văn có từ vựng</h2><p>AI viết một đoạn văn ngắn tự nhiên, dùng 8 từ trong bộ thẻ (ưu tiên từ bạn chưa chắc), rồi hỏi hiểu bài và cách dùng từ trong ngữ cảnh. Học từ qua ngữ cảnh nhớ lâu hơn học từ rời.</p>${head(t)}<div class="row"><button class="btn pri big" data-act="tpStory" ${window.AIEX ? '' : 'disabled'}>📖 Soạn đoạn văn</button></div><p class="small muted">Mỗi lần soạn tốn khoảng 1.000–3.000đ.</p>`;
+    }
     if (s.id === 'ai') {
       const n = +P.an || 10; return `<h2 style="margin-top:0">🤖 AI ra bài cho bộ thẻ “${esc(t.name)}”</h2><p>AI soạn một bộ bài tập mới cho <b>cả bộ thẻ</b>, chỉ dựa trên từ vựng bạn đã nhập (không tự thêm nghĩa/IPA), ưu tiên các từ bạn hay sai hoặc chưa luyện. Gồm trắc nghiệm nghĩa, điền chỗ trống, dịch, xây câu, ngữ cảnh; mỗi câu có đáp án, giải thích tiếng Việt, độ khó và mục tiêu học.</p>${head(t)}<div class="row">${sel('an', n, [[8, '8 câu'], [10, '10 câu'], [14, '14 câu']], 'Số câu')}<button class="btn pri big" data-act="tpAI" ${window.AIEX ? '' : 'disabled'}>🤖 Soạn bài tập</button></div><p class="small muted">${window.AIEX ? 'Mỗi lần soạn tốn khoảng 1.000–3.000đ, cần mã bí mật ở “Trợ lý AI → Cài đặt”. Câu sai tự vào Sổ lỗi.' : '⚠️ Thiếu file aiex.js trên web.'}</p>`;
     }
@@ -54,9 +75,13 @@
   VIEWS.tp = () => {
     const t = T(); if (!t) { ui.view = 'home'; return VIEWS.home(); }
     const cur = SECS.find(x => x.id === ui.tp.sec) || SECS[0]; let lastG = '';
-    const items = SECS.map(x => { const g = x.g && x.g !== lastG ? `<div class="g">${x.g}</div>` : ''; if (x.g) lastG = x.g; return g + `<button data-act="tpSec" data-s="${x.id}" class="${x.id === cur.id ? 'on' : ''}"><span>${x.ic}</span><span><b>${x.g === 'Từ vựng' ? 'Từ vựng:' : x.id === 'ai' ? '' : 'Luyện tập:'}</b> ${x.t}</span></button>`; }).join('');
+    const items = SECS.map(x => { const g = x.g && x.g !== lastG ? `<div class="g">${x.g}</div>` : ''; if (x.g) lastG = x.g; return g + `<button data-act="tpSec" data-s="${x.id}" class="${x.id === cur.id ? 'on' : ''}"><span>${x.ic}</span><span><b>${x.g === 'Từ vựng' ? 'Từ vựng:' : x.id === 'ai' || x.id === 'story' ? '' : 'Luyện tập:'}</b> ${x.t}</span></button>`; }).join('');
     return `<div class="tpw"><aside class="tpnav"><h2>${esc(t.name)}<small>${t.words.length} từ</small></h2><div class="items">${items}</div><button class="back" data-act="go" data-v="home">← Quay lại các chủ đề</button></aside><section class="panel" style="margin:0">${body(t, cur)}</section></div>`;
   };
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !e.target || e.target.id !== 'tpSpIn') return; const Z = ui.tp && ui.tp.z; if (!Z || Z.end) return;
+    const w = Z.q[Z.i % Z.q.length], v = e.target.value.trim().toLowerCase(); if (!v) return; if (v === w.w.toLowerCase()) Z.ok++; else Z.bad.push(w); Z.i++; render(); const f = document.getElementById('tpSpIn'); if (f) f.focus();
+  });
   document.addEventListener('change', e => {
     const k = e.target.dataset && e.target.dataset.tpsel; if (!k || !ui.tp) return;
     if (k === 'weak') ui.tp.weak = e.target.checked; else ui.tp[k] = e.target.value;
@@ -77,6 +102,24 @@
       if (R.sl === null) return;
       if (R.sl === i) { R.ok.push(i); R.sl = null; if (R.ok.length === R.ws.length) { if (M.r + 1 < M.rounds.length) { M.r++; } else { M.end = true; try { bump('skill'); } catch (e) { } } } render(); }
       else { M.miss++; R.bad = [R.sl, i]; render(); setTimeout(() => { R.bad = null; R.sl = null; if (ui.view === 'tp') render(); }, 550); }
+    },
+    tpCloze: () => { const t = T(), items = clozeItems(t, 6); if (items.length < 3) return; ui.tp.c = { items, bank: shuf(items.map(x => x.ans)), fill: {}, sel: null, done: false }; render(); },
+    tpBank: el => { const C = ui.tp.c; if (!C || C.done) return; C.sel = C.sel === +el.dataset.i ? null : +el.dataset.i; render(); },
+    tpSlot: el => { const C = ui.tp.c; if (!C || C.done) return; const k = +el.dataset.k; if (C.fill[k] !== undefined) { delete C.fill[k]; C.sel = null; } else if (C.sel !== null) { C.fill[k] = C.sel; C.sel = null; } render(); },
+    tpCheck: () => { const C = ui.tp.c; if (!C) return; C.done = true; try { bump('skill'); } catch (e) { } render(); },
+    tpEnd: () => { ui.tp.c = null; ui.tp.z = null; clearInterval(spT); render(); },
+    tpSpeed: () => { const t = T(); clearInterval(spT); const q = shuf(t.words.filter(w => w.w && w.vi)); if (q.length < 4) return; const Z = ui.tp.z = { q, i: 0, ok: 0, bad: [], end: false, t0: Date.now() }; render(); const f = document.getElementById('tpSpIn'); if (f) f.focus(); spT = setInterval(() => { const left = 60 - Math.floor((Date.now() - Z.t0) / 1000), el = document.getElementById('tpTm'); if (left <= 0) { clearInterval(spT); Z.end = true; try { bump('skill'); } catch (e) { } if (ui.view === 'tp') render(); } else if (el) el.textContent = left + 's'; }, 250); },
+    tpSpSkip: () => { const Z = ui.tp.z; if (!Z || Z.end) return; Z.bad.push(Z.q[Z.i % Z.q.length]); Z.i++; render(); const f = document.getElementById('tpSpIn'); if (f) f.focus(); },
+    tpStory: async () => {
+      const t = T(); if (!t || !window.AIEX || !window.AI) return; const ws = weakWords(t, 8);
+      const data = ws.map(w => `- ${w.w}${w.pos ? ' (' + w.pos + ')' : ''}: ${w.vi}${w.ex ? ' | ví dụ: ' + w.ex : ''}`).join('\n');
+      AIEX.loading(true, '🤖 AI đang viết đoạn văn… (khoảng 15–30 giây)');
+      try {
+        const j = await AI.api({ task: 'ielts', mode: 'deck_story', text: `Số câu: 8\nChủ đề: ${t.name}\n\nTỪ VỰNG PHẢI DÙNG (nguồn sự thật):\n${data}\n\nMã ngẫu nhiên: ${Math.random().toString(36).slice(2, 8)}`, quality: 'best' });
+        const m = String(j.text).match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về dữ liệu hợp lệ, hãy thử lại.'); const o = AI.parse(m[0]);
+        const items = AIEX.clean(o.items, { src: 'aiw', deck: t.id, ref: t.id, cat: 'Từ vựng', skill: 'Từ vựng' }); if (items.length < 4 || !o.passage) throw new Error('AI soạn chưa đủ câu hỏi hợp lệ, hãy thử lại.');
+        AIEX.loading(false); IELTS.quiz({ title: o.title || ('Đọc: ' + t.name), items, passage: o.passage, onDone: () => { try { bump('skill'); } catch (e) { } } });
+      } catch (e) { AIEX.loading(false); if (typeof toast === 'function') toast(e.message); }
     },
     tpAI: () => {
       const t = T(), n = +ui.tp.an || 10, ws = weakWords(t, 12), st = stat(); if (!t || !window.AIEX) return;

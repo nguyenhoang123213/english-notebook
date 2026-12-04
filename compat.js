@@ -32,7 +32,7 @@
       out += c;
     }
     out = out.replace(/,\s*([}\]])/g, '$1');
-    return JSON.parse(out);
+    try { return JSON.parse(out); } catch (e) { const m = /position (\d+)/.exec(e.message), p = m ? +m[1] : 0; throw new Error('AI trả về dữ liệu lỗi, hãy bấm tạo lại. (' + e.message.slice(0, 60) + ' … ' + out.slice(Math.max(0, p - 40), p + 40).replace(/\s+/g, ' ') + ')'); }
   };
   window.MODS = { need: ['IELTS', 'IKS', 'AIX', 'CHAT'] };
   window.addEventListener('load', () => {
