@@ -14,7 +14,7 @@ const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'chu-de';
 
 /* ---------- Dữ liệu ---------- */
-const blank = () => ({ grammar: [], gmRes: {}, topics: [], noted: [], articles: [], artRead: {}, journal: {}, dict: {}, placed: {}, writingTasks: [], lessons: [], lcRes: {}, listenTests: [], speaking: [], ltRes: {}, spRes: {}, writingSubs: {}, wDraft: {}, log: {}, day: {}, shadow: {}, settings: { newPerDay: 15, newSent: 8, sentGoal: 20, rate: 0.85, voice: '', goalDays: 5 } });
+const blank = () => ({ enb: {}, ipath: {}, grammar: [], gmRes: {}, topics: [], noted: [], articles: [], artRead: {}, journal: {}, dict: {}, placed: {}, writingTasks: [], lessons: [], lcRes: {}, listenTests: [], speaking: [], ltRes: {}, spRes: {}, writingSubs: {}, wDraft: {}, log: {}, day: {}, shadow: {}, settings: { newPerDay: 15, newSent: 8, sentGoal: 20, rate: 0.85, voice: '', goalDays: 5 } });
 function load() { try { const j = JSON.parse(localStorage.getItem(KEY)); if (j && Array.isArray(j.topics)) { const b = blank(); const r = Object.assign(b, j, { settings: Object.assign(b.settings, j.settings || {}) }); migrate(r); return r; } } catch (e) { } return blank(); }
 function migrate(st) {
   if (st.srsV2) return; const MP = { 1: 4, 2: 5, 3: 6, 4: 6, 5: 7, 6: 7 }, fix = x => { if (!x || !x.b) return; x.b = MP[x.b] || 4; x.due = typeof x.due === 'string' ? new Date(x.due + 'T00:00:00').getTime() : (x.due || Date.now()); };
@@ -208,7 +208,7 @@ async function fillIpa() {
 /* ---------- Giao diện chung ---------- */
 const VIEWS = {};
 function nav() {
-  const c = counts(), G = [['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents], ['gm', '📐', 'Ngữ pháp', 0], ['vx', '🧩', 'Bài tập từ vựng', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['lc', '🎬', 'Nghe hiểu', 0], ['dict', '⌨️', 'Chép chính tả', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
+  const c = counts(), G = [['IELTS Master', [['dash', '🏠', 'Dashboard', 0], ['path', '🧭', 'Lộ trình', 0], ['enb', '📒', 'Sổ lỗi', Object.values(S.enb || {}).filter(e => !e.mastered).length]]], ['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents], ['gm', '📐', 'Ngữ pháp', 0], ['vx', '🧩', 'Bài tập từ vựng', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['lc', '🎬', 'Nghe hiểu', 0], ['dict', '⌨️', 'Chép chính tả', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
   $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
@@ -1484,6 +1484,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     gmCheck: () => {
       const g = curG(), qs = itemsOf(g); ui.gm.chk = true; const pct = Math.round(100 * qs.filter((q, i) => okOf(q, i)).length / qs.length);
       if (ui.gm.tab === 'ex') { S.gmRes = S.gmRes || {}; const r = S.gmRes[g.id] = S.gmRes[g.id] || {}; r[ui.gm.set] = Math.max(r[ui.gm.set] || 0, pct); }
+      try { if (window.IELTS) qs.forEach((q, i) => IELTS.res({ src: 'gm', ref: g.id, title: g.title }, q, ui.gm.ans[i], okOf(q, i))); } catch (e) { }
       try { bump('gm'); } catch (e) { } save(); render(); window.scrollTo(0, 0);
     },
   });

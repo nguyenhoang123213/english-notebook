@@ -48,7 +48,7 @@
     else if (a === 'grade') { if (f.text.trim().length < 10) { A.err = 'Bài quá ngắn.'; return A.cfg.rerender(); } A.out = ''; const j = await call({ task: 'grade', text: f.text, kind: f.kind, quality: f.quality }); if (j) A.out = j.text; A.cfg.rerender(); }
     else if (a === 'ask') { if (!f.ask.trim()) return; A.out = ''; const j = await call({ task: 'explain', text: f.ask, quality: 'fast' }); if (j) A.out = j.text; A.cfg.rerender(); }
     else if (a === 'gen') { if (!f.topic.trim()) { A.err = 'Hãy nhập chủ đề.'; return A.cfg.rerender(); } A.qz = null; const j = await call({ task: 'gen', text: f.topic, n: +f.n, level: f.level, quality: f.quality }); if (j) { try { A.qz = parseQuiz(j.text); } catch (er) { A.err = er.message; } } A.cfg.rerender(); }
-    else if (a === 'chk') { A.qz.chk = true; A.cfg.rerender(); } else if (a === 'redo') { A.qz.chk = false; A.qz.ans = {}; A.cfg.rerender(); }
+    else if (a === 'chk') { A.qz.chk = true; try { if (A.cfg.onResult) A.qz.items.forEach((q, i) => A.cfg.onResult(q, A.qz.ans[i], okOf(q, A.qz.ans[i]), A.qz.title)); } catch (e) { } A.cfg.rerender(); } else if (a === 'redo') { A.qz.chk = false; A.qz.ans = {}; A.cfg.rerender(); }
   });
   const upd = e => { const t = e.target, k = t.dataset && t.dataset.ain; if (k && k !== 'pass') A.f[k] = t.value; if (t.dataset && t.dataset.aq != null && A.qz && !A.qz.chk) A.qz.ans[t.dataset.aq] = t.value; };
   document.addEventListener('input', upd); document.addEventListener('change', e => { upd(e); const k = e.target.dataset && e.target.dataset.ain; if (k === 'quality' || k === 'kind') A.cfg.rerender(); });

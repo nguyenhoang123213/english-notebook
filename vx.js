@@ -113,7 +113,7 @@
   function check() {
     const S = V.S, q = S.qs[S.i]; if (S.checked) return;
     if (q.type === 'mcq' && S.sel == null) return; if (q.type === 'type' && !S.val.trim()) return; if (q.type === 'order' && S.ord.length < q.tok.length) return;
-    S.checked = true; S.ok = judge(q, S); if (S.ok) S.score++; else S.wrong.push(q); record(q, S.ok); draw();
+    S.checked = true; S.ok = judge(q, S); if (S.ok) S.score++; else S.wrong.push(q); record(q, S.ok); try { if (V.cfg.onResult) V.cfg.onResult(q, S.ok, S); } catch (e) { } draw();
   }
   function next() { const S = V.S; if (!S.checked) return; S.i++; S.sel = null; S.val = ''; S.ord = []; S.checked = false; S.ok = null; draw(); if (S.i < S.qs.length) autoplay(); }
 
