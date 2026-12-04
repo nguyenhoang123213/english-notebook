@@ -11,12 +11,16 @@
   const parse = t => { const m = String(t).match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về dữ liệu hợp lệ, hãy bấm soạn lại.'); return JSON.parse(m[0]); };
   const isS = x => typeof x === 'string' && x.trim().length > 0;
   const opts = (arr, cur) => arr.map(a => { const v = Array.isArray(a) ? a[0] : a, l = Array.isArray(a) ? a[1] : a; return `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`; }).join('');
+  const RS = () => S.settings.aiResearch !== false;
+  const refLine = refs => refs && refs.length ? `<div class="small muted">Đã tham khảo: ${refs.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title || r.url)}</a>`).join(' · ')}</div>` : '';
+  window.AIX = { RS, refLine };
   const aiCount = k => (S[k] || []).filter(x => x.ai).length;
 
   function panel(k, title, blurb, fields, btn) {
     const busy = G.busy === k;
     return `<div class="genp"><div class="genp-h"><span class="genp-ic">✨</span><div><b>${title}</b><div class="small muted">${blurb}</div></div></div>
     <div class="genp-f">${fields}</div>
+    ${k === 'nw' ? '' : `<label class="genp-chk"><input type="checkbox" data-aires="1" ${RS() ? 'checked' : ''}> Tham khảo tài liệu IELTS trên mạng rồi biến tấu thành đề mới <span class="muted">(chậm hơn 10–20 giây, tốn thêm khoảng 500–1.500đ)</span></label>`}
     <div class="row" style="margin-top:10px"><button class="btn pri big" data-act="gen_${k}" ${G.busy ? 'disabled' : ''}>${busy ? '⏳ AI đang soạn… (có thể mất 10–40 giây)' : btn}</button>${k !== 'nw' && aiCount(k === 'lt' ? 'listenTests' : 'speaking') ? `<button class="btn sm" data-act="genClear" data-k="${k}">🗑 Xóa các bài AI đã soạn</button>` : ''}${k === 'nw' && aiCount('articles') ? `<button class="btn sm" data-act="genClear" data-k="nw">🗑 Xóa các bài AI đã soạn</button>` : ''}</div>
     ${G.err && G.busy === '' && G.errK === k ? `<p class="genp-err">${esc(G.err)}</p>` : ''}${G.ok && G.okK === k ? `<p class="genp-ok">${esc(G.ok)}</p>` : ''}</div>`;
   }
@@ -31,12 +35,23 @@
     bandSel('nw') + topicIn('nw', 'vd: khoa học, kinh tế, thể thao'), '📰 Tìm tin và soạn bài đọc');
 
   /* ---- bọc các view cũ: chỉ thêm khung soạn ở màn danh sách ---- */
-  const wrap = (name, inList, pnl) => {
-    const orig = VIEWS[name]; VIEWS[name] = () => { const h = orig(); if (!inList()) return h; const i = h.indexOf('</p>'); return i > 0 && h.indexOf('<h1') >= 0 && h.indexOf('<h1') < i ? h.slice(0, i + 4) + pnl() + h.slice(i + 4) : h + pnl(); };
+  const recent = k => {
+    const key = k === 'lt' ? 'listenTests' : k === 'sp' ? 'speaking' : 'articles', act = k === 'lt' ? 'ltOpen' : k === 'sp' ? 'spOpen' : 'aOpen', list = (S[key] || []).filter(x => x.ai).slice().reverse().slice(0, 8);
+    if (!list.length) return '<p class="muted small" style="margin:8px 0 0">Chưa có bài AI soạn. Bấm nút phía trên, mỗi lần AI sẽ soạn một bài mới hoàn toàn.</p>';
+    return `<h2 style="margin:18px 0 8px">Bài AI đã soạn cho bạn</h2><div class="ltg">${list.map(x => `<button class="ltcard" data-act="${act}" data-id="${esc(x.id)}"><span class="secb">${k === 'lt' ? 'Section ' + x.sec : k === 'sp' ? ({ monologue: 'Độc thoại', part2: 'Part 2', read: 'Đọc diễn cảm' }[x.kind] || x.kind) : 'Tin'}</span> <span class="small muted">${esc(x.band || x.level || '')}</span><b>${esc(x.title)}</b><span class="small muted">${k === 'nw' ? esc(x.source || '') : k === 'lt' ? x.qs.length + ' câu' : x.lines.length + ' câu'}</span></button>`).join('')}</div>`;
   };
-  wrap('lt', () => !(ui.lt.id && (S.listenTests || []).some(x => x.id === ui.lt.id)), ltPanel);
-  wrap('shadow', () => !(ui.sp.id && (S.speaking || []).some(x => x.id === ui.sp.id)), spPanel);
-  wrap('news', () => !ui.nw.paste && !(ui.nw.id && S.articles.some(x => x.id === ui.nw.id)), nwPanel);
+  const wrap = (name, inList, pnl, k, key) => {
+    const orig = VIEWS[name];
+    VIEWS[name] = () => {
+      if (!inList()) return orig();
+      const all = S[key]; let h; S[key] = (all || []).filter(x => !x.ai); try { h = orig(); } finally { S[key] = all; }
+      const i = h.indexOf('</p>'), head = i > 0 && h.indexOf('<h1') >= 0 && h.indexOf('<h1') < i ? h.slice(0, i + 4) : '', rest = head ? h.slice(i + 4) : h;
+      return head + pnl() + recent(k) + `<details class="fixedset"><summary>Đề có sẵn trong gói (cố định, không do AI soạn)</summary>${rest}</details>`;
+    };
+  };
+  wrap('lt', () => !(ui.lt.id && (S.listenTests || []).some(x => x.id === ui.lt.id)), ltPanel, 'lt', 'listenTests');
+  wrap('shadow', () => !(ui.sp.id && (S.speaking || []).some(x => x.id === ui.sp.id)), spPanel, 'sp', 'speaking');
+  wrap('news', () => !ui.nw.paste && !(ui.nw.id && S.articles.some(x => x.id === ui.nw.id)), nwPanel, 'nw', 'articles');
   /* link nguồn trong bài đọc báo */
   const _n = VIEWS.news; VIEWS.news = () => {
     const h = _n(), a = ui.nw.id && S.articles.find(x => x.id === ui.nw.id); if (!a || !a.url) return h;
@@ -47,8 +62,8 @@
   async function run(k, mode, text, build, after) {
     G.busy = k; G.err = ''; G.ok = ''; render();
     try {
-      const j = await AI.api({ task: 'ielts', mode, text, quality: 'best' }), item = build(parse(j.text));
-      G.busy = ''; G.ok = 'Đã soạn xong (chi phí khoảng ' + vnd(j.usd || 0) + ').'; G.okK = k; save(); after(item); window.scrollTo(0, 0);
+      const j = await AI.api({ task: 'ielts', mode, text, quality: 'best', research: k !== 'nw' && RS() }), item = build(parse(j.text)); item.refs = j.refs || [];
+      G.busy = ''; G.ok = 'Đã soạn xong (chi phí khoảng ' + vnd(j.usd || 0) + ')' + (j.refs && j.refs.length ? '. Đã tham khảo ' + j.refs.map(r => { try { return new URL(r.url).hostname.replace(/^www\./, ''); } catch (e) { return r.url; } }).join(', ') : '') + '.'; G.okK = k; save(); after(item); window.scrollTo(0, 0);
     } catch (e) {
       let m = e.message || String(e); if (/web search/i.test(m)) m += ' → Vào platform.claude.com/settings/capabilities và bật Web search cho tổ chức, rồi thử lại.';
       G.busy = ''; G.err = m; G.errK = k; render();
@@ -81,6 +96,7 @@
     gen_nw: () => { const g = G.nw, t = g.topic.trim() || rnd(['thế giới', 'khoa học', 'sức khỏe', 'công nghệ', 'môi trường', 'kinh tế', 'văn hóa', 'thể thao']); run('nw', 'news_gen', `Cấp độ: ${g.band}\nChủ đề ưu tiên: ${t}\nHôm nay là ${new Date().toISOString().slice(0, 10)}; chọn tin trong vài ngày gần đây.`, j => buildNw(j, g.band), o => { S.articles.unshift(o); trim('articles', 15); save(); ui.nw.id = o.id; ui.nw.open = {}; render(); }); },
     genClear: el => { const k = el.dataset.k, key = k === 'lt' ? 'listenTests' : k === 'sp' ? 'speaking' : 'articles'; if (!confirm('Xóa tất cả bài do AI soạn? (Bài có sẵn trong gói không bị ảnh hưởng)')) return; S[key] = (S[key] || []).filter(x => !x.ai); save(); render(); }
   });
+  document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.aires) { S.settings.aiResearch = e.target.checked; save(); render(); } });
   document.addEventListener('input', e => { const d = e.target.dataset && e.target.dataset.gen; if (!d) return; const [k, f] = d.split('.'); if (G[k]) G[k][f] = e.target.value; });
   document.addEventListener('change', e => { const d = e.target.dataset && e.target.dataset.gen; if (!d) return; const [k, f] = d.split('.'); if (G[k]) { G[k][f] = e.target.value; } });
 
@@ -89,6 +105,6 @@
 .genp-h{display:flex;gap:12px;align-items:flex-start}.genp-ic{font-size:22px;line-height:1;background:var(--pri,#2f8df5);color:#fff;border-radius:12px;padding:9px}
 .genp-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}.genp-l{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--mut,#64748b)}
 .genp-l input,.genp-l select{font:inherit;font-weight:500;font-size:14px}
-.genp-err{color:var(--bad,#dc2626);background:rgba(220,38,38,.08);border-radius:10px;padding:9px 12px;margin:10px 0 0;font-size:14px}.genp-ok{color:var(--go,#16a34a);font-size:13px;margin:8px 0 0}`;
+.genp-err{color:var(--bad,#dc2626);background:rgba(220,38,38,.08);border-radius:10px;padding:9px 12px;margin:10px 0 0;font-size:14px}.genp-chk{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13.5px;cursor:pointer}.genp-chk input{margin-top:3px}.fixedset{margin-top:22px;border:1px dashed var(--line);border-radius:14px;padding:4px 16px 8px}.fixedset>summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--muted)}.genp-ok{color:var(--go,#16a34a);font-size:13px;margin:8px 0 0}`;
   document.head.appendChild(st);
 })();

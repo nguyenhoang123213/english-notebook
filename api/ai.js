@@ -60,20 +60,22 @@ module.exports = async (req, res) => {
   const system = task === 'ielts' ? IELTS[mode] : task === 'grade' ? SYS.grade(lang, b.kind === 'ielts' ? 'ielts' : 'general') : task === 'gen' ? SYS.gen(lang, n, level) : SYS.explain(lang);
   const user = task === 'ielts' ? text : task === 'gen' ? `Chủ đề / yêu cầu: ${text}` : text;
   try {
-    const isNews = mode === 'news_gen', maxTok = task === 'ielts' ? (isNews ? 6000 : mode === 'r_gen' || mode === 'l_gen' || mode === 'lt_gen' ? 5000 : mode === 'sent_chk' ? 400 : 2500) : task === 'gen' ? 4500 : 1800;
-    const base = { model, max_tokens: maxTok, system, messages: [{ role: 'user', content: user }] };
-    if (isNews) base.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }];
+    const isNews = mode === 'news_gen', research = b.research === true && ['lt_gen', 'sp_gen', 'r_gen', 'prompt'].includes(mode), refs = [], maxTok = task === 'ielts' ? (isNews ? 6000 : mode === 'r_gen' || mode === 'l_gen' || mode === 'lt_gen' ? 5000 : mode === 'sent_chk' ? 400 : 2500) : task === 'gen' ? 4500 : 1800;
+    const RES = '\n\nQUAN TRỌNG – THAM KHẢO TRƯỚC KHI SOẠN: hãy DÙNG CÔNG CỤ TÌM KIẾM 1–2 lần để tham khảo tài liệu IELTS công khai (ví dụ IELTS.org, British Council, IDP, Cambridge, các trang luyện thi uy tín) về DẠNG đề, cách ra câu hỏi, chủ đề và độ khó đang gặp. Sau đó soạn một đề HOÀN TOÀN MỚI, biến tấu mạnh (đổi chủ đề, bối cảnh, nhân vật, số liệu, cách đặt câu hỏi). Tuyệt đối KHÔNG chép nguyên văn đề, đoạn văn hay câu hỏi của bất kỳ nguồn nào, và không nói đây là đề thật của kỳ thi. Chỉ trả JSON ở cuối cùng.';
+    const base = { model, max_tokens: research ? maxTok + 1500 : maxTok, system: research ? system + RES : system, messages: [{ role: 'user', content: user }] };
+    if (isNews || research) base.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: isNews ? 3 : 2 }];
     let msgs = base.messages, tin = 0, tout = 0, searches = 0, out = '';
     for (let round = 0; round < 4; round++) {
       const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' }, body: JSON.stringify(Object.assign({}, base, { messages: msgs })) });
       const j = await r.json(); if (!r.ok) return res.status(502).json({ error: 'API trả lỗi: ' + ((j.error && j.error.message) || r.status) });
       const u = j.usage || {}; tin += (u.input_tokens || 0); tout += (u.output_tokens || 0); searches += ((u.server_tool_use || {}).web_search_requests || 0);
+      (j.content || []).forEach(x => { if (x.type === 'web_search_tool_result' && Array.isArray(x.content)) x.content.forEach(r => { if (r && r.url && refs.length < 4 && !refs.some(z => z.url === r.url)) refs.push({ title: String(r.title || '').slice(0, 90), url: r.url }); }); });
       out = (j.content || []).filter(x => x.type === 'text').map(x => x.text).join('');
       if (j.stop_reason === 'pause_turn') { msgs = msgs.concat([{ role: 'assistant', content: j.content }]); continue; }
       break;
     }
     const p = PRICE[model], usd = (tin * p[0] + tout * p[1]) / 1e6 + searches * 0.01;
-    return res.status(200).json({ text: out, model, usd, tokens: [tin, tout], searches });
+    return res.status(200).json({ text: out, model, usd, tokens: [tin, tout], searches, refs });
   } catch (e) { return res.status(500).json({ error: 'Lỗi kết nối: ' + e.message }); }
 };
 module.exports.config = { maxDuration: 60 };
