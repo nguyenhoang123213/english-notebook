@@ -208,7 +208,7 @@ async function fillIpa() {
 /* ---------- Giao diện chung ---------- */
 const VIEWS = {};
 function nav() {
-  const c = counts(), G = [['IELTS Master', [['dash', '🏠', 'Dashboard', 0], ['path', '🧭', 'Lộ trình', 0], ['skills', '🎓', 'Viết · Nói · Đọc', 0], ['enb', '📒', 'Sổ lỗi', Object.values(S.enb || {}).filter(e => !e.mastered).length]]], ['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['gm', '📐', 'Ngữ pháp', 0], ['vx', '🧩', 'Bài tập từ vựng', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
+  const c = counts(), G = [['IELTS Master', [['dash', '🏠', 'Dashboard', 0], ['path', '🧭', 'Lộ trình', 0], ['skills', '🎓', 'Viết · Nói · Đọc', 0], ['enb', '📒', 'Sổ lỗi', Object.values(S.enb || {}).filter(e => !e.mastered).length]]], ['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['gm', '📐', 'Ngữ pháp', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
   $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
@@ -269,7 +269,7 @@ VIEWS.cards = () => {
   if (c.wait) return waitHtml(c);
   if (c.done) return summaryHtml('Thẻ từ vựng', c, 'startCards');
   const k = c.queue[c.i], w = k.w, pct = Math.round(100 * c.i / c.queue.length), isNew = k.s.b === 0;
-  const head = `<div class="prog"><div class="row"><span class="small muted">${c.i + 1}/${c.queue.length}${isNew ? ' · thẻ mới' : ''}</span><span class="sp"></span><button class="btn sm" data-vx="word" data-id="${esc(k.tp.id + '|' + w.w)}">✏️ Bài tập</button> <button class="btn sm" data-act="endSess">Dừng</button></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  const head = `<div class="prog"><div class="row"><span class="small muted">${c.i + 1}/${c.queue.length}${isNew ? ' · thẻ mới' : ''}</span><span class="sp"></span><button class="btn sm" data-aiex="word" data-id="${esc(k.tp.id + '|' + w.w)}" title="AI soạn thêm bài tập riêng cho từ này, dựa trên dữ liệu của bạn và các lỗi bạn từng sai">🤖 AI ra bài</button><button class="btn sm" data-vx="word" data-id="${esc(k.tp.id + '|' + w.w)}">✏️ Bài tập</button> <button class="btn sm" data-act="endSess">Dừng</button></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
   let body = '', typed = k.ty !== 'r';
   if (k.ty === 'r') {
     body = `<div class="ctype">Nhận biết · nhớ nghĩa</div><div class="word">${esc(w.w)}</div>${w.ipa ? `<div class="ipa" style="font-size:20px">/${esc(w.ipa)}/</div>` : ''}<div class="muted">${esc(w.pos)}</div><div style="margin-top:10px">${spk(w.w)}</div>`;
@@ -1517,3 +1517,4 @@ if (window.SRS) { SRS.onReady(() => { try { render(); } catch (e) { } }); SRS.on
 
 /* Đã gỡ khỏi menu: Đoạn văn, Đặt câu, Nghe hiểu, Chép chính tả (dữ liệu cũ vẫn được giữ nguyên trong máy). */
 ['passage', 'sent', 'lc', 'dict'].forEach(k => { VIEWS[k] = () => { ui.view = 'dash'; return VIEWS.dash ? VIEWS.dash() : VIEWS.home(); }; });
+VIEWS.vx = () => { ui.view = 'home'; return VIEWS.home(); }; /* Bài tập từ vựng nằm trong từng thẻ, không còn mục riêng */

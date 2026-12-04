@@ -2,7 +2,7 @@
 /* theme.js – thanh điều hướng dưới và ngăn kéo menu cho điện thoại (màn ≤ 860px). Máy tính vẫn dùng thanh bên. */
 (function () {
   const nav = document.getElementById('nav'); if (!nav) return;
-  const PRI = [['dash', '🏠', 'Tổng quan'], ['cards', '🃏', 'Thẻ'], ['vx', '🧩', 'Bài tập'], ['ai', '🤖', 'Trợ lý AI']];
+  const PRI = [['dash', '🏠', 'Tổng quan'], ['cards', '🃏', 'Thẻ'], ['home', '🏠', 'Chủ đề'], ['ai', '🤖', 'Trợ lý AI']];
   const bar = document.createElement('nav'); bar.id = 'mbar'; bar.setAttribute('aria-label', 'Điều hướng nhanh');
   const scrim = document.createElement('div'); scrim.id = 'scrim';
   document.body.appendChild(scrim); document.body.appendChild(bar);
