@@ -174,4 +174,5 @@
       } catch (e) { toast(e.message); }
     }
   });
+  window.IKSX = { resultHtml, WL, hist, wc, H };
 })();
