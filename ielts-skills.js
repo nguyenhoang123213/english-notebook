@@ -57,7 +57,7 @@
     const w = K.w, min = w.kind === 'w1' ? 150 : 250; if (w.prompt.trim().length < 20) { w.err = 'Hãy nhập hoặc tạo đề bài trước.'; return rerender(); } if (wc(w.text) < 40) { w.err = 'Bài quá ngắn (cần ít nhất 40 từ để chấm).'; return rerender(); }
     w.busy = true; w.err = ''; rerender();
     try {
-      const r = normRes(await ask('w_grade', `Loại bài: IELTS Writing ${w.kind === 'w1' ? (w.gt ? 'Task 1 (General Training – viết thư)' : 'Task 1 (Academic)') : 'Task 2'} (tối thiểu ${min} từ; bài có ${wc(w.text)} từ; thời gian làm: ${w.t0 ? Math.round((Date.now() - w.t0) / 60000) : '?'} phút).\n\nĐỀ BÀI:\n${w.prompt}\n\nBÀI LÀM:\n${w.text}`), ['TR', 'CC', 'LR', 'GRA']);
+      const r = normRes(await ask('w_grade', `Loại bài: IELTS Writing ${w.kind === 'w1' ? (w.gt ? 'Task 1 (General Training – viết thư)' : 'Task 1 (Academic)') : 'Task 2'} (tối thiểu ${min} từ; bài có ${wc(w.text)} từ; thời gian làm: ${w.t0 ? Math.round((Date.now() - w.t0) / 60000) : '?'} phút).\n\nĐỀ BÀI:\n${w.prompt}${w.data ? '\n\nDỮ LIỆU CỦA BIỂU ĐỒ/BẢNG (thí sinh nhìn thấy hình; dùng để kiểm tra độ chính xác số liệu và việc chọn ý chính):\n' + w.data : ''}\n\nBÀI LÀM:\n${w.text}`), ['TR', 'CC', 'LR', 'GRA']);
       w.res = r; record('w', { title: (w.title || (w.kind === 'w1' ? 'Task 1' : 'Task 2')), overall: r.overall, bands: r.bands, words: wc(w.text), res: r });
     } catch (e) { w.err = e.message; } finally { w.busy = false; rerender(); }
   }
@@ -111,9 +111,11 @@
   const KEYS = { il: 'listening', ir: 'reading', iw: 'writing', is: 'speaking' };
   function bank(v) {
     const arr = DATA()[KEYS[v]] || [], tab = { il: 'l', ir: 'r', iw: 'w', is: 's' }[v];
-    const rows = arr.map((x, i) => { const n = tab === 'r' || tab === 'l' ? (x.items || []).length + ' câu' : tab === 'w' ? (x.kind === 'w1' ? 'Task 1' + (x.gt ? ' (thư)' : '') : 'Task 2') : (x.kind === 's1' ? 'Part 1' : 'Part 2 + 3'); return `<button class="btn" data-act="iksPick" data-v="${v}" data-i="${i}" style="display:flex;width:100%;text-align:left;gap:8px;margin:6px 0;align-items:center"><span style="flex:1"><b>${esc(x.title || ('Đề ' + (i + 1)))}</b><br><span class="small muted">${n}${x.section ? ' · Section ' + esc(x.section) : ''}${x.passage_no ? ' · Passage ' + esc(x.passage_no) : ''}</span></span>${x.band ? `<span class="chip">Band ${esc(x.band)}</span>` : ''}<span>▶</span></button>`; }).join('');
+    const rows = arr.map((x, i) => { const n = tab === 'r' || tab === 'l' ? (x.items || []).length + ' câu' : tab === 'w' ? (x.kind === 'w1' ? 'Task 1' + (x.gt ? ' (thư)' : '') : 'Task 2') : (x.kind === 's1' ? 'Part 1' : 'Part 2 + 3'); return `<button class="btn" data-act="iksPick" data-v="${v}" data-i="${i}" style="display:flex;width:100%;text-align:left;gap:8px;margin:6px 0;align-items:center"><span style="flex:1"><b>${esc(x.title || ('Đề ' + (i + 1)))}</b><br><span class="small muted">${n}${x.section ? ' · Section ' + esc(x.section) : ''}${x.passage_no ? ' · Passage ' + esc(x.passage_no) : ''}</span></span>${x.type ? `<span class="chip t">${esc(x.type)}</span>` : ''}${x.band ? `<span class="chip">Band ${esc(x.band)}</span>` : ''}<span>▶</span></button>`; }).join('');
     return `<div class="panel"><h3 style="margin-top:0">📚 Kho đề (${arr.length})</h3>${arr.length ? `<p class="small muted" style="margin-top:0">Chọn một đề để làm. ${tab === 'w' || tab === 's' ? 'Làm xong bấm nút chấm, AI sẽ chữa bài.' : 'Bài được chấm tự động; câu sai vào Sổ lỗi.'}</p>${rows}` : '<p class="muted">Chưa có đề nào. Gửi đề cho Claude (dán chữ, ảnh hoặc file), Claude sẽ nhập cứng vào file <b>ielts-data.js</b>.</p>'}</div>`;
   }
+  const guide = () => { const g = (window.IGUIDE || {}).w1; if (!g) return ''; return `<details class="panel" style="padding:0"><summary style="cursor:pointer;padding:16px 20px;font-weight:700;font-size:16px">📘 ${esc(g.title)} (${g.sections.length} mục, bấm để xem / ẩn)</summary><div style="padding:0 20px 18px">${g.sections.map(s => `<details style="border-top:1px solid var(--border,#ddd);padding:8px 0"><summary style="cursor:pointer;font-weight:600;padding:4px 0">${esc(s.h)}</summary>${(s.p || []).map(t => `<p style="margin:6px 0">${esc(t)}</p>`).join('')}${s.l ? `<ul style="margin:6px 0 6px 20px">${s.l.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</details>`).join('')}</div></details>`; };
+  const wImg = () => (K.w.img ? `<div class="panel" style="text-align:center"><div class="small muted" style="margin-bottom:6px">Biểu đồ / bảng của đề bài</div><img src="${esc(K.w.img)}" alt="Biểu đồ của đề bài" style="max-width:100%;height:auto;border-radius:8px"></div>` : (K.w.data ? `<div class="panel"><div class="small muted" style="margin-bottom:6px">📋 Mô tả dữ liệu của đề (chưa có ảnh gốc; AI cũng chấm dựa trên phần này)</div><p style="margin:0;white-space:pre-wrap">${esc(K.w.data)}</p></div>` : '')) + (K.w.sample ? `<details class="panel" style="padding:0"><summary style="cursor:pointer;padding:14px 20px;font-weight:700">✍️ Bài mẫu (nên tự viết trước rồi mới xem)</summary><div style="padding:0 20px 16px">${K.w.sample.note ? `<p class="small muted">${esc(K.w.sample.note)}</p>` : ''}<div style="white-space:pre-wrap;line-height:1.6">${esc(K.w.sample.text)}</div></div></details>` : '');
   function launch(k, j, fixed) {
     const items = (j.items || []).map(q => Object.assign({}, q, { exp: q.exp || 'Xem lại ' + (k === 'r' ? 'đoạn văn' : 'bài nghe') + ' để tìm căn cứ cho đáp án.' })).filter(fixQ); if (items.length < (fixed ? 1 : 8) || !(j.passage || j.script)) throw new Error('Đề chưa đủ câu hỏi hợp lệ.');
     const cat = k === 'r' ? 'Reading' : 'Listening', title = j.title || cat;
@@ -131,7 +133,7 @@
   /* ---------------- VIEW + EVENTS ---------------- */
   const HEAD = { il: ['Listening', 'Nghe một section, làm 10 câu, chấm tự động; câu sai vào Sổ lỗi.'], ir: ['Reading', 'Đọc một passage học thuật, làm 13 câu đúng dạng đề thật; chấm tự động.'], iw: ['Writing', 'Task 1 và Task 2 có đếm giờ, đếm từ; AI chấm 4 tiêu chí và sửa lỗi.'], is: ['Speaking', 'Part 1, Part 2 (cue card + 1 phút chuẩn bị) và Part 3; AI chấm từ bản ghi lời nói.'] };
   const strip = h => h.replace(/<button[^>]*data-act="(?:iksWgen|iksSgen|iksSfall)"[\s\S]*?<\/button>/g, '').replace(/<label class="genp-chk">[\s\S]*?<\/label>/g, '').replace(/<label class="small">Trình độ <select data-ik="lv">[\s\S]*?<\/select><\/label>/g, '');
-  const mk = (v, tab, fn) => { VIEWS[v] = () => { K.tab = tab; const sub = GO() && (v === 'iw' || v === 'is') ? 'Chọn đề trong kho (hoặc tự dán đề) rồi làm bài; AI chấm và chữa bài.' : HEAD[v][1]; const pre = `<h1>${HEAD[v][0]}</h1><p class="muted" style="margin-top:0">${sub} Cần nhập mã bí mật ở “Trợ lý AI → Cài đặt” (làm một lần).</p>`; if (!GO()) return pre + fn(); if (v === 'il' || v === 'ir') return pre + bank(v); return pre + bank(v) + strip(fn()); }; };
+  const mk = (v, tab, fn) => { VIEWS[v] = () => { K.tab = tab; const sub = GO() && (v === 'iw' || v === 'is') ? 'Chọn đề trong kho (hoặc tự dán đề) rồi làm bài; AI chấm và chữa bài.' : HEAD[v][1]; const pre = `<h1>${HEAD[v][0]}</h1><p class="muted" style="margin-top:0">${sub} Cần nhập mã bí mật ở “Trợ lý AI → Cài đặt” (làm một lần).</p>`; if (!GO()) return pre + fn(); if (v === 'il' || v === 'ir') return pre + bank(v); return pre + (v === 'iw' ? guide() : '') + bank(v) + (v === 'iw' ? wImg() : '') + strip(fn()); }; };
   mk('il', 'l', listeningView); mk('ir', 'r', readingView); mk('iw', 'w', writingView); mk('is', 's', speakingView);
   VIEWS.skills = VIEWS.iw;
   const setPath = (path, v) => { const [a, b] = path.split('.'); if (K[a]) K[a][b] = v; };
@@ -144,8 +146,8 @@
   });
   document.addEventListener('change', e => {
     const d = e.target.dataset || {}; if (!d.ik) return;
-    if (d.ik === 'w.kind') { K.w.kind = e.target.value; render(); } else if (d.ik === 's.kind') { stopRec(); Object.assign(K.s, { kind: e.target.value, set: null, i: 0, ans: [], res: null }); render(); }
-    else if (d.ik === 'w.own') { const t = (S.writingTasks || []).find(x => x.id === e.target.value); if (t) { K.w.prompt = t.prompt; K.w.title = t.title; render(); } }
+    if (d.ik === 'w.kind') { K.w.kind = e.target.value; K.w.img = ''; K.w.data = ''; K.w.sample = null; render(); } else if (d.ik === 's.kind') { stopRec(); Object.assign(K.s, { kind: e.target.value, set: null, i: 0, ans: [], res: null }); render(); }
+    else if (d.ik === 'w.own') { const t = (S.writingTasks || []).find(x => x.id === e.target.value); if (t) { K.w.prompt = t.prompt; K.w.title = t.title; K.w.img = ''; K.w.data = ''; K.w.sample = null; render(); } }
   });
   Object.assign(ACT, {
     iksTab: el => { stopRec(); render(); },
@@ -167,7 +169,7 @@
       const v = el.dataset.v, x = (DATA()[KEYS[v]] || [])[+el.dataset.i]; if (!x) return;
       try {
         if (v === 'ir') launch('r', x, true); else if (v === 'il') launch('l', x, true);
-        else if (v === 'iw') { Object.assign(K.w, { kind: x.kind === 'w1' ? 'w1' : 'w2', gt: !!x.gt, title: x.title || '', prompt: x.prompt || '', text: '', t0: 0, res: null, err: '' }); render(); window.scrollTo(0, 0); }
+        else if (v === 'iw') { Object.assign(K.w, { kind: x.kind === 'w1' ? 'w1' : 'w2', gt: !!x.gt, title: x.title || '', prompt: x.prompt || '', img: x.img || '', data: x.data || '', sample: x.sample || null, text: '', t0: 0, res: null, err: '' }); render(); window.scrollTo(0, 0); }
         else { stopRec(); const set = x.kind === 's1' ? { title: x.title, questions: x.questions || [] } : { title: x.title, cue: x.cue, followups: x.followups || [] }; Object.assign(K.s, { kind: x.kind === 's1' ? 's1' : 's2', set, i: 0, ans: [], res: null, err: '' }); render(); window.scrollTo(0, 0); }
       } catch (e) { toast(e.message); }
     }
