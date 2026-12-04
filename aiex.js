@@ -5,7 +5,7 @@
 (function () {
   if (!window.AI || !AI.api || !window.IELTS || !IELTS.quiz) return;
   let busy = false;
-  const parse = t => { const m = String(t).match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về dữ liệu hợp lệ, hãy thử lại.'); return JSON.parse(m[0]); };
+  const parse = t => { const m = String(t).match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về dữ liệu hợp lệ, hãy thử lại.'); return AI.parse ? AI.parse(m[0]) : JSON.parse(m[0]); };
   const isS = x => typeof x === 'string' && x.trim();
   const vnd = u => Math.max(1, Math.round(u * 25000)).toLocaleString('vi-VN') + 'đ';
   const cut = (s, n) => String(s || '').replace(/\s+/g, ' ').slice(0, n);

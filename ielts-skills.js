@@ -13,7 +13,7 @@
   const RD = [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4]];
   const LS = [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4]];
   const toBand = (pct, tb) => { const r = Math.round(pct * 40 / 100); const m = tb.find(x => r >= x[0]); return m ? m[1] : 3.5; };
-  const parse = t => { const m = String(t).match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về JSON hợp lệ, hãy thử lại.'); return JSON.parse(m[0]); };
+  const parse = t => { const m = String(t).match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về JSON hợp lệ, hãy thử lại.'); return AI.parse ? AI.parse(m[0]) : JSON.parse(m[0]); };
   const fixQ = it => (it.t === 'mcq' && Array.isArray(it.o) && it.o.length >= 2 && Number.isInteger(it.a) && it.a >= 0 && it.a < it.o.length && it.q && it.exp) || (it.t === 'fill' && Array.isArray(it.a) && it.a.length && it.q && it.exp);
   const RS = () => S.settings.aiResearch !== false;
   const LV = [['b5', 'Band 4.5–5.5 (nền tảng)', 'Mục tiêu IELTS band 5.0: từ vựng thông dụng, câu hỏi trực tiếp, tốc độ vừa phải, ít từ gây nhiễu.'], ['b6', 'Band 6.0–6.5 (trung cấp)', 'Mục tiêu IELTS band 6.5: từ vựng học thuật cơ bản, diễn đạt đổi cách nói (paraphrase), có chi tiết gây nhiễu.'], ['b7', 'Band 7.0+ (nâng cao)', 'Mục tiêu IELTS band 7.5: từ vựng học thuật nâng cao, ý ẩn, paraphrase mạnh, câu hỏi suy luận, bẫy tinh vi.']];

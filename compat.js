@@ -17,6 +17,23 @@
       return j;
     };
   }
+  /* AI.parse: đọc JSON do AI trả về, tự sửa lỗi hay gặp (nháy kép chưa thoát trong chuỗi, xuống dòng thô, dấu phẩy thừa). */
+  AI.parse = txt => {
+    const a = String(txt); try { return JSON.parse(a); } catch (e) { }
+    let s = a.slice(a.indexOf('{')); const end = s.lastIndexOf('}'); if (end > 0) s = s.slice(0, end + 1);
+    try { return JSON.parse(s); } catch (e) { }
+    let out = '', inS = false;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (!inS) { out += c; if (c === '"') inS = true; continue; }
+      if (c === '\\') { out += c + (s[i + 1] || ''); i++; continue; }
+      if (c === '\n') { out += '\\n'; continue; } if (c === '\r') continue; if (c === '\t') { out += ' '; continue; }
+      if (c === '"') { let j = i + 1; while (j < s.length && /\s/.test(s[j])) j++; const n = s[j]; if (n === ',' || n === ':' || n === '}' || n === ']' || j >= s.length) { out += c; inS = false; } else out += '\\"'; continue; }
+      out += c;
+    }
+    out = out.replace(/,\s*([}\]])/g, '$1');
+    return JSON.parse(out);
+  };
   window.MODS = { need: ['IELTS', 'IKS', 'AIX', 'CHAT'] };
   window.addEventListener('load', () => {
     const miss = MODS.need.filter(k => !window[k]);

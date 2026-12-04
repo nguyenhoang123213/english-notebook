@@ -8,7 +8,7 @@
   const rnd = a => a[Math.floor(Math.random() * a.length)];
   const G = ui.gen = { lt: { band: 'B1–B2', sec: '', topic: '' }, sp: { band: 'B1–B2', kind: 'monologue', topic: '' }, nw: { band: 'B1–B2', topic: '' }, busy: '', err: '', ok: '' };
   const vnd = u => Math.max(1, Math.round(u * 25000)).toLocaleString('vi-VN') + 'đ';
-  const parse = t => { const m = String(t).match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về dữ liệu hợp lệ, hãy bấm soạn lại.'); return JSON.parse(m[0]); };
+  const parse = t => { const m = String(t).match(/\{[\s\S]*\}/); if (!m) throw new Error('AI không trả về dữ liệu hợp lệ, hãy bấm soạn lại.'); return AI.parse ? AI.parse(m[0]) : JSON.parse(m[0]); };
   const isS = x => typeof x === 'string' && x.trim().length > 0;
   const opts = (arr, cur) => arr.map(a => { const v = Array.isArray(a) ? a[0] : a, l = Array.isArray(a) ? a[1] : a; return `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(l)}</option>`; }).join('');
   const RS = () => S.settings.aiResearch !== false;

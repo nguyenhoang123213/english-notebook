@@ -16,7 +16,7 @@ Chỉ nhận xét dựa trên bài học viên viết, không bịa. Nếu bài 
 Quy tắc: đúng ${n} câu, trộn mcq và fill (khoảng 60% mcq). "a" của mcq là chỉ số (từ 0) của đáp án đúng, các lựa chọn sai phải hợp lý nhưng chắc chắn sai, mỗi câu chỉ có đúng MỘT đáp án đúng. "exp" là giải thích đầy đủ bằng tiếng Việt vì sao đúng và vì sao các đáp án khác sai. Không lặp câu.`
 };
 
-const J = 'CHỈ trả về MỘT đối tượng JSON hợp lệ, không markdown, không văn bản ngoài JSON. Mọi nhận xét/giải thích viết bằng TIẾNG VIỆT; nội dung tiếng Anh (đề, đoạn văn) viết bằng tiếng Anh.';
+const J = 'CHỈ trả về MỘT đối tượng JSON hợp lệ, không markdown, không văn bản ngoài JSON. Mọi nhận xét/giải thích viết bằng TIẾNG VIỆT; nội dung tiếng Anh (đề, đoạn văn) viết bằng tiếng Anh. QUAN TRỌNG về cú pháp JSON: bên trong giá trị chuỗi KHÔNG dùng dấu nháy kép \" (dùng nháy đơn \' hoặc nháy cong), xuống dòng trong chuỗi viết là \\n, không để dấu phẩy thừa.';
 const IELTS = {
   w_grade: `Bạn là giám khảo IELTS Writing giàu kinh nghiệm, chấm theo 4 tiêu chí chính thức (Task Achievement/Response, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy), thang 0–9 bước 0.5. Chấm nghiêm, thực tế, không nâng điểm; bài dưới số từ tối thiểu hoặc lạc đề phải bị trừ rõ. Chỉ nhận xét dựa trên bài viết, không bịa. ${J}
 Schema: {"bands":{"TR":6.0,"CC":6.0,"LR":6.0,"GRA":6.0},"strengths":["..."],"errors":[{"orig":"trích nguyên văn","fix":"câu sửa","why":"giải thích ngắn"}],"improved":"viết lại 1 đoạn yếu nhất ở mức band cao hơn (tiếng Anh)","next":["3 điểm nên luyện tiếp"],"note":"nhận xét về độ dài/lạc đề nếu có"}. Tối đa 8 lỗi, ưu tiên lỗi quan trọng nhất.`,
