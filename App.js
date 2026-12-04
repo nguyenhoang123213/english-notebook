@@ -208,7 +208,7 @@ async function fillIpa() {
 /* ---------- Giao diện chung ---------- */
 const VIEWS = {};
 function nav() {
-  const c = counts(), G = [['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents], ['gm', '📐', 'Ngữ pháp', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['lc', '🎬', 'Nghe hiểu', 0], ['dict', '⌨️', 'Chép chính tả', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
+  const c = counts(), G = [['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['passage', '📖', 'Đoạn văn', 0], ['sent', '✍️', 'Đặt câu', c.sents], ['gm', '📐', 'Ngữ pháp', 0], ['vx', '🧩', 'Bài tập từ vựng', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['lc', '🎬', 'Nghe hiểu', 0], ['dict', '⌨️', 'Chép chính tả', 0], ['shadow', '🗣️', 'Shadowing', 0], ['write', '✏️', 'Writing IELTS', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
   $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
@@ -269,7 +269,7 @@ VIEWS.cards = () => {
   if (c.wait) return waitHtml(c);
   if (c.done) return summaryHtml('Thẻ từ vựng', c, 'startCards');
   const k = c.queue[c.i], w = k.w, pct = Math.round(100 * c.i / c.queue.length), isNew = k.s.b === 0;
-  const head = `<div class="prog"><div class="row"><span class="small muted">${c.i + 1}/${c.queue.length}${isNew ? ' · thẻ mới' : ''}</span><span class="sp"></span><button class="btn sm" data-act="endSess">Dừng</button></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  const head = `<div class="prog"><div class="row"><span class="small muted">${c.i + 1}/${c.queue.length}${isNew ? ' · thẻ mới' : ''}</span><span class="sp"></span><button class="btn sm" data-vx="word" data-id="${esc(k.tp.id + '|' + w.w)}">✏️ Bài tập</button> <button class="btn sm" data-act="endSess">Dừng</button></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
   let body = '', typed = k.ty !== 'r';
   if (k.ty === 'r') {
     body = `<div class="ctype">Nhận biết · nhớ nghĩa</div><div class="word">${esc(w.w)}</div>${w.ipa ? `<div class="ipa" style="font-size:20px">/${esc(w.ipa)}/</div>` : ''}<div class="muted">${esc(w.pos)}</div><div style="margin-top:10px">${spk(w.w)}</div>`;
@@ -1436,7 +1436,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
       case 'rule': return `<div class="grule"><div class="gtag">${esc(b.tag)}</div><div class="gbody"><div class="gp" style="margin:0 0 4px">${safe(b.x)}</div>${b.ex.map(e => exHtml(e[0], e[1])).join('')}</div></div>`;
       case 'ex': return exHtml(b.en, b.vi, b.no);
       case 'form': return `<div class="gform">${b.lines.map(l => `<div class="gf">${esc(l)}</div>`).join('')}${b.ex.map(e => exHtml(e[0], e[1])).join('')}</div>`;
-      case 'tbl': return `<div class="gtab"><table><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${b.rows.map(r => `<tr>${r.map((c, ci) => `<td>${ci === 0 && b.head[0] === '' ? `<b>${safe(c)}</b>` : safe(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+      case 'tbl': return `<div class="gtab" ${b.scroll ? 'style="max-height:440px;overflow:auto"' : ''}><table><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${b.rows.map(r => `<tr>${r.map((c, ci) => `<td>${ci === 0 && b.head[0] === '' ? `<b>${safe(c)}</b>` : safe(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
       case 'cmp': return `<div class="gtab"><table><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${b.rows.map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
     } return '';
   };
@@ -1491,7 +1491,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
   document.addEventListener('input', e => { const d = e.target.dataset || {}; if (d.gf != null) ui.gm.ans[d.gf] = e.target.value; });
 })();
 
-const SEED_PACKS = ['pack_grammar_modals_lentrinh.json', 'pack_grammar_present_lentrinh.json', 'pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
+const SEED_PACKS = ['pack_grammar_modals_lentrinh.json', 'pack_grammar_present_lentrinh.json', 'pack_grammar_past_lentrinh.json', 'pack_grammar_perfect_lentrinh.json', 'pack_grammar_future_lentrinh.json', 'pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
 (async function seedPacks() {
   if (!/^https?:/.test(location.protocol)) return;
   S.seeded = S.seeded || {}; let changed = false;
@@ -1505,4 +1505,10 @@ const SEED_PACKS = ['pack_grammar_modals_lentrinh.json', 'pack_grammar_present_l
   if (changed) { save(); render(); }
 })();
 
-render();if (window.SRS) { SRS.onReady(() => { try { render(); } catch (e) { } }); SRS.onFail(() => { try { render(); } catch (e) { } }); }
+render();
+/* ---------- Bài tập từ vựng tự sinh (vx.js) ---------- */
+if (window.VX) {
+  VX.init({ lang: 'en', say: t => speak(t), rerender: () => { if (ui.view === 'vx') render(); }, items: () => S.topics.flatMap(tp => tp.words.map(w => ({ id: tp.id + '|' + w.w, grp: tp.id, grpName: tp.name, t: w.w, r: w.ipa || '', m: w.vi, pos: w.pos || '', ex: w.ex || '', exR: '', exM: w.exVi || '', note: '' }))) });
+  VIEWS.vx = () => VX.launcher();
+}
+if (window.SRS) { SRS.onReady(() => { try { render(); } catch (e) { } }); SRS.onFail(() => { try { render(); } catch (e) { } }); }

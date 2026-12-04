@@ -1,0 +1,3383 @@
+{
+ "format": "len-trinh-pack",
+ "version": 1,
+ "grammar": [
+  {
+   "id": "gm-past-simple",
+   "title": "Past Simple",
+   "vi": "Thì Quá khứ đơn · động từ bất quy tắc · Used to / Would / Be-Get used to",
+   "band": "A1–B2",
+   "intro": "To be và động từ thường, quy tắc -ed, bảng 140 động từ bất quy tắc, 4 cách dùng, used to / would / be used to / get used to.",
+   "theory": [
+    {
+     "t": "h",
+     "x": "1. Cấu trúc"
+    },
+    {
+     "t": "h3",
+     "x": "1.1. Với động từ “to be”"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "",
+      "Chủ ngữ",
+      "To be",
+      "Phần còn lại"
+     ],
+     "rows": [
+      [
+       "Khẳng định",
+       "I / he / she / it",
+       "was",
+       "N/Adj"
+      ],
+      [
+       "",
+       "you / we / they",
+       "were",
+       "N/Adj"
+      ],
+      [
+       "Phủ định",
+       "I / he / she / it",
+       "was not (wasn’t)",
+       "N/Adj"
+      ],
+      [
+       "",
+       "you / we / they",
+       "were not (weren’t)",
+       "N/Adj"
+      ],
+      [
+       "Nghi vấn",
+       "Was",
+       "I / he / she / it",
+       "N/Adj ?"
+      ],
+      [
+       "",
+       "Were",
+       "you / we / they",
+       "N/Adj ?"
+      ]
+     ],
+     "scroll": 0
+    },
+    {
+     "t": "ex",
+     "en": "He was a doctor.",
+     "vi": "Anh ấy từng là bác sĩ.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "We weren’t teachers.",
+     "vi": "Chúng tôi không phải là giáo viên.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Was she hungry?",
+     "vi": "Cô ấy có đói không?",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "1.2. Với động từ thường"
+    },
+    {
+     "t": "form",
+     "lines": [
+      "Khẳng định: S + V2",
+      "Phủ định: S + did not (didn’t) + V-inf",
+      "Nghi vấn: Did + S + V-inf ?"
+     ],
+     "ex": [
+      [
+       "He worked last night.",
+       "Tối qua anh ấy đã làm việc."
+      ],
+      [
+       "He did not (didn’t) work last night.",
+       "Tối qua anh ấy đã không làm việc."
+      ],
+      [
+       "Did he work last night?",
+       "Tối qua anh ấy có làm việc không?"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Sau did/didn’t, động từ trở về nguyên mẫu: Did he <b>work</b>? / He didn’t <b>work</b>. KHÔNG nói Did he worked? hay He didn’t worked."
+    },
+    {
+     "t": "h3",
+     "x": "1.3. Cách chia động từ ở dạng quá khứ (V2)"
+    },
+    {
+     "t": "p",
+     "x": "<b>Động từ có quy tắc:</b> thêm -ed vào sau động từ nguyên thể theo bảng sau:"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Động từ",
+      "Quy tắc",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "tận cùng là -e",
+       "thêm -d",
+       "live → lived · love → loved"
+      ],
+      [
+       "tận cùng là nguyên âm (u, e, o, a, i) + y",
+       "thêm -ed",
+       "play → played · enjoy → enjoyed"
+      ],
+      [
+       "tận cùng là phụ âm + y",
+       "đổi y → i, thêm -ed",
+       "cry → cried · study → studied"
+      ],
+      [
+       "1 âm tiết, tận cùng là nguyên âm + phụ âm (trừ h, w, x, y)",
+       "gấp đôi phụ âm, thêm -ed",
+       "stop → stopped · slip → slipped · plan → planned"
+      ],
+      [
+       "còn lại",
+       "thêm -ed",
+       "work → worked · visit → visited"
+      ]
+     ],
+     "scroll": 0
+    },
+    {
+     "t": "ex",
+     "en": "When they were young, they hated meat.",
+     "vi": "Khi còn nhỏ, chúng ghét ăn thịt.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Bổ sung: cách đọc đuôi -ed.</b> /ɪd/ sau t, d (wanted, needed); /t/ sau âm vô thanh (worked, stopped, watched); /d/ sau âm hữu thanh và nguyên âm (played, lived, opened)."
+    },
+    {
+     "t": "p",
+     "x": "<b>Động từ bất quy tắc:</b> chia theo cột số 2 (V2) của bảng động từ bất quy tắc ở cuối mục này."
+    },
+    {
+     "t": "ex",
+     "en": "He left at the end of November.",
+     "vi": "Anh ta rời đi vào cuối tháng 11.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "We knew each other well in college.",
+     "vi": "Chúng tôi quen biết nhau rõ từ hồi đại học.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "1.4. Bảng động từ bất quy tắc"
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "V2 = quá khứ đơn (Past Simple). V3 = quá khứ phân từ (Past Participle, VP2), dùng cho thì hoàn thành và bị động. Với các modal can/may/must/shall/will: cột V2 là dạng quá khứ tương ứng, không có V3."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Nguyên thể",
+      "Quá khứ đơn (V2)",
+      "Quá khứ phân từ (V3)"
+     ],
+     "rows": [
+      [
+       "arise",
+       "arose",
+       "arisen"
+      ],
+      [
+       "awake",
+       "awoke",
+       "awoken"
+      ],
+      [
+       "be",
+       "was/were",
+       "been"
+      ],
+      [
+       "bear",
+       "bore",
+       "born(e)"
+      ],
+      [
+       "beat",
+       "beat",
+       "beaten"
+      ],
+      [
+       "become",
+       "became",
+       "become"
+      ],
+      [
+       "begin",
+       "began",
+       "begun"
+      ],
+      [
+       "bend",
+       "bent",
+       "bent"
+      ],
+      [
+       "bet",
+       "bet",
+       "bet"
+      ],
+      [
+       "bind",
+       "bound",
+       "bound"
+      ],
+      [
+       "bite",
+       "bit",
+       "bitten"
+      ],
+      [
+       "bleed",
+       "bled",
+       "bled"
+      ],
+      [
+       "blow",
+       "blew",
+       "blown"
+      ],
+      [
+       "break",
+       "broke",
+       "broken"
+      ],
+      [
+       "breed",
+       "bred",
+       "bred"
+      ],
+      [
+       "bring",
+       "brought",
+       "brought"
+      ],
+      [
+       "broadcast",
+       "broadcast",
+       "broadcast"
+      ],
+      [
+       "build",
+       "built",
+       "built"
+      ],
+      [
+       "burn",
+       "burnt/burned",
+       "burnt/burned"
+      ],
+      [
+       "burst",
+       "burst",
+       "burst"
+      ],
+      [
+       "buy",
+       "bought",
+       "bought"
+      ],
+      [
+       "can",
+       "could",
+       "(been able to)"
+      ],
+      [
+       "catch",
+       "caught",
+       "caught"
+      ],
+      [
+       "choose",
+       "chose",
+       "chosen"
+      ],
+      [
+       "cling",
+       "clung",
+       "clung"
+      ],
+      [
+       "come",
+       "came",
+       "come"
+      ],
+      [
+       "cost",
+       "cost",
+       "cost"
+      ],
+      [
+       "creep",
+       "crept",
+       "crept"
+      ],
+      [
+       "cut",
+       "cut",
+       "cut"
+      ],
+      [
+       "deal",
+       "dealt",
+       "dealt"
+      ],
+      [
+       "dig",
+       "dug",
+       "dug"
+      ],
+      [
+       "do",
+       "did",
+       "done"
+      ],
+      [
+       "draw",
+       "drew",
+       "drawn"
+      ],
+      [
+       "dream",
+       "dreamt/dreamed",
+       "dreamt/dreamed"
+      ],
+      [
+       "drink",
+       "drank",
+       "drunk"
+      ],
+      [
+       "drive",
+       "drove",
+       "driven"
+      ],
+      [
+       "eat",
+       "ate",
+       "eaten"
+      ],
+      [
+       "fall",
+       "fell",
+       "fallen"
+      ],
+      [
+       "feed",
+       "fed",
+       "fed"
+      ],
+      [
+       "feel",
+       "felt",
+       "felt"
+      ],
+      [
+       "fight",
+       "fought",
+       "fought"
+      ],
+      [
+       "find",
+       "found",
+       "found"
+      ],
+      [
+       "fly",
+       "flew",
+       "flown"
+      ],
+      [
+       "forbid",
+       "forbade",
+       "forbidden"
+      ],
+      [
+       "forget",
+       "forgot",
+       "forgotten"
+      ],
+      [
+       "forgive",
+       "forgave",
+       "forgiven"
+      ],
+      [
+       "freeze",
+       "froze",
+       "frozen"
+      ],
+      [
+       "get",
+       "got",
+       "got"
+      ],
+      [
+       "give",
+       "gave",
+       "given"
+      ],
+      [
+       "go",
+       "went",
+       "gone"
+      ],
+      [
+       "grind",
+       "ground",
+       "ground"
+      ],
+      [
+       "grow",
+       "grew",
+       "grown"
+      ],
+      [
+       "hang",
+       "hung",
+       "hung"
+      ],
+      [
+       "have",
+       "had",
+       "had"
+      ],
+      [
+       "hear",
+       "heard",
+       "heard"
+      ],
+      [
+       "hide",
+       "hid",
+       "hidden"
+      ],
+      [
+       "hit",
+       "hit",
+       "hit"
+      ],
+      [
+       "hold",
+       "held",
+       "held"
+      ],
+      [
+       "hurt",
+       "hurt",
+       "hurt"
+      ],
+      [
+       "keep",
+       "kept",
+       "kept"
+      ],
+      [
+       "kneel",
+       "knelt",
+       "knelt"
+      ],
+      [
+       "know",
+       "knew",
+       "known"
+      ],
+      [
+       "lay",
+       "laid",
+       "laid"
+      ],
+      [
+       "lead",
+       "led",
+       "led"
+      ],
+      [
+       "lean",
+       "leant/leaned",
+       "leant/leaned"
+      ],
+      [
+       "learn",
+       "learnt/learned",
+       "learnt/learned"
+      ],
+      [
+       "leave",
+       "left",
+       "left"
+      ],
+      [
+       "lend",
+       "lent",
+       "lent"
+      ],
+      [
+       "lie (nằm)",
+       "lay",
+       "lain"
+      ],
+      [
+       "lie (nói dối)",
+       "lied",
+       "lied"
+      ],
+      [
+       "light",
+       "lit/lighted",
+       "lit/lighted"
+      ],
+      [
+       "lose",
+       "lost",
+       "lost"
+      ],
+      [
+       "make",
+       "made",
+       "made"
+      ],
+      [
+       "may",
+       "might",
+       "(không có)"
+      ],
+      [
+       "mean",
+       "meant",
+       "meant"
+      ],
+      [
+       "meet",
+       "met",
+       "met"
+      ],
+      [
+       "mow",
+       "mowed",
+       "mown/mowed"
+      ],
+      [
+       "must",
+       "had to",
+       "(không có)"
+      ],
+      [
+       "overtake",
+       "overtook",
+       "overtaken"
+      ],
+      [
+       "pay",
+       "paid",
+       "paid"
+      ],
+      [
+       "put",
+       "put",
+       "put"
+      ],
+      [
+       "read",
+       "read",
+       "read"
+      ],
+      [
+       "ride",
+       "rode",
+       "ridden"
+      ],
+      [
+       "ring",
+       "rang",
+       "rung"
+      ],
+      [
+       "rise",
+       "rose",
+       "risen"
+      ],
+      [
+       "run",
+       "ran",
+       "run"
+      ],
+      [
+       "saw (cưa)",
+       "sawed",
+       "sawn/sawed"
+      ],
+      [
+       "say",
+       "said",
+       "said"
+      ],
+      [
+       "see",
+       "saw",
+       "seen"
+      ],
+      [
+       "sell",
+       "sold",
+       "sold"
+      ],
+      [
+       "send",
+       "sent",
+       "sent"
+      ],
+      [
+       "set",
+       "set",
+       "set"
+      ],
+      [
+       "sew",
+       "sewed",
+       "sewn/sewed"
+      ],
+      [
+       "shake",
+       "shook",
+       "shaken"
+      ],
+      [
+       "shall",
+       "should",
+       "(không có)"
+      ],
+      [
+       "shed",
+       "shed",
+       "shed"
+      ],
+      [
+       "shine",
+       "shone",
+       "shone"
+      ],
+      [
+       "shoot",
+       "shot",
+       "shot"
+      ],
+      [
+       "show",
+       "showed",
+       "shown"
+      ],
+      [
+       "shrink",
+       "shrank",
+       "shrunk"
+      ],
+      [
+       "shut",
+       "shut",
+       "shut"
+      ],
+      [
+       "sing",
+       "sang",
+       "sung"
+      ],
+      [
+       "sink",
+       "sank",
+       "sunk"
+      ],
+      [
+       "sit",
+       "sat",
+       "sat"
+      ],
+      [
+       "sleep",
+       "slept",
+       "slept"
+      ],
+      [
+       "slide",
+       "slid",
+       "slid"
+      ],
+      [
+       "smell",
+       "smelt",
+       "smelt"
+      ],
+      [
+       "sow",
+       "sowed",
+       "sown/sowed"
+      ],
+      [
+       "speak",
+       "spoke",
+       "spoken"
+      ],
+      [
+       "spell",
+       "spelt/spelled",
+       "spelt/spelled"
+      ],
+      [
+       "spend",
+       "spent",
+       "spent"
+      ],
+      [
+       "spill",
+       "spilt/spilled",
+       "spilt/spilled"
+      ],
+      [
+       "spin",
+       "spun",
+       "spun"
+      ],
+      [
+       "spit",
+       "spat",
+       "spat"
+      ],
+      [
+       "spread",
+       "spread",
+       "spread"
+      ],
+      [
+       "stand",
+       "stood",
+       "stood"
+      ],
+      [
+       "steal",
+       "stole",
+       "stolen"
+      ],
+      [
+       "stick",
+       "stuck",
+       "stuck"
+      ],
+      [
+       "sting",
+       "stung",
+       "stung"
+      ],
+      [
+       "stink",
+       "stank",
+       "stunk"
+      ],
+      [
+       "strike",
+       "struck",
+       "struck"
+      ],
+      [
+       "swear",
+       "swore",
+       "sworn"
+      ],
+      [
+       "sweep",
+       "swept",
+       "swept"
+      ],
+      [
+       "swell",
+       "swelled",
+       "swollen/swelled"
+      ],
+      [
+       "swim",
+       "swam",
+       "swum"
+      ],
+      [
+       "swing",
+       "swung",
+       "swung"
+      ],
+      [
+       "take",
+       "took",
+       "taken"
+      ],
+      [
+       "teach",
+       "taught",
+       "taught"
+      ],
+      [
+       "tear",
+       "tore",
+       "torn"
+      ],
+      [
+       "tell",
+       "told",
+       "told"
+      ],
+      [
+       "think",
+       "thought",
+       "thought"
+      ],
+      [
+       "throw",
+       "threw",
+       "thrown"
+      ],
+      [
+       "understand",
+       "understood",
+       "understood"
+      ],
+      [
+       "wake",
+       "woke",
+       "woken"
+      ],
+      [
+       "wear",
+       "wore",
+       "worn"
+      ],
+      [
+       "weep",
+       "wept",
+       "wept"
+      ],
+      [
+       "will",
+       "would",
+       "(không có)"
+      ],
+      [
+       "win",
+       "won",
+       "won"
+      ],
+      [
+       "wind",
+       "wound",
+       "wound"
+      ],
+      [
+       "write",
+       "wrote",
+       "written"
+      ]
+     ],
+     "scroll": 1
+    },
+    {
+     "t": "h",
+     "x": "2. Cách sử dụng"
+    },
+    {
+     "t": "p",
+     "x": "Thì Quá khứ đơn (Past simple) dùng để:"
+    },
+    {
+     "t": "rule",
+     "tag": "① Đã kết thúc",
+     "x": "Diễn tả hành động bắt đầu và đã kết thúc tại một thời điểm xác định trong quá khứ.",
+     "ex": [
+      [
+       "Did you watch that film yesterday?",
+       "Hôm qua cậu có xem bộ phim đó không?"
+      ],
+      [
+       "I went to Paris a year ago.",
+       "Tôi đã đến Paris cách đây một năm."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Lưu ý:</b> trạng từ chỉ thời gian quá khứ thường gặp: last week/month/year, ago, yesterday…"
+    },
+    {
+     "t": "rule",
+     "tag": "② Thói quen quá khứ",
+     "x": "Diễn tả hành động/trạng thái lặp lại thường xuyên trong quá khứ.",
+     "ex": [
+      [
+       "They travelled to Italy every summer and always stayed in small villages on the coast.",
+       "Họ đã du lịch tới Ý mỗi mùa hè và luôn ở lại những ngôi làng nhỏ ven biển."
+      ],
+      [
+       "As children, we played all kinds of games on the street.",
+       "Khi còn nhỏ, chúng tôi chơi đủ loại trò chơi trên đường phố."
+      ],
+      [
+       "She looked a bit upset.",
+       "Cô ấy trông có vẻ hơi buồn bực."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Không nhắc thời gian",
+     "x": "Diễn tả hành động xảy ra trong quá khứ mà không nhắc đến thời gian cụ thể (thường vì cả người nói và người nghe đều đã biết).",
+     "ex": [
+      [
+       "Leonardo da Vinci painted the Mona Lisa.",
+       "Leonardo da Vinci đã vẽ bức Mona Lisa. (ai cũng biết là cách đây nhiều thế kỷ)"
+      ]
+     ]
+    },
+    {
+     "t": "cmp",
+     "head": [
+      "Thời gian xác định (đã biết)",
+      "Thời gian không xác định"
+     ],
+     "rows": [
+      [
+       [
+        "Do you know Grace? She was in my class at primary school.",
+        "Bạn có biết Grace không? Cô ấy từng học cùng lớp tiểu học với mình.",
+        "→ Cả người nói và người nghe đều biết thời gian nên không cần nhắc, có thể vì họ đã quen nhau từ trước."
+       ],
+       [
+        "Do you know Grace? She was in my class at primary school in the 70s.",
+        "Bạn có biết Grace không? Cô ấy từng học cùng lớp tiểu học với mình vào những năm 70.",
+        "→ Người nói không chắc người nghe biết thời gian đó là khi nào nên nói rõ."
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "④ Chuỗi hành động",
+     "x": "Diễn tả một chuỗi hành động trong quá khứ, hành động nào xảy ra trước được nhắc đến trước.",
+     "ex": [
+      [
+       "I turned off the light and got into bed.",
+       "Tôi tắt đèn rồi lên giường."
+      ],
+      [
+       "I got into bed and turned off the light.",
+       "Tôi lên giường rồi tắt đèn."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3. Used to, Would, Be/Get used to"
+    },
+    {
+     "t": "h3",
+     "x": "3.1. Used to"
+    },
+    {
+     "t": "p",
+     "x": "<b>Used to + Vinf</b> nói về hành động/trạng thái/hoàn cảnh trong quá khứ và không còn diễn ra ở hiện tại."
+    },
+    {
+     "t": "ex",
+     "en": "He used to play football for the local team, but he’s too old now.",
+     "vi": "Ông ấy từng chơi bóng cho đội địa phương, nhưng giờ ông ấy quá già rồi.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "He used to have black hair.",
+     "vi": "Ông ấy từng có mái tóc đen.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "Used to cũng diễn tả thói quen trong quá khứ mà đã bỏ ở hiện tại:"
+    },
+    {
+     "t": "ex",
+     "en": "I used to play video games every day when I was young.",
+     "vi": "Tôi từng chơi điện tử mỗi ngày khi còn nhỏ (nhưng giờ không còn nữa).",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Bổ sung:</b> phủ định và nghi vấn của used to dùng did + use to (không có -d): I <b>didn’t use to</b> like coffee. / <b>Did</b> you <b>use to</b> live here?"
+    },
+    {
+     "t": "h3",
+     "x": "3.2. Would"
+    },
+    {
+     "t": "p",
+     "x": "<b>Would + Vinf</b> cũng nói về thói quen hoặc hành động lặp lại trong quá khứ (thường khi kể chuyện), nhưng KHÔNG dùng would để chỉ trạng thái/hoàn cảnh."
+    },
+    {
+     "t": "ex",
+     "en": "I had a friend from Albany, which is about 36 miles away, and we would meet every Thursday morning and she would help us.",
+     "vi": "Tôi có một người bạn đến từ Albany, cách đây khoảng 36 dặm; chúng tôi hay gặp nhau vào sáng thứ Năm hằng tuần và cô ấy giúp đỡ chúng tôi.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "He would wash; then he would eat his toast; then he would read his paper by the bright burning fire of electric coals.",
+     "vi": "Anh ta rửa mặt, rồi ăn bánh mì nướng, rồi đọc báo bên ngọn lửa than điện rực sáng.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Lưu ý:</b> với cách dùng này, would thường không dùng trong câu phủ định, câu hỏi, và không dùng với động từ trạng thái như love, want, like, know, understand, prefer…"
+    },
+    {
+     "t": "p",
+     "x": "<b>Would</b> còn dùng để nói về sự sẵn lòng làm gì trong quá khứ (phủ định <b>wouldn’t</b> = từ chối làm gì):"
+    },
+    {
+     "t": "ex",
+     "en": "The CD wasn’t working so I brought it back to the shop but they wouldn’t give me my money back because they said the box had already been opened.",
+     "vi": "Cái CD không chạy nên tôi mang trả lại cửa hàng nhưng họ nhất quyết không hoàn tiền vì nói rằng hộp đã bị mở.",
+     "no": null
+    },
+    {
+     "t": "cmp",
+     "head": [
+      "Used to",
+      "Would"
+     ],
+     "rows": [
+      [
+       [
+        "Diễn tả thói quen, trạng thái, hoàn cảnh trong quá khứ nhưng không còn đúng ở hiện tại.",
+        "That white house over there used to belong to my family.",
+        "Căn nhà màu trắng đằng kia từng thuộc về gia đình tôi (nhưng giờ không còn nữa)."
+       ],
+       [
+        "Cũng diễn tả thói quen trong quá khứ, nhưng KHÔNG mô tả trạng thái, hoàn cảnh (không đi với động từ trạng thái).",
+        "Whenever my parents were away, my grandmother would take care of me.",
+        "Mỗi khi bố mẹ đi vắng, bà tôi lại chăm tôi."
+       ]
+      ],
+      [
+       [
+        "Dùng với cả động từ trạng thái và động từ hành động.",
+        "Tara used to have a big car in the 2000s.",
+        "Tara từng có một chiếc xe to vào những năm 2000."
+       ],
+       [
+        "Không dùng với động từ trạng thái.",
+        "Tara would have a big car in the 2000s.",
+        "→ Sai. Phải nói: Tara had a big car in the 2000s."
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "3.3. Be used to và Get used to"
+    },
+    {
+     "t": "cmp",
+     "head": [
+      "Be used to + N/V-ing",
+      "Get used to + N/V-ing"
+     ],
+     "rows": [
+      [
+       [
+        "Nghĩa “đã quen với việc gì/cái gì” (dùng ở quá khứ, hiện tại, tương lai → chia động từ to be).",
+        "I work in a hospital, so I’m used to long hours.",
+        "Tôi làm việc ở bệnh viện nên tôi quen với giờ làm dài.",
+        "She lives in a very small village and hates traffic. She’s not used to it.",
+        "Cô ấy sống ở một ngôi làng rất nhỏ và ghét giao thông. Cô ấy chưa quen với nó.",
+        "He was a salesman, so he was used to travelling up and down the country.",
+        "Anh ta là nhân viên bán hàng nên đã quen với việc đi khắp đất nước."
+       ],
+       [
+        "Nghĩa “dần làm quen với việc gì/cái gì” (dùng ở quá khứ, hiện tại, tương lai → chia động từ get).",
+        "You might find it strange at first but you will soon get used to it.",
+        "Mới đầu bạn có thể thấy nó lạ nhưng bạn sẽ sớm quen thôi.",
+        "We couldn’t get used to the noisy neighbourhood, so we moved.",
+        "Chúng tôi không thể quen với khu phố ồn ào nên đã chuyển đi.",
+        "Has your sister got used to her new boss?",
+        "Em gái bạn đã quen với sếp mới chưa?"
+       ]
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "Hai cấu trúc này dùng <b>used to + N/V-ing</b> (to là giới từ), khác với <b>used to + Vinf</b> (thói quen quá khứ). So sánh: I <b>used to live</b> in Hue (từng sống) · I <b>am used to living</b> in Hue (đã quen sống)."
+    }
+   ],
+   "summary": [
+    [
+     "Đã kết thúc, mốc xác định",
+     "V2 + yesterday, ago, last week…",
+     "I went to Paris a year ago."
+    ],
+    [
+     "Thói quen quá khứ",
+     "V2 / used to + Vinf / would + Vinf",
+     "They travelled to Italy every summer."
+    ],
+    [
+     "Không nhắc thời gian",
+     "V2",
+     "Leonardo da Vinci painted the Mona Lisa."
+    ],
+    [
+     "Chuỗi hành động",
+     "V2, V2, V2",
+     "I turned off the light and got into bed."
+    ],
+    [
+     "Phủ định",
+     "did not + V-inf · was/were not",
+     "He didn’t work last night."
+    ],
+    [
+     "Nghi vấn",
+     "Did + S + V-inf? · Was/Were + S…?",
+     "Did he work last night?"
+    ],
+    [
+     "Đã quen",
+     "be used to + N/V-ing",
+     "I’m used to long hours."
+    ],
+    [
+     "Dần quen",
+     "get used to + N/V-ing",
+     "You will soon get used to it."
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: To be ở quá khứ (was / were)",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "He ____ a doctor.",
+       "o": [
+        "did",
+        "was",
+        "is",
+        "were"
+       ],
+       "a": 1,
+       "exp": "he + was."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ teachers. (phủ định)",
+       "o": [
+        "aren’t",
+        "weren’t",
+        "wasn’t",
+        "didn’t"
+       ],
+       "a": 1,
+       "exp": "we + were not = weren’t."
+      },
+      {
+       "t": "mcq",
+       "q": "____ she hungry?",
+       "o": [
+        "Was",
+        "Were",
+        "Does",
+        "Did"
+       ],
+       "a": 0,
+       "exp": "she + Was…?"
+      },
+      {
+       "t": "mcq",
+       "q": "Where ____ you yesterday?",
+       "o": [
+        "did",
+        "were",
+        "was",
+        "are"
+       ],
+       "a": 1,
+       "exp": "you + were."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ at home last night.",
+       "o": [
+        "was",
+        "am",
+        "were",
+        "did"
+       ],
+       "a": 0,
+       "exp": "I + was."
+      },
+      {
+       "t": "mcq",
+       "q": "They ____ happy at the party.",
+       "o": [
+        "did",
+        "was",
+        "were",
+        "are"
+       ],
+       "a": 2,
+       "exp": "they + were."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu SAI:",
+       "o": [
+        "I was tired.",
+        "He were tired.",
+        "He was tired.",
+        "They were tired."
+       ],
+       "a": 1,
+       "exp": "he đi với was."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "Did you tired yesterday?",
+        "Do you were tired yesterday?",
+        "Were you tired yesterday?",
+        "Was you tired yesterday?"
+       ],
+       "a": 2,
+       "exp": "Với to be quá khứ: Were + you + Adj? Không dùng did."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Động từ có quy tắc (-ed) và cách đọc",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "live → ____",
+       "o": [
+        "lived",
+        "liveed",
+        "livd"
+       ],
+       "a": 0,
+       "exp": "Tận cùng -e chỉ thêm -d."
+      },
+      {
+       "t": "mcq",
+       "q": "love → ____",
+       "o": [
+        "lovved",
+        "loveed",
+        "lovd",
+        "loved"
+       ],
+       "a": 3,
+       "exp": "Tận cùng -e thêm -d."
+      },
+      {
+       "t": "mcq",
+       "q": "play → ____",
+       "o": [
+        "played",
+        "plied",
+        "playd",
+        "plaied"
+       ],
+       "a": 0,
+       "exp": "Nguyên âm + y thêm -ed."
+      },
+      {
+       "t": "mcq",
+       "q": "enjoy → ____",
+       "o": [
+        "enjoyd",
+        "enjoyed",
+        "enjoied"
+       ],
+       "a": 1,
+       "exp": "Nguyên âm + y thêm -ed."
+      },
+      {
+       "t": "mcq",
+       "q": "cry → ____",
+       "o": [
+        "cried",
+        "cryed",
+        "criyed",
+        "cryd"
+       ],
+       "a": 0,
+       "exp": "Phụ âm + y: đổi y → i + ed."
+      },
+      {
+       "t": "mcq",
+       "q": "study → ____",
+       "o": [
+        "studed",
+        "studied",
+        "studyed",
+        "studdied"
+       ],
+       "a": 1,
+       "exp": "Phụ âm + y: studied."
+      },
+      {
+       "t": "mcq",
+       "q": "stop → ____",
+       "o": [
+        "stopeed",
+        "stoped",
+        "stoppd",
+        "stopped"
+       ],
+       "a": 3,
+       "exp": "1 âm tiết, nguyên âm + phụ âm: gấp đôi p."
+      },
+      {
+       "t": "mcq",
+       "q": "plan → ____",
+       "o": [
+        "planed",
+        "planeed",
+        "plaaned",
+        "planned"
+       ],
+       "a": 3,
+       "exp": "Gấp đôi n."
+      },
+      {
+       "t": "mcq",
+       "q": "visit → ____",
+       "o": [
+        "visitted",
+        "visitd",
+        "visited"
+       ],
+       "a": 2,
+       "exp": "Âm tiết đầu nhấn, không gấp đôi: visited."
+      },
+      {
+       "t": "mcq",
+       "q": "open → ____",
+       "o": [
+        "openned",
+        "opend",
+        "opened",
+        "openeed"
+       ],
+       "a": 2,
+       "exp": "Không gấp đôi: opened."
+      },
+      {
+       "t": "mcq",
+       "q": "Đuôi -ed của “wanted” đọc là:",
+       "o": [
+        "/ɪd/",
+        "/d/",
+        "/t/",
+        "/ed/"
+       ],
+       "a": 0,
+       "exp": "Sau âm t đọc /ɪd/."
+      },
+      {
+       "t": "mcq",
+       "q": "Đuôi -ed của “worked” đọc là:",
+       "o": [
+        "/ɪd/",
+        "/ed/",
+        "/t/",
+        "/d/"
+       ],
+       "a": 2,
+       "exp": "Sau âm vô thanh /k/ đọc /t/."
+      },
+      {
+       "t": "mcq",
+       "q": "Đuôi -ed của “played” đọc là:",
+       "o": [
+        "/d/",
+        "/t/",
+        "/ɪd/",
+        "/ed/"
+       ],
+       "a": 0,
+       "exp": "Sau nguyên âm/âm hữu thanh đọc /d/."
+      },
+      {
+       "t": "mcq",
+       "q": "Đuôi -ed của “needed” đọc là:",
+       "o": [
+        "/ɪd/",
+        "/t/",
+        "/id/ngắn",
+        "/d/"
+       ],
+       "a": 0,
+       "exp": "Sau âm d đọc /ɪd/."
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: Động từ bất quy tắc (V2 và V3)",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "wear → ____ (quá khứ đơn, V2)",
+       "o": [
+        "worn",
+        "weared",
+        "wore",
+        "woar"
+       ],
+       "a": 2,
+       "exp": "wear – wore – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "swim → ____ (quá khứ đơn, V2)",
+       "o": [
+        "swim",
+        "swam",
+        "swimmed",
+        "swum"
+       ],
+       "a": 1,
+       "exp": "swim – swam – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "find → ____ (quá khứ đơn, V2)",
+       "o": [
+        "funded",
+        "finded",
+        "fand",
+        "found"
+       ],
+       "a": 3,
+       "exp": "find – found – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "sleep → ____ (quá khứ đơn, V2)",
+       "o": [
+        "sleeped",
+        "slept",
+        "slepted",
+        "sleept"
+       ],
+       "a": 1,
+       "exp": "sleep – slept – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "see → ____ (quá khứ đơn, V2)",
+       "o": [
+        "saw",
+        "sawed",
+        "seen",
+        "seed"
+       ],
+       "a": 0,
+       "exp": "see – saw – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "sing → ____ (quá khứ đơn, V2)",
+       "o": [
+        "sang",
+        "singed",
+        "sange",
+        "sung"
+       ],
+       "a": 0,
+       "exp": "sing – sang – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "bring → ____ (quá khứ đơn, V2)",
+       "o": [
+        "bringed",
+        "brang",
+        "broughten",
+        "brought"
+       ],
+       "a": 3,
+       "exp": "bring – brought – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "drink → ____ (quá khứ đơn, V2)",
+       "o": [
+        "drunk",
+        "drinked",
+        "drank"
+       ],
+       "a": 2,
+       "exp": "drink – drank – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "leave → ____ (quá khứ đơn, V2)",
+       "o": [
+        "lefted",
+        "leaft",
+        "leaved",
+        "left"
+       ],
+       "a": 3,
+       "exp": "leave – left – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "say → ____ (quá khứ đơn, V2)",
+       "o": [
+        "sayed",
+        "sayd",
+        "sad",
+        "said"
+       ],
+       "a": 3,
+       "exp": "say – said – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "understand → ____ (quá khứ đơn, V2)",
+       "o": [
+        "understod",
+        "understood",
+        "understooded",
+        "understanded"
+       ],
+       "a": 1,
+       "exp": "understand – understood – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "choose → ____ (quá khứ đơn, V2)",
+       "o": [
+        "choosed",
+        "chost",
+        "chosen",
+        "chose"
+       ],
+       "a": 3,
+       "exp": "choose – chose – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "buy → ____ (quá khứ đơn, V2)",
+       "o": [
+        "bought",
+        "buyed",
+        "boughten",
+        "buy"
+       ],
+       "a": 0,
+       "exp": "buy – bought – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "sit → ____ (quá khứ đơn, V2)",
+       "o": [
+        "sit",
+        "sitted",
+        "seat",
+        "sat"
+       ],
+       "a": 3,
+       "exp": "sit – sat – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "run → ____ (quá khứ đơn, V2)",
+       "o": [
+        "runned",
+        "runed",
+        "rin",
+        "ran"
+       ],
+       "a": 3,
+       "exp": "run – ran – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "give → ____ (quá khứ đơn, V2)",
+       "o": [
+        "gived",
+        "given",
+        "gave",
+        "gaved"
+       ],
+       "a": 2,
+       "exp": "give – gave – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "get → ____ (quá khứ đơn, V2)",
+       "o": [
+        "gat",
+        "got",
+        "gotten",
+        "getted"
+       ],
+       "a": 1,
+       "exp": "get – got – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "write → ____ (quá khứ đơn, V2)",
+       "o": [
+        "wroten",
+        "written",
+        "writed",
+        "wrote"
+       ],
+       "a": 3,
+       "exp": "write – wrote – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "come → ____ (quá khứ đơn, V2)",
+       "o": [
+        "cam",
+        "comed",
+        "comen",
+        "came"
+       ],
+       "a": 3,
+       "exp": "come – came – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "forget → ____ (quá khứ đơn, V2)",
+       "o": [
+        "forgetted",
+        "forgat",
+        "forgot",
+        "forgotten"
+       ],
+       "a": 2,
+       "exp": "forget – forgot – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "meet → ____ (quá khứ đơn, V2)",
+       "o": [
+        "meeten",
+        "meat",
+        "meeted",
+        "met"
+       ],
+       "a": 3,
+       "exp": "meet – met – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "know → ____ (quá khứ đơn, V2)",
+       "o": [
+        "knowen",
+        "knew",
+        "knowed",
+        "known"
+       ],
+       "a": 1,
+       "exp": "know – knew – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "think → ____ (quá khứ đơn, V2)",
+       "o": [
+        "thoughted",
+        "thinked",
+        "thought",
+        "thinkt"
+       ],
+       "a": 2,
+       "exp": "think – thought – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "begin → ____ (quá khứ đơn, V2)",
+       "o": [
+        "began",
+        "begun",
+        "beginned",
+        "begon"
+       ],
+       "a": 0,
+       "exp": "begin – began – bất quy tắc, học thuộc cột V2 trong bảng."
+      },
+      {
+       "t": "mcq",
+       "q": "go → ____ (quá khứ phân từ, V3)",
+       "o": [
+        "went",
+        "going",
+        "gone",
+        "goed"
+       ],
+       "a": 2,
+       "exp": "V3 của go là gone (đã đi)."
+      },
+      {
+       "t": "mcq",
+       "q": "see → ____ (V3)",
+       "o": [
+        "seed",
+        "sawn",
+        "seen",
+        "saw"
+       ],
+       "a": 2,
+       "exp": "V3 của see là seen."
+      },
+      {
+       "t": "mcq",
+       "q": "eat → ____ (V3)",
+       "o": [
+        "eated",
+        "ate",
+        "eat",
+        "eaten"
+       ],
+       "a": 3,
+       "exp": "V3 của eat là eaten."
+      },
+      {
+       "t": "mcq",
+       "q": "write → ____ (V3)",
+       "o": [
+        "writed",
+        "writen",
+        "written",
+        "wrote"
+       ],
+       "a": 2,
+       "exp": "V3 của write là written."
+      },
+      {
+       "t": "mcq",
+       "q": "break → ____ (V3)",
+       "o": [
+        "broken",
+        "breaked",
+        "broke",
+        "braken"
+       ],
+       "a": 0,
+       "exp": "V3 của break là broken."
+      },
+      {
+       "t": "mcq",
+       "q": "drink → ____ (V3)",
+       "o": [
+        "drinken",
+        "drinked",
+        "drunk",
+        "drank"
+       ],
+       "a": 2,
+       "exp": "V3 của drink là drunk."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: Phủ định và nghi vấn",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Did he ____ last night?",
+       "o": [
+        "worked",
+        "works",
+        "working",
+        "work"
+       ],
+       "a": 3,
+       "exp": "Sau did dùng V-inf."
+      },
+      {
+       "t": "mcq",
+       "q": "He didn’t ____ the film.",
+       "o": [
+        "watching",
+        "watched",
+        "watch",
+        "watches"
+       ],
+       "a": 2,
+       "exp": "Sau didn’t dùng V-inf."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "Was she go to school?",
+        "Did she went to school?",
+        "Did she go to school?",
+        "Does she went to school?"
+       ],
+       "a": 2,
+       "exp": "Did + S + V-inf."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "I don’t saw him yesterday.",
+        "I not see him yesterday.",
+        "I didn’t saw him yesterday.",
+        "I didn’t see him yesterday."
+       ],
+       "a": 3,
+       "exp": "didn’t + V-inf (see)."
+      },
+      {
+       "t": "mcq",
+       "q": "Where ____ you go last summer?",
+       "o": [
+        "did",
+        "were",
+        "do",
+        "was"
+       ],
+       "a": 0,
+       "exp": "Câu hỏi Wh- với động từ thường: did + S + V-inf."
+      },
+      {
+       "t": "mcq",
+       "q": "What ____ you do last night?",
+       "o": [
+        "were",
+        "are",
+        "did",
+        "do"
+       ],
+       "a": 2,
+       "exp": "What did you do…?"
+      },
+      {
+       "t": "mcq",
+       "q": "She ____ to the party. (phủ định, go)",
+       "o": [
+        "doesn’t go",
+        "didn’t went",
+        "didn’t go",
+        "wasn’t go"
+       ],
+       "a": 2,
+       "exp": "didn’t + V-inf."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu SAI:",
+       "o": [
+        "Did he come here?",
+        "He came here.",
+        "He didn’t come here.",
+        "He didn’t came here."
+       ],
+       "a": 3,
+       "exp": "Sau didn’t phải là V-inf: come."
+      },
+      {
+       "t": "mcq",
+       "q": "____ they buy a new car last year?",
+       "o": [
+        "Do",
+        "Were",
+        "Was",
+        "Did"
+       ],
+       "a": 3,
+       "exp": "Động từ thường → Did."
+      },
+      {
+       "t": "mcq",
+       "q": "She ____ upset yesterday. (to be)",
+       "o": [
+        "is",
+        "did",
+        "was",
+        "were"
+       ],
+       "a": 2,
+       "exp": "to be quá khứ, she + was."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ know the answer. (phủ định)",
+       "o": [
+        "weren’t",
+        "don’t",
+        "wasn’t",
+        "didn’t"
+       ],
+       "a": 3,
+       "exp": "know là động từ thường: didn’t know."
+      },
+      {
+       "t": "mcq",
+       "q": "Did you ____ my message?",
+       "o": [
+        "getting",
+        "get",
+        "gets",
+        "got"
+       ],
+       "a": 1,
+       "exp": "Sau did dùng V-inf."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: Cách dùng của Quá khứ đơn",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "“Did you watch that film yesterday?” dùng Quá khứ đơn vì:",
+       "o": [
+        "hành động còn tiếp diễn",
+        "hành động sắp xảy ra",
+        "hành động đã kết thúc tại thời điểm xác định",
+        "sự thật hiển nhiên"
+       ],
+       "a": 2,
+       "exp": "yesterday là mốc xác định trong quá khứ."
+      },
+      {
+       "t": "mcq",
+       "q": "Từ nào là dấu hiệu của Quá khứ đơn?",
+       "o": [
+        "ago",
+        "now",
+        "at the moment",
+        "every day"
+       ],
+       "a": 0,
+       "exp": "ago (cách đây) là trạng từ quá khứ."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ to Paris a year ago.",
+       "o": [
+        "went",
+        "go",
+        "was going",
+        "have gone"
+       ],
+       "a": 0,
+       "exp": "a year ago → Quá khứ đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "“Leonardo da Vinci painted the Mona Lisa.” không nhắc thời gian vì:",
+       "o": [
+        "ai cũng biết thời điểm đó",
+        "nó đang xảy ra",
+        "nó là thói quen",
+        "nó là kế hoạch"
+       ],
+       "a": 0,
+       "exp": "Người nói và người nghe đều biết thời gian."
+      },
+      {
+       "t": "mcq",
+       "q": "“I got into bed and turned off the light.” nghĩa là:",
+       "o": [
+        "lên giường rồi mới tắt đèn",
+        "không biết thứ tự",
+        "hai việc cùng lúc",
+        "tắt đèn rồi mới lên giường"
+       ],
+       "a": 0,
+       "exp": "Chuỗi hành động nhắc theo thứ tự xảy ra."
+      },
+      {
+       "t": "mcq",
+       "q": "“They travelled to Italy every summer.” diễn tả:",
+       "o": [
+        "thói quen trong quá khứ",
+        "sự thật hiển nhiên",
+        "kế hoạch tương lai",
+        "hành động đang xảy ra"
+       ],
+       "a": 0,
+       "exp": "every summer + quá khứ → lặp lại trong quá khứ."
+      },
+      {
+       "t": "mcq",
+       "q": "Khi nào ta nói rõ “in the 70s” trong “She was in my class in the 70s”?",
+       "o": [
+        "khi dùng to be",
+        "khi nói về tương lai",
+        "luôn luôn bắt buộc",
+        "khi người nghe có thể không biết thời điểm"
+       ],
+       "a": 3,
+       "exp": "Cần nhắc thời gian khi người nghe chưa chắc biết."
+      },
+      {
+       "t": "mcq",
+       "q": "I turned off the light and got into bed. Việc xảy ra TRƯỚC là:",
+       "o": [
+        "cả hai cùng lúc",
+        "tắt đèn",
+        "không rõ",
+        "lên giường"
+       ],
+       "a": 1,
+       "exp": "Việc nào nhắc trước thì xảy ra trước."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "Last week I meet my old friend.",
+        "Last week I have met my old friend.",
+        "Last week I am meeting my old friend.",
+        "Last week I met my old friend."
+       ],
+       "a": 3,
+       "exp": "last week → Quá khứ đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "She looked a bit upset. “looked” ở đây diễn tả:",
+       "o": [
+        "trạng thái trong quá khứ",
+        "sự thật hiển nhiên",
+        "kế hoạch",
+        "hành động tương lai"
+       ],
+       "a": 0,
+       "exp": "look (trông có vẻ) ở quá khứ → looked."
+      }
+     ]
+    },
+    {
+     "title": "Bài 6: Used to / Would / Be used to / Get used to",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "He ____ play football for the local team, but he’s too old now.",
+       "o": [
+        "would to",
+        "is used to",
+        "used to",
+        "gets used to"
+       ],
+       "a": 2,
+       "exp": "Thói quen/việc đã bỏ trong quá khứ: used to + Vinf."
+      },
+      {
+       "t": "mcq",
+       "q": "That white house ____ belong to my family. (trạng thái cũ)",
+       "o": [
+        "gets used to",
+        "is used to",
+        "used to",
+        "would"
+       ],
+       "a": 2,
+       "exp": "Trạng thái trong quá khứ chỉ dùng used to, không dùng would."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu SAI:",
+       "o": [
+        "Tara would have a big car in the 2000s.",
+        "Tara used to drive a big car.",
+        "Tara had a big car in the 2000s.",
+        "Tara used to have a big car in the 2000s."
+       ],
+       "a": 0,
+       "exp": "have là động từ trạng thái, không dùng would để chỉ thói quen quá khứ."
+      },
+      {
+       "t": "mcq",
+       "q": "Whenever my parents were away, my grandmother ____ take care of me.",
+       "o": [
+        "uses to",
+        "would",
+        "gets used to",
+        "is used to"
+       ],
+       "a": 1,
+       "exp": "Thói quen lặp lại khi kể chuyện quá khứ: would + Vinf."
+      },
+      {
+       "t": "mcq",
+       "q": "I work in a hospital, so I’m ____ long hours.",
+       "o": [
+        "used",
+        "use to",
+        "used to",
+        "get used"
+       ],
+       "a": 2,
+       "exp": "am used to + N: đã quen."
+      },
+      {
+       "t": "mcq",
+       "q": "You’ll find it strange at first but you will soon ____ it.",
+       "o": [
+        "be used to",
+        "used to",
+        "get used to",
+        "use to"
+       ],
+       "a": 2,
+       "exp": "Dần làm quen trong tương lai: get used to."
+      },
+      {
+       "t": "mcq",
+       "q": "He was a salesman, so he was used to ____ up and down the country.",
+       "o": [
+        "travelled",
+        "travelling",
+        "travel",
+        "to travel"
+       ],
+       "a": 1,
+       "exp": "be used to + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "“She isn’t used to the traffic.” nghĩa là:",
+       "o": [
+        "cô ấy không dùng xe nữa",
+        "cô ấy từng không dùng giao thông",
+        "cô ấy chưa quen với giao thông",
+        "cô ấy đang dần quen"
+       ],
+       "a": 2,
+       "exp": "be used to = đã quen; not used to = chưa quen."
+      },
+      {
+       "t": "mcq",
+       "q": "We couldn’t ____ the noisy neighbourhood, so we moved.",
+       "o": [
+        "get used to",
+        "be used to",
+        "would",
+        "used to"
+       ],
+       "a": 0,
+       "exp": "get used to = dần làm quen (nhưng không làm quen được)."
+      },
+      {
+       "t": "mcq",
+       "q": "Has your sister ____ her new boss?",
+       "o": [
+        "got used to",
+        "used to",
+        "would",
+        "been used"
+       ],
+       "a": 0,
+       "exp": "Hiện tại hoàn thành: has got used to."
+      },
+      {
+       "t": "mcq",
+       "q": "“They wouldn’t give me my money back.” would ở đây diễn tả:",
+       "o": [
+        "kế hoạch",
+        "sự thật hiển nhiên",
+        "thói quen cũ",
+        "sự từ chối (không chịu làm)"
+       ],
+       "a": 3,
+       "exp": "wouldn’t + Vinf = từ chối làm gì trong quá khứ."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng (phủ định của used to):",
+       "o": [
+        "I don’t used to like coffee.",
+        "I didn’t use to like coffee.",
+        "I didn’t used to like coffee.",
+        "I not used to like coffee."
+       ],
+       "a": 1,
+       "exp": "Sau did/didn’t dùng use to (không -d)."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ get up early when I was young. (dùng used to)",
+       "o": [
+        "was used to",
+        "used to",
+        "am used to",
+        "get used to"
+       ],
+       "a": 1,
+       "exp": "Thói quen quá khứ: used to + Vinf."
+      },
+      {
+       "t": "mcq",
+       "q": "I am used ____ up early now.",
+       "o": [
+        "getting",
+        "to getting",
+        "to get",
+        "get"
+       ],
+       "a": 1,
+       "exp": "be used to + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "Which one means “become familiar with something gradually”?",
+       "o": [
+        "get used to",
+        "used to",
+        "would",
+        "be used to"
+       ],
+       "a": 0,
+       "exp": "get used to = dần làm quen."
+      },
+      {
+       "t": "mcq",
+       "q": "Which cannot show a past STATE?",
+       "o": [
+        "was",
+        "would",
+        "used to",
+        "had (V2)"
+       ],
+       "a": 1,
+       "exp": "Would không dùng cho trạng thái."
+      }
+     ]
+    },
+    {
+     "title": "Bài 7: Điền từ (chia dạng đúng)",
+     "items": [
+      {
+       "t": "fill",
+       "q": "He ____ (work) last night.",
+       "a": [
+        "worked"
+       ],
+       "exp": "Thêm -ed.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "She ____ (not go) to school yesterday. (viết đầy đủ)",
+       "a": [
+        "didn’t go"
+       ],
+       "exp": "didn’t + V-inf.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "____ you ____ (watch) that film? Điền từ đầu tiên:",
+       "a": [
+        "Did"
+       ],
+       "exp": "Quá khứ đơn nghi vấn: Did + S + V-inf.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "We ____ (be) in Paris last year.",
+       "a": [
+        "were"
+       ],
+       "exp": "we + were.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "He ____ (leave) at the end of November.",
+       "a": [
+        "left"
+       ],
+       "exp": "leave – left.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "I ____ (study) hard for the exam last week.",
+       "a": [
+        "studied"
+       ],
+       "exp": "Phụ âm + y → studied.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "They ____ (stop) at the corner.",
+       "a": [
+        "stopped"
+       ],
+       "exp": "Gấp đôi p.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "We ____ (know) each other well in college.",
+       "a": [
+        "knew"
+       ],
+       "exp": "know – knew.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "He ____ ____ have black hair. (từng có)",
+       "a": [
+        "used to"
+       ],
+       "exp": "used to + Vinf.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "I’m ____ ____ long hours. (đã quen, điền 2 từ sau “I’m”)",
+       "a": [
+        "used to"
+       ],
+       "exp": "be used to + N/V-ing.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "You will soon ____ ____ ____ it. (dần quen)",
+       "a": [
+        "get used to"
+       ],
+       "exp": "get used to + N/V-ing.",
+       "hint": "3 từ"
+      },
+      {
+       "t": "fill",
+       "q": "She ____ (buy) a new car two years ago.",
+       "a": [
+        "bought"
+       ],
+       "exp": "buy – bought.",
+       "hint": "1 từ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gm-past-continuous",
+   "title": "Past Continuous",
+   "vi": "Thì Quá khứ tiếp diễn · so sánh với Quá khứ đơn",
+   "band": "A2–B2",
+   "intro": "Cấu trúc, 7 cách dùng, when/while, phân biệt với Quá khứ đơn.",
+   "theory": [
+    {
+     "t": "h",
+     "x": "1. Cấu trúc"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "",
+      "Chủ ngữ",
+      "To be",
+      "V-ing"
+     ],
+     "rows": [
+      [
+       "Khẳng định",
+       "I / he / she / it",
+       "was",
+       "V-ing"
+      ],
+      [
+       "",
+       "you / we / they",
+       "were",
+       "V-ing"
+      ],
+      [
+       "Phủ định",
+       "I / he / she / it",
+       "was not (wasn’t)",
+       "V-ing"
+      ],
+      [
+       "",
+       "you / we / they",
+       "were not (weren’t)",
+       "V-ing"
+      ],
+      [
+       "Nghi vấn",
+       "Was",
+       "I / he / she / it",
+       "V-ing ?"
+      ],
+      [
+       "",
+       "Were",
+       "you / we / they",
+       "V-ing ?"
+      ]
+     ],
+     "scroll": 0
+    },
+    {
+     "t": "ex",
+     "en": "He was going to school.",
+     "vi": "Anh ấy đang đi học (lúc đó).",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "He wasn’t going to school.",
+     "vi": "Anh ấy lúc đó không đi học.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Was he going to school?",
+     "vi": "Lúc đó anh ấy có đang đi học không?",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "Cách thêm -ing giống thì Hiện tại tiếp diễn: bỏ -e (drive → driving), -ie → y (lie → lying), gấp đôi phụ âm (stop → stopping, begin → beginning)…"
+    },
+    {
+     "t": "h",
+     "x": "2. Cách sử dụng"
+    },
+    {
+     "t": "p",
+     "x": "Thì Quá khứ tiếp diễn (Past continuous) diễn tả:"
+    },
+    {
+     "t": "rule",
+     "tag": "① Tại thời điểm cụ thể",
+     "x": "Hành động đang diễn ra tại một thời điểm cụ thể trong quá khứ.",
+     "ex": [
+      [
+       "They were watching TV at 7 p.m. last night.",
+       "Lúc 7 giờ tối qua họ đang xem TV."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Kéo dài",
+     "x": "Nhấn mạnh tính chất kéo dài của hành động trong một khoảng thời gian xác định trong quá khứ.",
+     "ex": [
+      [
+       "We were cooking all morning because we had 15 people coming for lunch.",
+       "Chúng tôi nấu nướng cả buổi sáng vì có 15 khách đến ăn trưa."
+      ],
+      [
+       "Lots of us were working at the office on Saturday because we had to finish the project by Monday.",
+       "Nhiều người trong chúng tôi làm việc ở văn phòng cả ngày thứ Bảy vì phải hoàn thành dự án trước thứ Hai."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Bị xen ngang",
+     "x": "Hành động đang diễn ra trong quá khứ thì một hành động khác xen vào. Dùng Quá khứ tiếp diễn cho hành động kéo dài và Quá khứ đơn cho hành động ngắn, xảy ra chen vào.",
+     "ex": [
+      [
+       "Linda was cycling to school when she saw the accident.",
+       "Linda đang đạp xe đến trường thì cô nhìn thấy vụ tai nạn. (was cycling: kéo dài · saw: ngắn)"
+      ],
+      [
+       "They were camping when it started to rain.",
+       "Họ đang cắm trại thì trời bắt đầu mưa."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "④ Nguyên nhân, bối cảnh",
+     "x": "Nêu nguyên nhân và bối cảnh của sự việc.",
+     "ex": [
+      [
+       "A: I can’t believe you met Fran and Dave in Portugal. – B: It was funny. They were staying in the hotel next to ours.",
+       "A: Tôi không tin là bạn đã gặp Fran và Dave ở Bồ Đào Nha. – B: Buồn cười lắm. Họ ở khách sạn ngay cạnh chỗ chúng tôi. (bối cảnh cho việc gặp mặt)"
+      ],
+      [
+       "I didn’t make the meeting last week; I was travelling to Rome.",
+       "Tuần trước tôi không dự họp được, tôi đang đi Rome."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑤ Lặp lại làm bối cảnh",
+     "x": "Sự việc lặp đi lặp lại, nêu bối cảnh dẫn vào một hành động khác. Cách dùng này gợi ý một trạng thái chỉ là tạm thời hoặc sắp thay đổi.",
+     "ex": [
+      [
+       "She was feeding her neighbours’ cat every morning while they were on holiday. Then one morning, it was gone.",
+       "Trong khi hàng xóm đi nghỉ, cô ấy cho mèo của họ ăn mỗi sáng. Rồi một sáng, nó biến mất."
+      ],
+      [
+       "The neighbours were making so much noise, night after night. We had to complain eventually.",
+       "Đêm này qua đêm khác hàng xóm làm ồn quá. Cuối cùng chúng tôi phải sang phàn nàn."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Lưu ý:</b> chỉ dùng Quá khứ tiếp diễn cho hành động lặp lại khi nó là <b>bối cảnh</b> dẫn vào hành động khác. Nếu hành động lặp lại là điều quan trọng cần nói, dùng Quá khứ đơn."
+    },
+    {
+     "t": "ex",
+     "en": "I phoned you four times last night. Where were you?",
+     "vi": "Tối qua tôi gọi cho anh bốn lần. Anh đã ở đâu vậy?",
+     "no": null
+    },
+    {
+     "t": "rule",
+     "tag": "⑥ Hai việc cùng lúc",
+     "x": "Hai hành động tiếp diễn cùng một lúc.",
+     "ex": [
+      [
+       "She was doing the dishes while I was listening to the music.",
+       "Cô ấy đang rửa bát trong khi tôi đang nghe nhạc."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑦ Phàn nàn",
+     "x": "Hành động lặp lại gây khó chịu cho người nói (thường dùng với always, constantly, forever).",
+     "ex": [
+      [
+       "My boss was constantly phoning me in my last job. I hated it.",
+       "Ở công việc cũ, sếp cứ liên tục gọi cho tôi. Tôi ghét điều đó."
+      ],
+      [
+       "She was forever losing her keys.",
+       "Cô ấy cứ đánh mất chìa khóa suốt."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3. Bổ sung: When và While"
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Bổ sung.</b> <b>while</b> + Quá khứ tiếp diễn (hành động kéo dài): While I was walking, it started to rain. <b>when</b> + Quá khứ đơn (hành động ngắn xen vào): I was walking when it started to rain. Hai hành động tiếp diễn cùng lúc thường nối bằng while."
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Bổ sung:</b> động từ trạng thái (know, like, love, want, understand, believe…) không dùng thì tiếp diễn kể cả ở quá khứ: I <b>knew</b> the answer (NOT I was knowing)."
+    }
+   ],
+   "summary": [
+    [
+     "Thời điểm cụ thể",
+     "was/were + V-ing",
+     "They were watching TV at 7 p.m."
+    ],
+    [
+     "Kéo dài",
+     "was/were + V-ing + all morning",
+     "We were cooking all morning."
+    ],
+    [
+     "Bị xen ngang",
+     "was/were + V-ing when + V2",
+     "Linda was cycling when she saw the accident."
+    ],
+    [
+     "Bối cảnh, nguyên nhân",
+     "was/were + V-ing",
+     "I was travelling to Rome."
+    ],
+    [
+     "Hai việc cùng lúc",
+     "was V-ing while was V-ing",
+     "She was doing the dishes while I was listening to music."
+    ],
+    [
+     "Phàn nàn",
+     "was always + V-ing",
+     "She was forever losing her keys."
+    ],
+    [
+     "Phủ định",
+     "wasn’t / weren’t + V-ing",
+     "He wasn’t going to school."
+    ],
+    [
+     "Nghi vấn",
+     "Was/Were + S + V-ing?",
+     "Was he going to school?"
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: Cấu trúc",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "He ____ going to school.",
+       "o": [
+        "did",
+        "is",
+        "was",
+        "were"
+       ],
+       "a": 2,
+       "exp": "he + was + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "They ____ watching TV at 7 p.m.",
+       "o": [
+        "are",
+        "was",
+        "were",
+        "did"
+       ],
+       "a": 2,
+       "exp": "they + were + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "____ he going to school?",
+       "o": [
+        "Was",
+        "Did",
+        "Does",
+        "Were"
+       ],
+       "a": 0,
+       "exp": "Nghi vấn: Was + he + V-ing?"
+      },
+      {
+       "t": "mcq",
+       "q": "She ____ working. (phủ định)",
+       "o": [
+        "don’t",
+        "didn’t",
+        "wasn’t",
+        "weren’t"
+       ],
+       "a": 2,
+       "exp": "was not + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "We was cooking all morning.",
+        "We did cooking all morning.",
+        "We were cook all morning.",
+        "We were cooking all morning."
+       ],
+       "a": 3,
+       "exp": "were + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu SAI:",
+       "o": [
+        "Were you sleeping?",
+        "Were they sleeping?",
+        "Was she sleeping?",
+        "Was they sleeping?"
+       ],
+       "a": 3,
+       "exp": "they đi với Were."
+      },
+      {
+       "t": "mcq",
+       "q": "What ____ you doing at 8 p.m. last night?",
+       "o": [
+        "are",
+        "did",
+        "was",
+        "were"
+       ],
+       "a": 3,
+       "exp": "you + were + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "lie → ____ (V-ing)",
+       "o": [
+        "liing",
+        "lieing",
+        "lying",
+        "lyeing"
+       ],
+       "a": 2,
+       "exp": "-ie → y + ing."
+      },
+      {
+       "t": "mcq",
+       "q": "begin → ____ (V-ing)",
+       "o": [
+        "beginning",
+        "begin",
+        "begining",
+        "begineing"
+       ],
+       "a": 0,
+       "exp": "Trọng âm âm tiết 2: gấp đôi n."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu phủ định đúng:",
+       "o": [
+        "I not was sleeping.",
+        "I wasn’t sleep.",
+        "I wasn’t sleeping.",
+        "I didn’t sleeping."
+       ],
+       "a": 2,
+       "exp": "wasn’t + V-ing."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Cách dùng của Quá khứ tiếp diễn",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "“They were watching TV at 7 p.m. last night.” diễn tả:",
+       "o": [
+        "thói quen",
+        "hành động đang diễn ra tại một thời điểm trong quá khứ",
+        "hành động đã xong",
+        "kế hoạch"
+       ],
+       "a": 1,
+       "exp": "at 7 p.m. last night là thời điểm cụ thể."
+      },
+      {
+       "t": "mcq",
+       "q": "“We were cooking all morning.” nhấn mạnh:",
+       "o": [
+        "hành động kéo dài",
+        "tương lai",
+        "hành động ngắn",
+        "hành động vừa xong"
+       ],
+       "a": 0,
+       "exp": "all morning → kéo dài."
+      },
+      {
+       "t": "mcq",
+       "q": "“Linda was cycling to school when she saw the accident.” Hành động dài là:",
+       "o": [
+        "school",
+        "when",
+        "saw",
+        "was cycling"
+       ],
+       "a": 3,
+       "exp": "Đạp xe là hành động kéo dài; saw là hành động ngắn xen vào."
+      },
+      {
+       "t": "mcq",
+       "q": "“I wasn’t at the meeting; I was travelling to Rome.” was travelling diễn tả:",
+       "o": [
+        "thói quen",
+        "nguyên nhân, bối cảnh",
+        "chuỗi hành động",
+        "kế hoạch"
+       ],
+       "a": 1,
+       "exp": "Giải thích lý do vắng mặt: bối cảnh."
+      },
+      {
+       "t": "mcq",
+       "q": "“She was doing the dishes while I was listening to music.” diễn tả:",
+       "o": [
+        "thói quen",
+        "một hành động xen vào",
+        "hai hành động cùng lúc",
+        "sự thật"
+       ],
+       "a": 2,
+       "exp": "while + hai hành động tiếp diễn song song."
+      },
+      {
+       "t": "mcq",
+       "q": "“He was forever losing his keys.” diễn tả:",
+       "o": [
+        "lịch trình",
+        "sự phàn nàn",
+        "thói quen tốt",
+        "kế hoạch"
+       ],
+       "a": 1,
+       "exp": "forever/always/constantly + tiếp diễn quá khứ → phàn nàn."
+      },
+      {
+       "t": "mcq",
+       "q": "Từ nào hay đi với Quá khứ tiếp diễn để nói về sự khó chịu?",
+       "o": [
+        "constantly",
+        "ago",
+        "yesterday",
+        "last year"
+       ],
+       "a": 0,
+       "exp": "always, constantly, continually, forever."
+      },
+      {
+       "t": "mcq",
+       "q": "Câu nào dùng Quá khứ đơn đúng vì hành động lặp lại là điều quan trọng?",
+       "o": [
+        "I phoned you four times last night.",
+        "I phoning you four times last night.",
+        "I was phoning you four times last night.",
+        "I was phone you four times last night."
+       ],
+       "a": 0,
+       "exp": "Nói về số lần làm điều quan trọng: Quá khứ đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "Điều nào đúng về “while”?",
+       "o": [
+        "while + hành động ngắn",
+        "while + hành động kéo dài (tiếp diễn)",
+        "while dùng cho tương lai",
+        "while luôn đi với Quá khứ đơn"
+       ],
+       "a": 1,
+       "exp": "While thường đi với hành động đang diễn ra kéo dài."
+      },
+      {
+       "t": "mcq",
+       "q": "“The neighbours were making so much noise, night after night.” diễn tả:",
+       "o": [
+        "hành động ngắn",
+        "sự thật",
+        "sự việc lặp lại làm bối cảnh dẫn đến hành động khác",
+        "kế hoạch"
+       ],
+       "a": 2,
+       "exp": "Bối cảnh dẫn tới việc “We had to complain”."
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: Quá khứ đơn hay Quá khứ tiếp diễn?",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Linda ____ to school when she saw the accident.",
+       "o": [
+        "was cycling",
+        "cycled",
+        "cycles",
+        "is cycling"
+       ],
+       "a": 0,
+       "exp": "Hành động đang diễn ra thì bị xen ngang."
+      },
+      {
+       "t": "mcq",
+       "q": "They were camping when it ____ to rain.",
+       "o": [
+        "starts",
+        "were starting",
+        "started",
+        "was starting"
+       ],
+       "a": 2,
+       "exp": "Hành động ngắn xen vào: Quá khứ đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "She was doing the dishes while I ____ to music.",
+       "o": [
+        "listen",
+        "was listening",
+        "am listening",
+        "listened"
+       ],
+       "a": 1,
+       "exp": "Hai hành động song song: cả hai tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ you four times last night. Where were you?",
+       "o": [
+        "phoned",
+        "am phoning",
+        "phone",
+        "was phoning"
+       ],
+       "a": 0,
+       "exp": "Hành động lặp lại quan trọng: Quá khứ đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "My boss ____ constantly phoning me in my last job. I hated it.",
+       "o": [
+        "is",
+        "was",
+        "were",
+        "did"
+       ],
+       "a": 1,
+       "exp": "was constantly phoning: phàn nàn."
+      },
+      {
+       "t": "mcq",
+       "q": "I didn’t make the meeting; I ____ to Rome.",
+       "o": [
+        "travelled",
+        "travel",
+        "was travelling",
+        "am travelling"
+       ],
+       "a": 2,
+       "exp": "Lý do/bối cảnh: tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "At 7 p.m. last night they ____ TV.",
+       "o": [
+        "watch",
+        "are watching",
+        "were watching",
+        "watched"
+       ],
+       "a": 2,
+       "exp": "Thời điểm cụ thể: tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ the accident while I was cycling. (see)",
+       "o": [
+        "saw",
+        "was seeing",
+        "am seeing",
+        "see"
+       ],
+       "a": 0,
+       "exp": "Hành động ngắn xen vào: saw."
+      },
+      {
+       "t": "mcq",
+       "q": "I was reading when the phone ____.",
+       "o": [
+        "rang",
+        "was ringing",
+        "rings",
+        "is ringing"
+       ],
+       "a": 0,
+       "exp": "Hành động xen vào: Quá khứ đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "She ____ for the bus when she met her friend.",
+       "o": [
+        "waits",
+        "was waiting",
+        "is waiting",
+        "waited"
+       ],
+       "a": 1,
+       "exp": "Đang chờ thì gặp bạn."
+      },
+      {
+       "t": "mcq",
+       "q": "While we were cooking, the lights ____ out.",
+       "o": [
+        "were going",
+        "go",
+        "are going",
+        "went"
+       ],
+       "a": 3,
+       "exp": "Việc ngắn xảy ra xen vào: went."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ cooking all morning because we had 15 guests.",
+       "o": [
+        "was",
+        "did",
+        "are",
+        "were"
+       ],
+       "a": 3,
+       "exp": "we + were + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "Yesterday I ____ to the market and bought some fruit.",
+       "o": [
+        "was going",
+        "went",
+        "go",
+        "am going"
+       ],
+       "a": 1,
+       "exp": "Chuỗi hành động hoàn tất: Quá khứ đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ the answer. (know)",
+       "o": [
+        "was knowing",
+        "knew",
+        "know",
+        "am knowing"
+       ],
+       "a": 1,
+       "exp": "know là động từ trạng thái, không dùng tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "He ____ always ____ his keys! (phàn nàn)",
+       "o": [
+        "was / lost",
+        "did / lose",
+        "is / losing",
+        "was / losing"
+       ],
+       "a": 3,
+       "exp": "was always losing."
+      },
+      {
+       "t": "mcq",
+       "q": "What ____ you doing when I called?",
+       "o": [
+        "was",
+        "did",
+        "were",
+        "are"
+       ],
+       "a": 2,
+       "exp": "were you doing = lúc đó bạn đang làm gì."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: Tổng hợp các thì quá khứ",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "When I arrived, they ____ dinner.",
+       "o": [
+        "have",
+        "was having",
+        "had",
+        "were having"
+       ],
+       "a": 3,
+       "exp": "Lúc tôi đến, họ đang ăn dở."
+      },
+      {
+       "t": "mcq",
+       "q": "He ____ a shower when the phone rang.",
+       "o": [
+        "is taking",
+        "takes",
+        "was taking",
+        "took"
+       ],
+       "a": 2,
+       "exp": "Đang tắm thì điện thoại reo."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ to bed at 11 p.m. last night.",
+       "o": [
+        "went",
+        "was going",
+        "go",
+        "am going"
+       ],
+       "a": 0,
+       "exp": "Một hành động hoàn tất tại mốc thời gian: Quá khứ đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "She was cooking and he ____ the news.",
+       "o": [
+        "is watching",
+        "was watching",
+        "watched",
+        "watches"
+       ],
+       "a": 1,
+       "exp": "Hai hành động cùng lúc."
+      },
+      {
+       "t": "mcq",
+       "q": "We ____ in Hue for three years. (đã kết thúc)",
+       "o": [
+        "are living",
+        "live",
+        "lived",
+        "were living"
+       ],
+       "a": 2,
+       "exp": "Khoảng thời gian đã kết thúc: Quá khứ đơn."
+      },
+      {
+       "t": "mcq",
+       "q": "Where ____ you last night?",
+       "o": [
+        "was",
+        "are",
+        "were",
+        "did"
+       ],
+       "a": 2,
+       "exp": "to be quá khứ."
+      },
+      {
+       "t": "mcq",
+       "q": "I ____ him yesterday, but he didn’t see me.",
+       "o": [
+        "am seeing",
+        "see",
+        "saw",
+        "was seeing"
+       ],
+       "a": 2,
+       "exp": "Hành động hoàn tất."
+      },
+      {
+       "t": "mcq",
+       "q": "They ____ TV when the light went out.",
+       "o": [
+        "watched",
+        "watch",
+        "are watching",
+        "were watching"
+       ],
+       "a": 3,
+       "exp": "Đang xem thì mất điện."
+      },
+      {
+       "t": "mcq",
+       "q": "He ____ to school by bike when he was a child. (thói quen quá khứ)",
+       "o": [
+        "used to go",
+        "goes",
+        "was going",
+        "is used to go"
+       ],
+       "a": 0,
+       "exp": "Thói quen đã bỏ: used to + Vinf."
+      },
+      {
+       "t": "mcq",
+       "q": "It was raining, so I ____ an umbrella.",
+       "o": [
+        "am taking",
+        "was taking",
+        "take",
+        "took"
+       ],
+       "a": 3,
+       "exp": "Hành động hoàn tất do bối cảnh."
+      },
+      {
+       "t": "mcq",
+       "q": "Lúc 8 giờ tối qua, tôi đang học bài.",
+       "o": [
+        "At 8 p.m. last night I was studying.",
+        "At 8 p.m. last night I study.",
+        "At 8 p.m. last night I studied.",
+        "At 8 p.m. last night I am studying."
+       ],
+       "a": 0,
+       "exp": "Thời điểm cụ thể + đang diễn ra → tiếp diễn."
+      },
+      {
+       "t": "mcq",
+       "q": "Tôi đã học xong bài lúc 8 giờ.",
+       "o": [
+        "I was finishing my homework at 8.",
+        "I finish my homework at 8.",
+        "I am finishing my homework at 8.",
+        "I finished my homework at 8."
+       ],
+       "a": 3,
+       "exp": "Hành động hoàn tất: Quá khứ đơn."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: Điền từ (chia dạng đúng)",
+     "items": [
+      {
+       "t": "fill",
+       "q": "They ____ (watch) TV at 7 p.m. last night.",
+       "a": [
+        "were watching"
+       ],
+       "exp": "Thời điểm cụ thể: were watching.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "Linda ____ (cycle) to school when she saw the accident.",
+       "a": [
+        "was cycling"
+       ],
+       "exp": "Hành động dài bị xen ngang.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "They were camping when it ____ (start) to rain.",
+       "a": [
+        "started"
+       ],
+       "exp": "Hành động ngắn xen vào.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "She ____ (do) the dishes while I was listening to music.",
+       "a": [
+        "was doing"
+       ],
+       "exp": "Hai hành động cùng lúc.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "I ____ (phone) you four times last night.",
+       "a": [
+        "phoned"
+       ],
+       "exp": "Số lần quan trọng → Quá khứ đơn.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "He ____ (not sleep) when I arrived.",
+       "a": [
+        "wasn’t sleeping",
+        "was not sleeping"
+       ],
+       "exp": "Phủ định tiếp diễn.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "____ you ____ (study) at 9 p.m.? Điền từ đầu tiên:",
+       "a": [
+        "Were"
+       ],
+       "exp": "Were you studying…?",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "We ____ (cook) all morning because we had 15 guests.",
+       "a": [
+        "were cooking"
+       ],
+       "exp": "Nhấn mạnh sự kéo dài.",
+       "hint": "2 từ"
+      },
+      {
+       "t": "fill",
+       "q": "I ____ (know) the answer. (stative)",
+       "a": [
+        "knew"
+       ],
+       "exp": "know là động từ trạng thái, không tiếp diễn.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "She was ____ losing her keys! (phàn nàn: forever / always)",
+       "a": [
+        "always",
+        "forever",
+        "constantly"
+       ],
+       "exp": "always/forever/constantly + tiếp diễn quá khứ = phàn nàn.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "I was reading when the phone ____ (ring).",
+       "a": [
+        "rang"
+       ],
+       "exp": "ring – rang, hành động ngắn xen vào.",
+       "hint": "1 từ"
+      },
+      {
+       "t": "fill",
+       "q": "While I ____ (walk) home, it started to rain.",
+       "a": [
+        "was walking"
+       ],
+       "exp": "while + hành động dài.",
+       "hint": "2 từ"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

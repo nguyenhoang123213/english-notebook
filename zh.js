@@ -38,7 +38,7 @@ async function seed() {
 }
 
 /* ---------- khung ---------- */
-const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '🃏 Thẻ từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['ex', '✏️ Bài tập']];
+const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '🃏 Thẻ từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['ex', '✏️ Bài tập'], ['vx', '🧩 Bài tập từ vựng']];
 function go(v, lid) { stopSay(); ui.playing = false; if (lid) ui.lid = lid; ui.view = v; if (v === 'cards') ui.cs = null; if (v === 'ex') ui.ex = null; render(); window.scrollTo(0, 0); }
 function render() {
   clearTimeout(ui.wt);
@@ -106,7 +106,7 @@ VIEWS.cards = bar => {
   const front = `<div class="hanzi cn">${esc(w.h)}</div>${S.settings.py || C.flip ? `<div class="pinyin">${esc(w.p)}</div>` : ''}`;
   const back = C.flip ? `<div class="mean">${esc(w.m)}</div><div class="small muted">${esc(w.pos || '')}${w.note ? ' · ' + esc(w.note) : ''}</div>${w.ex ? `<div class="exbox"><div class="row"><span class="cn" style="font-size:19px">${esc(w.ex.h)}</span><button class="ico" data-say="${esc(w.ex.h)}">🔊</button></div><div class="py small">${esc(w.ex.p)}</div><div class="small muted">${esc(w.ex.vi)}</div></div>` : ''}` : '';
   const pv = C.flip ? pvOf(id) : null, grades = C.flip ? (pv ? `<div class="grades" style="grid-template-columns:repeat(4,1fr)">${[1, 2, 3, 4].map(g => `<button class="g${g}" data-grade="${g}"><small style="font-weight:800;color:inherit">${pv.rec[g].label}</small><b>${GN[g]}</b> (${g})</button>`).join('')}</div>` : `<p class="muted small">${SRS.err ? '⚠ ' + esc(SRS.err) : '⏳ Đang nạp thư viện FSRS...'}</p>`) : `<div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" data-act="flip">Hiện đáp án (Space)</button></div>`;
-  return bar + `<div class="row small muted"><span>${counts}</span><span class="sp"></span><span>${c.b === 0 ? 'Từ mới' : c.st === 'L' ? 'Đang học lại' : 'Ôn tập'} · đã làm ${C.done}</span></div><div class="card fc">${front}<button class="ico" data-say="${esc(w.h)}" title="Nghe">🔊</button>${back}</div>${grades}`;
+  return bar + `<div class="row small muted"><span>${counts}</span><span class="sp"></span><button class="btn sm" data-vx="word" data-id="${esc(id)}">✏️ Bài tập</button> <span>${c.b === 0 ? 'Từ mới' : c.st === 'L' ? 'Đang học lại' : 'Ôn tập'} · đã làm ${C.done}</span></div><div class="card fc">${front}<button class="ico" data-say="${esc(w.h)}" title="Nghe">🔊</button>${back}</div>${grades}`;
 };
 function grade(g) {
   const C = ui.cs; if (!C || !C.cur || !C.flip || !SRS.ok) return; const id = C.cur, c = S.cards[id] = S.cards[id] || { b: 0, due: 0, st: 'N', iv: 0, ease: 2.5, lapses: 0, n: 0 };
@@ -224,4 +224,10 @@ try { speechSynthesis.addEventListener('voiceschanged', () => { if (ui.view === 
 ui.lid = L()[0] ? L()[0].id : null;
 render(); seed();
 
+
+/* ---------- Bài tập từ vựng tự sinh (vx.js) ---------- */
+if (window.VX) {
+  VX.init({ lang: 'zh', say: t => say(t), rerender: () => { if (ui.view === 'vx') render(); }, items: () => L().flatMap(l => l.vocab.map(w => ({ id: cid(l, w), grp: l.id, grpName: 'Buổi ' + l.no + ': ' + (l.viTitle || l.title), t: w.h, r: w.p, m: w.m, pos: w.pos || '', ex: w.ex ? w.ex.h : '', exR: w.ex ? w.ex.p : '', exM: w.ex ? w.ex.vi : '', note: w.note || '' }))) });
+  VIEWS.vx = bar => VX.launcher();
+}
 if (window.SRS) { SRS.onReady(() => { try { render(); } catch (e) { } }); SRS.onFail(() => { try { render(); } catch (e) { } }); }
