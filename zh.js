@@ -124,7 +124,7 @@ VIEWS.cards = bar => {
   <div class="card"><b>Cách lặp lại (giống Anki)</b><ul class="muted small" style="margin:6px 0 0;padding-left:18px"><li><b>4 nút</b> Again, Hard, Good, Easy, phía trên mỗi nút là thời gian thẻ sẽ gặp lại.</li><li><b>Thẻ mới</b>: Learning steps <b>1m, 10m</b>. Again về bước đầu, Hard ở mức trung gian, Good sang bước kế, Easy tốt nghiệp ngay.</li><li><b>Review</b>: thuật toán <b>FSRS</b> (thư viện ts-fsrs) tính riêng cho từng thẻ. Bấm Again ở Review thì thẻ vào <b>Relearning 10m</b> rồi quay lại Review.</li><li>Thẻ chỉ hiện lại đúng giờ, không lặp theo số thẻ; ôn muộn thì tính theo thời điểm thực tế.</li></ul></div>`;
   const now = Date.now(), lr = lrnCards(), dueL = lr.filter(x => card(x.id).due <= now);
   C.pool = C.pool.filter((x, i, a) => a.indexOf(x) === i && findW(x) && (card(x).b === 0 || card(x).st !== 'L'));
-  let id = C.force || (dueL.length ? dueL[0].id : (C.pool[0] || null)); if (id && !findW(id)) { C.pool = C.pool.filter(x => x !== id); C.force = null; id = C.pool[0] || null; } C.cur = id;
+  let id = C.cur && findW(C.cur) ? C.cur : (C.force || (dueL.length ? dueL[0].id : (C.pool[0] || null))); if (id && !findW(id)) { C.pool = C.pool.filter(x => x !== id); C.force = null; id = C.pool[0] || null; } C.cur = id;
   const nNew = C.pool.filter(x => card(x).b === 0).length, nRev = C.pool.length - nNew, counts = `<span style="color:#2563eb">Mới ${nNew}</span> · <span style="color:#dc2626">Đang học ${lr.length}</span> · <span style="color:#16a34a">Ôn ${nRev}</span>`;
   if (!id) {
     if (lr.length) { const w = card(lr[0].id).due - now; ui.wt = setTimeout(() => { if (ui.view === 'cards') render(); }, Math.min(1000, Math.max(200, w))); return bar + `<div class="row small muted"><span>${counts}</span><span class="sp"></span><span>Đã làm ${C.done}</span></div><div class="card" style="text-align:center"><div class="score">⏳</div><h2>Thẻ tiếp theo sau ${mmss(w)}</h2><p class="muted">Bạn còn ${lr.length} thẻ đang học lại. App chờ đến đúng giờ để nhắc, giúp nhớ hiệu quả hơn là lặp lại ngay.</p><div class="row" style="justify-content:center"><button class="btn" data-act="early">Học sớm thẻ này</button><button class="btn" data-go="home">Nghỉ, về tổng quan</button></div></div>`; }
@@ -141,7 +141,7 @@ function grade(g) {
   let p = pvOf(id); if (Date.now() - p.now > 60000) p = SRS.preview(c, new Date()); /* ôn muộn: tính lại theo giờ thật */
   if (c.b === 0 && !c.f) dayRec().nw++; dayRec().rv++; if (C.pool[0] === id) C.pool.shift();
   SRS.apply(c, p, g); c.st = SRS.isLearning(c) ? 'L' : 'R'; c.iv = c.f.scheduled_days; c.n = (c.n || 0) + 1; if (g === 1) c.lapses = (c.lapses || 0) + 1;
-  if (c.st === 'R') C.done++; C.force = null; C.flip = false; C.pv = null; save(); render();
+  if (c.st === 'R') C.done++; C.force = null; C.cur = null; C.flip = false; C.pv = null; save(); render();
 }
 
 
@@ -220,7 +220,7 @@ document.addEventListener('click', e => {
   if (d.tk != null) { const E = ui.ex; if (E.done) return; E.ord.push(+d.tk); render(); return; }
   if (d.un != null) { const E = ui.ex; if (E.done) return; E.ord = E.ord.filter(i => i !== +d.un); render(); return; }
   const a = d.act, C = ui.cs, E = ui.ex;
-  if (a === 'start') { C.started = true; render(); }
+  if (a === 'start') { C.started = true; C.cur = null; render(); }
   else if (a === 'flip') { if (C && C.cur) { C.flip = true; render(); const f = findW(C.cur); if (f) say(f.w.h); } }
   else if (a === 'early') { const x = lrnCards()[0]; if (x) { C.force = x.id; render(); } }
   else if (a === 'playall') { const l = curL(), tx = l.texts[ui.ti || 0]; sayAll(tx.lines); }
