@@ -1367,6 +1367,270 @@
        "exp": "我每天早上都跑步。"
       }
      ]
+    },
+    {
+     "id": "t5",
+     "title": "第五课文：周末做什么",
+     "viTitle": "Cuối tuần làm gì",
+     "scene": "Hai người bạn kể về cuối tuần của mình.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "周末你常常做什么？",
+       "p": "Zhōumò nǐ chángcháng zuò shénme?",
+       "vi": "Cuối tuần bạn thường làm gì?"
+      },
+      {
+       "s": "B",
+       "h": "我常常先去公园跑步，然后回家吃早饭。",
+       "p": "Wǒ chángcháng xiān qù gōngyuán pǎobù, ránhòu huí jiā chī zǎofàn.",
+       "vi": "Tôi thường trước tiên ra công viên chạy bộ, sau đó về nhà ăn sáng."
+      },
+      {
+       "s": "A",
+       "h": "你很少睡懒觉吗？",
+       "p": "Nǐ hěn shǎo shuì lǎnjiào ma?",
+       "vi": "Bạn ít khi ngủ nướng à?"
+      },
+      {
+       "s": "B",
+       "h": "是的，我每天都六点起床。",
+       "p": "Shì de, wǒ měitiān dōu liù diǎn qǐchuáng.",
+       "vi": "Đúng vậy, ngày nào tôi cũng dậy lúc sáu giờ."
+      },
+      {
+       "s": "A",
+       "h": "吃完早饭以后呢？",
+       "p": "Chīwán zǎofàn yǐhòu ne?",
+       "vi": "Sau khi ăn sáng xong thì sao?"
+      },
+      {
+       "s": "B",
+       "h": "我先听一会儿音乐，然后去看朋友。",
+       "p": "Wǒ xiān tīng yíhuìr yīnyuè, ránhòu qù kàn péngyou.",
+       "vi": "Tôi nghe nhạc một lát trước, sau đó đi thăm bạn."
+      },
+      {
+       "s": "A",
+       "h": "你不累吗？",
+       "p": "Nǐ bú lèi ma?",
+       "vi": "Bạn không mệt sao?"
+      },
+      {
+       "s": "B",
+       "h": "不累，运动以后我觉得身体很好。",
+       "p": "Bú lèi, yùndòng yǐhòu wǒ juéde shēntǐ hěn hǎo.",
+       "vi": "Không mệt, sau khi vận động tôi thấy cơ thể rất khỏe."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "B 周末先做什么？",
+       "o": [
+        "去公园跑步",
+        "吃早饭",
+        "听音乐"
+       ],
+       "a": 0,
+       "exp": "我常常先去公园跑步。"
+      },
+      {
+       "q": "吃完早饭以后，B 做什么？",
+       "o": [
+        "先听音乐，然后去看朋友",
+        "去上课",
+        "回去睡觉"
+       ],
+       "a": 0,
+       "exp": "我先听一会儿音乐，然后去看朋友。"
+      },
+      {
+       "q": "B 为什么不累？",
+       "o": [
+        "运动以后身体很好",
+        "他睡得很多",
+        "他不去公园"
+       ],
+       "a": 0,
+       "exp": "运动以后我觉得身体很好。"
+      }
+     ]
+    },
+    {
+     "id": "t6",
+     "title": "第六课文：在医院",
+     "viTitle": "Ở bệnh viện",
+     "scene": "Bác sĩ (A) khám cho bệnh nhân (B).",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你哪儿不舒服？",
+       "p": "Nǐ nǎr bù shūfu?",
+       "vi": "Bạn khó chịu ở đâu?"
+      },
+      {
+       "s": "B",
+       "h": "我头疼，还有点儿发烧。",
+       "p": "Wǒ tóuténg, hái yǒudiǎnr fāshāo.",
+       "vi": "Tôi đau đầu, còn hơi sốt."
+      },
+      {
+       "s": "A",
+       "h": "你是不是昨天没睡好？",
+       "p": "Nǐ shì bu shì zuótiān méi shuì hǎo?",
+       "vi": "Có phải hôm qua bạn ngủ không ngon không?"
+      },
+      {
+       "s": "B",
+       "h": "是的，我昨天很忙，睡得很晚。",
+       "p": "Shì de, wǒ zuótiān hěn máng, shuì de hěn wǎn.",
+       "vi": "Vâng, hôm qua tôi rất bận, ngủ rất muộn."
+      },
+      {
+       "s": "A",
+       "h": "你先吃药，然后多休息。",
+       "p": "Nǐ xiān chī yào, ránhòu duō xiūxi.",
+       "vi": "Bạn uống thuốc trước, sau đó nghỉ ngơi nhiều."
+      },
+      {
+       "s": "B",
+       "h": "我每天吃几次药？",
+       "p": "Wǒ měitiān chī jǐ cì yào?",
+       "vi": "Mỗi ngày tôi uống thuốc mấy lần?"
+      },
+      {
+       "s": "A",
+       "h": "每天吃三次，饭后吃。",
+       "p": "Měitiān chī sān cì, fàn hòu chī.",
+       "vi": "Mỗi ngày uống ba lần, uống sau bữa ăn."
+      },
+      {
+       "s": "B",
+       "h": "谢谢医生，我知道了。",
+       "p": "Xièxie yīshēng, wǒ zhīdào le.",
+       "vi": "Cảm ơn bác sĩ, tôi biết rồi."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "B 哪儿不舒服？",
+       "o": [
+        "头疼，有点儿发烧",
+        "肚子疼",
+        "腿疼"
+       ],
+       "a": 0,
+       "exp": "我头疼，还有点儿发烧。"
+      },
+      {
+       "q": "医生说先做什么？",
+       "o": [
+        "先吃药",
+        "先去跑步",
+        "先去上课"
+       ],
+       "a": 0,
+       "exp": "你先吃药，然后多休息。"
+      },
+      {
+       "q": "每天吃几次药？",
+       "o": [
+        "三次",
+        "两次",
+        "一次"
+       ],
+       "a": 0,
+       "exp": "每天吃三次，饭后吃。"
+      }
+     ]
+    },
+    {
+     "id": "t7",
+     "title": "第七课文：你弟弟多高？",
+     "viTitle": "Em trai bạn cao bao nhiêu?",
+     "scene": "Hai người nói về chiều cao và việc vận động.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你弟弟多大了？",
+       "p": "Nǐ dìdi duō dà le?",
+       "vi": "Em trai bạn bao nhiêu tuổi rồi?"
+      },
+      {
+       "s": "B",
+       "h": "他十二岁了。",
+       "p": "Tā shí'èr suì le.",
+       "vi": "Nó mười hai tuổi rồi."
+      },
+      {
+       "s": "A",
+       "h": "他多高？",
+       "p": "Tā duō gāo?",
+       "vi": "Nó cao bao nhiêu?"
+      },
+      {
+       "s": "B",
+       "h": "他一米五。",
+       "p": "Tā yì mǐ wǔ.",
+       "vi": "Nó cao một mét năm."
+      },
+      {
+       "s": "A",
+       "h": "你呢？你多高？",
+       "p": "Nǐ ne? Nǐ duō gāo?",
+       "vi": "Còn bạn? Bạn cao bao nhiêu?"
+      },
+      {
+       "s": "B",
+       "h": "我一米六五。",
+       "p": "Wǒ yì mǐ liù wǔ.",
+       "vi": "Tôi cao một mét sáu lăm."
+      },
+      {
+       "s": "A",
+       "h": "你们都很高！你们常常运动吗？",
+       "p": "Nǐmen dōu hěn gāo! Nǐmen chángcháng yùndòng ma?",
+       "vi": "Hai người đều cao! Hai người có thường vận động không?"
+      },
+      {
+       "s": "B",
+       "h": "常常，弟弟每天都跑步。",
+       "p": "Chángcháng, dìdi měitiān dōu pǎobù.",
+       "vi": "Thường xuyên, em trai ngày nào cũng chạy bộ."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "弟弟多大了？",
+       "o": [
+        "十二岁",
+        "十五岁",
+        "八岁"
+       ],
+       "a": 0,
+       "exp": "他十二岁了。"
+      },
+      {
+       "q": "弟弟多高？",
+       "o": [
+        "一米五",
+        "一米六五",
+        "一米四"
+       ],
+       "a": 0,
+       "exp": "他一米五。"
+      },
+      {
+       "q": "弟弟每天做什么？",
+       "o": [
+        "跑步",
+        "听音乐",
+        "踢足球"
+       ],
+       "a": 0,
+       "exp": "弟弟每天都跑步。"
+      }
+     ]
     }
    ],
    "groups": {

@@ -1023,6 +1023,270 @@
        "exp": "我也喜欢踢足球。"
       }
      ]
+    },
+    {
+     "id": "t4",
+     "title": "第四课文：我最喜欢的运动",
+     "viTitle": "Môn thể thao tôi thích nhất",
+     "scene": "Hai người bạn nói về môn thể thao yêu thích.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你喜欢什么运动？",
+       "p": "Nǐ xǐhuan shénme yùndòng?",
+       "vi": "Bạn thích môn thể thao nào?"
+      },
+      {
+       "s": "B",
+       "h": "我最喜欢踢足球。",
+       "p": "Wǒ zuì xǐhuan tī zúqiú.",
+       "vi": "Tôi thích nhất là đá bóng."
+      },
+      {
+       "s": "A",
+       "h": "为什么？",
+       "p": "Wèishénme?",
+       "vi": "Tại sao?"
+      },
+      {
+       "s": "B",
+       "h": "因为踢足球很有意思，也可以认识新朋友。",
+       "p": "Yīnwèi tī zúqiú hěn yǒuyìsi, yě kěyǐ rènshi xīn péngyou.",
+       "vi": "Vì đá bóng rất thú vị, cũng có thể làm quen bạn mới."
+      },
+      {
+       "s": "A",
+       "h": "你什么时候踢？",
+       "p": "Nǐ shénme shíhou tī?",
+       "vi": "Khi nào bạn đá?"
+      },
+      {
+       "s": "B",
+       "h": "我每个星期六都和朋友一起踢。",
+       "p": "Wǒ měi ge xīngqīliù dōu hé péngyou yìqǐ tī.",
+       "vi": "Thứ bảy nào tôi cũng đá cùng bạn bè."
+      },
+      {
+       "s": "A",
+       "h": "我也想去，可以吗？",
+       "p": "Wǒ yě xiǎng qù, kěyǐ ma?",
+       "vi": "Tôi cũng muốn đi, được không?"
+      },
+      {
+       "s": "B",
+       "h": "当然可以！我们一起去吧。",
+       "p": "Dāngrán kěyǐ! Wǒmen yìqǐ qù ba.",
+       "vi": "Tất nhiên được! Chúng ta cùng đi nhé."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "B 最喜欢什么运动？",
+       "o": [
+        "踢足球",
+        "跑步",
+        "游泳"
+       ],
+       "a": 0,
+       "exp": "我最喜欢踢足球。"
+      },
+      {
+       "q": "他们什么时候踢足球？",
+       "o": [
+        "每个星期六",
+        "每天早上",
+        "星期五晚上"
+       ],
+       "a": 0,
+       "exp": "我每个星期六都和朋友一起踢。"
+      },
+      {
+       "q": "A 想做什么？",
+       "o": [
+        "想和 B 一起去踢足球",
+        "想买新足球",
+        "想去北京旅游"
+       ],
+       "a": 0,
+       "exp": "我也想去，可以吗？"
+      }
+     ]
+    },
+    {
+     "id": "t5",
+     "title": "第五课文：我的房间",
+     "viTitle": "Phòng của tôi",
+     "scene": "Hai người bạn nói về căn phòng và con mèo.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你的房间大不大？",
+       "p": "Nǐ de fángjiān dà bú dà?",
+       "vi": "Phòng của bạn có lớn không?"
+      },
+      {
+       "s": "B",
+       "h": "不太大，可是很干净。",
+       "p": "Bú tài dà, kěshì hěn gānjìng.",
+       "vi": "Không lớn lắm, nhưng rất sạch sẽ."
+      },
+      {
+       "s": "A",
+       "h": "房间里有什么？",
+       "p": "Fángjiān lǐ yǒu shénme?",
+       "vi": "Trong phòng có gì?"
+      },
+      {
+       "s": "B",
+       "h": "有一张床、一个桌子和一把椅子。",
+       "p": "Yǒu yì zhāng chuáng, yí ge zhuōzi hé yì bǎ yǐzi.",
+       "vi": "Có một cái giường, một cái bàn và một cái ghế."
+      },
+      {
+       "s": "A",
+       "h": "你的猫呢？",
+       "p": "Nǐ de māo ne?",
+       "vi": "Còn con mèo của bạn đâu?"
+      },
+      {
+       "s": "B",
+       "h": "它坐在椅子上睡觉。",
+       "p": "Tā zuò zài yǐzi shàng shuìjiào.",
+       "vi": "Nó đang ngồi trên ghế ngủ."
+      },
+      {
+       "s": "A",
+       "h": "那你的书呢？",
+       "p": "Nà nǐ de shū ne?",
+       "vi": "Thế sách của bạn đâu?"
+      },
+      {
+       "s": "B",
+       "h": "书在桌子旁边。",
+       "p": "Shū zài zhuōzi pángbiān.",
+       "vi": "Sách ở bên cạnh bàn."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "B 的房间怎么样？",
+       "o": [
+        "不太大，很干净",
+        "很大，很旧",
+        "很小，很脏"
+       ],
+       "a": 0,
+       "exp": "不太大，可是很干净。"
+      },
+      {
+       "q": "猫在哪儿？",
+       "o": [
+        "坐在椅子上",
+        "在床上",
+        "在桌子旁边"
+       ],
+       "a": 0,
+       "exp": "它坐在椅子上睡觉。"
+      },
+      {
+       "q": "书在哪儿？",
+       "o": [
+        "桌子旁边",
+        "椅子上",
+        "床上"
+       ],
+       "a": 0,
+       "exp": "书在桌子旁边。"
+      }
+     ]
+    },
+    {
+     "id": "t6",
+     "title": "第六课文：这只猫真可爱",
+     "viTitle": "Con mèo này thật đáng yêu",
+     "scene": "Hai người xem mèo ở cửa hàng thú cưng.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你看，这只猫又大又可爱！",
+       "p": "Nǐ kàn, zhè zhī māo yòu dà yòu kě'ài!",
+       "vi": "Bạn xem, con mèo này vừa to vừa đáng yêu!"
+      },
+      {
+       "s": "B",
+       "h": "是啊，它的眼睛又大又圆。",
+       "p": "Shì a, tā de yǎnjing yòu dà yòu yuán.",
+       "vi": "Đúng vậy, mắt nó vừa to vừa tròn."
+      },
+      {
+       "s": "A",
+       "h": "你觉得它几岁？",
+       "p": "Nǐ juéde tā jǐ suì?",
+       "vi": "Bạn nghĩ nó mấy tuổi?"
+      },
+      {
+       "s": "B",
+       "h": "我觉得它两岁。",
+       "p": "Wǒ juéde tā liǎng suì.",
+       "vi": "Tôi nghĩ nó hai tuổi."
+      },
+      {
+       "s": "A",
+       "h": "你要买它吗？",
+       "p": "Nǐ yào mǎi tā ma?",
+       "vi": "Bạn có muốn mua nó không?"
+      },
+      {
+       "s": "B",
+       "h": "不，我不想买，我只想看看。",
+       "p": "Bù, wǒ bù xiǎng mǎi, wǒ zhǐ xiǎng kànkan.",
+       "vi": "Không, tôi không muốn mua, tôi chỉ muốn xem thôi."
+      },
+      {
+       "s": "A",
+       "h": "为什么？",
+       "p": "Wèishénme?",
+       "vi": "Tại sao?"
+      },
+      {
+       "s": "B",
+       "h": "因为我已经有一只猫了。",
+       "p": "Yīnwèi wǒ yǐjīng yǒu yì zhī māo le.",
+       "vi": "Vì tôi đã có một con mèo rồi."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "这只猫怎么样？",
+       "o": [
+        "又大又可爱",
+        "又小又瘦",
+        "又老又懒"
+       ],
+       "a": 0,
+       "exp": "这只猫又大又可爱！"
+      },
+      {
+       "q": "B 觉得猫几岁？",
+       "o": [
+        "两岁",
+        "三岁",
+        "五岁"
+       ],
+       "a": 0,
+       "exp": "我觉得它两岁。"
+      },
+      {
+       "q": "B 为什么不买？",
+       "o": [
+        "他已经有一只猫了",
+        "他没有钱",
+        "他不喜欢猫"
+       ],
+       "a": 0,
+       "exp": "因为我已经有一只猫了。"
+      }
+     ]
     }
    ]
   }

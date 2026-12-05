@@ -60,7 +60,7 @@ async function seed() {
 
 /* ---------- khung ---------- */
 const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '📚 Từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['ai', '🤖 Trợ lý AI']], GRP = { cards: 'cards', vx: 'cards', grammar: 'grammar', ex: 'grammar' };
-const subNav = v => { const A = GRP[v] === 'cards' ? [['cards', '🃏 Thẻ ghi nhớ'], ['vx', '✏️ Bài tập từ vựng'], ['list', '📋 Danh sách']] : [['grammar', '📘 Bài giảng'], ['ex', '✏️ Bài tập ngữ pháp']]; return `<div class="seg" role="tablist">${A.map(x => `<button role="tab" aria-selected="${x[0] === v}" class="${x[0] === v ? 'on' : ''}" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`; };
+const subNav = v => { const A = GRP[v] === 'cards' ? [['cards', '🃏 Thẻ ghi nhớ'], ['vx', '✏️ Bài tập từ vựng']] : [['grammar', '📘 Bài giảng'], ['ex', '✏️ Bài tập ngữ pháp']]; return `<div class="seg" role="tablist">${A.map(x => `<button role="tab" aria-selected="${x[0] === v}" class="${x[0] === v ? 'on' : ''}" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`; };
 function go(v, lid) { stopSay(); ui.playing = false; if (lid) ui.lid = lid; ui.view = v; if (v === 'cards') ui.cs = null; if (v === 'list') { /* chỉ xem */ } if (v === 'ex') ui.ex = null; render(); window.scrollTo(0, 0); }
 function render() {
   clearTimeout(ui.wt);
@@ -80,7 +80,7 @@ VIEWS.home = () => {
   <h2>Tiến độ</h2><div class="grid"><div class="stat"><b>${learned}</b><small>Từ đã học / ${ws.length}</small></div><div class="stat"><b>${due}</b><small>Từ đến hạn ôn</small></div><div class="stat"><b>${mastered}</b><small>Từ nhớ dai (cách ôn từ 3 ngày)</small></div><div class="stat"><b>${S.lessons.length}</b><small>Buổi học</small></div></div>
   <div class="row" style="margin-top:14px"><button class="btn pri" data-go="cards" data-lid="${esc(curL() ? curL().id : '')}">🃏 Học thẻ ngay</button></div>
   <h2>Các buổi học</h2>${lessons || empty()}
-  <h2>Cài đặt</h2><div class="card"><div class="row"><label>Số từ mới mỗi ngày <select data-act="npd">${[5, 10, 15, 20, 30].map(n => `<option ${n === S.settings.newPerDay ? 'selected' : ''}>${n}</option>`).join('')}</select></label><span class="sp"></span><label class="btn">📥 Nhập gói dữ liệu (.json)<input type="file" accept=".json" data-act="imp" hidden></label></div></div><h3 style="margin:16px 0 6px">Giọng đọc</h3>${voiceBox()}</div>`;
+  <details class="fold"><summary>⚙️ Cài đặt và giọng đọc</summary><div class="card"><div class="row"><label>Số từ mới mỗi ngày <select data-act="npd">${[5, 10, 15, 20, 30].map(n => `<option ${n === S.settings.newPerDay ? 'selected' : ''}>${n}</option>`).join('')}</select></label><span class="sp"></span><label class="btn">📥 Nhập gói dữ liệu (.json)<input type="file" accept=".json" data-act="imp" hidden></label></div></div><h3 style="margin:16px 0 6px">Giọng đọc</h3>${voiceBox()}</div></details>`;
 };
 
 VIEWS.list = bar => { const l = curL(); if (!l) return empty(); const rows = l.vocab.map(w => { const c = card(cid(l, w)); return `<tr><td class="hz cn">${esc(w.h)}</td><td class="py">${esc(w.p)}</td><td>${esc(w.m)}<div class="small muted">${esc(w.pos || '')}</div></td><td>${c.b === 0 ? '<span class="tag">mới</span>' : `<span class="tag">${LVN[c.b]}</span>`}</td><td><button class="ico" data-say="${esc(w.h)}" title="Nghe">🔊</button></td></tr>`; }).join(''); return bar + `<h1>Danh sách từ · Buổi ${l.no}</h1><div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>Hán tự</th><th>Pinyin</th><th>Nghĩa</th><th>Trạng thái</th><th></th></tr>${rows}</table></div>`; };
@@ -91,12 +91,13 @@ VIEWS.lesson = bar => {
   const l = curL(); if (!l) return empty();
   const rows = l.vocab.map(w => { const c = card(cid(l, w)), st = c.b === 0 ? '<span class="tag">mới</span>' : `<span class="tag">${LVN[c.b]}</span>`; return `<tr><td class="hz cn">${esc(w.h)}</td><td class="py">${esc(w.p)}</td><td>${esc(w.m)}<div class="small muted">${esc(w.pos || '')}</div></td><td>${st}</td><td><button class="ico" data-say="${esc(w.h)}" title="Nghe">🔊</button></td></tr>`; }).join('');
   const hw = (l.homework || []).map((t, i) => `<label class="chk"><input type="checkbox" data-hw="${esc(l.id)}|${i}" ${S.hw[l.id + '|' + i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('');
-  const groups = Object.keys(l.groups || {}).map(g => `<button class="btn" data-go="cards" data-grp="${g}">${esc(l.groups[g])}</button>`).join('');
+  
+  const nT = (l.texts || []).length, nG = (l.grammar || []).length, nE = sentsOf(l).length;
   return bar + `<h1 class="cn">${esc(l.title)}</h1><p class="muted" style="margin-top:-6px">${esc(l.course)} · Buổi ${l.no}${l.viTitle ? ' · ' + esc(l.viTitle) : ''}</p>
-  <div class="row"><button class="btn pri" data-go="cards" data-grp="0">🃏 Học thẻ cả buổi</button>${groups}<button class="btn" data-go="text">📖 Bài khóa</button><button class="btn" data-go="grammar">🧩 Ngữ pháp</button><button class="btn" data-go="vx">✏️ Bài tập từ vựng</button><button class="btn" data-go="ex">✏️ Bài tập ngữ pháp</button></div>
+  <div class="steps"><button data-go="cards"><b>1</b><span>Học thẻ</span><small>${l.vocab.length} từ</small></button><button data-go="text"><b>2</b><span>Bài khóa</span><small>${nT} bài</small></button><button data-go="grammar"><b>3</b><span>Ngữ pháp</span><small>${nG} điểm</small></button><button data-go="ex"><b>4</b><span>Bài tập</span><small>${nE} câu mẫu</small></button></div>
   <h2>Từ vựng (${l.vocab.length})</h2><div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>Hán tự</th><th>Pinyin</th><th>Nghĩa</th><th>Trạng thái</th><th></th></tr>${rows}</table></div>
-  <h2>Câu mẫu trong bài</h2><div class="card">${(l.sentences || []).map(s => `<div class="ex1"><div class="row"><span class="hz cn">${esc(s.h)}</span><button class="ico" data-say="${esc(s.h)}">🔊</button></div><div class="py">${esc(s.p)}</div><div class="muted">${esc(s.vi)}</div></div>`).join('')}</div>
-  <h2>Bài tập về nhà</h2><div class="card">${hw || '<span class="muted">Không có.</span>'}</div>`;
+  <details class="fold"><summary>Câu mẫu trong bài (${(l.sentences || []).length})</summary><div class="card">${(l.sentences || []).map(s => `<div class="ex1"><div class="row"><span class="hz cn">${esc(s.h)}</span><button class="ico" data-say="${esc(s.h)}">🔊</button></div><div class="py">${esc(s.p)}</div><div class="muted">${esc(s.vi)}</div></div>`).join('')}</div></details>
+  <details class="fold"><summary>Bài tập về nhà (${(l.homework || []).length})</summary><div class="card">${hw || '<span class="muted">Không có.</span>'}</div></details>`;
 };
 
 /* ---------- thẻ từ vựng: lập lịch kiểu Anki ---------- */
@@ -119,7 +120,7 @@ VIEWS.cards = bar => {
   const l = curL(); if (!l) return empty();
   if (!ui.cs) { const b = buildSession(); ui.cs = { pool: b.pool, done: 0, flip: false, started: false, info: b.info, cur: null, force: null }; }
   const C = ui.cs, b = C.info, total = b.rev + b.fresh + b.lrn;
-  if (!C.started) return bar + `<h1>Thẻ từ vựng</h1><div class="card"><p>Buổi <b>${l.no}</b>${ui.grp ? ' · ' + esc(l.groups[ui.grp]) : ''}: <b>${b.rev}</b> từ đến hạn ôn, <b>${b.fresh}</b> từ mới hôm nay, <b>${b.lrn}</b> từ đang học lại, <b>${b.soon}</b> từ chưa đến hạn (${b.total} từ tổng).</p><div class="row"><button class="btn pri" data-act="start" ${total ? '' : 'disabled'}>${total ? '▶ Bắt đầu (' + total + ' thẻ)' : 'Hôm nay đã xong'}</button><label class="small"><input type="checkbox" data-act="py" ${S.settings.py ? 'checked' : ''}> Hiện pinyin ở mặt trước</label><button class="btn" data-go="vx">✏️ Bài tập từ vựng</button></div></div>
+  if (!C.started) return bar + `<h1>Thẻ từ vựng</h1><div class="card"><p>Buổi <b>${l.no}</b>: <b>${b.rev}</b> từ đến hạn ôn, <b>${b.fresh}</b> từ mới hôm nay, <b>${b.lrn}</b> từ đang học lại, <b>${b.soon}</b> từ chưa đến hạn (${b.total} từ tổng).</p><div class="row"><button class="btn pri" data-act="start" ${total ? '' : 'disabled'}>${total ? '▶ Bắt đầu (' + total + ' thẻ)' : 'Hôm nay đã xong'}</button><label class="small"><input type="checkbox" data-act="py" ${S.settings.py ? 'checked' : ''}> Hiện pinyin ở mặt trước</label><button class="btn" data-go="vx">✏️ Bài tập từ vựng</button></div></div>
   <div class="card"><b>Cách lặp lại (giống Anki)</b><ul class="muted small" style="margin:6px 0 0;padding-left:18px"><li><b>4 nút</b> Again, Hard, Good, Easy, phía trên mỗi nút là thời gian thẻ sẽ gặp lại.</li><li><b>Thẻ mới</b>: Learning steps <b>1m, 10m</b>. Again về bước đầu, Hard ở mức trung gian, Good sang bước kế, Easy tốt nghiệp ngay.</li><li><b>Review</b>: thuật toán <b>FSRS</b> (thư viện ts-fsrs) tính riêng cho từng thẻ. Bấm Again ở Review thì thẻ vào <b>Relearning 10m</b> rồi quay lại Review.</li><li>Thẻ chỉ hiện lại đúng giờ, không lặp theo số thẻ; ôn muộn thì tính theo thời điểm thực tế.</li></ul></div>`;
   const now = Date.now(), lr = lrnCards(), dueL = lr.filter(x => card(x.id).due <= now);
   C.pool = C.pool.filter((x, i, a) => a.indexOf(x) === i && findW(x) && (card(x).b === 0 || card(x).st !== 'L'));
@@ -156,7 +157,7 @@ VIEWS.text = bar => {
   const quiz = tx.quiz.map((q, qi) => `<div class="card"><b>Câu ${qi + 1}.</b> ${esc(q.q)}<div class="row" style="margin-top:8px">${q.o.map((o, oi) => { const sel = ans[qi] === oi, right = ans[qi] != null && oi === q.a; return `<button class="btn ${ans[qi] != null ? (right ? 'pri' : sel ? 'bad' : '') : ''}" data-tq="${qi}|${oi}" ${ans[qi] != null ? 'disabled' : ''}><span class="cn">${esc(o)}</span></button>`; }).join('')}</div>${ans[qi] != null ? `<p class="small ${ans[qi] === q.a ? '' : 'muted'}" style="margin:8px 0 0">${ans[qi] === q.a ? '✔ Đúng.' : '✘ Chưa đúng.'} Trong bài: <span class="cn">${esc(q.exp)}</span></p>` : ''}</div>`).join('');
   return bar + `<h1 class="cn">${esc(tx.title)}</h1><p class="muted" style="margin-top:-6px">${esc(tx.viTitle)} · ${esc(tx.scene)}</p><div class="row" style="margin-bottom:10px">${tabs}</div>
   <div class="row" style="margin-bottom:10px"><button class="btn pri" data-act="playall">▶ Nghe cả bài</button><button class="btn" data-act="stopall">⏹ Dừng</button><label class="small"><input type="checkbox" data-act="tpy2" ${showPy ? 'checked' : ''}> Pinyin</label><label class="small"><input type="checkbox" data-act="tvi2" ${showVi ? 'checked' : ''}> Nghĩa tiếng Việt</label></div>
-  <p class="small muted" style="margin:0 0 10px">Mẹo luyện tập: tắt Pinyin và Nghĩa, nghe cả bài rồi tự đọc theo từng câu, sau đó bật lại để kiểm tra (đúng như bài tập về nhà "che pinyin và quay video"). Giọng A và B được đọc với âm điệu khác nhau.</p>
+  <details class="fold"><summary>Cách luyện hay nhất</summary><p class="small muted" style="margin:6px 0">Tắt Pinyin và Nghĩa, nghe cả bài rồi tự đọc theo từng câu, sau đó bật lại để kiểm tra. Có thể chỉnh giọng ở Tổng quan → Cài đặt.</p></details>
   <div class="dlg">${lines}</div><h2>Câu hỏi hiểu bài ${done ? `· ${ok}/${tx.quiz.length}` : ''}</h2>${quiz}${done === tx.quiz.length ? `<div class="row"><button class="btn" data-act="tredo">↻ Làm lại</button>${ti < T.length - 1 ? `<button class="btn pri" data-ti="${ti + 1}">Bài khóa tiếp theo →</button>` : ''}</div>` : ''}`;
 };
 
@@ -210,7 +211,7 @@ function autoPlay() { const E = ui.ex; if (E && E.qs[E.i] && E.qs[E.i].auto) set
 /* ---------- sự kiện ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-go],[data-say],[data-grade],[data-tq],[data-ti],[data-opt],[data-tk],[data-un],[data-act]'); if (!t || t.tagName === 'SELECT' || t.tagName === 'INPUT') return; const d = t.dataset;
-  if (d.go) { if (d.go === 'cards') { ui.grp = d.grp != null ? +d.grp || 0 : 0; } go(d.go, d.lid); return; }
+  if (d.go) { if (d.go === 'cards') { ui.grp = 0; } go(d.go, d.lid); return; }
   if (d.say) { say(d.say); return; }
   if (d.ti != null) { ui.ti = +d.ti; stopSay(); render(); return; }
   if (d.tq) { const [qi, oi] = d.tq.split('|').map(Number), l = curL(), tx = l.texts[ui.ti || 0], key = l.id + '|' + tx.id; ui.tans = ui.tans || {}; ui.tans[key] = ui.tans[key] || {}; if (ui.tans[key][qi] == null) { ui.tans[key][qi] = oi; const ok = tx.quiz[qi].a === oi, r = S.res[l.id] = S.res[l.id] || { best: 0 }; r.tx = r.tx || {}; r.tx[tx.id] = r.tx[tx.id] || { ok: 0, n: 0 }; r.tx[tx.id].n++; if (ok) r.tx[tx.id].ok++; save(); render(); } return; }

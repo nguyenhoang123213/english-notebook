@@ -96,3 +96,12 @@ nav#tabs button{white-space:nowrap}
 .fc .hanzi[data-n="2"]{width:min(400px,86vw);font-size:clamp(64px,19vw,118px)}
 .fc .hanzi[data-n="3"]{width:min(500px,90vw);font-size:clamp(54px,16vw,104px)}
 .fc .hanzi[data-n="4"],.fc .hanzi[data-n="5"]{width:min(560px,92vw);font-size:clamp(40px,12vw,84px)}
+/* v31: trang buổi học gọn */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 4px}
+.steps button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;font:inherit;cursor:pointer}
+.steps button:hover{border-color:var(--zh)}
+.steps b{grid-row:1/3;width:34px;height:34px;border-radius:50%;background:var(--zh);color:#fff;display:grid;place-items:center}
+.steps span{font-weight:800}.steps small{color:var(--muted)}
+details.fold{margin:12px 0}details.fold>summary{cursor:pointer;font-weight:800;padding:10px 4px;list-style:none}
+details.fold>summary::before{content:"▸ ";color:var(--zh)}details.fold[open]>summary::before{content:"▾ "}
+@media(max-width:600px){.steps{grid-template-columns:1fr 1fr}}
