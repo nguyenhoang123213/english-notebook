@@ -59,7 +59,7 @@ async function seed() {
 }
 
 /* ---------- khung ---------- */
-const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '📚 Từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['ai', '🤖 Trợ lý AI']], GRP = { cards: 'cards', vx: 'cards', list: 'cards', match: 'cards', grammar: 'grammar', ex: 'grammar' };
+const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '📚 Từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['ai', '🤖 Trợ lý AI']], GRP = { cards: 'cards', vx: 'cards', list: 'cards', match: 'cards', listen: 'cards', grammar: 'grammar', ex: 'grammar' };
 const subNav = v => { const A = GRP[v] === 'cards' ? [['cards', '🃏 Thẻ ghi nhớ'], ['vx', '✏️ Bài tập từ vựng']] : [['grammar', '📘 Bài giảng'], ['ex', '✏️ Bài tập ngữ pháp']]; return `<div class="seg" role="tablist">${A.map(x => `<button role="tab" aria-selected="${x[0] === v}" class="${x[0] === v ? 'on' : ''}" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`; };
 function go(v, lid) { stopSay(); ui.playing = false; if (lid) ui.lid = lid; ui.view = v; if (v === 'cards') ui.cs = null; if (v === 'list') { /* chỉ xem */ } if (v === 'ex') ui.ex = null; render(); window.scrollTo(0, 0); }
 function render() {
@@ -86,15 +86,15 @@ VIEWS.home = () => {
 
 
 /* ---------- Trung tâm Từ vựng (bố cục như Study4) ---------- */
-const VXN = { mean: 'Chọn nghĩa', han: 'Chọn chữ Hán', py: 'Chọn pinyin', fromPy: 'Pinyin → chữ Hán', listenMcq: 'Nghe – chọn chữ Hán', listenTone: 'Nghe – chọn thanh điệu', hanType: 'Gõ chữ Hán', pyType: 'Gõ pinyin', clozeMcq: 'Điền từ (chọn)', clozeType: 'Điền chữ Hán (gõ)', listenHan: 'Nghe – gõ chữ Hán', listenPy: 'Nghe – gõ pinyin', trans: 'Hiểu câu', exListen: 'Nghe câu – chọn nghĩa', order: 'Xếp câu', pos: 'Từ loại', tf: 'Đúng / Sai', make: 'Đặt câu' };
+const VXN = { build: 'Xếp chữ thành từ', dictCloze: 'Nghe câu – điền từ', dictOrder: 'Nghe câu – xếp chữ', tfCtx: 'Câu – nghĩa có khớp?', mean: 'Chọn nghĩa', han: 'Chọn chữ Hán', py: 'Chọn pinyin', fromPy: 'Pinyin → chữ Hán', listenMcq: 'Nghe – chọn chữ Hán', listenTone: 'Nghe – chọn thanh điệu', hanType: 'Gõ chữ Hán', pyType: 'Gõ pinyin', clozeMcq: 'Điền từ (chọn)', clozeType: 'Điền chữ Hán (gõ)', listenHan: 'Nghe – gõ chữ Hán', listenPy: 'Nghe – gõ pinyin', trans: 'Hiểu câu', exListen: 'Nghe câu – chọn nghĩa', order: 'Xếp câu', pos: 'Từ loại', tf: 'Đúng / Sai', make: 'Đặt câu' };
 const VM = [
   ['cards', '', '🃏', 'Flashcards', 'Học và ôn thẻ theo lịch FSRS'],
-  ['vx', 'mc', '🔘', 'Trắc nghiệm từ vựng', 'Chọn nghĩa, chữ Hán, pinyin', ['mean', 'han', 'py', 'fromPy']],
+  ['vx', 'mc', '🔘', 'Trắc nghiệm từ vựng', 'Chọn đáp án: nghĩa, chữ Hán, pinyin', ['mean', 'han', 'py', 'fromPy']],
   ['match', '', '🔗', 'Tìm cặp', 'Nối từ với nghĩa, pinyin hoặc âm thanh'],
-  ['vx', 'ls', '🎧', 'Nghe từ vựng', 'Nghe rồi chọn chữ Hán, thanh điệu', ['listenMcq', 'listenTone']],
-  ['vx', 'tr', '✍️', 'Dịch nghĩa / Điền từ', 'Gõ chữ Hán, gõ pinyin, điền vào câu', ['hanType', 'pyType', 'clozeMcq', 'clozeType']],
-  ['vx', 'dt', '⌨️', 'Nghe chính tả', 'Nghe rồi gõ chữ Hán hoặc pinyin', ['listenHan', 'listenPy']],
-  ['vx', 'cx', '💬', 'Câu và ngữ cảnh', 'Hiểu câu, xếp câu, từ loại, đặt câu', ['trans', 'exListen', 'order', 'pos', 'tf', 'make']],
+  ['listen', '', '🎧', 'Nghe nhanh', 'Bingo nghe, khớp hay không, nhớ thứ tự'],
+  ['vx', 'tr', '✍️', 'Gõ và xếp chữ', 'Gõ chữ Hán, xếp chữ thành từ, điền câu', ['hanType', 'build', 'clozeType']],
+  ['vx', 'dt', '⌨️', 'Nghe chính tả', 'Nghe từ hoặc cả câu rồi gõ, xếp lại', ['listenHan', 'dictCloze', 'dictOrder']],
+  ['vx', 'cx', '💬', 'Câu và ngữ cảnh', 'Xếp câu, bản dịch đúng/sai, đặt câu', ['order', 'tfCtx', 'tf', 'make']],
   ['list', '', '📋', 'Danh sách từ', 'Toàn bộ từ, ví dụ và trạng thái']
 ];
 const vmKey = m => m[0] + (m[1] ? ':' + m[1] : ''), curKey = () => ui.view === 'vx' ? 'vx:' + (ui.vm || 'mc') : ui.view;
@@ -123,6 +123,53 @@ VIEWS.list = bar => {
   const rows = all.filter(x => (f === 'all' || x.s === f) && (!q || (x.w.h + ' ' + x.w.p + ' ' + x.w.m).toLowerCase().includes(q))).map(x => { const w = x.w; return `<div class="zw"><div class="zw1"><span class="hz cn">${esc(w.h)}</span><span class="py">${esc(w.p)}</span><button class="ico" data-say="${esc(w.h)}" title="Nghe" aria-label="Nghe">🔊</button><span class="zs ${x.s}">${ST_LAB[x.s]}</span></div><div class="zw2"><b>${esc(w.m)}</b>${w.pos || w.note ? ` <small class="muted">${esc(w.pos || '')}${w.note ? ' · ' + esc(w.note) : ''}</small>` : ''}</div>${w.ex ? `<div class="zw3"><div class="row"><span class="cn">${esc(w.ex.h)}</span><button class="ico" data-say="${esc(w.ex.h)}" aria-label="Nghe câu">🔊</button></div><div class="py small">${esc(w.ex.p)}</div><div class="small muted">${esc(w.ex.vi)}</div></div>` : ''}</div>`; }).join('') || '<p class="muted">Không có từ nào khớp bộ lọc.</p>';
   return `<h1>📋 Danh sách từ · Buổi ${l.no}</h1><div class="zfl">${[['all', 'Tất cả'], ['n', 'Mới'], ['l', 'Đang học'], ['d', 'Cần ôn'], ['k', 'Đã nhớ']].map(a => `<button class="${f === a[0] ? 'on' : ''}" data-zv="lf" data-v="${a[0]}">${a[1]} <small>${cnt(a[0])}</small></button>`).join('')}<input type="search" data-zvq placeholder="Tìm chữ Hán, pinyin, nghĩa…" value="${esc(ui.lq || '')}" aria-label="Tìm từ"></div><div class="zwl">${rows}</div>`;
 };
+
+/* ---------- Nghe nhanh: 3 trò chơi nghe, không phải trắc nghiệm ---------- */
+const lnPool = () => { const base = (ui.lo && ui.lo.scope === 'all') ? words('all') : curL().vocab.map(w => ({ w, l: curL(), id: cid(curL(), w) })), seen = new Set(); return shuffle(base).filter(x => { if (seen.has(x.w.h)) return false; seen.add(x.w.h); return true; }); };
+const LN_KINDS = [['bingo', '🎯', 'Bingo nghe', 'Nghe một từ rồi chạm đúng ô trong lưới 3×3. Xóa sạch 9 ô càng nhanh, càng ít lỗi càng tốt.'], ['tf', '⚖️', 'Khớp hay không', 'Nghe một từ, đọc nghĩa hiện trên màn hình rồi quyết định: khớp hay không khớp. 12 lượt.'], ['seq', '🧠', 'Nhớ thứ tự', 'Nghe một dãy từ (3 rồi 4, 5 từ…), sau đó chạm lại đúng thứ tự đã nghe. Có 3 mạng.']];
+function lnSay() { const L = ui.ln; if (L && L.kind === 'bingo' && L.queue[0]) say(L.map[L.queue[0]].h); }
+function lnStart(kind) {
+  const pool = lnPool(); ui.lo = ui.lo || { scope: 'cur', py: false };
+  if (pool.length < 6) { toastZ('Cần ít nhất 6 từ khác nhau để chơi.'); return; }
+  if (kind === 'bingo') { if (pool.length < 9) { toastZ('Bingo cần ít nhất 9 từ: hãy chọn "Tất cả các buổi".'); return; } const ws = pool.slice(0, 9); ui.ln = { kind, tiles: shuffle(ws.map(x => x.id)), map: Object.fromEntries(ws.map(x => [x.id, x.w])), queue: shuffle(ws.map(x => x.id)), ok: {}, err: 0, t0: Date.now(), bad: null, lock: false, hard: {}, done: false }; lnSay(); }
+  else if (kind === 'tf') { const n = Math.min(12, pool.length), items = pool.slice(0, n).map(x => { const ok = Math.random() < .5, o = pool.filter(y => y.w.m !== x.w.m); return { id: x.id, w: x.w, ok, shown: ok ? x.w.m : o[Math.floor(Math.random() * o.length)].w.m }; }); ui.ln = { kind, items, i: 0, score: 0, ans: null, t0: Date.now(), done: false, hard: {} }; say(items[0].w.h); }
+  else { ui.ln = { kind: 'seq', pool: pool.map(x => ({ id: x.id, w: x.w })), n: 3, round: 1, rounds: 6, lives: 3, score: 0, res: null, t0: Date.now(), done: false }; lnRound(); }
+  render();
+}
+function lnRound() { const L = ui.ln, ps = shuffle(L.pool), seq = ps.slice(0, L.n), extra = ps.slice(L.n, Math.max(6, L.n + 3)); L.seq = seq.map(x => x.id); L.map = Object.fromEntries(seq.concat(extra).map(x => [x.id, x.w])); L.tiles = shuffle(seq.concat(extra).map(x => x.id)); L.pick = []; L.res = null; setTimeout(lnPlaySeq, 350); }
+function lnPlaySeq() { const L = ui.ln; if (L && L.kind === 'seq' && !L.done && ui.view === 'listen') speakList(L.seq.map(id => ({ t: L.map[id].h, pitch: 1.1 }))); }
+function lnFinish() { const L = ui.ln; L.done = true; L.time = Math.round((Date.now() - L.t0) / 1000); markDone('listen'); }
+function lnTile(L, id) {
+  const w = L.map[id], ok = L.ok && L.ok[id], bad = L.bad && L.bad === id, pk = L.pick ? L.pick.indexOf(id) : -1, right = L.res && L.seq.indexOf(id) >= 0;
+  const cls = 'mtt lnt ' + (ok ? 'ok ' : '') + (bad ? 'bad ' : '') + (pk >= 0 ? 'sel ' : '') + (L.res && right ? 'ok ' : '');
+  return `<button class="${cls}" data-ln="tile" data-id="${esc(id)}" ${ok || (L.res) ? 'disabled' : ''}><span class="cn hz">${esc(w.h)}</span>${ui.lo && ui.lo.py ? `<small class="py">${esc(w.p)}</small>` : ''}${pk >= 0 ? `<i class="lnb">${pk + 1}</i>` : ''}</button>`;
+}
+VIEWS.listen = bar => {
+  const L = ui.ln; ui.lo = ui.lo || { scope: 'cur', py: false };
+  if (!L) { const l = curL(); return `<h1>🎧 Nghe nhanh</h1><div class="card"><p class="muted" style="margin-top:0">Ba trò chơi nghe rèn phản xạ, không phải câu trắc nghiệm chọn A/B/C/D. Trò nào cũng có đồng hồ, số lỗi và danh sách từ hay nhầm.</p><div class="row" style="margin:6px 0 12px"><label class="small">Phạm vi <select data-lno="scope"><option value="cur" ${ui.lo.scope === 'cur' ? 'selected' : ''}>Buổi ${l.no}</option><option value="all" ${ui.lo.scope === 'all' ? 'selected' : ''}>Tất cả các buổi</option></select></label><label class="small"><input type="checkbox" data-lno="py" ${ui.lo.py ? 'checked' : ''}> Hiện pinyin trên ô chữ</label></div><div class="lnk">${LN_KINDS.map(k => `<div class="lnc"><b>${k[1]} ${k[2]}</b><p class="small muted">${k[3]}</p><button class="btn pri" data-ln="start" data-k="${k[0]}">▶ Chơi</button></div>`).join('')}</div></div>`; }
+  if (L.done) { const sc = L.kind === 'bingo' ? (L.err <= 1 ? 3 : L.err <= 4 ? 2 : 1) : L.kind === 'tf' ? (L.score >= 11 ? 3 : L.score >= 8 ? 2 : 1) : (L.score >= 6 ? 3 : L.score >= 4 ? 2 : 1), hw = Object.keys(L.hard || {}).map(id => (L.map && L.map[id]) || (L.items && (L.items.find(x => x.id === id) || {}).w)).filter(Boolean).slice(0, 6);
+    const head = L.kind === 'bingo' ? `9 ô · ${L.time} giây · ${L.err} lỗi` : L.kind === 'tf' ? `${L.score}/${L.items.length} lượt đúng · ${L.time} giây` : `Qua ${L.score} vòng · dãy dài nhất: ${L.maxn} từ`;
+    return `<h1>🎧 Nghe nhanh</h1><div class="card" style="text-align:center"><div class="score">${'⭐'.repeat(sc)}${'☆'.repeat(3 - sc)}</div><h2>${head}</h2>${hw.length ? `<p class="muted small" style="margin-bottom:6px">Từ hay nhầm:</p><div class="row" style="justify-content:center">${hw.map(w => `<span class="tag"><span class="cn">${esc(w.h)}</span> ${esc(w.p)} · ${esc(w.m)}</span>`).join('')}</div>` : ''}<div class="row" style="justify-content:center;margin-top:14px"><button class="btn pri" data-ln="start" data-k="${L.kind}">Chơi lại</button><button class="btn" data-ln="menu">Đổi trò chơi</button></div></div>`; }
+  if (L.kind === 'bingo') { const t = L.queue[0]; return `<div class="row small muted" style="margin-bottom:8px"><b>Còn ${L.queue.length}/9 từ</b><span>Lỗi ${L.err}</span><span class="sp"></span><span id="mtclock">⏱ 0:00</span><button class="btn sm" data-ln="menu">Thoát</button></div><div class="card" style="text-align:center;padding:12px"><button class="btn pri" data-ln="replay" style="font-size:18px">🔊 Nghe lại từ cần tìm</button><p class="small muted" style="margin:6px 0 0">Chạm vào ô chữ Hán bạn vừa nghe.</p></div><div class="lng">${L.tiles.map(id => lnTile(L, id)).join('')}</div>`; }
+  if (L.kind === 'tf') { const it = L.items[L.i], a = L.ans; return `<div class="row small muted" style="margin-bottom:8px"><b>Lượt ${L.i + 1}/${L.items.length}</b><span>Đúng ${L.score}</span><span class="sp"></span><button class="btn sm" data-ln="menu">Thoát</button></div><div class="card" style="text-align:center"><button class="btn" data-ln="replay" style="font-size:18px">🔊 Nghe từ</button><p class="muted small" style="margin:12px 0 4px">Từ bạn vừa nghe có nghĩa là:</p><h2 style="margin:0 0 14px">“${esc(it.shown)}”</h2>${a == null ? `<div class="lntf"><button class="btn lny" data-ln="tfa" data-v="1">✔ Khớp</button><button class="btn lnn" data-ln="tfa" data-v="0">✘ Không khớp</button></div>` : `<div class="lnfb ${a === it.ok ? 'ok' : 'bad'}"><b>${a === it.ok ? '✔ Chính xác!' : '✘ Chưa đúng.'}</b> <span class="cn hz" style="font-size:26px">${esc(it.w.h)}</span> ${esc(it.w.p)} = <b>${esc(it.w.m)}</b></div><button class="btn pri" data-ln="tfnext" style="margin-top:12px">${L.i + 1 >= L.items.length ? 'Xem kết quả' : 'Tiếp ▶'}</button>`}</div>`; }
+  return `<div class="row small muted" style="margin-bottom:8px"><b>Vòng ${L.round}/${L.rounds}</b><span>Dãy ${L.n} từ</span><span>${'❤️'.repeat(L.lives)}${'🖤'.repeat(3 - L.lives)}</span><span class="sp"></span><button class="btn sm" data-ln="menu">Thoát</button></div><div class="card" style="text-align:center;padding:12px"><button class="btn pri" data-ln="replay" style="font-size:18px">🔊 Nghe dãy ${L.n} từ</button><p class="small muted" style="margin:6px 0 0">Chạm các ô theo đúng thứ tự đã nghe (${L.pick.length}/${L.n}).</p></div><div class="lng">${L.tiles.map(id => lnTile(L, id)).join('')}</div>${L.res ? `<div class="lnfb ${L.res}" style="margin-top:12px"><b>${L.res === 'ok' ? '✔ Đúng thứ tự!' : '✘ Sai thứ tự.'}</b> Dãy đúng: ${L.seq.map(id => `<span class="tag"><span class="cn">${esc(L.map[id].h)}</span> ${esc(L.map[id].m)}</span>`).join(' ')}</div><button class="btn pri" data-ln="seqnext" style="margin-top:10px">${L.lives <= 0 || L.round >= L.rounds ? 'Xem kết quả' : 'Vòng tiếp ▶'}</button>` : ''}`;
+};
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-ln]'); if (!t) return; const d = t.dataset, L = ui.ln;
+  if (d.ln === 'start') { lnStart(d.k); return; } if (d.ln === 'menu') { stopSay(); ui.ln = null; render(); return; }
+  if (!L) return;
+  if (d.ln === 'replay') { if (L.kind === 'bingo') lnSay(); else if (L.kind === 'tf') say(L.items[L.i].w.h); else lnPlaySeq(); return; }
+  if (d.ln === 'tile') {
+    const id = d.id;
+    if (L.kind === 'bingo') { if (L.lock || L.ok[id]) return; if (id === L.queue[0]) { L.ok[id] = 1; L.queue.shift(); if (!L.queue.length) { lnFinish(); render(); return; } render(); lnSay(); } else { L.err++; L.hard[L.queue[0]] = (L.hard[L.queue[0]] || 0) + 1; L.bad = id; L.lock = true; render(); setTimeout(() => { L.bad = null; L.lock = false; if (ui.view === 'listen') render(); }, 450); } return; }
+    if (L.kind === 'seq') { if (L.res || L.pick.includes(id)) return; L.pick.push(id); if (L.pick.length === L.n) { const ok = L.pick.every((x, i) => x === L.seq[i]); L.res = ok ? 'ok' : 'bad'; L.maxn = Math.max(L.maxn || 0, ok ? L.n : L.maxn || 0); if (ok) L.score++; else { L.lives--; L.seq.forEach(s => { L.hard = L.hard || {}; L.hard[s] = (L.hard[s] || 0) + 1; }); } } render(); return; }
+  }
+  if (d.ln === 'tfa' && L.ans == null) { const it = L.items[L.i], v = d.v === '1'; L.ans = v; if (v === it.ok) L.score++; else L.hard[it.id] = 1; render(); return; }
+  if (d.ln === 'tfnext') { L.i++; L.ans = null; if (L.i >= L.items.length) { L.map = Object.fromEntries(L.items.map(x => [x.id, x.w])); lnFinish(); } else say(L.items[L.i].w.h); render(); return; }
+  if (d.ln === 'seqnext') { if (L.lives <= 0 || L.round >= L.rounds) { lnFinish(); L.maxn = L.maxn || 0; } else { L.round++; if (L.res === 'ok') L.n = Math.min(6, L.n + 1); lnRound(); } render(); return; }
+});
+document.addEventListener('change', e => { const d = e.target.dataset || {}; if (!d.lno) return; ui.lo = ui.lo || { scope: 'cur', py: false }; ui.lo[d.lno] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; render(); });
+setInterval(() => { const e = document.getElementById('mtclock'), L = ui.ln; if (e && L && !L.done && ui.view === 'listen') e.textContent = '⏱ ' + mmss(Date.now() - L.t0); }, 500);
 /* Tìm cặp */
 const MT_MODES = [['hm', 'Chữ Hán ↔ Nghĩa'], ['hp', 'Chữ Hán ↔ Pinyin'], ['ah', 'Âm thanh ↔ Chữ Hán']];
 function mtStart() {
