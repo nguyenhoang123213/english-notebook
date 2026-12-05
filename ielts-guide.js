@@ -117,7 +117,7 @@ Turning to Italy, the largest percentage in 2000 was 15-59-year-olds, making up 
   const NOIMG = ' (Chưa có ảnh đề gốc: số liệu dưới đây được suy ra từ bài mẫu của bài giảng, có thể lệch nhẹ so với biểu đồ thật.)';
 
   D.writing.push(
-    { title: 'Line graph – Lý do người dân chuyển đến thủ đô (2000–2015)', type: 'Line graph (xu hướng)', kind: 'w1',
+    { title: 'Line graph – Lý do người dân chuyển đến thủ đô (2000–2015)', type: 'Line graph (xu hướng)', kind: 'w1', img: 'img/w1-capital-line.png',
       prompt: 'The line chart below shows the results of a survey giving the reasons why people moved to the capital city of a particular country.\n\n' + S,
       data: 'Biểu đồ đường, 2000–2015, 4 lý do chuyển đến thủ đô: employment (việc làm), study (học tập), family and friends (gia đình và bạn bè), adventure (trải nghiệm phiêu lưu). Đơn vị: số người. Employment luôn cao nhất trong 10 năm đầu: tăng vọt lên khoảng 85.000 năm 2005, đạt đỉnh 92.000 năm 2010, rồi giảm nhẹ còn dưới 90.000 năm 2015. Study: khoảng 25.000 năm 2000, khoảng 55.000 năm 2010 (gần như song song xu hướng tăng của employment), rồi tăng thêm khoảng 35.000 lên gần 90.000 năm 2015 (ngang hạng cao nhất với employment). Family and friends: tăng gấp đôi lên 22.000 năm 2010 rồi đi ngang đến 2015; điểm xuất phát bằng adventure. Adventure: tăng đều nhất, lên 15.000 năm 2015 và luôn thấp nhất.' + NOIMG,
       sample: { note: 'Bài mẫu 225 từ.', text:
@@ -129,7 +129,7 @@ In the first decade, the figure of people relocating for work was significantly 
 
 Turning to 'family and friends', this category saw a two-fold increase to reach 22,000 in 2010, before leveling off until the end of the period. Meanwhile, starting at the same point as 'family and friends', the number of people relocating for 'adventure' reasons had the steadiest rise of all four categories (to 15,000 in 2015). However, it remained the lowest throughout the fifteen-year period.` } },
 
-    { title: 'Bar chart – Top 10 nước sản xuất và tiêu thụ điện (2015)', type: 'Bar chart (so sánh)', kind: 'w1',
+    { title: 'Bar chart – Top 10 nước sản xuất và tiêu thụ điện (2015)', type: 'Bar chart (so sánh)', kind: 'w1', img: 'img/w1-electricity-bar.png',
       prompt: 'The bar chart below shows the top ten countries for the production and consumption of electricity in 2015.\n\n' + S,
       data: 'Biểu đồ cột ghép, đơn vị: tỉ kWh (billion kWh), năm 2015, 10 nước, mỗi nước 2 cột: sản xuất (production) và tiêu thụ (consumption). China: 5.398 / 5.322. United States: 4.099 / 3.866. Russia: sản xuất 1.057, tiêu thụ khoảng 1.040 (là nước đứng thứ ba, duy nhất vượt 1.000). Republic of Korea thấp nhất: 485,1 / 449,5. Germany là nước duy nhất tiêu thụ nhiều hơn sản xuất: tiêu thụ 582,5, cao hơn sản xuất khoảng 56 tỉ kWh (sản xuất khoảng 526). Brazil, France, Canada, India, Japan, (Germany): sản xuất khoảng 526 đến 937; tiêu thụ khoảng 455 đến 857.' + NOIMG,
       sample: { note: 'Có 2 bài mẫu cùng đề (mỗi bài 200 từ), chia đoạn khác nhau: Option 1 chia theo nhóm nước (top 2 / còn lại), Option 2 chia theo chỉ số (sản xuất / tiêu thụ). Cả hai đều hợp lý.', text:
@@ -151,7 +151,7 @@ Regarding electricity generation, China produced the most electricity at 5,398 b
 
 Turning to electricity consumption, China had the highest usage at 5,322 billion kWh, surpassing the US by about 1,459 billion kWh. Conversely, the Republic of Korea again had the lowest at 449.5 billion kWh. Considering the remaining nations, a variation of around 455 to 857 billion kWh was observed in Brazil, France, Canada, Germany, India and Japan. Notably, Germany was unique in that its energy consumption exceeded its production by approximately 56 billion kWh.` } },
 
-    { title: 'Table + Pie chart – Lương theo ngành (2004) và phân bố sinh viên tốt nghiệp', type: 'Mixed chart (table + pie)', kind: 'w1',
+    { title: 'Table + Pie chart – Lương theo ngành (2004) và phân bố sinh viên tốt nghiệp', type: 'Mixed chart (table + pie)', kind: 'w1', img: 'img/w1-income-table-pie.png',
       prompt: 'The table shows the average annual income of people working in different sectors in 2004, and the change from 2003. The pie chart shows the distribution of graduates in the different sectors.\n\n' + S,
       data: 'Bảng (2004, thu nhập trung bình năm và % thay đổi so với 2003): Public services 92.000 (+3,7%); Finance 83.000 (+2,9%); Transportation 81.000 (khoảng +4%); Wholesale and retail trade 77.000 (+8,4%, tăng nhiều nhất); Manufacturing 52.000 (khoảng +4%); Agriculture 40.000 (+2,31%, thấp nhất). Biểu đồ tròn (phân bố sinh viên tốt nghiệp): Public services khoảng 30% (khoảng một phần ba, nhiều nhất); Agriculture 25%; Manufacturing 20%; Transportation 10%; Wholesale and retail trade 10%; Finance 5% (ít nhất).' + NOIMG,
       sample: { note: 'Bài mẫu 198 từ, mixed chart (table + pie): mỗi biểu đồ một Body. Lưu ý trong bài mẫu có vài chỗ chưa chuẩn (ví dụ dùng dấu chấm phân cách hàng nghìn kiểu 92.000), bạn có thể dùng làm bài tập tìm lỗi.', text:
@@ -163,7 +163,7 @@ Starting with the table, public services workers were the highest earners at 92.
 
 Turning to the pie graph, roughly one-third of all graduates entered public services. Similarly, agriculture and manufacturing combined attracted nearly half of the graduates, at 25% and 20% respectively. Transportation and wholesale and retail trade had the same proportion of 10%, twice as high as in finance.` } },
 
-    { title: 'Process (nhân tạo) – Trồng và chế biến dứa', type: 'Man-made process', kind: 'w1',
+    { title: 'Process (nhân tạo) – Trồng và chế biến dứa', type: 'Man-made process', kind: 'w1', img: 'img/w1-pineapple-process.png',
       prompt: 'The diagram below shows the process of growing and preparing pineapples and pineapple products.\n\n' + S,
       data: 'Sơ đồ quy trình nhân tạo gồm 2 giai đoạn chính: (1) Trồng dứa: trồng ở nhiệt độ 23–30°C, mỗi cây giống (crown) cách nhau 26 cm; sau 7 tháng quả lớn và được phun ethaline; thêm 5 tháng nữa để chín hoàn toàn; thu hoạch khi quả nặng khoảng 2 kg và cao khoảng 30 cm. (2) Chế biến: rửa, phân loại thành 3 nhóm theo kích cỡ; quả nhỏ và vừa bị cắt ngọn và gọt vỏ; quả nhỏ đi qua máy ép lấy nước dứa (juice); quả vừa được cắt lát để đóng hộp (canned pineapples); quả lớn nhất được phủ sáp, đóng thùng và vận chuyển bằng tàu hàng ra nước ngoài (whole fruits for export). Ba sản phẩm: juice, canned pineapples, whole fruits for export.' + NOIMG,
       sample: { note: 'Bài mẫu 180 từ. Chú ý overview chia 2 giai đoạn + 3 sản phẩm (dùng “namely”), thể bị động xuyên suốt.', text:
@@ -175,7 +175,7 @@ In the cultivation stage, pineapples are planted in temperatures ranging from 23
 
 Regarding the production process, the pineapples are washed and sorted into three groups based on size. The smaller and medium-sized pineapples have their tops cut off and their rinds peeled. The former then proceed through extractors to produce pineapple juice, while the latter are sliced and prepared for canning. As for the largest pineapples, they are coated with wax before being packed into crates and shipped via freighter overseas.` } },
 
-    { title: 'Map – Khu công nghiệp chuyển thành khu dân cư', type: 'Map', kind: 'w1',
+    { title: 'Map – Khu công nghiệp chuyển thành khu dân cư', type: 'Map', kind: 'w1', img: 'img/w1-industrial-map.png',
       prompt: 'The maps below show how the industrial area will change into a housing area in the future.\n\n' + S,
       data: 'Hai bản đồ: hiện tại và kế hoạch tương lai. HIỆN TẠI: đường chính bao quanh khu đất; lối vào và nhà tiếp tân (entrance and reception) ở ranh giới phía bắc; nhà máy (factory) ở phía đông; các công trình đóng gói và kho (packing and storage) ở phía tây; các khối văn phòng lớn (office blocks) và căng tin (canteen) ở phía nam. TƯƠNG LAI: lối vào và tiếp tân được thay bằng công trình lớn hơn gồm ba căn nhà 2 phòng ngủ và vườn chung (communal gardens); khu đóng gói và kho được thay bằng một căn nhà 3 phòng ngủ và một căn nhà 4 phòng ngủ; nhà máy phía đông được chuyển thành căn hộ (apartments), có bãi đỗ xe mới xây ở phía bắc; văn phòng và căng tin được thay bằng nhà để xe (parking garages); đường chính bao quanh được giữ nguyên.' + NOIMG,
       sample: { note: 'Bài mẫu 184 từ, chia theo thời gian (hiện tại / sau phát triển). Chú ý thì hiện tại cho bản đồ 1 và tương lai (will) cho bản đồ 2.', text:
@@ -191,7 +191,7 @@ Following development, the entrance and reception will be replaced by a larger s
   /* Bài mẫu cho các đề có ảnh chỉ có ở bài giảng (bar chart cà phê, pie dinh dưỡng, bảng+pie ngân sách cảnh sát, vòng đời Monarch, địa nhiệt, Islip)
      được đưa vào dạng “Bài mẫu trong bài giảng” để xem. */
   D.writing.push(
-    { title: 'Bài mẫu bài giảng – Bar chart cà phê & trà ở 5 thành phố Úc', type: 'Bài mẫu (chưa có ảnh)', kind: 'w1',
+    { title: 'Bài mẫu bài giảng – Bar chart cà phê & trà ở 5 thành phố Úc', type: 'Bài mẫu bài giảng', kind: 'w1', img: 'img/w1-coffee-bar.png',
       prompt: 'The chart below shows the results of a survey about people\'s coffee and tea buying and drinking habits in five Australian cities.\n\n' + S,
       data: 'Biểu đồ cột (%), 5 thành phố, 3 nhóm, thời gian: 4 tuần gần nhất. Café (went to a café): Sydney, Melbourne, Hobart khoảng trên 60%; Brisbane khoảng 55%; Adelaide khoảng 50%. Instant coffee: Brisbane và Hobart khoảng dưới 55%; Adelaide khoảng 50% (cao hơn tỉ lệ đi café ở Adelaide, nên là lựa chọn phổ biến nhất ở Adelaide); Melbourne và Sydney khoảng 45%. Fresh coffee: Sydney và Melbourne khoảng 45%; Hobart khoảng 40%; Brisbane và Adelaide gần 35%.' + NOIMG,
       sample: { note: 'Bài mẫu đã sửa lỗi trong bài giảng (cafe → cafés, figure → figures, was → were, sắp xếp thứ tự cao → thấp).', text:
@@ -205,7 +205,7 @@ Turning to instant coffee, Hobart and Brisbane had the highest proportion at jus
 
 Finally, fresh coffee had the highest share of consumers in Sydney and Melbourne as roughly 45% of citizens were noted to have purchased the product, around 5% higher than in Hobart. Conversely, the figures for Brisbane and Adelaide were the lowest at nearly 35%, each.` } },
 
-    { title: 'Bài mẫu bài giảng – Table + Pie chart: ngân sách cảnh sát 2017–2018', type: 'Bài mẫu (chưa có ảnh)', kind: 'w1',
+    { title: 'Bài mẫu bài giảng – Table + Pie chart: ngân sách cảnh sát 2017–2018', type: 'Bài mẫu bài giảng', kind: 'w1', img: 'img/w1-police-table-pie.png',
       prompt: 'The table and charts below give information on the police budget for 2017 and 2018 in one area of Britain. The table shows where the money came from and the charts show how it was distributed.\n\n' + S,
       data: 'Bảng nguồn tiền (triệu bảng): 2017: tổng 304,7; chính phủ quốc gia (National government) 175,5; thuế địa phương (Local taxes) 91,2; nguồn khác (Others) 38. 2018: tổng 318,6; chính phủ 177,8; thuế địa phương 102,3; nguồn khác 38,5. Biểu đồ tròn phân bổ chi tiêu: 2017: Salaries (lương cảnh sát và nhân viên) 75%, Buildings and transport 17%, Technology 8%. 2018: Salaries 69%, Buildings and transport 17%, Technology 14%.' + NOIMG,
       sample: { note: 'Bài sửa hoàn chỉnh trong bài giảng, mỗi biểu đồ một Body.', text:
@@ -217,7 +217,7 @@ Starting with funding, in 2017 the total funds received was £304.7 million. Ove
 
 Turning to the expenditure, salaries for officers and staff were the highest in both years, with 75% in 2017 and it fell to 69% in 2018. Technology received 8% initially but the proportion almost doubled to 14% in 2018. Buildings and transport had the same proportion of 17% in each year.` } },
 
-    { title: 'Bài mẫu bài giảng – Natural process: vòng đời bướm Monarch', type: 'Bài mẫu (chưa có ảnh)', kind: 'w1',
+    { title: 'Bài mẫu bài giảng – Natural process: vòng đời bướm Monarch', type: 'Bài mẫu bài giảng', kind: 'w1', img: 'img/w1-monarch-process.png',
       prompt: 'The diagram shows the life cycle of the Monarch butterfly.\n\n' + S,
       data: 'Vòng đời 4 giai đoạn, quay vòng: egg (trứng, đẻ trên cây milkweed, 4–7 ngày) → caterpillar (sâu bướm, ăn lá cây, 2–3 tuần, dài khoảng 2 cm) → chrysalis (nhộng, khoảng 8–15 ngày) → adult butterfly (bướm trưởng thành, kích thước 7–10 cm, tìm hoa hút mật, sống 2–4 tuần, rồi tìm cây milkweed để đẻ trứng, lặp lại chu kỳ). Toàn bộ vòng đời khoảng 6 đến 10 tuần.' + NOIMG,
       sample: { note: 'Bài mẫu bài giảng. Chú ý: thể chủ động, mệnh đề rút gọn (transforming, remaining, reaching, restarting), once / after.', text:
@@ -229,7 +229,7 @@ The Monarch butterfly starts life as an egg, which is laid on milkweed plants. A
 
 By the end of the chrysalis phase, the chrysalis has transformed into an adult Monarch butterfly, reaching a size of roughly 7 to 10 centimeters. At this point, it searches for flowers to feed on nectar. Finally, as the lifespan of these insects is only 2 to 4 weeks, the butterfly eventually flies in search of a milkweed plant to lay its eggs, restarting the cycle again.` } },
 
-    { title: 'Bài mẫu bài giảng – Man-made process: nhà máy điện địa nhiệt', type: 'Bài mẫu (chưa có ảnh)', kind: 'w1',
+    { title: 'Bài mẫu bài giảng – Man-made process: nhà máy điện địa nhiệt', type: 'Bài mẫu bài giảng', kind: 'w1', img: 'img/w1-geothermal-process.png',
       prompt: 'The diagram below shows how geothermal energy is used to produce electricity.\n\n' + S,
       data: 'Quy trình 5 bước: (1) nước lạnh được bơm xuống giếng bơm (injection well) sâu khoảng 4,5 km; (2) đi qua vùng địa nhiệt (geothermal zone), nhiệt từ đá nóng truyền vào nước; (3) nước nóng được bơm lên mặt đất qua giếng thứ hai (production well); (4) trên mặt đất nước nóng vào bình ngưng (condenser) thành hơi nước (steam), hơi nước làm tua-bin (turbine) quay; (5) tua-bin làm máy phát điện (generator) hoạt động, điện được chuyển tới cột điện cao thế (lưới điện quốc gia). Gộp: below ground (bước 1–3) và above ground (bước 4–5).' + NOIMG,
       sample: { note: 'Bài mẫu bài giảng (có Intro, Overview, 2 Body). Chú ý overview nhóm thành main stages.', text:
@@ -241,7 +241,7 @@ The first three stages of this process are largely underground, and begins with 
 
 Above ground, the hot water reaches a condenser, where it is condensed into steam. At this point, the steam passes into the turbine, which the power of the steam causes to rotate. Finally, this rotating turbine powers the generator, thereby producing electricity for the national grid.` } },
 
-    { title: 'Bài mẫu bài giảng – Map: trung tâm thị trấn Islip', type: 'Bài mẫu (chưa có ảnh)', kind: 'w1',
+    { title: 'Bài mẫu bài giảng – Map: trung tâm thị trấn Islip', type: 'Bài mẫu bài giảng', kind: 'w1', img: 'img/w1-islip-map.png',
       prompt: 'The maps below show the centre of a small town called Islip as it is now, and plans for its development.\n\n' + S,
       data: 'Hai bản đồ, có la bàn, không có tỉ lệ. HIỆN TẠI: đường chính chạy thẳng qua trung tâm thị trấn, cửa hàng (shops) hai bên đường; phía nam đường chính có các đường nhỏ dẫn tới công viên (park) một bên và trường học (school) bên kia, nhà ở (housing) ở giữa; phía bắc đường chính và cửa hàng có vùng nông thôn (countryside). KẾ HOẠCH: đường hai làn vòng (dual carriageway ring road) đưa xe quanh trung tâm đi bộ, thay thế một phần nông thôn; bến xe buýt (bus station) xây ở phía tây bắc; trung tâm mua sắm (shopping centre) kèm bãi đỗ xe (car park) xây cạnh bến xe buýt, thay cửa hàng cũ; công viên bị thu nhỏ; một khu nhà ở nhỏ mới có đường ngắn dẫn vào; nhà ở phía nam cửa hàng được mở rộng; trường học, nhà ở phía nam đường hai làn và cửa hàng ở trung tâm giữ nguyên.' + NOIMG,
       sample: { note: 'Bài mẫu bài giảng: BP1 = hiện tại, BP2 = kế hoạch. Chú ý dùng will / is expected to / set to.', text:
