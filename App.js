@@ -44,7 +44,7 @@ const diffHtml = ops => ops.map(o => o.t === 'ok' ? esc(o.w) : o.t === 'miss' ? 
 function clozeOf(w) {
   if (!w.ex) return null;
   const re = new RegExp('\\b' + reEsc(w.w) + '(?:s|es|ed|d|ing)?\\b', 'i'), m = w.ex.match(re);
-  return m ? { text: w.ex.replace(re, '_____'), ans: m[0] } : null;
+  return m ? { text: w.ex.replace(new RegExp(re.source, 'gi'), '_____'), ans: m[0] } : null;
 }
 
 /* ---------- SRS: 7 mốc nhớ (1 phút, 5 phút, 10 phút, 1 ngày, 3 ngày, 7 ngày, 1 tháng) ---------- */
