@@ -76,6 +76,7 @@
   T.zh.hanType = it => ({ it, kind: 'Gõ chữ Hán', type: 'type', p: 'Gõ chữ Hán của từ:', big: it.m, sub: `Pinyin: ${it.r}`, acc: [it.t] });
   T.zh.listenMcq = (it, pool) => mcq(it, 'Nghe – chọn', 'Nghe và chọn chữ Hán bạn nghe được:', '🔊', 't', pool, { audio: it.t, auto: 1 });
   T.zh.listenPy = it => ({ it, kind: 'Nghe – gõ pinyin', type: 'type', p: 'Nghe rồi gõ pinyin (kèm thanh điệu hoặc số):', big: '🔊', audio: it.t, auto: 1, sub: 'Gợi ý nghĩa: ' + it.m, acc: [it.r], py: 1 });
+  T.zh.listenHan = it => ({ it, kind: 'Nghe chính tả', type: 'type', p: 'Nghe rồi gõ chữ Hán:', big: '🔊', audio: it.t, auto: 1, sub: 'Gợi ý nghĩa: ' + it.m, acc: [it.t] });
   T.zh.trans = (it, pool) => { if (!it.ex || !it.exM) return null; const ds = shuffle(pool.filter(x => x.id !== it.id && x.exM && x.exM !== it.exM)).slice(0, 3).map(x => x.exM); if (ds.length < 2) return null; const o = shuffle([it.exM, ...ds]); return { it, kind: 'Hiểu câu', type: 'mcq', p: 'Câu nào là bản dịch đúng?', big: it.ex, sub: it.exR, audio: it.ex, o, a: o.indexOf(it.exM) }; };
   T.zh.pos = it => { const v = posVi('zh', it.pos); if (!v) return null; const o = shuffle([v, ...shuffle(POSZ.filter(x => x !== v)).slice(0, 3)]); return { it, kind: 'Từ loại', type: 'mcq', p: 'Từ này thuộc từ loại nào?', big: it.t, o, a: o.indexOf(v) }; };
   T.zh.tf = (it, pool) => tf(it, 'Đúng / Sai', pool, s => `“${it.t}” (${it.r}) có nghĩa là “${s}”.`);
