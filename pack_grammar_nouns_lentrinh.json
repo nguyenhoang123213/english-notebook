@@ -1,0 +1,1969 @@
+{
+ "format": "len-trinh-pack",
+ "version": 1,
+ "grammar": [
+  {
+   "id": "gm-nouns",
+   "title": "Nouns",
+   "vi": "Danh từ",
+   "band": "A2–B2",
+   "intro": "Đếm được và không đếm được, số nhiều quy tắc và bất quy tắc, danh từ ghép, sở hữu cách, cụm danh từ.",
+   "theory": [
+    {
+     "t": "h",
+     "x": "1. Phân loại danh từ"
+    },
+    {
+     "t": "p",
+     "x": "Danh từ (noun) là từ gọi tên người, vật, nơi chốn, hiện tượng hay khái niệm. Cùng một danh từ có thể được xếp vào nhiều nhóm khác nhau tùy tiêu chí. Ba cách phân loại quan trọng nhất cho người học là: <b>đếm được / không đếm được</b>, <b>số ít / số nhiều</b> và <b>danh từ đơn / danh từ ghép</b>."
+    },
+    {
+     "t": "h3",
+     "x": "1.1. Danh từ đếm được và không đếm được"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Tiêu chí",
+      "Đếm được (countable)",
+      "Không đếm được (uncountable)"
+     ],
+     "rows": [
+      [
+       "Bản chất",
+       "Tách thành từng đơn vị riêng để đếm: a pen, two pens",
+       "Là chất, khối hoặc khái niệm, không tách thành đơn vị: water, advice"
+      ],
+      [
+       "Số ít / số nhiều",
+       "Có cả hai dạng: a bag – bags",
+       "Chỉ có một dạng, không thêm -s: advice (KHÔNG advices)"
+      ],
+      [
+       "Đi với mạo từ, số",
+       "a/an, one, two, three…",
+       "KHÔNG đi với a/an hay số đếm trực tiếp"
+      ],
+      [
+       "Từ chỉ lượng",
+       "many, a few, few, several, a number of",
+       "much, a little, little, a great deal of"
+      ],
+      [
+       "Dùng chung cả hai",
+       "some, any, a lot of, lots of, plenty of, enough, no",
+       "some, any, a lot of, lots of, plenty of, enough, no"
+      ],
+      [
+       "Động từ",
+       "is / are theo số của danh từ",
+       "Luôn chia số ít: The news is good."
+      ],
+      [
+       "Câu hỏi số lượng",
+       "How many + N số nhiều?",
+       "How much + N?"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "I have two brothers and a sister.",
+     "vi": "Tôi có hai anh trai và một chị gái.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "There is too much noise in this room.",
+     "vi": "Căn phòng này ồn quá.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "How many students passed the exam?",
+     "vi": "Có bao nhiêu sinh viên đã đỗ kỳ thi?",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "How much time do we have left?",
+     "vi": "Chúng ta còn bao nhiêu thời gian?",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "Muốn đếm danh từ không đếm được thì sao?"
+    },
+    {
+     "t": "p",
+     "x": "Ta mượn một <b>đơn vị đo lường hoặc đóng gói</b> rồi dùng cấu trúc <b>số + đơn vị + of + danh từ không đếm được</b>. Chính đơn vị này mới đếm được."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Đơn vị",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "a piece of",
+       "a piece of advice, two pieces of furniture, a piece of news"
+      ],
+      [
+       "a cup / glass / bottle of",
+       "a cup of coffee, three glasses of milk, a bottle of water"
+      ],
+      [
+       "a slice / loaf of",
+       "a slice of cheese, two loaves of bread"
+      ],
+      [
+       "a bar / tube / packet of",
+       "a bar of soap, a tube of toothpaste, a packet of rice"
+      ],
+      [
+       "a bit / a lot / a great deal of",
+       "a bit of luck, a great deal of money"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "She gave me three useful pieces of advice.",
+     "vi": "Cô ấy cho tôi ba lời khuyên hữu ích.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "We need two bottles of water for the trip.",
+     "vi": "Chúng ta cần hai chai nước cho chuyến đi.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "Danh từ không đếm được thường gặp"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Nhóm",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Ý tưởng, thông tin",
+       "advice, information, knowledge, research, evidence, progress, news"
+      ],
+      [
+       "Chất liệu, thực phẩm",
+       "water, milk, rice, sugar, salt, bread, gold, wood, paper"
+      ],
+      [
+       "Thời tiết, thiên nhiên",
+       "weather, rain, snow, thunder, lightning, air"
+      ],
+      [
+       "Tên gọi chung của một nhóm",
+       "furniture, equipment, luggage, baggage, rubbish, machinery, jewellery"
+      ],
+      [
+       "Hoạt động, trạng thái",
+       "homework, work, traffic, travel, health, music, permission, accommodation"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Lỗi rất hay gặp trong IELTS:</b> informations, advices, equipments, researches (theo nghĩa nghiên cứu nói chung), evidences, furnitures, luggages, homeworks. Tất cả đều SAI, hãy viết information, advice, equipment, research, evidence, furniture, luggage, homework."
+    },
+    {
+     "t": "h3",
+     "x": "Một từ, hai nghĩa: vừa đếm được vừa không đếm được"
+    },
+    {
+     "t": "p",
+     "x": "Một số danh từ đổi nghĩa tùy theo chúng được dùng như chất liệu/khái niệm chung hay như một vật cụ thể:"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Từ",
+      "Không đếm được",
+      "Đếm được"
+     ],
+     "rows": [
+      [
+       "paper",
+       "giấy (nói chung)",
+       "a paper: bài báo khoa học, tờ báo, bài thi"
+      ],
+      [
+       "glass",
+       "thủy tinh",
+       "a glass: cái cốc, ly"
+      ],
+      [
+       "room",
+       "khoảng trống, chỗ",
+       "a room: căn phòng"
+      ],
+      [
+       "hair",
+       "tóc (nói chung)",
+       "a hair: một sợi tóc"
+      ],
+      [
+       "chicken",
+       "thịt gà",
+       "a chicken: một con gà"
+      ],
+      [
+       "work",
+       "công việc, sự làm việc",
+       "a work / works: một tác phẩm, các tác phẩm"
+      ],
+      [
+       "experience",
+       "kinh nghiệm làm việc",
+       "an experience: một trải nghiệm cụ thể"
+      ],
+      [
+       "time",
+       "thời gian",
+       "a time / times: một lần, những lần"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "I have a lot of work to finish tonight.",
+     "vi": "Tối nay tôi còn rất nhiều việc phải làm.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Her works are displayed in the national museum.",
+     "vi": "Các tác phẩm của bà được trưng bày ở bảo tàng quốc gia.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Is there any room for one more suitcase?",
+     "vi": "Còn chỗ cho thêm một chiếc vali nữa không?",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "1.2. Danh từ số ít và danh từ số nhiều"
+    },
+    {
+     "t": "p",
+     "x": "Chỉ danh từ đếm được mới có hai dạng: <b>số ít (singular)</b>, chỉ một, và <b>số nhiều (plural)</b>, chỉ từ hai trở lên."
+    },
+    {
+     "t": "ex",
+     "en": "The window is open.",
+     "vi": "Cửa sổ đang mở.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The windows are open.",
+     "vi": "Các cửa sổ đang mở.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "Cách thành lập số nhiều theo quy tắc"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Đặc điểm của danh từ",
+      "Quy tắc",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Phần lớn danh từ",
+       "thêm -s",
+       "cat → cats; idea → ideas; lake → lakes"
+      ],
+      [
+       "Tận cùng -s, -ss, -x, -z, -ch, -sh",
+       "thêm -es",
+       "bus → buses; kiss → kisses; box → boxes; watch → watches; brush → brushes"
+      ],
+      [
+       "Phụ âm + y",
+       "đổi y → i rồi thêm -es",
+       "city → cities; baby → babies; country → countries"
+      ],
+      [
+       "Nguyên âm + y",
+       "thêm -s",
+       "day → days; key → keys; boy → boys"
+      ],
+      [
+       "Tận cùng -f / -fe (một số từ)",
+       "đổi sang -ves",
+       "leaf → leaves; knife → knives; wife → wives; shelf → shelves; wolf → wolves; thief → thieves"
+      ],
+      [
+       "Tận cùng -f / -fe (các từ còn lại)",
+       "thêm -s",
+       "roof → roofs; cliff → cliffs; chef → chefs; belief → beliefs"
+      ],
+      [
+       "Phụ âm + o (nhiều từ)",
+       "thêm -es",
+       "tomato → tomatoes; potato → potatoes; hero → heroes; echo → echoes"
+      ],
+      [
+       "Phụ âm + o (ngoại lệ, thường là từ vay mượn hoặc viết tắt)",
+       "thêm -s",
+       "photo → photos; piano → pianos; kilo → kilos; memo → memos"
+      ],
+      [
+       "Nguyên âm + o",
+       "thêm -s",
+       "radio → radios; zoo → zoos; video → videos"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Số nhiều bất quy tắc"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Số ít",
+      "Số nhiều",
+      "Số ít",
+      "Số nhiều"
+     ],
+     "rows": [
+      [
+       "man",
+       "men",
+       "tooth",
+       "teeth"
+      ],
+      [
+       "woman",
+       "women",
+       "foot",
+       "feet"
+      ],
+      [
+       "child",
+       "children",
+       "mouse",
+       "mice"
+      ],
+      [
+       "person",
+       "people",
+       "ox",
+       "oxen"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Lưu ý: <b>people</b> là số nhiều của person trong văn nói và viết thông thường (persons chỉ xuất hiện trong văn bản pháp lý, trang trọng). <b>Police</b> và <b>cattle</b> cũng luôn đi với động từ số nhiều: The police are here."
+    },
+    {
+     "t": "h3",
+     "x": "Danh từ giữ nguyên hình thức ở số nhiều"
+    },
+    {
+     "t": "p",
+     "x": "<b>sheep, deer, fish, series, species, means, aircraft, offspring</b>. Số ít hay số nhiều phải căn cứ vào ngữ cảnh và động từ đi kèm."
+    },
+    {
+     "t": "ex",
+     "en": "A new species of frog was discovered last year.",
+     "vi": "Một loài ếch mới đã được phát hiện vào năm ngoái.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Three species of frog live in this pond.",
+     "vi": "Ba loài ếch sống trong cái ao này.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "Danh từ luôn ở dạng số nhiều"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Nhóm",
+      "Ví dụ",
+      "Cách đếm"
+     ],
+     "rows": [
+      [
+       "Đồ vật có hai phần đối xứng",
+       "trousers, jeans, shorts, glasses, scissors, binoculars",
+       "a pair of trousers, two pairs of scissors"
+      ],
+      [
+       "Từ khác",
+       "clothes, goods, belongings, savings, surroundings, stairs, earnings",
+       "some clothes, a lot of goods"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "These jeans are too tight for me.",
+     "vi": "Chiếc quần jean này chật quá với tôi.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I bought two pairs of glasses.",
+     "vi": "Tôi đã mua hai cặp kính.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "Danh từ gốc Hy Lạp, Latin"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Số ít",
+      "Số nhiều",
+      "Số ít",
+      "Số nhiều"
+     ],
+     "rows": [
+      [
+       "crisis",
+       "crises",
+       "phenomenon",
+       "phenomena"
+      ],
+      [
+       "analysis",
+       "analyses",
+       "criterion",
+       "criteria"
+      ],
+      [
+       "thesis",
+       "theses",
+       "bacterium",
+       "bacteria"
+      ],
+      [
+       "cactus",
+       "cacti",
+       "curriculum",
+       "curricula (hoặc curriculums)"
+      ],
+      [
+       "medium",
+       "media",
+       "formula",
+       "formulae / formulas"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>data</b> vốn là số nhiều của datum. Trong văn học thuật trang trọng vẫn có thể gặp <i>the data are</i>, nhưng hiện nay <i>the data is</i> (coi như danh từ không đếm được) rất phổ biến. Hãy dùng nhất quán trong cả bài viết."
+    },
+    {
+     "t": "h3",
+     "x": "Danh từ tập hợp (collective nouns)"
+    },
+    {
+     "t": "p",
+     "x": "<b>team, family, committee, government, class, audience, staff, army</b>… có hình thức số ít nhưng chỉ một nhóm người. Nếu coi cả nhóm như một khối thống nhất, dùng động từ số ít; nếu nhấn vào từng thành viên, có thể dùng động từ số nhiều (phổ biến hơn trong tiếng Anh Anh)."
+    },
+    {
+     "t": "ex",
+     "en": "The team is training for the final.",
+     "vi": "Cả đội đang luyện tập cho trận chung kết.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The team are arguing about who should play.",
+     "vi": "Các thành viên trong đội đang tranh cãi xem ai nên ra sân.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "Danh từ có dạng số nhiều nhưng nghĩa số ít"
+    },
+    {
+     "t": "p",
+     "x": "<b>news, mathematics, physics, economics, politics, athletics, measles, billiards</b>: dùng động từ số ít."
+    },
+    {
+     "t": "ex",
+     "en": "Economics is my favourite subject.",
+     "vi": "Kinh tế học là môn tôi thích nhất.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "No news is good news.",
+     "vi": "Không có tin tức tức là tin tốt.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "Cách nói số lớn"
+    },
+    {
+     "t": "rule",
+     "tag": "① Số cụ thể",
+     "x": "Trước <b>hundred, thousand, million, billion</b> có con số cụ thể thì KHÔNG thêm -s, và danh từ theo sau ở số nhiều.",
+     "ex": [
+      [
+       "Over two thousand people signed the petition.",
+       "Hơn hai nghìn người đã ký vào bản kiến nghị."
+      ],
+      [
+       "The company lost three million dollars.",
+       "Công ty mất ba triệu đô la."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Số ước lượng",
+     "x": "Dùng <b>hundreds / thousands / millions of + N số nhiều</b> khi chỉ con số lớn không xác định.",
+     "ex": [
+      [
+       "Thousands of fans waited outside the stadium.",
+       "Hàng nghìn người hâm mộ chờ bên ngoài sân vận động."
+      ],
+      [
+       "Millions of dollars were spent on the project.",
+       "Hàng triệu đô la đã được chi cho dự án."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ a hay one",
+     "x": "<b>a hundred / a thousand</b> thân mật hơn, <b>one hundred / one thousand</b> trang trọng hơn. Phân số nên viết bằng chữ: half a million, a quarter of a million.",
+     "ex": [
+      [
+       "The tower is a hundred metres tall.",
+       "Tòa tháp cao một trăm mét."
+      ],
+      [
+       "Over half a million tourists visit the city each year.",
+       "Hơn nửa triệu du khách đến thành phố này mỗi năm."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "1.3. Danh từ đơn và danh từ ghép"
+    },
+    {
+     "t": "p",
+     "x": "<b>Danh từ đơn (simple noun)</b> chỉ có một từ độc lập: house, river, teacher. <b>Danh từ ghép (compound noun)</b> được tạo bởi hai hay nhiều từ ghép lại và mang một nghĩa riêng; có thể viết rời (bus stop), viết liền (toothbrush) hoặc có gạch nối (mother-in-law). Khi chưa chắc, hãy tra từ điển vì cách viết không có quy tắc cố định."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Cấu tạo",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Danh từ + Danh từ",
+       "toothbrush, bus stop, traffic jam, bedroom"
+      ],
+      [
+       "Tính từ + Danh từ",
+       "blackboard, greenhouse, software, full moon"
+      ],
+      [
+       "Danh từ + V-ing",
+       "weight-lifting, window shopping, bird watching, fruit picking"
+      ],
+      [
+       "V-ing + Danh từ",
+       "swimming pool, washing machine, waiting room, driving licence"
+      ],
+      [
+       "Danh từ + giới từ + danh từ",
+       "mother-in-law, editor-in-chief, man-of-war"
+      ],
+      [
+       "Nhiều thành phần khác",
+       "passer-by, lookout, check-in, grown-up"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Số nhiều của danh từ ghép:</b> thường thêm -s vào từ cuối (toothbrushes, bus stops). Nhưng với dạng <i>danh từ + giới từ</i> thì thêm -s vào danh từ chính: mothers-in-law, passers-by, editors-in-chief."
+    },
+    {
+     "t": "h",
+     "x": "2. Sở hữu cách (possessive case)"
+    },
+    {
+     "t": "p",
+     "x": "Sở hữu cách cho biết cái gì <b>thuộc về</b> ai hoặc cái gì, bằng cách thêm <b>’s</b> hoặc <b>’</b> vào danh từ chỉ người sở hữu."
+    },
+    {
+     "t": "h3",
+     "x": "2.1. Cách thành lập"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Đặc điểm của danh từ",
+      "Quy tắc",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Số ít",
+       "thêm ’s",
+       "my friend’s laptop; the dog’s bowl"
+      ],
+      [
+       "Số nhiều không tận cùng -s",
+       "thêm ’s",
+       "the children’s room; the women’s team; people’s opinions"
+      ],
+      [
+       "Số nhiều tận cùng -s",
+       "chỉ thêm ’",
+       "the students’ books; my parents’ house"
+      ],
+      [
+       "Tên riêng tận cùng -s",
+       "thêm ’s hoặc chỉ ’ đều được",
+       "James’s car / James’ car"
+      ],
+      [
+       "Danh từ ghép, cụm danh từ",
+       "thêm ’s vào từ cuối cùng",
+       "my sister-in-law’s garden; the man next door’s dog"
+      ],
+      [
+       "Sở hữu chung của hai người",
+       "thêm ’s vào người cuối",
+       "Tom and Anna’s flat (căn hộ chung)"
+      ],
+      [
+       "Sở hữu riêng của từng người",
+       "thêm ’s vào cả hai",
+       "Tom’s and Anna’s flats (mỗi người một căn)"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "2.2. Khi nào dùng ’s, khi nào dùng of"
+    },
+    {
+     "t": "rule",
+     "tag": "’s",
+     "x": "Thường dùng với <b>người, động vật, tổ chức, quốc gia, thời gian</b>.",
+     "ex": [
+      [
+       "the teacher’s desk; the cat’s tail",
+       "bàn của giáo viên; đuôi con mèo"
+      ],
+      [
+       "Japan’s economy; the company’s profits",
+       "nền kinh tế Nhật Bản; lợi nhuận của công ty"
+      ],
+      [
+       "today’s news; a week’s holiday; two hours’ delay",
+       "tin hôm nay; kỳ nghỉ một tuần; sự chậm trễ hai giờ"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "of",
+     "x": "Thường ưu tiên với <b>đồ vật, khái niệm trừu tượng, bộ phận của vật</b>.",
+     "ex": [
+      [
+       "the roof of the house",
+       "mái nhà"
+      ],
+      [
+       "the end of the film",
+       "phần kết của bộ phim"
+      ],
+      [
+       "the importance of education",
+       "tầm quan trọng của giáo dục"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "2.3. Dùng sở hữu cách không có danh từ theo sau"
+    },
+    {
+     "t": "p",
+     "x": "Có thể lược danh từ khi nó đã được nhắc đến, hoặc khi đó là nơi chốn quen thuộc như <b>shop, house, surgery, church, hospital, school</b>."
+    },
+    {
+     "t": "ex",
+     "en": "I’m having dinner at my aunt’s tonight.",
+     "vi": "Tối nay tôi ăn tối ở nhà dì.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "She has an appointment at the dentist’s.",
+     "vi": "Cô ấy có hẹn ở phòng khám nha sĩ.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Whose coat is this? – It’s Linda’s.",
+     "vi": "Áo khoác này của ai vậy? – Của Linda.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Đừng nhầm <b>its</b> (của nó, không có dấu phẩy trên) với <b>it’s</b> (= it is / it has). Ví dụ: The cat licked its paw. / It’s a sunny day."
+    },
+    {
+     "t": "h",
+     "x": "3. Cụm danh từ (noun phrase)"
+    },
+    {
+     "t": "p",
+     "x": "Cụm danh từ gồm một <b>danh từ chính (head noun)</b> cùng các thành phần bổ nghĩa đứng trước hoặc sau. Cả cụm hoạt động như một danh từ trong câu."
+    },
+    {
+     "t": "h3",
+     "x": "3.1. Thành phần đứng trước danh từ chính"
+    },
+    {
+     "t": "p",
+     "x": "Trật tự thường gặp: <b>từ hạn định → số lượng → tính từ (ý kiến → kích thước → tuổi → hình dạng → màu sắc → nguồn gốc → chất liệu) → danh từ bổ nghĩa → danh từ chính</b>."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Từ hạn định",
+      "Tính từ",
+      "Danh từ bổ nghĩa",
+      "Danh từ chính"
+     ],
+     "rows": [
+      [
+       "a",
+       "lovely old wooden",
+       "fishing",
+       "boat"
+      ],
+      [
+       "my",
+       "two new",
+       "",
+       "laptops"
+      ],
+      [
+       "the",
+       "recent",
+       "government",
+       "report"
+      ],
+      [
+       "an",
+       "enormous round",
+       "",
+       "table"
+      ],
+      [
+       "her",
+       "favourite",
+       "detective",
+       "novels"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "She lives in a small, modern apartment.",
+     "vi": "Cô ấy sống trong một căn hộ nhỏ, hiện đại.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "Danh từ làm tính từ (noun adjunct)"
+    },
+    {
+     "t": "p",
+     "x": "Một danh từ có thể đứng trước danh từ khác để bổ nghĩa. Danh từ bổ nghĩa thường ở dạng <b>số ít</b>: a history teacher, a bus ticket, a phone number."
+    },
+    {
+     "t": "p",
+     "x": "Một số ngoại lệ quen thuộc giữ nguyên dạng số nhiều: <b>a sports car, a clothes shop, a savings account, an arms race, a customs officer</b>."
+    },
+    {
+     "t": "rule",
+     "tag": "Số + danh từ",
+     "x": "Khi một cụm <b>số + danh từ</b> đóng vai trò tính từ, danh từ ở số ít và nối với số bằng dấu gạch nối.",
+     "ex": [
+      [
+       "We had a ten-hour flight. (NOT a ten-hours flight)",
+       "Chúng tôi có chuyến bay dài mười tiếng."
+      ],
+      [
+       "She has a five-year-old son.",
+       "Cô ấy có một cậu con trai năm tuổi."
+      ],
+      [
+       "It was a two-week course.",
+       "Đó là một khóa học kéo dài hai tuần."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "So sánh: <i>The course lasts two weeks.</i> (weeks là danh từ, có -s) và <i>It is a two-week course.</i> (two-week là tính từ ghép, không có -s)."
+    },
+    {
+     "t": "h3",
+     "x": "3.2. Thành phần đứng sau danh từ chính"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Loại bổ nghĩa",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Cụm giới từ",
+       "the woman in the red dress; a book about space; a cup of tea"
+      ],
+      [
+       "Mệnh đề quan hệ",
+       "the man who lives next door; the film that we watched last night"
+      ],
+      [
+       "Mệnh đề quan hệ rút gọn (V-ing / V-ed)",
+       "the girl sitting by the window; the report written by the manager"
+      ],
+      [
+       "To-infinitive",
+       "a place to relax; the first person to arrive; nothing to eat"
+      ],
+      [
+       "Trạng từ",
+       "the house nearby; the meeting yesterday"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "The tall man with grey hair is my new neighbour.",
+     "vi": "Người đàn ông cao với mái tóc bạc là người hàng xóm mới của tôi.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "3.3. Chức năng của cụm danh từ"
+    },
+    {
+     "t": "p",
+     "x": "Cụm danh từ có thể làm <b>chủ ngữ</b>, <b>tân ngữ</b>, <b>bổ ngữ</b>, <b>tân ngữ của giới từ</b> hoặc <b>trạng ngữ chỉ thời gian</b>. Động từ luôn chia theo <b>danh từ chính</b>, không phải theo danh từ đứng gần nó nhất."
+    },
+    {
+     "t": "ex",
+     "en": "The box of chocolates was empty.",
+     "vi": "Hộp sô cô la đã hết sạch. (động từ chia theo box, không theo chocolates)",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "My cousin bought a brand-new car.",
+     "vi": "Anh họ tôi đã mua một chiếc xe hoàn toàn mới. (a brand-new car là tân ngữ)",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Last Friday, we visited the old castle.",
+     "vi": "Thứ Sáu tuần trước, chúng tôi đã tham quan lâu đài cổ. (Last Friday là trạng ngữ thời gian)",
+     "no": null
+    }
+   ],
+   "summary": [
+    [
+     "Đếm được",
+     "a/an, số, many, few + N (số nhiều)",
+     "How many books do you have?"
+    ],
+    [
+     "Không đếm được",
+     "much, little, some + N (không -s)",
+     "We need some information."
+    ],
+    [
+     "Đơn vị đo",
+     "số + đơn vị + of + N không đếm được",
+     "two pieces of advice"
+    ],
+    [
+     "Số nhiều thường",
+     "+s / +es / y→ies / f→ves / o→oes",
+     "boxes, cities, knives, tomatoes"
+    ],
+    [
+     "Số nhiều bất quy tắc",
+     "man→men, child→children, foot→feet",
+     "Many children are playing."
+    ],
+    [
+     "Luôn số nhiều",
+     "trousers, jeans, scissors, clothes",
+     "These scissors are sharp."
+    ],
+    [
+     "Hình thức số nhiều, nghĩa số ít",
+     "news, economics, mathematics",
+     "The news is shocking."
+    ],
+    [
+     "Số lớn",
+     "number + hundred/thousand (không -s); hundreds of",
+     "three thousand people / thousands of people"
+    ],
+    [
+     "Sở hữu cách",
+     "N’s (số ít, số nhiều không -s); N’ (số nhiều -s)",
+     "the children’s toys; my parents’ car"
+    ],
+    [
+     "Số + danh từ làm tính từ",
+     "số-N (số ít, có gạch nối)",
+     "a ten-minute walk"
+    ],
+    [
+     "Trật tự trước danh từ",
+     "từ hạn định → ý kiến → kích thước → tuổi → hình dạng → màu → nguồn gốc → chất liệu → N bổ nghĩa → N chính",
+     "a lovely old wooden boat"
+    ],
+    [
+     "Cụm danh từ",
+     "Động từ chia theo danh từ chính",
+     "The price of the tickets is high."
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: Đếm được và không đếm được",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "I need some ____ about the course.",
+       "o": [
+        "information",
+        "informations",
+        "an information",
+        "a informations"
+       ],
+       "a": 0,
+       "exp": "information là danh từ không đếm được: không thêm -s, không đi với a/an."
+      },
+      {
+       "t": "mcq",
+       "q": "How ____ luggage did you bring?",
+       "o": [
+        "many",
+        "few",
+        "several",
+        "much"
+       ],
+       "a": 3,
+       "exp": "luggage không đếm được nên hỏi How much."
+      },
+      {
+       "t": "mcq",
+       "q": "There aren’t enough ____ in the room for everyone.",
+       "o": [
+        "furniture",
+        "rubbish",
+        "chairs",
+        "homework"
+       ],
+       "a": 2,
+       "exp": "Động từ aren’t đi với danh từ số nhiều; chairs đếm được, các từ còn lại không đếm được."
+      },
+      {
+       "t": "mcq",
+       "q": "She gave me two ____ of advice.",
+       "o": [
+        "piece",
+        "pieces",
+        "advices",
+        "pieces of"
+       ],
+       "a": 1,
+       "exp": "Đơn vị đếm: two pieces of advice. Đơn vị ở số nhiều khi số lượng từ hai trở lên."
+      },
+      {
+       "t": "mcq",
+       "q": "The news ____ better than I expected.",
+       "o": [
+        "were",
+        "was",
+        "are",
+        "have"
+       ],
+       "a": 1,
+       "exp": "news không đếm được, dùng động từ số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "We have a lot of homework tonight.",
+        "We have a lot of homeworks tonight.",
+        "We have many homework tonight.",
+        "We have a homework lot tonight."
+       ],
+       "a": 0,
+       "exp": "homework không đếm được: không thêm -s, không dùng many."
+      },
+      {
+       "t": "mcq",
+       "q": "Could I have ____ water, please?",
+       "o": [
+        "a",
+        "many",
+        "few",
+        "some"
+       ],
+       "a": 3,
+       "exp": "water không đếm được: dùng some. Không dùng a hay many/few."
+      },
+      {
+       "t": "mcq",
+       "q": "He has very ____ money, so he can’t buy a car.",
+       "o": [
+        "few",
+        "a few",
+        "little",
+        "many"
+       ],
+       "a": 2,
+       "exp": "money không đếm được. little = rất ít (gần như không có)."
+      },
+      {
+       "t": "mcq",
+       "q": "Từ nào dưới đây là danh từ đếm được?",
+       "o": [
+        "rice",
+        "milk",
+        "bottle",
+        "traffic"
+       ],
+       "a": 2,
+       "exp": "a bottle, two bottles: đếm được. Các từ còn lại không đếm được."
+      },
+      {
+       "t": "mcq",
+       "q": "Three ____ of tea, please.",
+       "o": [
+        "cup",
+        "cups",
+        "cupes",
+        "tea cups"
+       ],
+       "a": 1,
+       "exp": "Đơn vị đếm ở dạng số nhiều: three cups of tea."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu SAI:",
+       "o": [
+        "I bought a new equipment.",
+        "The equipment is expensive.",
+        "Our knowledge has improved.",
+        "Traffic was heavy today."
+       ],
+       "a": 0,
+       "exp": "equipment không đếm được, không dùng a/an: I bought some new equipment."
+      },
+      {
+       "t": "mcq",
+       "q": "There is too ____ traffic in the city centre.",
+       "o": [
+        "many",
+        "a few",
+        "several",
+        "much"
+       ],
+       "a": 3,
+       "exp": "traffic không đếm được nên dùng much."
+      },
+      {
+       "t": "mcq",
+       "q": "I need some ____ to print this report on.",
+       "o": [
+        "papers",
+        "a paper",
+        "papers of",
+        "paper"
+       ],
+       "a": 3,
+       "exp": "paper chỉ giấy nói chung thì không đếm được. a paper là bài báo, tờ báo."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Số nhiều của danh từ",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Số nhiều của box là:",
+       "o": [
+        "boxs",
+        "boxes",
+        "boxies",
+        "boxen"
+       ],
+       "a": 1,
+       "exp": "Tận cùng -x thêm -es."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của city là:",
+       "o": [
+        "cities",
+        "citys",
+        "citis",
+        "cityes"
+       ],
+       "a": 0,
+       "exp": "Phụ âm + y: đổi y thành i rồi thêm -es."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của day là:",
+       "o": [
+        "daies",
+        "dayes",
+        "dais",
+        "days"
+       ],
+       "a": 3,
+       "exp": "Nguyên âm + y: chỉ thêm -s."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của knife là:",
+       "o": [
+        "knifes",
+        "knifs",
+        "knives",
+        "knifves"
+       ],
+       "a": 2,
+       "exp": "-fe đổi thành -ves: knife → knives."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của cliff là:",
+       "o": [
+        "cliffes",
+        "clives",
+        "cliffs",
+        "cliveses"
+       ],
+       "a": 2,
+       "exp": "cliff (-ff) chỉ thêm -s."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của tomato là:",
+       "o": [
+        "tomatos",
+        "tomatoes",
+        "tomatoss",
+        "tomatoies"
+       ],
+       "a": 1,
+       "exp": "Phụ âm + o (tomato, potato, hero) thêm -es."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của photo là:",
+       "o": [
+        "photos",
+        "photoes",
+        "photies",
+        "photoos"
+       ],
+       "a": 0,
+       "exp": "photo là ngoại lệ (viết tắt của photograph), chỉ thêm -s."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của child là:",
+       "o": [
+        "childs",
+        "childes",
+        "childrens",
+        "children"
+       ],
+       "a": 3,
+       "exp": "Bất quy tắc: child → children. Dạng childrens không tồn tại."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của man là:",
+       "o": [
+        "mans",
+        "manes",
+        "mens",
+        "men"
+       ],
+       "a": 3,
+       "exp": "Bất quy tắc: man → men."
+      },
+      {
+       "t": "mcq",
+       "q": "There are three ____ in the field.",
+       "o": [
+        "sheeps",
+        "sheepes",
+        "sheep",
+        "sheepen"
+       ],
+       "a": 2,
+       "exp": "sheep giữ nguyên ở số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "My ____ are really sore after the long walk.",
+       "o": [
+        "foots",
+        "feet",
+        "feets",
+        "foot"
+       ],
+       "a": 1,
+       "exp": "Bất quy tắc: foot → feet."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của wife là:",
+       "o": [
+        "wives",
+        "wifes",
+        "wivs",
+        "wiveses"
+       ],
+       "a": 0,
+       "exp": "-fe đổi thành -ves."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của crisis là:",
+       "o": [
+        "crises",
+        "crisises",
+        "crisis",
+        "crisae"
+       ],
+       "a": 0,
+       "exp": "Gốc Hy Lạp: -is đổi thành -es."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của bacterium là:",
+       "o": [
+        "bacteriums",
+        "bacterias",
+        "bacteriae",
+        "bacteria"
+       ],
+       "a": 3,
+       "exp": "Gốc Latin: -um đổi thành -a."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "These jeans is too tight.",
+        "This jeans are too tight.",
+        "These jeans are too tight.",
+        "These jean are too tight."
+       ],
+       "a": 2,
+       "exp": "jeans luôn ở dạng số nhiều: These jeans are…"
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của zoo là:",
+       "o": [
+        "zooes",
+        "zoos",
+        "zoes",
+        "zooies"
+       ],
+       "a": 1,
+       "exp": "Nguyên âm + o chỉ thêm -s."
+      },
+      {
+       "t": "mcq",
+       "q": "Số nhiều của watch là:",
+       "o": [
+        "watchs",
+        "watches",
+        "watchies",
+        "watchen"
+       ],
+       "a": 1,
+       "exp": "Tận cùng -ch thêm -es."
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: Số nhiều đặc biệt và hòa hợp động từ",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "The police ____ investigating the accident.",
+       "o": [
+        "is",
+        "has been",
+        "are",
+        "was"
+       ],
+       "a": 2,
+       "exp": "police luôn đi với động từ số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "Mathematics ____ my favourite subject.",
+       "o": [
+        "are",
+        "is",
+        "were",
+        "have been"
+       ],
+       "a": 1,
+       "exp": "Tên môn học tận cùng -s dùng động từ số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "My trousers ____ too long.",
+       "o": [
+        "are",
+        "is",
+        "was",
+        "has"
+       ],
+       "a": 0,
+       "exp": "trousers luôn ở dạng số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "The team ____ celebrating its victory.",
+       "o": [
+        "are",
+        "were",
+        "have",
+        "is"
+       ],
+       "a": 3,
+       "exp": "Cả đội được coi như một khối (đại từ its): dùng số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "I need a ____ of scissors.",
+       "o": [
+        "piece",
+        "bit",
+        "kind",
+        "pair"
+       ],
+       "a": 3,
+       "exp": "Đếm đồ vật hai phần: a pair of scissors."
+      },
+      {
+       "t": "mcq",
+       "q": "Two ____ people attended the concert.",
+       "o": [
+        "hundreds",
+        "hundreds of",
+        "hundred",
+        "hundred of"
+       ],
+       "a": 2,
+       "exp": "Có số cụ thể đứng trước thì hundred không thêm -s và không có of."
+      },
+      {
+       "t": "mcq",
+       "q": "____ of people marched through the city.",
+       "o": [
+        "Thousand",
+        "Thousands",
+        "Two thousands",
+        "Many thousand"
+       ],
+       "a": 1,
+       "exp": "Số ước lượng không cụ thể: thousands of + N số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "The people in this town ____ very friendly.",
+       "o": [
+        "are",
+        "is",
+        "has been",
+        "does"
+       ],
+       "a": 0,
+       "exp": "people là số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "The news about the strike ____ a shock to everyone.",
+       "o": [
+        "was",
+        "were",
+        "are",
+        "have been"
+       ],
+       "a": 0,
+       "exp": "news dùng động từ số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "This phenomena is rare.",
+        "These phenomenon are rare.",
+        "This phenomenons is rare.",
+        "This phenomenon is rare."
+       ],
+       "a": 3,
+       "exp": "Số ít: phenomenon, số nhiều: phenomena."
+      },
+      {
+       "t": "mcq",
+       "q": "Economics ____ difficult for many students.",
+       "o": [
+        "are",
+        "have",
+        "is",
+        "were"
+       ],
+       "a": 2,
+       "exp": "economics là môn học: dùng số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "The goods ____ delivered yesterday.",
+       "o": [
+        "was",
+        "were",
+        "is",
+        "has been"
+       ],
+       "a": 1,
+       "exp": "goods luôn ở dạng số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "Millions of dollars was spent on the project.",
+        "Millions of dollars were spent on the project.",
+        "Million of dollars were spent on the project.",
+        "Millions dollars were spent on the project."
+       ],
+       "a": 1,
+       "exp": "Dạng ước lượng: millions of + N số nhiều, động từ số nhiều."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: Sở hữu cách",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "This is my ____ bag.",
+       "o": [
+        "mothers",
+        "mothers’",
+        "mother",
+        "mother’s"
+       ],
+       "a": 3,
+       "exp": "Số ít chỉ người sở hữu: thêm ’s."
+      },
+      {
+       "t": "mcq",
+       "q": "The ____ toys are all over the floor.",
+       "o": [
+        "childrens’",
+        "childrens",
+        "children’s",
+        "children"
+       ],
+       "a": 2,
+       "exp": "children là số nhiều không tận cùng -s: thêm ’s."
+      },
+      {
+       "t": "mcq",
+       "q": "My ____ car is parked outside. (hai anh em trai)",
+       "o": [
+        "brother’s",
+        "brothers’",
+        "brothers’s",
+        "brothers"
+       ],
+       "a": 1,
+       "exp": "Số nhiều tận cùng -s chỉ thêm dấu phẩy trên (’)."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m going to the ____ this afternoon. (phòng khám nha sĩ)",
+       "o": [
+        "dentist’s",
+        "dentists",
+        "dentist",
+        "dentists’s"
+       ],
+       "a": 0,
+       "exp": "Sở hữu cách không có danh từ theo sau để chỉ nơi chốn."
+      },
+      {
+       "t": "mcq",
+       "q": "Have you read ____ newspaper?",
+       "o": [
+        "today’s",
+        "todays",
+        "today",
+        "todays’"
+       ],
+       "a": 0,
+       "exp": "Sở hữu cách dùng được với thời gian."
+      },
+      {
+       "t": "mcq",
+       "q": "That is ____ house. (nhà chung của Anna và Ben)",
+       "o": [
+        "Anna’s and Ben’s",
+        "Annas and Bens",
+        "Anna and Bens’",
+        "Anna and Ben’s"
+       ],
+       "a": 3,
+       "exp": "Sở hữu chung: chỉ thêm ’s vào người cuối cùng."
+      },
+      {
+       "t": "mcq",
+       "q": "This isn’t my phone. It’s ____.",
+       "o": [
+        "of my sister",
+        "my sisters",
+        "my sister’s",
+        "my sister"
+       ],
+       "a": 2,
+       "exp": "Dùng ’s không cần lặp danh từ: It’s my sister’s (phone)."
+      },
+      {
+       "t": "mcq",
+       "q": "I love my ____ cooking.",
+       "o": [
+        "mother’s-in-law",
+        "mother-in-law’s",
+        "mothers-in-law",
+        "mother-in-laws’"
+       ],
+       "a": 1,
+       "exp": "Danh từ ghép: thêm ’s vào từ cuối cùng."
+      },
+      {
+       "t": "mcq",
+       "q": "The ____ uniforms are blue. (các cầu thủ)",
+       "o": [
+        "player’s",
+        "players’",
+        "players’s",
+        "players"
+       ],
+       "a": 1,
+       "exp": "players tận cùng -s: chỉ thêm ’."
+      },
+      {
+       "t": "mcq",
+       "q": "She’s taking a ____ holiday. (một tuần)",
+       "o": [
+        "week’s",
+        "weeks’",
+        "weeks",
+        "weeks’s"
+       ],
+       "a": 0,
+       "exp": "a week’s holiday: sở hữu cách chỉ thời gian, số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "The cat licked ____ paws.",
+       "o": [
+        "it’s",
+        "its’",
+        "it",
+        "its"
+       ],
+       "a": 3,
+       "exp": "its là tính từ sở hữu; it’s = it is / it has."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu SAI:",
+       "o": [
+        "The women’s room is on the left.",
+        "The men’s team won.",
+        "The childrens’ room is upstairs.",
+        "The boss’s office is big."
+       ],
+       "a": 2,
+       "exp": "children đã là số nhiều nên phải viết children’s, không phải childrens’."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: Danh từ ghép và cụm danh từ",
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Số nhiều của mother-in-law là:",
+       "o": [
+        "mothers-in-law",
+        "mother-in-laws",
+        "mothers-in-laws",
+        "mother-ins-law"
+       ],
+       "a": 0,
+       "exp": "Với dạng danh từ + giới từ, thêm -s vào danh từ chính."
+      },
+      {
+       "t": "mcq",
+       "q": "We took a ____ flight to Tokyo.",
+       "o": [
+        "ten-hours",
+        "ten hours",
+        "tens-hour",
+        "ten-hour"
+       ],
+       "a": 3,
+       "exp": "Số + danh từ làm tính từ: danh từ ở số ít, nối bằng gạch."
+      },
+      {
+       "t": "mcq",
+       "q": "She has a ____ daughter.",
+       "o": [
+        "five-years-old",
+        "five year olds",
+        "five-year-old",
+        "five-year-olds"
+       ],
+       "a": 2,
+       "exp": "Dạng tính từ ghép: số ít, có gạch nối, không có -s."
+      },
+      {
+       "t": "mcq",
+       "q": "Từ nào dưới đây là danh từ ghép dạng V-ing + danh từ?",
+       "o": [
+        "bird watching",
+        "washing machine",
+        "full moon",
+        "taxi driver"
+       ],
+       "a": 1,
+       "exp": "washing (V-ing) + machine (N). bird watching là N + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "Từ nào dưới đây là danh từ ghép dạng tính từ + danh từ?",
+       "o": [
+        "bus stop",
+        "blackboard",
+        "sightseeing",
+        "swimming pool"
+       ],
+       "a": 1,
+       "exp": "black (adj) + board (noun)."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn trật tự đúng:",
+       "o": [
+        "a beautiful old Italian car",
+        "an Italian old beautiful car",
+        "a old beautiful Italian car",
+        "an old Italian beautiful car"
+       ],
+       "a": 0,
+       "exp": "Ý kiến → tuổi → nguồn gốc → danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn trật tự đúng:",
+       "o": [
+        "a wooden round small table",
+        "a round small wooden table",
+        "a wooden small round table",
+        "a small round wooden table"
+       ],
+       "a": 3,
+       "exp": "Kích thước → hình dạng → chất liệu."
+      },
+      {
+       "t": "mcq",
+       "q": "She works in a ____ shop.",
+       "o": [
+        "clothe",
+        "cloths’",
+        "clothes",
+        "clothes’"
+       ],
+       "a": 2,
+       "exp": "a clothes shop: ngoại lệ, danh từ bổ nghĩa giữ dạng số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "Trong “The woman talking to Michael is my aunt”, cụm “talking to Michael” là:",
+       "o": [
+        "danh từ chính",
+        "từ hạn định",
+        "mệnh đề rút gọn bổ nghĩa cho woman",
+        "cụm giới từ"
+       ],
+       "a": 2,
+       "exp": "V-ing đứng sau danh từ để bổ nghĩa là mệnh đề quan hệ rút gọn."
+      },
+      {
+       "t": "mcq",
+       "q": "Danh từ chính trong cụm “the recent government report” là:",
+       "o": [
+        "government",
+        "report",
+        "recent",
+        "the"
+       ],
+       "a": 1,
+       "exp": "Danh từ chính đứng cuối cụm; government chỉ là danh từ bổ nghĩa."
+      },
+      {
+       "t": "mcq",
+       "q": "The box of chocolates ____ empty.",
+       "o": [
+        "was",
+        "were",
+        "are",
+        "have been"
+       ],
+       "a": 0,
+       "exp": "Động từ chia theo danh từ chính box (số ít)."
+      },
+      {
+       "t": "mcq",
+       "q": "Trong “Last week, I saw Peter”, cụm “Last week” có chức năng:",
+       "o": [
+        "chủ ngữ",
+        "tân ngữ",
+        "bổ ngữ",
+        "trạng ngữ chỉ thời gian"
+       ],
+       "a": 3,
+       "exp": "Cụm danh từ chỉ thời gian đóng vai trò trạng ngữ."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn đúng:",
+       "o": [
+        "a saving’s account",
+        "a savingses account",
+        "a saved account",
+        "a savings account"
+       ],
+       "a": 3,
+       "exp": "savings giữ dạng số nhiều khi làm danh từ bổ nghĩa."
+      }
+     ]
+    },
+    {
+     "title": "Bài 6: Điền từ (tự gõ đáp án)",
+     "items": [
+      {
+       "t": "fill",
+       "q": "She gave me a useful ___ of advice.",
+       "a": [
+        "piece",
+        "bit"
+       ],
+       "exp": "Đơn vị đếm cho advice: a piece of advice.",
+       "hint": "piece / bit"
+      },
+      {
+       "t": "fill",
+       "q": "There are many ___ (child) in the park.",
+       "a": [
+        "children"
+       ],
+       "exp": "Bất quy tắc: child → children."
+      },
+      {
+       "t": "fill",
+       "q": "Two ___ (woman) are waiting outside.",
+       "a": [
+        "women"
+       ],
+       "exp": "Bất quy tắc: woman → women."
+      },
+      {
+       "t": "fill",
+       "q": "I bought three ___ (potato) at the market.",
+       "a": [
+        "potatoes"
+       ],
+       "exp": "Phụ âm + o thêm -es."
+      },
+      {
+       "t": "fill",
+       "q": "Many ___ (country) in Asia are growing quickly.",
+       "a": [
+        "countries"
+       ],
+       "exp": "Phụ âm + y: đổi y thành i, thêm -es."
+      },
+      {
+       "t": "fill",
+       "q": "The news ___ (be) good yesterday.",
+       "a": [
+        "was"
+       ],
+       "exp": "news dùng động từ số ít, thì quá khứ: was.",
+       "hint": "be"
+      },
+      {
+       "t": "fill",
+       "q": "How ___ (much / many) people came to the party?",
+       "a": [
+        "many"
+       ],
+       "exp": "people đếm được → many.",
+       "hint": "much / many"
+      },
+      {
+       "t": "fill",
+       "q": "How ___ (much / many) rice do you eat every day?",
+       "a": [
+        "much"
+       ],
+       "exp": "rice không đếm được → much.",
+       "hint": "much / many"
+      },
+      {
+       "t": "fill",
+       "q": "This is my ___ (parents) house.",
+       "a": [
+        "parents’",
+        "parents'"
+       ],
+       "exp": "Số nhiều tận cùng -s: chỉ thêm ’.",
+       "hint": "sở hữu cách"
+      },
+      {
+       "t": "fill",
+       "q": "The ___ (children) playground is closed today.",
+       "a": [
+        "children’s",
+        "children's"
+       ],
+       "exp": "Số nhiều không tận cùng -s: thêm ’s.",
+       "hint": "sở hữu cách"
+      },
+      {
+       "t": "fill",
+       "q": "It was a ten-___ (minute) walk to the station.",
+       "a": [
+        "minute"
+       ],
+       "exp": "Số + danh từ làm tính từ: danh từ số ít."
+      },
+      {
+       "t": "fill",
+       "q": "We invited our two ___ (mother-in-law).",
+       "a": [
+        "mothers-in-law"
+       ],
+       "exp": "Thêm -s vào danh từ chính: mothers-in-law."
+      },
+      {
+       "t": "fill",
+       "q": "I have an appointment at the ___ (doctor) at ten.",
+       "a": [
+        "doctor’s",
+        "doctor's"
+       ],
+       "exp": "Sở hữu cách không có danh từ theo sau: the doctor’s.",
+       "hint": "sở hữu cách"
+      },
+      {
+       "t": "fill",
+       "q": "That bag isn’t mine. It’s my ___ (brother).",
+       "a": [
+        "brother’s",
+        "brother's"
+       ],
+       "exp": "It’s my brother’s (bag).",
+       "hint": "sở hữu cách"
+      },
+      {
+       "t": "fill",
+       "q": "My jeans ___ (be) brand new.",
+       "a": [
+        "are"
+       ],
+       "exp": "jeans luôn ở dạng số nhiều.",
+       "hint": "be"
+      },
+      {
+       "t": "fill",
+       "q": "The scissors on the desk ___ (be) mine.",
+       "a": [
+        "are"
+       ],
+       "exp": "scissors luôn là số nhiều.",
+       "hint": "be"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
