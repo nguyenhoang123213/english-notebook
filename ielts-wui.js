@@ -7,6 +7,7 @@
   const K = window.IKS, X = window.IKSX, orig = VIEWS.iw;
   const W = window.WUI = { tab: 'do', pane: 'main', type: '', key: null, roles: true, links: true, cz: null, cp: { i: 0, text: '', res: null, hide: false }, od: null, side: false, vi: true, hv: true, tr: false, vf: {}, gr: {}, rq: { i: 0, ans: null, sc: 0 }, tw: { i: 0, text: '', res: null, hint: false }, plan: null };
   const GO = () => !!(window.AIM && AIM.gradeOnly), DB = () => (window.IDATA || {}).writing || [];
+  const hasV = () => !!(window.IVH && K.w.sample && IVH.has(K.w.title) && !XD());
   const typeOf = x => { const t = String(x.type || '').toLowerCase(); if (x.kind === 'w1') { if (/mixed/.test(t)) return 'Mixed charts'; if (/process/.test(t)) return 'Process'; if (/line/.test(t)) return 'Line graph'; if (/bar/.test(t)) return 'Bar chart'; if (/pie/.test(t)) return 'Pie chart'; if (/table/.test(t)) return 'Table'; if (/map/.test(t)) return 'Map'; return 'Bài mẫu bài giảng'; } return String(x.type || '').replace(/\s*\(.*\)\s*$/, '') || 'Task 2'; };
   const done = () => { const s = new Set(); X.H().w.forEach(h => s.add(h.title)); return s; };
 
@@ -193,7 +194,7 @@
     return head + hintX() + `<div class="panel"><div class="row"><b>Bài làm</b><span class="sp"></span><span id="iksT" class="small"></span><span id="iksW" class="chip ${n >= min ? 't' : 'y'}">${n}/${min} từ</span></div><textarea id="iksTx" data-ik="w.text" rows="16" style="width:100%;margin-top:8px" placeholder="Viết bài của bạn ở đây. Đồng hồ tự chạy khi bạn gõ ký tự đầu tiên." ${w.busy ? 'disabled' : ''}>${esc(w.text)}</textarea><div class="row" style="margin-top:8px"><button class="btn pri big" data-act="iksWgrade" ${w.busy ? 'disabled' : ''}>${w.busy ? '⏳ AI đang chấm…' : '📝 Nộp bài cho AI chấm'}</button><button class="btn" data-act="iksWclear">Làm lại</button></div>${w.err ? `<p style="color:var(--bad)">${esc(w.err)}</p>` : ''}<p class="small muted">AI chỉ dùng để chấm và chữa bài. Điểm band là ước tính tham khảo.</p></div>` + (w.res ? `<h2>Kết quả chấm</h2>${X.resultHtml(w.res, X.WL)}` : '');
   }
   function samplePane() {
-    const sm = K.w.sample; if (!sm) return none(); const xd = XD(); if (xd) return sampleX(xd); const nx = K.w.kind === 'w2' ? '<div class="panel" style="background:var(--warn-soft)"><b>Đề này chưa có nghĩa từ vựng.</b> Chỉ các đề có dấu <b style="color:#d9822b">★</b> trong danh sách bên trái mới có nghĩa tiếng Việt, highlight từ vựng và bản dịch. Hãy chọn một đề ★, hoặc gửi tôi để bổ sung cho đề này.</div>' : ''; const ps = paras(sm.text), rl = roles(ps, K.w.kind);
+    const sm = K.w.sample; if (!sm) return none(); const xd = XD(); if (xd) return sampleX(xd); if (hasV()) return IVH.sample(K.w, W, { hl, paras, roles, wc: X.wc }); const nx = K.w.kind === 'w2' ? '<div class="panel" style="background:var(--warn-soft)"><b>Đề này chưa có nghĩa từ vựng.</b> Chỉ các đề có dấu <b style="color:#d9822b">★</b> trong danh sách bên trái mới có nghĩa tiếng Việt, highlight từ vựng và bản dịch. Hãy chọn một đề ★, hoặc gửi tôi để bổ sung cho đề này.</div>' : ''; const ps = paras(sm.text), rl = roles(ps, K.w.kind);
     return nx + `<div class="panel"><div class="row"><h3 style="margin:0">✍️ Bài mẫu</h3><span class="sp"></span><label class="small"><input type="checkbox" data-act="wuTog" data-k="roles" ${W.roles ? 'checked' : ''}> Vai trò đoạn</label><label class="small"><input type="checkbox" data-act="wuTog" data-k="links" ${W.links ? 'checked' : ''}> Tô từ nối / từ xu hướng</label></div>
       ${sm.note ? `<p class="small muted">${esc(sm.note)}</p>` : ''}<p class="small"><mark class="wu-l">Từ nối</mark> <mark class="wu-t">Từ xu hướng, so sánh, động từ quy trình</mark></p>
       ${ps.map((p, i) => `<div>${W.roles ? `<span class="wu-tag">${esc(rl[i])}</span>` : ''}<p class="wu-p">${hl(p, W.links)}</p></div>`).join('')}<p class="small muted">${X.wc(sm.text)} từ</p></div>`;
@@ -205,8 +206,8 @@
 
   function view() {
     if (W.key !== K.w.title) reset();
-    const xd = XD(), xp = { plan: planX, vocab: vocabX, gram: gramX, role: roleX, tr: trX }, body = W.tab === 'mine' ? minePane() : (xd && xp[W.pane] ? xp[W.pane](xd) : ({ main: mainPane, sample: samplePane, cloze: clozeHtml, copy: copyHtml, order: ordHtml, guide: guidePane }[W.pane] || mainPane)());
-    const mi = xd ? [['main', '✍️ Làm bài'], ['plan', '🗺️ Lập dàn ý'], ['sample', '📄 Xem bài mẫu'], ['vocab', '📚 Từ vựng'], ['gram', '🔧 Ngữ pháp'], ['cloze', '🔗 Liên kết câu/ý'], ['role', '🎯 Nhận diện vai trò'], ['copy', '⌨️ Chép câu'], ['tr', '🇻🇳 Dịch Việt → Anh'], ['order', '🧩 Sắp xếp câu'], ['guide', '📘 Lý thuyết']] : [['main', '✍️ Làm bài'], ['sample', '📄 Xem bài mẫu'], ['cloze', '✏️ Điền từ'], ['copy', '⌨️ Chép câu'], ['order', '🧩 Sắp xếp câu'], ['guide', '📘 Lý thuyết']];
+    const xd = XD(), xp = { plan: planX, vocab: vocabX, gram: gramX, role: roleX, tr: trX }, body = W.tab === 'mine' ? minePane() : (xd && xp[W.pane] ? xp[W.pane](xd) : ({ main: mainPane, sample: samplePane, cloze: clozeHtml, copy: copyHtml, order: ordHtml, guide: guidePane, voc: () => hasV() ? IVH.cards(K.w, W, {}) : mainPane() }[W.pane] || mainPane)());
+    const mi = xd ? [['main', '✍️ Làm bài'], ['plan', '🗺️ Lập dàn ý'], ['sample', '📄 Xem bài mẫu'], ['vocab', '📚 Từ vựng'], ['gram', '🔧 Ngữ pháp'], ['cloze', '🔗 Liên kết câu/ý'], ['role', '🎯 Nhận diện vai trò'], ['copy', '⌨️ Chép câu'], ['tr', '🇻🇳 Dịch Việt → Anh'], ['order', '🧩 Sắp xếp câu'], ['guide', '📘 Lý thuyết']] : [['main', '✍️ Làm bài'], ['sample', '📄 Xem bài mẫu']].concat(hasV() ? [['voc', '📚 Từ vựng']] : []).concat([['cloze', '✏️ Điền từ'], ['copy', '⌨️ Chép câu'], ['order', '🧩 Sắp xếp câu'], ['guide', '📘 Lý thuyết']]);
     return `<h1>Writing</h1><div class="wu-chips" style="margin-bottom:10px"><button class="${K.w.kind === 'w1' ? 'on' : ''}" data-act="wuKind" data-k="w1">Task 1 – Biểu đồ, quy trình, bản đồ</button><button class="${K.w.kind !== 'w1' ? 'on' : ''}" data-act="wuKind" data-k="w2">Task 2 – Essay</button></div>
     <button class="btn wu-top" data-act="wuSide">☰ Danh sách đề</button>
     <div class="wu">${sidebar()}<section><div class="wu-tabs"><button class="${W.tab === 'do' ? 'on' : ''}" data-act="wuTab" data-t="do">Bài tập thực hành</button><button class="${W.tab === 'mine' ? 'on' : ''}" data-act="wuTab" data-t="mine">Bài làm của tôi</button></div>${body}</section>
@@ -236,7 +237,7 @@
     wuOdShuffle: () => { W.od.order = shuffle(W.od.order, Date.now() % 997); W.od.res = false; render(); },
     wuOdReset: () => { W.od.pick = []; W.od.res = false; render(); },
     wuVf: el => { W.vf[el.dataset.i] = !W.vf[el.dataset.i]; render(); },
-    wuVfAll: el => { const x = XD(); W.vf = {}; if (x && el.dataset.v === '1') x.vocab.forEach((_, i) => { W.vf[i] = true; }); render(); },
+    wuVfAll: el => { const x = XD(); W.vf = {}; const n = x ? x.vocab.length : (window.IVH && IVH.has(K.w.title) ? IVH.list(K.w.title).length : 0); if (el.dataset.v === '1') for (let i = 0; i < n; i++) W.vf[i] = true; render(); },
     wuGr: el => { W.gr[el.dataset.i] = +el.dataset.o; render(); },
     wuGrReset: () => { W.gr = {}; render(); },
     wuRq: el => { const x = XD(), F = flat(x), ord = shuffle(F.map((_, i) => i), 5), q = W.rq; if (q.ans != null) return; q.ans = el.dataset.r; if (q.ans === F[ord[q.i]].s.r) q.sc++; render(); },
