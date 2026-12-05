@@ -1,0 +1,1946 @@
+{
+ "format": "len-trinh-pack",
+ "version": 1,
+ "grammar": [
+  {
+   "id": "gm-determiners",
+   "title": "Determiners",
+   "vi": "Từ hạn định",
+   "band": "A2–B2",
+   "intro": "Mạo từ a/an/the, từ chỉ định, tính từ sở hữu, từ chỉ số lượng (some, any, much, many, few, little, all, each, every, both…), which/what/whose và other/another.",
+   "theory": [
+    {
+     "t": "h",
+     "x": "1. Từ hạn định là gì?"
+    },
+    {
+     "t": "p",
+     "x": "Từ hạn định (determiner) là từ đứng <b>trước danh từ</b> để cho biết danh từ đó là cái nào, của ai, hoặc có bao nhiêu. Phần lớn danh từ đếm được số ít <b>không thể đứng một mình</b>: ta không nói <i>I bought car</i> mà phải nói <i>I bought a car</i> hoặc <i>my car</i>."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Nhóm",
+      "Từ hạn định",
+      "Cho biết"
+     ],
+     "rows": [
+      [
+       "Mạo từ (articles)",
+       "a, an, the",
+       "Người nghe đã biết hay chưa biết danh từ đó"
+      ],
+      [
+       "Chỉ định (demonstratives)",
+       "this, that, these, those",
+       "Gần hay xa người nói"
+      ],
+      [
+       "Sở hữu (possessives)",
+       "my, your, his, her, its, our, their",
+       "Của ai"
+      ],
+      [
+       "Chỉ số lượng (quantifiers)",
+       "some, any, no, many, much, few, little, all, each, every, both, either, neither…",
+       "Bao nhiêu"
+      ],
+      [
+       "Số từ (numbers)",
+       "one, two, three, first, second…",
+       "Số lượng hoặc thứ tự"
+      ],
+      [
+       "Nghi vấn (interrogatives)",
+       "which, what, whose",
+       "Hỏi về cái nào, loại nào, của ai"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Quy tắc quan trọng:</b> thường chỉ dùng <b>MỘT</b> từ hạn định cho một danh từ. Không nói <i>the my book</i> hay <i>this my friend</i>. Nếu cần kết hợp thì dùng cấu trúc <i>of</i>: <i>a friend of mine, this book of yours</i>."
+    },
+    {
+     "t": "h3",
+     "x": "Từ hạn định đứng ở đâu trong cụm danh từ?"
+    },
+    {
+     "t": "p",
+     "x": "Từ hạn định luôn đứng <b>đầu cụm danh từ</b>, trước tính từ: <i>the old wooden bridge, my two younger sisters, some fresh bread</i>. Một số từ như <b>all, both, half</b> đứng trước cả từ hạn định khác: <i>all the students, both my parents, half the cake</i>."
+    },
+    {
+     "t": "h",
+     "x": "2. Mạo từ (articles)"
+    },
+    {
+     "t": "h3",
+     "x": "2.1. Mạo từ không xác định: a / an"
+    },
+    {
+     "t": "p",
+     "x": "Dùng với danh từ <b>đếm được số ít</b>, khi nhắc đến lần đầu hoặc nói chung một thành viên của nhóm. Chọn <b>a</b> hay <b>an</b> theo <b>ÂM</b> đầu tiên của từ ngay sau nó, không theo chữ cái."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Dùng",
+      "Điều kiện",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "a",
+       "Âm đầu là phụ âm",
+       "a book, a teacher, a university /juː/, a European trip, a one-way ticket /w/"
+      ],
+      [
+       "an",
+       "Âm đầu là nguyên âm",
+       "an apple, an engineer, an hour /aʊ/ (h câm), an honest man, an MBA /em/"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "① Nhắc lần đầu",
+     "x": "Giới thiệu một người hoặc vật chưa được xác định.",
+     "ex": [
+      [
+       "I saw a snake in the garden.",
+       "Tôi thấy một con rắn trong vườn."
+      ],
+      [
+       "She has a younger brother.",
+       "Cô ấy có một em trai."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Nghề nghiệp, thân phận",
+     "x": "Nói ai đó làm nghề gì, là người như thế nào.",
+     "ex": [
+      [
+       "My father is a pilot.",
+       "Bố tôi là phi công."
+      ],
+      [
+       "He works as an accountant.",
+       "Anh ấy làm kế toán."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Mỗi (= per)",
+     "x": "Dùng trong cách nói tần suất, giá cả, tốc độ.",
+     "ex": [
+      [
+       "I go to the gym three times a week.",
+       "Tôi đến phòng gym ba lần một tuần."
+      ],
+      [
+       "The car goes 80 kilometres an hour.",
+       "Chiếc xe chạy 80 km một giờ."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "④ Con số, đơn vị",
+     "x": "Trước hundred, thousand, dozen, few, lot, couple…",
+     "ex": [
+      [
+       "a hundred people; a few days; a lot of money",
+       "một trăm người; vài ngày; nhiều tiền"
+      ],
+      [
+       "a couple of minutes",
+       "vài phút"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑤ Trong câu cảm thán",
+     "x": "Sau <b>What</b> với danh từ đếm được số ít.",
+     "ex": [
+      [
+       "What a beautiful day!",
+       "Thật là một ngày đẹp trời!"
+      ],
+      [
+       "Such an interesting story!",
+       "Thật là một câu chuyện thú vị!"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "2.2. Mạo từ xác định: the"
+    },
+    {
+     "t": "p",
+     "x": "<b>The</b> dùng với danh từ đếm được (số ít lẫn số nhiều) và không đếm được, khi <b>người nghe biết chính xác đang nói đến cái nào</b>."
+    },
+    {
+     "t": "rule",
+     "tag": "① Đã nhắc trước đó",
+     "x": "Lần đầu dùng a/an, lần sau dùng the.",
+     "ex": [
+      [
+       "I bought a shirt and a tie. The shirt was cheap but the tie was expensive.",
+       "Tôi mua một cái áo sơ mi và một cái cà vạt. Áo thì rẻ, còn cà vạt thì đắt."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Hoàn cảnh đã rõ",
+     "x": "Người nói và người nghe cùng hiểu mà không cần nhắc trước.",
+     "ex": [
+      [
+       "Please close the door.",
+       "Làm ơn đóng cửa lại. (cửa của căn phòng này)"
+      ],
+      [
+       "Where is the bathroom?",
+       "Phòng tắm ở đâu?"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Chỉ có một",
+     "x": "Vật duy nhất, hoặc được xác định bởi cụm từ đi sau.",
+     "ex": [
+      [
+       "The sun rises in the east.",
+       "Mặt trời mọc ở phía đông."
+      ],
+      [
+       "The book on the table is mine.",
+       "Quyển sách trên bàn là của tôi."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "④ So sánh nhất, số thứ tự",
+     "x": "Trước tính từ so sánh nhất, first, second, last, next, same, only.",
+     "ex": [
+      [
+       "She is the tallest girl in the class.",
+       "Cô ấy là cô gái cao nhất lớp."
+      ],
+      [
+       "This is the only exit.",
+       "Đây là lối thoát duy nhất."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑤ Nhóm, nhạc cụ, quốc tịch",
+     "x": "Nói chung về cả nhóm người hoặc một nhạc cụ.",
+     "ex": [
+      [
+       "The rich should help the poor.",
+       "Người giàu nên giúp người nghèo."
+      ],
+      [
+       "She plays the guitar.",
+       "Cô ấy chơi guitar."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "2.3. Dùng the với tên riêng: bảng tóm tắt"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Dùng THE",
+      "KHÔNG dùng mạo từ"
+     ],
+     "rows": [
+      [
+       "Đại dương, biển, sông: the Pacific, the Mekong, the Red Sea",
+       "Châu lục, hầu hết quốc gia, thành phố: Asia, Vietnam, Paris"
+      ],
+      [
+       "Quần đảo, dãy núi: the Philippines, the Alps",
+       "Một ngọn núi, một hồ, một đảo: Mount Fuji, Lake Geneva, Bali"
+      ],
+      [
+       "Quốc gia có từ Republic, Kingdom, States: the United States, the United Kingdom, the Netherlands",
+       "Đường phố, công viên, ga: Oxford Street, Central Park"
+      ],
+      [
+       "Sa mạc, vịnh: the Sahara, the Gulf of Mexico",
+       "Ngôn ngữ, môn học, môn thể thao: English, history, tennis"
+      ],
+      [
+       "Tòa nhà, bảo tàng, khách sạn nổi tiếng: the Eiffel Tower, the British Museum, the Hilton",
+       "Bữa ăn, màu sắc, mùa nói chung: breakfast, red, winter"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "2.4. Không dùng mạo từ (zero article)"
+    },
+    {
+     "t": "p",
+     "x": "Không dùng mạo từ trước danh từ <b>số nhiều</b> hoặc <b>không đếm được</b> khi nói <b>chung chung</b>."
+    },
+    {
+     "t": "ex",
+     "en": "Dogs are loyal animals.",
+     "vi": "Chó là loài vật trung thành. (nói chung)",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Water is essential for life.",
+     "vi": "Nước rất cần thiết cho sự sống.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The dogs next door bark all night.",
+     "vi": "Những con chó nhà bên cạnh sủa cả đêm. (cụ thể)",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "Các trường hợp đặc biệt cần nhớ"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Cụm không mạo từ",
+      "Cụm có the (nghĩa khác)"
+     ],
+     "rows": [
+      [
+       "go to school / church / hospital / prison / bed (đến học, cầu nguyện, điều trị, ngồi tù, đi ngủ)",
+       "go to the school (đến trường vì việc khác, ví dụ họp phụ huynh)"
+      ],
+      [
+       "at work, at home, at sea, by bus, by car, on foot",
+       "in the hospital (đi thăm bệnh nhân), on the bus (trên chiếc xe buýt đó)"
+      ],
+      [
+       "have breakfast / lunch / dinner",
+       "have the breakfast you made (bữa cụ thể)"
+      ],
+      [
+       "play football / chess; study history",
+       "play the piano / the violin (nhạc cụ)"
+      ],
+      [
+       "in 2024; on Monday; in summer",
+       "in the summer of 2019 (mùa cụ thể)"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Mẹo nhớ:</b> với school, hospital, church, prison, bed… khi nói đến <b>mục đích chính</b> của nơi đó (học, chữa bệnh, cầu nguyện, thụ án, ngủ) thì bỏ the. Khi chỉ nói đến <b>tòa nhà</b> thì dùng the."
+    },
+    {
+     "t": "h",
+     "x": "3. Từ chỉ định: this, that, these, those"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "",
+      "Số ít",
+      "Số nhiều",
+      "Vị trí"
+     ],
+     "rows": [
+      [
+       "Gần người nói",
+       "this",
+       "these",
+       "this book, these shoes (ở đây)"
+      ],
+      [
+       "Xa người nói",
+       "that",
+       "those",
+       "that house, those mountains (ở kia)"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Chúng cũng được dùng theo <b>thời gian</b>: <b>this</b> morning, this week (hiện tại hoặc rất gần); <b>that</b> day, that night (trong quá khứ hoặc tương lai được nhắc tới). Trong điện thoại: <i>Hello, this is Nam</i> (giới thiệu mình); <i>Who is that?</i> (hỏi người gọi)."
+    },
+    {
+     "t": "ex",
+     "en": "These apples are fresh, but those on the shelf are old.",
+     "vi": "Những quả táo này tươi, nhưng những quả trên kệ thì cũ.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I met Mai last Friday. That evening we went to the cinema.",
+     "vi": "Thứ Sáu tuần trước tôi gặp Mai. Tối hôm đó chúng tôi đi xem phim.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>this/that</b> đi với danh từ số ít hoặc không đếm được (this advice); <b>these/those</b> đi với danh từ số nhiều. Không nói <i>this books</i> hay <i>these book</i>."
+    },
+    {
+     "t": "h",
+     "x": "4. Tính từ sở hữu (possessive determiners)"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Đại từ",
+      "I",
+      "you",
+      "he",
+      "she",
+      "it",
+      "we",
+      "they"
+     ],
+     "rows": [
+      [
+       "Tính từ sở hữu (+ N)",
+       "my",
+       "your",
+       "his",
+       "her",
+       "its",
+       "our",
+       "their"
+      ],
+      [
+       "Đại từ sở hữu (không N)",
+       "mine",
+       "yours",
+       "his",
+       "hers",
+       "(không dùng)",
+       "ours",
+       "theirs"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "My sister lost her keys, so she borrowed mine.",
+     "vi": "Chị tôi làm mất chìa khóa, nên chị mượn chìa của tôi.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>its</b> (của nó) khác <b>it’s</b> (= it is / it has). Với bộ phận cơ thể và quần áo, tiếng Anh vẫn dùng tính từ sở hữu: <i>She broke her arm</i>, <i>He put on his coat</i> (không dùng the như tiếng Pháp)."
+    },
+    {
+     "t": "h3",
+     "x": "Cấu trúc sở hữu kép (double possessive)"
+    },
+    {
+     "t": "p",
+     "x": "Không đặt hai từ hạn định cạnh nhau, ta dùng <b>a / this / that / some… + N + of + đại từ sở hữu</b>."
+    },
+    {
+     "t": "ex",
+     "en": "She is a friend of mine.",
+     "vi": "Cô ấy là một người bạn của tôi.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "That car of his is very old.",
+     "vi": "Chiếc xe đó của anh ấy rất cũ.",
+     "no": null
+    },
+    {
+     "t": "h",
+     "x": "5. Từ chỉ số lượng (quantifiers)"
+    },
+    {
+     "t": "h3",
+     "x": "5.1. Some, any, no"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Từ",
+      "Dùng trong",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "some",
+       "Câu khẳng định; lời mời, lời đề nghị, câu hỏi mong đợi câu trả lời Yes",
+       "I need some help. Would you like some tea?"
+      ],
+      [
+       "any",
+       "Câu phủ định, câu hỏi thường; nghĩa 'bất kỳ' trong câu khẳng định",
+       "I don’t have any money. Do you have any questions? Take any seat you like."
+      ],
+      [
+       "no",
+       "Câu mang nghĩa phủ định nhưng động từ ở dạng khẳng định (= not any)",
+       "There is no milk left. = There isn’t any milk left."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Some / any / no</b> đi với danh từ số nhiều và không đếm được. Với danh từ đếm được số ít, dùng <i>a/an</i> hoặc <i>no + N</i> (There is no problem)."
+    },
+    {
+     "t": "h3",
+     "x": "5.2. Many, much, a lot of, plenty of"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Từ",
+      "Đi với",
+      "Dùng trong"
+     ],
+     "rows": [
+      [
+       "many",
+       "Danh từ đếm được số nhiều",
+       "Câu phủ định, nghi vấn (many cũng dùng trong khẳng định trang trọng)"
+      ],
+      [
+       "much",
+       "Danh từ không đếm được",
+       "Câu phủ định, nghi vấn (ít dùng trong khẳng định, trừ too much, so much, as much)"
+      ],
+      [
+       "a lot of / lots of / plenty of",
+       "Cả hai loại",
+       "Mọi kiểu câu, đặc biệt câu khẳng định"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "We don’t have much time, and there aren’t many seats left.",
+     "vi": "Chúng ta không có nhiều thời gian, và còn không nhiều chỗ ngồi.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "She has a lot of experience.",
+     "vi": "Cô ấy có nhiều kinh nghiệm.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "5.3. Few, a few, little, a little"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Từ",
+      "Nghĩa",
+      "Đi với",
+      "Sắc thái"
+     ],
+     "rows": [
+      [
+       "a few",
+       "vài, một ít",
+       "Đếm được số nhiều",
+       "Tích cực: đủ dùng"
+      ],
+      [
+       "few",
+       "hầu như không có",
+       "Đếm được số nhiều",
+       "Tiêu cực: quá ít"
+      ],
+      [
+       "a little",
+       "một ít",
+       "Không đếm được",
+       "Tích cực: đủ dùng"
+      ],
+      [
+       "little",
+       "hầu như không có",
+       "Không đếm được",
+       "Tiêu cực: quá ít"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "I have a few friends here, so I don’t feel lonely.",
+     "vi": "Tôi có vài người bạn ở đây nên không thấy cô đơn.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I have few friends here, so I feel lonely.",
+     "vi": "Tôi gần như không có bạn ở đây nên thấy cô đơn.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>quite a few</b> và <b>a good many</b> nghĩa là 'khá nhiều'. <b>Only a few</b> nhấn mạnh sự ít. <b>fewer / less</b>: fewer + đếm được, less + không đếm được (fewer cars, less traffic)."
+    },
+    {
+     "t": "h3",
+     "x": "5.4. All, most, whole"
+    },
+    {
+     "t": "rule",
+     "tag": "all",
+     "x": "<b>all + N (chung)</b> hoặc <b>all (of) the / my / these + N</b>. Đi với đếm được số nhiều và không đếm được.",
+     "ex": [
+      [
+       "All children need love.",
+       "Mọi đứa trẻ đều cần tình thương. (nói chung)"
+      ],
+      [
+       "All (of) the students passed.",
+       "Tất cả học sinh đều đỗ."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "most",
+     "x": "<b>most + N</b> (nói chung) nhưng <b>most of the / my / these + N</b> (cụ thể). Không dùng the most + N khi nghĩa là 'phần lớn'.",
+     "ex": [
+      [
+       "Most people enjoy music.",
+       "Hầu hết mọi người thích âm nhạc."
+      ],
+      [
+       "Most of my friends live abroad.",
+       "Phần lớn bạn tôi sống ở nước ngoài."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "whole",
+     "x": "<b>the / my + whole + N số ít</b> = toàn bộ. Khác all + N không đếm được.",
+     "ex": [
+      [
+       "She spent the whole day cleaning.",
+       "Cô ấy dành cả ngày để dọn dẹp."
+      ],
+      [
+       "She spent all day cleaning.",
+       "Cô ấy dành cả ngày để dọn dẹp."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "5.5. Each, every, both, either, neither"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Từ",
+      "Đi với",
+      "Động từ",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "each",
+       "N số ít (xét từng cá nhân); each of + từ hạn định + N số nhiều",
+       "số ít",
+       "Each student has a laptop."
+      ],
+      [
+       "every",
+       "N số ít (xét cả nhóm, mọi). Không dùng every of",
+       "số ít",
+       "Every student has to take the test."
+      ],
+      [
+       "both",
+       "N số nhiều (hai người/vật); both of the / my + N",
+       "số nhiều",
+       "Both brothers are doctors."
+      ],
+      [
+       "either",
+       "N số ít (một trong hai); either of + N số nhiều",
+       "số ít",
+       "You can take either road."
+      ],
+      [
+       "neither",
+       "N số ít (không cái nào trong hai); neither of + N số nhiều",
+       "số ít",
+       "Neither answer is correct."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>everyone, everybody, everything, someone, anyone, nobody…</b> là đại từ, không phải từ hạn định, và luôn dùng động từ số ít: <i>Everyone is here.</i> Còn <b>every one</b> (tách rời, + of) nghĩa là 'từng cái một': <i>Every one of them was late.</i>"
+    },
+    {
+     "t": "h3",
+     "x": "5.6. Quy tắc 'of' sau từ chỉ số lượng"
+    },
+    {
+     "t": "p",
+     "x": "Khi danh từ đã được xác định bởi the / my / this / these / đại từ, ta cần <b>of</b>. Khi nói chung chung thì không có of."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Nói chung (không of)",
+      "Cụ thể (có of)"
+     ],
+     "rows": [
+      [
+       "Some people like spicy food.",
+       "Some of the people at the party left early."
+      ],
+      [
+       "Many students are nervous.",
+       "Many of my students are nervous."
+      ],
+      [
+       "Most teachers work hard.",
+       "Most of them work hard."
+      ],
+      [
+       "Both parents came.",
+       "Both of us came. (đại từ BẮT BUỘC có of)"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>all</b> và <b>both</b> có thể bỏ of khi đi với danh từ: <i>all the money, both my sisters</i>. Nhưng với đại từ thì phải giữ of: <i>all of it, both of them</i>."
+    },
+    {
+     "t": "h",
+     "x": "6. Từ hạn định nghi vấn: which, what, whose"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Từ",
+      "Nghĩa",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "what + N",
+       "loại gì, cái gì (không giới hạn)",
+       "What music do you like?"
+      ],
+      [
+       "which + N",
+       "cái nào (trong một nhóm đã biết)",
+       "Which dress do you prefer, the red or the blue one?"
+      ],
+      [
+       "whose + N",
+       "của ai",
+       "Whose phone is ringing?"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>whose</b> (của ai) khác <b>who’s</b> (= who is / who has). <i>Whose bag is this?</i> / <i>Who’s at the door?</i>"
+    },
+    {
+     "t": "h",
+     "x": "7. Other, another, the other"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Từ",
+      "Nghĩa",
+      "Đi với",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "another",
+       "một cái nữa, một cái khác",
+       "N đếm được số ít",
+       "Can I have another cup of tea?"
+      ],
+      [
+       "other",
+       "những cái khác (không xác định)",
+       "N số nhiều hoặc không đếm được",
+       "Some students walk; other students ride bikes."
+      ],
+      [
+       "the other",
+       "cái còn lại (đã xác định)",
+       "N số ít hoặc số nhiều",
+       "One brother is a doctor; the other brother is a teacher."
+      ],
+      [
+       "the others / others",
+       "đại từ: những cái còn lại / những cái khác",
+       "Không có N theo sau",
+       "Two came; the others stayed home."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>another + số lượng + N số nhiều</b> vẫn dùng được khi coi đó là một khối: <i>another two weeks, another five minutes</i>. <b>Each other / one another</b> (lẫn nhau) là đại từ, không phải từ hạn định."
+    },
+    {
+     "t": "h",
+     "x": "8. Những lỗi người học hay gặp"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Sai",
+      "Đúng",
+      "Lý do"
+     ],
+     "rows": [
+      [
+       "I want to buy car.",
+       "I want to buy a car.",
+       "Danh từ đếm được số ít cần từ hạn định"
+      ],
+      [
+       "She is teacher.",
+       "She is a teacher.",
+       "Nghề nghiệp cần a/an"
+      ],
+      [
+       "He is an university student.",
+       "He is a university student.",
+       "university bắt đầu bằng âm /j/"
+      ],
+      [
+       "I go to the school every day.",
+       "I go to school every day.",
+       "Mục đích chính, bỏ the"
+      ],
+      [
+       "The life is beautiful.",
+       "Life is beautiful.",
+       "Nói chung, không dùng the"
+      ],
+      [
+       "Many of students came.",
+       "Many students came / Many of the students came.",
+       "Cần từ xác định sau of"
+      ],
+      [
+       "Much people attended.",
+       "Many people attended.",
+       "people đếm được số nhiều"
+      ],
+      [
+       "Every students passed.",
+       "Every student passed.",
+       "every + N số ít"
+      ],
+      [
+       "I have a few money.",
+       "I have a little money.",
+       "money không đếm được"
+      ],
+      [
+       "This my book is new.",
+       "This book of mine is new.",
+       "Không dùng hai từ hạn định cạnh nhau"
+      ],
+      [
+       "Both of two brothers are tall.",
+       "Both brothers are tall.",
+       "both đã hàm ý hai"
+      ],
+      [
+       "He lost an other chance.",
+       "He lost another chance.",
+       "another viết liền"
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    [
+     "a / an",
+     "Đếm được số ít, lần đầu; nghề; per",
+     "an hour, a university, a doctor, twice a week"
+    ],
+    [
+     "the",
+     "Đã biết / duy nhất / so sánh nhất",
+     "the sun, the tallest, the book on the table"
+    ],
+    [
+     "Zero article",
+     "Số nhiều / không đếm được nói chung; bữa ăn, môn, ngôn ngữ",
+     "Dogs are loyal. I play tennis."
+    ],
+    [
+     "go to school / the school",
+     "Mục đích chính → bỏ the",
+     "go to hospital / visit the hospital"
+    ],
+    [
+     "this / these · that / those",
+     "Gần: this/these · Xa: that/those",
+     "this pen, those mountains"
+    ],
+    [
+     "Tính từ sở hữu",
+     "my, your, his, her, its, our, their + N",
+     "my keys; its paw"
+    ],
+    [
+     "Sở hữu kép",
+     "a/this/that + N + of + mine…",
+     "a friend of mine"
+    ],
+    [
+     "some / any / no",
+     "some (khẳng định, lời mời); any (phủ định, hỏi); no (= not any)",
+     "I have some / I don’t have any / I have no"
+    ],
+    [
+     "many / much / a lot of",
+     "many + đếm được; much + không đếm được",
+     "many books, much time, a lot of (cả hai loại)"
+    ],
+    [
+     "few / a few / little / a little",
+     "few, little: quá ít (−); a few, a little: đủ (+)",
+     "a few friends; little hope"
+    ],
+    [
+     "all / most / whole",
+     "all / most + N chung; the whole + N số ít",
+     "all people; the whole day"
+    ],
+    [
+     "each / every",
+     "+ N số ít, động từ số ít",
+     "Every child needs love."
+    ],
+    [
+     "both / either / neither",
+     "both + số nhiều; either, neither + số ít (chỉ hai)",
+     "Both are right. Neither is wrong."
+    ],
+    [
+     "of sau quantifier",
+     "Có the/my/this/đại từ → có of",
+     "most of my friends; both of us"
+    ],
+    [
+     "which / what / whose",
+     "which (chọn trong nhóm); what (mở); whose (của ai)",
+     "Which one? Whose bag?"
+    ],
+    [
+     "another / other / the other",
+     "another + số ít; other + số nhiều; the other = cái còn lại",
+     "one … the other; another cup"
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: Mạo từ a / an / the / không mạo từ",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "My brother is ____ engineer.",
+       "o": [
+        "an",
+        "a",
+        "the",
+        "(không cần từ)"
+       ],
+       "a": 0,
+       "exp": "engineer bắt đầu bằng âm nguyên âm /e/ nên dùng an."
+      },
+      {
+       "t": "mcq",
+       "q": "She studies at ____ university in Hue.",
+       "o": [
+        "an",
+        "the",
+        "(không cần từ)",
+        "a"
+       ],
+       "a": 3,
+       "exp": "university bắt đầu bằng âm /j/ (phụ âm) nên dùng a."
+      },
+      {
+       "t": "mcq",
+       "q": "It takes me ____ hour to get to work.",
+       "o": [
+        "a",
+        "the",
+        "an",
+        "(không cần từ)"
+       ],
+       "a": 2,
+       "exp": "hour có h câm, âm đầu là /aʊ/ nên dùng an."
+      },
+      {
+       "t": "mcq",
+       "q": "I saw ____ elephant at the zoo. ____ elephant was huge.",
+       "o": [
+        "the / An",
+        "an / The",
+        "an / An",
+        "a / The"
+       ],
+       "a": 1,
+       "exp": "Lần đầu nhắc dùng an; lần sau đã xác định nên dùng The."
+      },
+      {
+       "t": "mcq",
+       "q": "Lan wants to be ____ doctor.",
+       "o": [
+        "an",
+        "a",
+        "the",
+        "(không cần từ)"
+       ],
+       "a": 1,
+       "exp": "Nghề nghiệp: a/an + danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "____ Pacific is the largest ocean in the world.",
+       "o": [
+        "The",
+        "A",
+        "An",
+        "(không cần từ)"
+       ],
+       "a": 0,
+       "exp": "Tên đại dương dùng the."
+      },
+      {
+       "t": "mcq",
+       "q": "____ Mount Fansipan is in northern Vietnam.",
+       "o": [
+        "The",
+        "A",
+        "An",
+        "(không cần từ)"
+       ],
+       "a": 3,
+       "exp": "Tên một ngọn núi riêng lẻ không dùng the."
+      },
+      {
+       "t": "mcq",
+       "q": "She plays ____ piano very well.",
+       "o": [
+        "a",
+        "an",
+        "the",
+        "(không cần từ)"
+       ],
+       "a": 2,
+       "exp": "Nhạc cụ dùng the: play the piano."
+      },
+      {
+       "t": "mcq",
+       "q": "I usually have ____ breakfast at seven.",
+       "o": [
+        "a",
+        "an",
+        "(không cần từ)",
+        "the"
+       ],
+       "a": 2,
+       "exp": "Bữa ăn nói chung không có mạo từ."
+      },
+      {
+       "t": "mcq",
+       "q": "____ sun rises in the east.",
+       "o": [
+        "A",
+        "The",
+        "An",
+        "(không cần từ)"
+       ],
+       "a": 1,
+       "exp": "Vật duy nhất nên dùng the."
+      },
+      {
+       "t": "mcq",
+       "q": "He is ____ tallest boy in our class.",
+       "o": [
+        "the",
+        "a",
+        "an",
+        "(không cần từ)"
+       ],
+       "a": 0,
+       "exp": "So sánh nhất dùng the."
+      },
+      {
+       "t": "mcq",
+       "q": "____ books are on the top shelf, not on the table.",
+       "o": [
+        "A",
+        "An",
+        "(không cần từ)",
+        "The"
+       ],
+       "a": 3,
+       "exp": "Danh từ đã xác định (những quyển nằm trên kệ trên cùng) → the."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Từ chỉ định, tính từ sở hữu, từ nghi vấn",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Look at ____ shoes over there. They are so cheap!",
+       "o": [
+        "these",
+        "those",
+        "this",
+        "that"
+       ],
+       "a": 1,
+       "exp": "over there = ở xa, số nhiều → those."
+      },
+      {
+       "t": "mcq",
+       "q": "____ is my new phone, right here in my hand.",
+       "o": [
+        "This",
+        "That",
+        "These",
+        "Those"
+       ],
+       "a": 0,
+       "exp": "Ở ngay trong tay (gần), số ít → This."
+      },
+      {
+       "t": "mcq",
+       "q": "Julia lost ____ passport yesterday.",
+       "o": [
+        "she",
+        "hers",
+        "herself",
+        "her"
+       ],
+       "a": 3,
+       "exp": "Cần tính từ sở hữu đứng trước danh từ → her."
+      },
+      {
+       "t": "mcq",
+       "q": "The cat is licking ____ paw.",
+       "o": [
+        "it’s",
+        "her",
+        "its",
+        "their"
+       ],
+       "a": 2,
+       "exp": "its = của nó (không dấu phẩy trên)."
+      },
+      {
+       "t": "mcq",
+       "q": "We love ____ new teacher. She is very kind.",
+       "o": [
+        "us",
+        "ours",
+        "our",
+        "we"
+       ],
+       "a": 2,
+       "exp": "Tính từ sở hữu của we → our."
+      },
+      {
+       "t": "mcq",
+       "q": "Is this pen ____? — No, it’s hers.",
+       "o": [
+        "your",
+        "yours",
+        "you",
+        "you’re"
+       ],
+       "a": 1,
+       "exp": "Không có danh từ theo sau nên dùng đại từ sở hữu: yours."
+      },
+      {
+       "t": "mcq",
+       "q": "She is a friend of ____.",
+       "o": [
+        "mine",
+        "my",
+        "me",
+        "I"
+       ],
+       "a": 0,
+       "exp": "Sở hữu kép: a friend of + đại từ sở hữu."
+      },
+      {
+       "t": "mcq",
+       "q": "Do you know ____ bag this is?",
+       "o": [
+        "who’s",
+        "who",
+        "which",
+        "whose"
+       ],
+       "a": 3,
+       "exp": "whose = của ai."
+      },
+      {
+       "t": "mcq",
+       "q": "____ colour do you like best: red, blue or green?",
+       "o": [
+        "Whose",
+        "Who",
+        "Whom",
+        "Which"
+       ],
+       "a": 3,
+       "exp": "Chọn trong một nhóm đã biết → Which."
+      },
+      {
+       "t": "mcq",
+       "q": "____ kind of music do you listen to?",
+       "o": [
+        "Which",
+        "Whose",
+        "What",
+        "Who"
+       ],
+       "a": 2,
+       "exp": "Hỏi loại không giới hạn → What."
+      },
+      {
+       "t": "mcq",
+       "q": "The boys took off ____ jackets because it was hot.",
+       "o": [
+        "them",
+        "their",
+        "theirs",
+        "they"
+       ],
+       "a": 1,
+       "exp": "their + danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "That dog of ____ barks all night.",
+       "o": [
+        "his",
+        "he",
+        "him",
+        "he’s"
+       ],
+       "a": 0,
+       "exp": "that + N + of + đại từ sở hữu (his)."
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: Some, any, no, many, much, few, little",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "I haven’t got ____ money left.",
+       "o": [
+        "some",
+        "a few",
+        "any",
+        "many"
+       ],
+       "a": 2,
+       "exp": "Câu phủ định + danh từ không đếm được → any."
+      },
+      {
+       "t": "mcq",
+       "q": "Would you like ____ coffee?",
+       "o": [
+        "any",
+        "some",
+        "no",
+        "every"
+       ],
+       "a": 1,
+       "exp": "Lời mời dùng some."
+      },
+      {
+       "t": "mcq",
+       "q": "There are ____ eggs in the fridge, so we can’t make an omelette.",
+       "o": [
+        "no",
+        "any",
+        "some",
+        "much"
+       ],
+       "a": 0,
+       "exp": "Động từ khẳng định + nghĩa phủ định → no."
+      },
+      {
+       "t": "mcq",
+       "q": "How ____ people came to your birthday party?",
+       "o": [
+        "much",
+        "little",
+        "a lot",
+        "many"
+       ],
+       "a": 3,
+       "exp": "people đếm được số nhiều → many."
+      },
+      {
+       "t": "mcq",
+       "q": "How ____ sugar do you take in your tea?",
+       "o": [
+        "many",
+        "few",
+        "a few",
+        "much"
+       ],
+       "a": 3,
+       "exp": "sugar không đếm được → much."
+      },
+      {
+       "t": "mcq",
+       "q": "I have ____ friends in this city, so I feel lonely.",
+       "o": [
+        "a few",
+        "a little",
+        "few",
+        "much"
+       ],
+       "a": 2,
+       "exp": "Nghĩa tiêu cực (cô đơn) → few."
+      },
+      {
+       "t": "mcq",
+       "q": "Let’s hurry. We have ____ time left.",
+       "o": [
+        "a few",
+        "little",
+        "few",
+        "many"
+       ],
+       "a": 1,
+       "exp": "time không đếm được; ít và tiêu cực → little."
+      },
+      {
+       "t": "mcq",
+       "q": "She has ____ experience in teaching, so she can start now.",
+       "o": [
+        "a lot of",
+        "a few",
+        "many",
+        "few"
+       ],
+       "a": 0,
+       "exp": "Danh từ không đếm được, câu khẳng định → a lot of."
+      },
+      {
+       "t": "mcq",
+       "q": "____ student in the class has to wear a uniform.",
+       "o": [
+        "Every",
+        "All",
+        "Both",
+        "Many"
+       ],
+       "a": 0,
+       "exp": "Động từ has (số ít) → Every + N số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "I have two sisters. ____ of them are married.",
+       "o": [
+        "All",
+        "Every",
+        "Either",
+        "Both"
+       ],
+       "a": 3,
+       "exp": "Hai người → Both of them."
+      },
+      {
+       "t": "mcq",
+       "q": "You can take ____ seat you like. They are all free.",
+       "o": [
+        "much",
+        "few",
+        "any",
+        "a few"
+       ],
+       "a": 2,
+       "exp": "any = bất kỳ, nghĩa 'chọn cái nào cũng được'."
+      },
+      {
+       "t": "mcq",
+       "q": "There are fewer cars on the road, so there is ____ traffic.",
+       "o": [
+        "fewer",
+        "less",
+        "fewest",
+        "many"
+       ],
+       "a": 1,
+       "exp": "traffic không đếm được → less."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: All, most, each, every, both, either, neither, other",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "____ of the students were late for class.",
+       "o": [
+        "The most",
+        "Almost",
+        "Mostly",
+        "Most"
+       ],
+       "a": 3,
+       "exp": "Most of + the + N = phần lớn."
+      },
+      {
+       "t": "mcq",
+       "q": "She spent ____ night reading.",
+       "o": [
+        "whole",
+        "a whole of",
+        "the whole",
+        "all the whole"
+       ],
+       "a": 2,
+       "exp": "the + whole + N số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "I haven’t read ____ of these books.",
+       "o": [
+        "every",
+        "any",
+        "no",
+        "much"
+       ],
+       "a": 1,
+       "exp": "Phủ định + of → any of."
+      },
+      {
+       "t": "mcq",
+       "q": "____ of the two answers is correct. I think both are wrong.",
+       "o": [
+        "Neither",
+        "Either",
+        "Every",
+        "Both"
+       ],
+       "a": 0,
+       "exp": "Neither = không cái nào trong hai, động từ số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "You can take ____ of these two roads. They both lead to the lake.",
+       "o": [
+        "either",
+        "neither",
+        "every",
+        "none"
+       ],
+       "a": 0,
+       "exp": "either = một trong hai, cái nào cũng được."
+      },
+      {
+       "t": "mcq",
+       "q": "I have two brothers. One lives in Hanoi; ____ lives in Da Nang.",
+       "o": [
+        "another",
+        "other",
+        "others",
+        "the other"
+       ],
+       "a": 3,
+       "exp": "Chỉ hai người, cái còn lại → the other."
+      },
+      {
+       "t": "mcq",
+       "q": "This shirt is too small. Do you have ____ one in a bigger size?",
+       "o": [
+        "other",
+        "the other",
+        "another",
+        "others"
+       ],
+       "a": 2,
+       "exp": "another + N đếm được số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "Some people like tea; ____ people prefer coffee.",
+       "o": [
+        "another",
+        "other",
+        "the other",
+        "others"
+       ],
+       "a": 1,
+       "exp": "other + N số nhiều (không xác định)."
+      },
+      {
+       "t": "mcq",
+       "q": "Only three students came. ____ were sick.",
+       "o": [
+        "Another",
+        "The others",
+        "The other",
+        "Other"
+       ],
+       "a": 1,
+       "exp": "Đại từ chỉ những người còn lại đã xác định → The others."
+      },
+      {
+       "t": "mcq",
+       "q": "Most ____ my friends live in Hanoi.",
+       "o": [
+        "of",
+        "(không cần từ)",
+        "from",
+        "with"
+       ],
+       "a": 0,
+       "exp": "Có my → bắt buộc có of: most of my friends."
+      },
+      {
+       "t": "mcq",
+       "q": "All ____ money was gone when we arrived.",
+       "o": [
+        "of",
+        "a",
+        "an",
+        "the"
+       ],
+       "a": 3,
+       "exp": "all + the + N (có thể thêm of)."
+      },
+      {
+       "t": "mcq",
+       "q": "He gave ____ of us a small present.",
+       "o": [
+        "every",
+        "no",
+        "each",
+        "much"
+       ],
+       "a": 2,
+       "exp": "each of + đại từ; every không đi với of + đại từ."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: Tổng hợp từ hạn định",
+     "lv": 3,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "My sister is ____ honest girl who works as ____ nurse in ____ hospital where our mother was treated.",
+       "o": [
+        "an / a / the",
+        "a / a / a",
+        "an / the / a",
+        "a / the / the"
+       ],
+       "a": 0,
+       "exp": "honest (h câm) → an; nghề → a nurse; bệnh viện đã được xác định bởi mệnh đề đi sau → the."
+      },
+      {
+       "t": "mcq",
+       "q": "We had ____ lunch at noon and went to ____ bed early.",
+       "o": [
+        "the / the",
+        "(không) / the",
+        "the / (không)",
+        "(không) / (không)"
+       ],
+       "a": 3,
+       "exp": "Bữa ăn (lunch) và go to bed (đi ngủ) đều không dùng mạo từ."
+      },
+      {
+       "t": "mcq",
+       "q": "She is ____ best student, and ____ only one who got full marks.",
+       "o": [
+        "a / the",
+        "the / a",
+        "the / the",
+        "a / an"
+       ],
+       "a": 2,
+       "exp": "best (so sánh nhất) và only đều đi với the."
+      },
+      {
+       "t": "mcq",
+       "q": "____ rich are not always happy, but ____ poor often work harder.",
+       "o": [
+        "(không) / the",
+        "The / the",
+        "The / (không)",
+        "A / a"
+       ],
+       "a": 1,
+       "exp": "the + tính từ chỉ một nhóm người."
+      },
+      {
+       "t": "mcq",
+       "q": "He plays ____ football every Sunday, but his brother plays ____ violin.",
+       "o": [
+        "the / (không)",
+        "(không) / the",
+        "the / the",
+        "(không) / (không)"
+       ],
+       "a": 1,
+       "exp": "Môn thể thao không mạo từ; nhạc cụ có the."
+      },
+      {
+       "t": "mcq",
+       "q": "I have ____ idea. Let’s ask ____ other teacher.",
+       "o": [
+        "an / another",
+        "an / other",
+        "a / another",
+        "the / another"
+       ],
+       "a": 0,
+       "exp": "idea bắt đầu bằng nguyên âm → an; another viết liền, đi với N số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "Not ____ the guests were there. ____ them left early.",
+       "o": [
+        "every / Some of",
+        "any / Some of",
+        "all / Some",
+        "all / Some of"
+       ],
+       "a": 3,
+       "exp": "Not all (không phải tất cả); Some of them (có đại từ → of)."
+      },
+      {
+       "t": "mcq",
+       "q": "In ____ summer of 2019, we visited ____ Netherlands.",
+       "o": [
+        "(không) / (không)",
+        "the / (không)",
+        "the / the",
+        "(không) / the"
+       ],
+       "a": 2,
+       "exp": "Mùa của một năm cụ thể dùng the; the Netherlands có the."
+      },
+      {
+       "t": "mcq",
+       "q": "Neither of my parents ____ English.",
+       "o": [
+        "speak",
+        "speaking",
+        "speaks",
+        "are speaking"
+       ],
+       "a": 2,
+       "exp": "Neither of + N số nhiều, động từ chia số ít (cách nói chuẩn)."
+      },
+      {
+       "t": "mcq",
+       "q": "He has made ____ mistakes, but ____ of them was serious.",
+       "o": [
+        "a little / no",
+        "a few / none",
+        "few / every",
+        "a few / any"
+       ],
+       "a": 1,
+       "exp": "mistakes đếm được; a few = vài; none of them = không cái nào."
+      }
+     ]
+    },
+    {
+     "title": "Bài 6: Điền từ (tự gõ đáp án)",
+     "lv": 2,
+     "items": [
+      {
+       "t": "fill",
+       "q": "I need to buy ___ umbrella because it is raining.",
+       "a": [
+        "an"
+       ],
+       "exp": "umbrella bắt đầu bằng nguyên âm → an.",
+       "hint": "a / an / the"
+      },
+      {
+       "t": "fill",
+       "q": "She is ___ university student.",
+       "a": [
+        "a"
+       ],
+       "exp": "university /juː/ bắt đầu bằng phụ âm → a.",
+       "hint": "a / an / the"
+      },
+      {
+       "t": "fill",
+       "q": "We saw a film yesterday. ___ film was boring.",
+       "a": [
+        "the",
+        "The"
+       ],
+       "exp": "Đã nhắc ở câu trước → the.",
+       "hint": "a / an / the"
+      },
+      {
+       "t": "fill",
+       "q": "Please open ___ window. It’s very hot in here.",
+       "a": [
+        "the"
+       ],
+       "exp": "Hoàn cảnh đã rõ, cả hai đều biết cái cửa sổ nào → the.",
+       "hint": "a / an / the"
+      },
+      {
+       "t": "fill",
+       "q": "Look at ___ birds over there! (chỉ vật ở xa, số nhiều; điền một từ)",
+       "a": [
+        "those"
+       ],
+       "exp": "over there = xa, số nhiều → those.",
+       "hint": "this / these / that / those"
+      },
+      {
+       "t": "fill",
+       "q": "I have two cats. ___ of them is black and white.",
+       "a": [
+        "One"
+       ],
+       "exp": "Một trong hai con: One of them.",
+       "hint": "one / each"
+      },
+      {
+       "t": "fill",
+       "q": "There isn’t ___ milk in the fridge. (điền some hoặc any)",
+       "a": [
+        "any"
+       ],
+       "exp": "Câu phủ định → any.",
+       "hint": "some / any"
+      },
+      {
+       "t": "fill",
+       "q": "I have ___ homework tonight. (nghĩa 'không có chút nào')",
+       "a": [
+        "no"
+       ],
+       "exp": "Động từ khẳng định nhưng nghĩa phủ định → no.",
+       "hint": "some / any / no"
+      },
+      {
+       "t": "fill",
+       "q": "How ___ pages are there in this book? (điền much hoặc many)",
+       "a": [
+        "many"
+       ],
+       "exp": "pages đếm được số nhiều → many.",
+       "hint": "much / many"
+      },
+      {
+       "t": "fill",
+       "q": "I have ___ few close friends, and I’m happy with them. (điền a / an / the)",
+       "a": [
+        "a"
+       ],
+       "exp": "Nghĩa tích cực (hài lòng) → a few.",
+       "hint": "a / an / the"
+      },
+      {
+       "t": "fill",
+       "q": "She has ___ friends in the class, so she is always alone. (few hoặc a few)",
+       "a": [
+        "few"
+       ],
+       "exp": "Nghĩa tiêu cực (luôn một mình) → few.",
+       "hint": "few / a few"
+      },
+      {
+       "t": "fill",
+       "q": "___ are you looking at? — At that picture. (điền một từ để hỏi vật)",
+       "a": [
+        "What",
+        "Which"
+       ],
+       "exp": "Hỏi vật đang nhìn: What / Which.",
+       "hint": "what / which"
+      }
+     ]
+    },
+    {
+     "title": "Bài 7: Tìm và sửa lỗi sai",
+     "lv": 3,
+     "items": [
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She is teacher at our school.",
+       "a": [
+        "She is a teacher at our school."
+       ],
+       "exp": "Nghề nghiệp cần a/an."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "He is an university student.",
+       "a": [
+        "He is a university student."
+       ],
+       "exp": "university /juː/ bắt đầu bằng phụ âm nên dùng a."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I go to the school every morning.",
+       "a": [
+        "I go to school every morning."
+       ],
+       "exp": "Mục đích chính đi học → bỏ the."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "The life is full of surprises.",
+       "a": [
+        "Life is full of surprises."
+       ],
+       "exp": "Nói chung về danh từ không đếm được → bỏ the."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "Many of students joined the club.",
+       "a": [
+        "Many students joined the club.",
+        "Many of the students joined the club."
+       ],
+       "exp": "Sau many of phải có từ xác định (the/my/these)."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "There aren’t much chairs in the room.",
+       "a": [
+        "There aren’t many chairs in the room."
+       ],
+       "exp": "chairs đếm được số nhiều → many."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She gave me an other chance.",
+       "a": [
+        "She gave me another chance."
+       ],
+       "exp": "another viết liền, đi với danh từ số ít."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "Every students have a locker.",
+       "a": [
+        "Every student has a locker.",
+        "All students have a locker.",
+        "All the students have a locker."
+       ],
+       "exp": "Every + N số ít + động từ số ít."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "This my book is new.",
+       "a": [
+        "This book of mine is new.",
+        "This is my new book."
+       ],
+       "exp": "Không dùng hai từ hạn định cạnh nhau."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I have a few money left.",
+       "a": [
+        "I have a little money left."
+       ],
+       "exp": "money không đếm được → a little."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "Both of two sisters are tall.",
+       "a": [
+        "Both sisters are tall.",
+        "The two sisters are both tall."
+       ],
+       "exp": "both đã hàm ý hai, không thêm of two."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "Whose is coming to the party tonight?",
+       "a": [
+        "Who is coming to the party tonight?"
+       ],
+       "exp": "Hỏi người làm chủ ngữ dùng Who; whose = của ai."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
