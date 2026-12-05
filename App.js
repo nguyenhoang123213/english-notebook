@@ -1442,21 +1442,51 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     } return '';
   };
   const norm = t => String(t || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;]+$/g, '').replace(/\s+/g, ' ').trim();
-  const itemsOf = g => ui.gm.tab === 'mix' ? (ui.gm.mix || []) : (g.sets[ui.gm.set] || { items: [] }).items;
-  const okOf = (q, i) => { const v = ui.gm.ans[i]; if (v === undefined || v === '') return false; return q.t === 'fill' ? q.a.some(a => norm(a) === norm(v)) : +v === q.a; };
+  /* So khớp câu gõ tay: không phân biệt hoa/thường, dấu câu; hiểu dạng viết tắt (isn't = is not, I'm = I am…) */
+  const normT = t => { let s = String(t || '').toLowerCase().replace(/[’‘`]/g, "'"); s = s.replace(/\bcan't\b/g, 'can not').replace(/\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/\bshan't\b/g, 'shall not').replace(/n't\b/g, ' not').replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will'); return s.replace(/[.,!?;:"“”]/g, ' ').replace(/\s+/g, ' ').trim(); };
+  const GLV = [null, ['🟢', 'Cấp 1 · Cơ bản'], ['🟡', 'Cấp 2 · Trung bình'], ['🔴', 'Cấp 3 · Nâng cao']];
+  const gSets = g => (g.sets || []).concat((window.GMX && window.GMX[g.id]) || []);
+  const lvOf = (g, i) => { const s = gSets(g)[i] || {}; if (s.lv) return s.lv; const t = s.title || ''; if (/lỗi sai|viết lại|phân biệt|xác định|tổng hợp|nâng cao|thử thách/i.test(t)) return 3; if (/điền/i.test(t)) return 2; return i < (g.sets || []).length / 3 ? 1 : 2; };
+  const lvOrder = g => gSets(g).map((s, i) => i).sort((x, y) => lvOf(g, x) - lvOf(g, y) || x - y);
+  const itemsOf = g => ui.gm.tab === 'mix' ? (ui.gm.mix || []) : (gSets(g)[ui.gm.set] || { items: [] }).items;
+  const shufNot = (arr, same) => { let r = arr.slice(); for (let k = 0; k < 12; k++) { r = shuffle(arr.slice()); if (!same(r)) break; } return r; };
+  const ordWords = q => q._w || (q._w = (() => { const base = String(q.a[0]).split(/\s+/).map((t, k) => ({ t, k })).concat((q.x || []).map((t, k) => ({ t, k: 100 + k }))); return shufNot(base, r => r.length > 1 && r.map(x => x.k).join() === base.map(x => x.k).join()); })());
+  const ordR = q => q._r || (q._r = shufNot(q.r.map((x, k) => k), r => r.length > 1 && r.every((x, k) => x === k)));
+  const answered = (q, v) => v !== undefined && v !== '' && (q.t !== 'match' || (Array.isArray(v) && v.every(x => x !== '')));
+  const okOf = (q, i) => {
+    const v = ui.gm.ans[i]; if (!answered(q, v)) return false;
+    if (q.t === 'match') return v.every((x, j) => q.r[+x] === q.r[j]);
+    if (q.t === 'mcq') return +v === q.a;
+    return q.a.some(a => normT(a) === normT(v));
+  };
+  const ansText = q => q.t === 'mcq' ? q.o[q.a] : q.t === 'match' ? q.l.map((l, j) => l + '  →  ' + q.r[j]).join('  |  ') : q.a[0];
   const qHtml = (q, i) => {
-    const chk = ui.gm.chk, v = ui.gm.ans[i], ok = chk && okOf(q, i); let body = '';
+    const chk = ui.gm.chk, v = ui.gm.ans[i], ok = chk && okOf(q, i); let body = '', pre = '';
     if (q.t === 'mcq') body = `<div class="gopts">${q.o.map((o, oi) => `<label class="gopt ${chk ? (oi === q.a ? 'right' : (+v === oi ? 'wrong' : '')) : ''}"><input type="radio" name="gq${i}" data-gq="${i}" value="${oi}" ${v !== undefined && +v === oi ? 'checked' : ''} ${chk ? 'disabled' : ''}> <span>${esc(o)}</span></label>`).join('')}</div>`;
-    else body = `<div class="row"><input type="text" class="gfill" data-gf="${i}" value="${esc(v || '')}" placeholder="Gõ đáp án" autocomplete="off" autocapitalize="off" spellcheck="false" ${chk ? 'disabled' : ''} style="max-width:260px"></div>${q.hint && !chk ? `<div class="small muted">Gợi ý: ${esc(q.hint)}</div>` : ''}`;
-    const ans = q.t === 'fill' ? q.a[0] : q.o[q.a];
-    return `<div class="gq ${chk ? (ok ? 'ok' : 'bad') : ''}"><div class="gqq"><b>${i + 1}.</b> ${esc(q.q)}</div>${body}${chk ? `<div class="gexp"><b>${ok ? '✔ Đúng.' : (v === undefined || v === '' ? '○ Bạn chưa trả lời.' : '✘ Chưa đúng.')}</b> Đáp án: <b>${esc(ans)}</b>${q.t === 'fill' && q.a.length > 1 ? ` <span class="muted small">(cũng chấp nhận: ${esc(q.a.slice(1).join(' / '))})</span>` : ''}<br>${safe(q.exp)}</div>` : ''}</div>`;
+    else if (q.t === 'order') {
+      const W = ordWords(q), pk = (ui.gm.pk || {})[i] || [], used = new Set(pk);
+      body = `<div class="gord-line ${chk ? (ok ? 'ok' : 'bad') : ''}">${pk.length ? pk.map((w, p) => `<button class="gchip on" data-act="gmUnpick" data-i="${i}" data-p="${p}" ${chk ? 'disabled' : ''}>${esc(W[w].t)}</button>`).join('') : '<span class="muted small">Chạm các từ bên dưới để xếp câu…</span>'}</div><div class="gord-bank">${W.map((w, wi) => used.has(wi) ? `<span class="gchip ghost">${esc(w.t)}</span>` : `<button class="gchip" data-act="gmPick" data-i="${i}" data-w="${wi}" ${chk ? 'disabled' : ''}>${esc(w.t)}</button>`).join('')}</div>${chk || !pk.length ? '' : `<button class="btn sm" data-act="gmClear" data-i="${i}">↺ Xóa câu</button>`}`;
+      if (q.vi) pre = `<div class="small muted" style="margin:-2px 0 8px">Nghĩa: ${esc(q.vi)}</div>`;
+    }
+    else if (q.t === 'match') {
+      const R = ordR(q);
+      body = `<div class="gmatch">${q.l.map((l, j) => { const sel = v && v[j] !== undefined && v[j] !== '' ? +v[j] : -1, good = chk && sel >= 0 && q.r[sel] === q.r[j]; return `<div class="gm-row ${chk ? (good ? 'right' : 'wrong') : ''}"><span class="gm-l">${esc(l)}</span><select data-gm="${i}:${j}" ${chk ? 'disabled' : ''}><option value="">— chọn —</option>${R.filter((ri, k) => R.findIndex(x => q.r[x] === q.r[ri]) === k).map(ri => `<option value="${ri}" ${sel >= 0 && q.r[sel] === q.r[ri] ? 'selected' : ''}>${esc(q.r[ri])}</option>`).join('')}</select></div>`; }).join('')}</div>`;
+    }
+    else {
+      if (q.t === 'fix') pre = `<div class="gfixs">✘ ${esc(q.s)}</div>`;
+      body = `<div class="row"><input type="text" class="gfill" data-gf="${i}" value="${esc(v || '')}" placeholder="${q.t === 'fix' ? 'Viết lại câu đúng' : q.t === 'short' ? 'Viết câu trả lời' : 'Gõ đáp án'}" autocomplete="off" autocapitalize="off" spellcheck="false" ${chk ? 'disabled' : ''} style="${q.t === 'fill' ? 'max-width:260px' : 'width:100%;max-width:640px'}"></div>${q.hint && !chk ? `<div class="small muted">Gợi ý: ${esc(q.hint)}</div>` : ''}`;
+    }
+    const kind = { order: '🧩 Sắp xếp câu', match: '🔗 Nối cột', fix: '🛠 Sửa lỗi sai', short: '✍️ Viết câu ngắn' }[q.t];
+    const status = chk ? (ok ? '✔ Đúng.' : (!answered(q, v) ? '○ Bạn chưa trả lời.' : '✘ Chưa đúng.')) : '';
+    const alts = q.t !== 'mcq' && q.t !== 'match' && q.a.length > 1 ? ` <span class="muted small">(cũng chấp nhận: ${esc(q.a.slice(1).join(' / '))})</span>` : '';
+    return `<div class="gq ${chk ? (ok ? 'ok' : 'bad') : ''}"><div class="gqq"><b>${i + 1}.</b> ${kind ? `<span class="gkind">${kind}</span> ` : ''}${esc(q.q)}</div>${pre}${body}${chk ? `<div class="gexp"><b>${status}</b> Đáp án: <b>${esc(ansText(q))}</b>${alts}<br>${safe(q.exp)}</div>` : ''}</div>`;
   };
   VIEWS.gm = () => {
     const all = S.grammar || [], G = ui.gm;
     if (!all.length) return `<h1>Ngữ pháp</h1><div class="panel"><p>Chưa có bài ngữ pháp. Gói <code>pack_grammar_modals_lentrinh.json</code> sẽ tự nạp khi bạn mở web qua mạng, hoặc nhập thủ công ở trang Chủ đề.</p></div>`;
     const g = curG();
     if (!g) {
-      return `<h1>Ngữ pháp</h1><p class="muted" style="margin-top:0">Lý thuyết đầy đủ công thức kèm ví dụ, bảng so sánh và bài tập có giải thích từng đáp án.</p>${all.map(x => { const r = (S.gmRes || {})[x.id] || {}, done = Object.keys(r).length, tot = (x.sets || []).length; return `<button class="ltcard" data-act="gmOpen" data-id="${esc(x.id)}" style="text-align:left"><span class="secb">${esc(x.band || '')}</span><b style="font-size:18px">${esc(x.title)}</b><div class="muted">${esc(x.vi || '')}</div><div class="small muted" style="margin-top:6px">${esc(x.intro || '')}</div><div class="small" style="margin-top:6px">${tot} bài tập · đã làm ${done}/${tot}</div></button>`; }).join('')}`;
+      return `<h1>Ngữ pháp</h1><p class="muted" style="margin-top:0">Lý thuyết đầy đủ công thức kèm ví dụ, bảng so sánh và bài tập có giải thích từng đáp án.</p>${all.map(x => { const r = (S.gmRes || {})[x.id] || {}, done = Object.keys(r).length, tot = gSets(x).length; return `<button class="ltcard" data-act="gmOpen" data-id="${esc(x.id)}" style="text-align:left"><span class="secb">${esc(x.band || '')}</span><b style="font-size:18px">${esc(x.title)}</b><div class="muted">${esc(x.vi || '')}</div><div class="small muted" style="margin-top:6px">${esc(x.intro || '')}</div><div class="small" style="margin-top:6px">${tot} bài tập · đã làm ${done}/${tot}</div></button>`; }).join('')}`;
     }
     const tabs = [['theory', '📖 Lý thuyết'], ['sum', '🗂 Bảng tóm tắt'], ['ex', '✏️ Bài tập'], ['mix', '🎲 Ôn tổng hợp']].map(t => `<button class="${G.tab === t[0] ? 'on' : ''}" data-act="gmTab" data-t="${t[0]}">${t[1]}</button>`).join('');
     const head = `<div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="gmBack">← Danh sách</button></div><h1 style="margin-bottom:2px">${esc(g.title)}</h1><p class="muted" style="margin-top:0">${esc(g.vi || '')}</p><div class="bt" style="margin-bottom:14px">${tabs}</div>`;
@@ -1466,30 +1496,35 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     }
     if (G.tab === 'sum') return head + `<div class="panel"><div class="gtab"><table><tr><th>Ý nghĩa</th><th>Động từ</th><th>Ví dụ</th></tr>${(g.summary || []).map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])} ${spk(r[2])}</td></tr>`).join('')}</table></div></div>`;
     let qs = itemsOf(g), setTabs = '';
-    if (G.tab === 'ex') { const R = (S.gmRes || {})[g.id] || {}; setTabs = `<div class="bt" style="margin-bottom:10px">${g.sets.map((s, i) => `<button class="${G.set === i ? 'on' : ''}" data-act="gmSet" data-i="${i}">${i + 1}${R[i] != null ? ' · ' + R[i] + '%' : ''}</button>`).join('')}</div><p><b>${esc(g.sets[G.set].title)}</b></p>`; }
-    else if (!qs.length) return head + `<div class="panel"><p>Ôn tổng hợp: 20 câu ngẫu nhiên trộn từ mọi bài tập.</p><button class="btn pri big" data-act="gmMix">▶ Bắt đầu</button></div>`;
+    if (G.tab === 'ex') { const R = (S.gmRes || {})[g.id] || {}, GS = gSets(g), ord = lvOrder(g); setTabs = [1, 2, 3].map(lv => { const ids = ord.filter(i => lvOf(g, i) === lv); return ids.length ? `<div class="glv"><span class="glvb lv${lv}">${GLV[lv][0]} ${GLV[lv][1]}</span><div class="bt">${ids.map(i => `<button class="${G.set === i ? 'on' : ''}" data-act="gmSet" data-i="${i}" title="${esc(GS[i].title)}">${i + 1}${R[i] != null ? ' · ' + R[i] + '%' : ''}</button>`).join('')}</div></div>` : ''; }).join('') + `<p><b>${esc(GS[G.set].title)}</b> <span class="glvb lv${lvOf(g, G.set)}">${GLV[lvOf(g, G.set)][0]} ${GLV[lvOf(g, G.set)][1]}</span></p>`; }
+    else if (!qs.length) return head + `<div class="panel"><p>Ôn tổng hợp: 20 câu ngẫu nhiên trộn từ các bài tập. Chọn mức độ:</p><div class="row"><button class="btn" data-act="gmMix" data-lv="1">🟢 Cơ bản</button><button class="btn" data-act="gmMix" data-lv="2">🟡 Trung bình</button><button class="btn" data-act="gmMix" data-lv="3">🔴 Nâng cao</button><button class="btn pri" data-act="gmMix" data-lv="0">🎲 Tất cả</button></div></div>`;
     else setTabs = `<p><b>Ôn tổng hợp: 20 câu ngẫu nhiên</b></p>`;
     const sc = qs.filter((q, i) => okOf(q, i)).length, pct = qs.length ? Math.round(100 * sc / qs.length) : 0;
-    return head + setTabs + qs.map(qHtml).join('') + `<div class="row" style="margin:14px 0">${G.chk ? `<b style="font-size:18px">Kết quả: ${sc}/${qs.length} (${pct}%)</b><button class="btn" data-act="gmReset">↻ Làm lại</button>${G.tab === 'ex' && G.set < g.sets.length - 1 ? '<button class="btn pri" data-act="gmNext">Bài tiếp theo →</button>' : ''}${G.tab === 'mix' ? '<button class="btn pri" data-act="gmMix">🎲 Bộ 20 câu mới</button>' : ''}` : `<button class="btn pri big" data-act="gmCheck">Kiểm tra đáp án</button><span class="small muted">Đã trả lời ${Object.keys(G.ans).filter(k => G.ans[k] !== '').length}/${qs.length}</span>`}</div>`;
+    return head + setTabs + qs.map(qHtml).join('') + `<div class="row" style="margin:14px 0">${G.chk ? `<b style="font-size:18px">Kết quả: ${sc}/${qs.length} (${pct}%)</b><button class="btn" data-act="gmReset">↻ Làm lại</button>${G.tab === 'ex' && lvOrder(g).indexOf(G.set) < gSets(g).length - 1 ? '<button class="btn pri" data-act="gmNext">Bài tiếp theo →</button>' : ''}${G.tab === 'mix' ? `<button class="btn pri" data-act="gmMix" data-lv="${G.mixLv || 0}">🎲 Bộ 20 câu mới</button><button class="btn" data-act="gmTab" data-t="mix">Đổi mức độ</button>` : ''}` : `<button class="btn pri big" data-act="gmCheck">Kiểm tra đáp án</button><span class="small muted">Đã trả lời ${Object.keys(G.ans).filter(k => G.ans[k] !== '').length}/${qs.length}</span>`}</div>`;
   };
-  const reset = () => { ui.gm.ans = {}; ui.gm.chk = false; };
+  const reset = () => { ui.gm.ans = {}; ui.gm.chk = false; ui.gm.pk = {}; };
+  const keep = fn => { const y = window.scrollY; fn(); render(); window.scrollTo(0, y); };
+  const setOrd = i => { const q = itemsOf(curG())[i], W = ordWords(q), pk = ui.gm.pk[i] || []; ui.gm.ans[i] = pk.map(w => W[w].t).join(' '); };
   Object.assign(ACT, {
     gmOpen: el => { Object.assign(ui.gm, { id: el.dataset.id, tab: 'theory', set: 0, mix: null }); reset(); render(); window.scrollTo(0, 0); },
     gmBack: () => { ui.gm.id = null; render(); },
     gmTab: el => { ui.gm.tab = el.dataset.t; reset(); ui.gm.mix = null; render(); window.scrollTo(0, 0); },
     gmSet: el => { ui.gm.set = +el.dataset.i; reset(); render(); },
-    gmNext: () => { ui.gm.set++; reset(); render(); window.scrollTo(0, 0); },
+    gmNext: () => { const o = lvOrder(curG()); ui.gm.set = o[Math.min(o.length - 1, o.indexOf(ui.gm.set) + 1)]; reset(); render(); window.scrollTo(0, 0); },
     gmReset: () => { reset(); if (ui.gm.tab === 'mix') { /* giữ bộ câu hiện tại */ } render(); window.scrollTo(0, 0); },
-    gmMix: () => { const g = curG(); const pool = g.sets.flatMap(s => s.items); ui.gm.mix = shuffle(pool).slice(0, 20); reset(); render(); window.scrollTo(0, 0); },
+    gmMix: el => { const g = curG(), lv = +((el && el.dataset && el.dataset.lv) || 0); ui.gm.mixLv = lv; const pool = gSets(g).flatMap((s, i) => (!lv || lvOf(g, i) === lv) ? s.items : []); ui.gm.mix = shuffle(pool).slice(0, 20); reset(); render(); window.scrollTo(0, 0); },
+    gmPick: el => keep(() => { const i = +el.dataset.i; ui.gm.pk = ui.gm.pk || {}; (ui.gm.pk[i] = ui.gm.pk[i] || []).push(+el.dataset.w); setOrd(i); }),
+    gmUnpick: el => keep(() => { const i = +el.dataset.i; ui.gm.pk[i].splice(+el.dataset.p, 1); setOrd(i); }),
+    gmClear: el => keep(() => { const i = +el.dataset.i; ui.gm.pk[i] = []; setOrd(i); }),
     gmJump: el => { const t = document.getElementById('gmh' + el.dataset.i); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
     gmCheck: () => {
       const g = curG(), qs = itemsOf(g); ui.gm.chk = true; const pct = Math.round(100 * qs.filter((q, i) => okOf(q, i)).length / qs.length);
       if (ui.gm.tab === 'ex') { S.gmRes = S.gmRes || {}; const r = S.gmRes[g.id] = S.gmRes[g.id] || {}; r[ui.gm.set] = Math.max(r[ui.gm.set] || 0, pct); }
-      try { if (window.IELTS) qs.forEach((q, i) => IELTS.res({ src: 'gm', ref: g.id, title: g.title }, q, ui.gm.ans[i], okOf(q, i))); } catch (e) { }
+      try { if (window.IELTS) qs.forEach((q, i) => IELTS.res({ src: 'gm', ref: g.id, title: g.title }, Object.assign({}, q, { q: (q.s ? q.s + ' — ' : '') + q.q, a: q.t === 'mcq' ? q.a : [ansText(q)], o: q.o || [] , t: q.t === 'mcq' ? 'mcq' : 'fill' }), q.t === 'mcq' ? ui.gm.ans[i] : String(Array.isArray(ui.gm.ans[i]) ? ui.gm.ans[i].join(',') : (ui.gm.ans[i] || '')), okOf(q, i))); } catch (e) { }
       try { bump('gm'); } catch (e) { } save(); render(); window.scrollTo(0, 0);
     },
   });
-  document.addEventListener('change', e => { const d = e.target.dataset || {}; if (d.gq != null) ui.gm.ans[d.gq] = e.target.value; });
+  document.addEventListener('change', e => { const d = e.target.dataset || {}; if (d.gq != null) ui.gm.ans[d.gq] = e.target.value; if (d.gm != null) { const [i, j] = d.gm.split(':').map(Number), q = itemsOf(curG())[i]; const arr = Array.isArray(ui.gm.ans[i]) ? ui.gm.ans[i].slice() : q.l.map(() => ''); arr[j] = e.target.value; ui.gm.ans[i] = arr; } });
   document.addEventListener('input', e => { const d = e.target.dataset || {}; if (d.gf != null) ui.gm.ans[d.gf] = e.target.value; });
 })();
 

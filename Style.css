@@ -167,3 +167,17 @@ mark{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--warn) 45
 .gopts{display:flex;flex-direction:column;gap:6px}.gopt{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}.gopt.right{border-color:#16a34a;background:rgba(22,163,74,.15)}.gopt.wrong{border-color:#dc2626;background:rgba(220,38,38,.12)}
 .gexp{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.55}
 @media(max-width:600px){.grule{flex-direction:column}.gtag{max-width:none}}
+
+/* v40 dạng bài ngữ pháp mới */
+.gkind{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(47,141,245,.12);color:var(--pri,#2f8df5);vertical-align:middle}
+.gord-line{min-height:48px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:2px dashed var(--line);border-radius:12px;margin-bottom:8px}
+.gord-line.ok{border-color:#16a34a;background:rgba(22,163,74,.08)}.gord-line.bad{border-color:#dc2626;background:rgba(220,38,38,.06)}
+.gord-bank{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.gchip{font:inherit;font-size:16px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit;cursor:pointer}
+.gchip:hover:not(:disabled):not(.ghost){border-color:var(--pri,#2f8df5)}.gchip.on{background:rgba(47,141,245,.14);border-color:var(--pri,#2f8df5)}.gchip.ghost{opacity:.25;cursor:default;border-style:dashed}
+.gmatch{display:flex;flex-direction:column;gap:8px}.gm-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:6px 10px;border:1px solid var(--line);border-radius:10px}
+.gm-row.right{border-color:#16a34a;background:rgba(22,163,74,.1)}.gm-row.wrong{border-color:#dc2626;background:rgba(220,38,38,.08)}
+.gm-l{flex:1 1 200px;font-weight:600}.gm-row select{flex:1 1 220px;max-width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line);font:inherit;background:var(--card,#fff);color:inherit}
+.gfixs{padding:8px 12px;margin-bottom:8px;border-left:4px solid #dc2626;background:rgba(220,38,38,.07);border-radius:8px;font-size:17px}
+.glv{margin-bottom:8px}.glvb{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:4px}
+.glvb.lv1{background:rgba(22,163,74,.14);color:#166534}.glvb.lv2{background:rgba(245,158,11,.18);color:#92400e}.glvb.lv3{background:rgba(220,38,38,.14);color:#991b1b}
