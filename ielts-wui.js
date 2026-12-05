@@ -5,7 +5,7 @@
 (function () {
   if (typeof VIEWS === 'undefined' || !window.IKS || !window.IKSX) return;
   const K = window.IKS, X = window.IKSX, orig = VIEWS.iw;
-  const W = window.WUI = { tab: 'do', pane: 'main', type: '', key: null, roles: true, links: true, cz: null, cp: { i: 0, text: '', res: null, hide: false }, od: null, side: false, vi: true, tr: false, vf: {}, gr: {}, rq: { i: 0, ans: null, sc: 0 }, tw: { i: 0, text: '', res: null, hint: false }, plan: null };
+  const W = window.WUI = { tab: 'do', pane: 'main', type: '', key: null, roles: true, links: true, cz: null, cp: { i: 0, text: '', res: null, hide: false }, od: null, side: false, vi: true, hv: true, tr: false, vf: {}, gr: {}, rq: { i: 0, ans: null, sc: 0 }, tw: { i: 0, text: '', res: null, hint: false }, plan: null };
   const GO = () => !!(window.AIM && AIM.gradeOnly), DB = () => (window.IDATA || {}).writing || [];
   const typeOf = x => { const t = String(x.type || '').toLowerCase(); if (x.kind === 'w1') { if (/mixed/.test(t)) return 'Mixed charts'; if (/process/.test(t)) return 'Process'; if (/line/.test(t)) return 'Line graph'; if (/bar/.test(t)) return 'Bar chart'; if (/pie/.test(t)) return 'Pie chart'; if (/table/.test(t)) return 'Table'; if (/map/.test(t)) return 'Map'; return 'Bài mẫu bài giảng'; } return String(x.type || '').replace(/\s*\(.*\)\s*$/, '') || 'Task 2'; };
   const done = () => { const s = new Set(); X.H().w.forEach(h => s.add(h.title)); return s; };
@@ -126,11 +126,11 @@
   function sampleX(x) {
     const tg = (k, l) => `<label class="small"><input type="checkbox" data-act="wuTog" data-k="${k}" ${W[k] ? 'checked' : ''}> ${l}</label>`;
     const body = x.ps.map(p => `<div class="wu-para">${p.map(s => {
-      const inner = parse(s.t).map(o => o.w ? `<${W.links || W.vi ? 'mark class="wu-t"' : 'span'}>${esc(o.w)}</${W.links || W.vi ? 'mark' : 'span'}>${W.vi ? `<span class="wu-gl">${esc(o.v)}</span>` : ''}` : hlL(o.s, W.links)).join('');
+      const inner = parse(s.t).map(o => o.w ? `<${W.hv ? 'mark class="wu-t"' : 'span'}>${esc(o.w)}</${W.hv ? 'mark' : 'span'}>${W.vi ? `<span class="wu-gl">${esc(o.v)}</span>` : ''}` : hlL(o.s, W.links)).join('');
       return `<span class="wu-sx ${W.tr ? 'blk' : ''}">${W.roles ? tagH(s.r) + ' ' : ''}${inner}${W.tr ? `<span class="wu-vi">${esc(s.v)}</span>` : ''} </span>`;
     }).join('')}</div>`).join('');
-    return `<div class="panel"><div class="row" style="gap:14px;flex-wrap:wrap"><h3 style="margin:0">✍️ Bài mẫu</h3><span class="sp"></span>${tg('vi', 'Hiện nghĩa từ vựng')}${tg('roles', 'Hiện vai trò câu')}${tg('links', 'Highlight nội dung')}${tg('tr', 'Dịch cả câu')}</div>
-      <p class="small muted">${esc(K.w.sample.note || '')}</p><p class="small"><mark class="wu-l">Từ nối</mark> <mark class="wu-t">Từ vựng chủ đề</mark> kèm nghĩa tiếng Việt màu hồng. Bật “Dịch cả câu” để đọc đối chiếu từng câu.</p>${body}<p class="small muted">${X.wc(K.w.sample.text)} từ · ${flat(x).length} câu · ${x.vocab.length} từ vựng chủ đề</p></div>`;
+    return `<div class="panel"><div class="row" style="gap:14px;flex-wrap:wrap"><h3 style="margin:0">✍️ Bài mẫu</h3><span class="sp"></span>${tg('hv', 'Highlight từ vựng')}${tg('vi', 'Hiện nghĩa')}${tg('links', 'Highlight từ nối')}${tg('roles', 'Hiện vai trò câu')}${tg('tr', 'Dịch cả câu')}</div>
+      <p class="small muted">${esc(K.w.sample.note || '')}</p><p class="small"><mark class="wu-t">Từ vựng chủ đề</mark> <span class="wu-gl">nghĩa tiếng Việt</span> <mark class="wu-l">Từ nối</mark>. Mỗi loại bật hoặc tắt riêng bằng công tắc phía trên, ví dụ tắt hết để tự đọc không gợi ý rồi bật lại kiểm tra.</p>${body}<p class="small muted">${X.wc(K.w.sample.text)} từ · ${flat(x).length} câu · ${x.vocab.length} từ vựng chủ đề</p></div>`;
   }
   function vocabX(x) {
     const grid = x.vocab.map((v, i) => `<button class="wu-vw ${W.vf[i] ? 'on' : ''}" data-act="wuVf" data-i="${i}"><b>${esc(v[0])}</b>${W.vf[i] ? `<span>${esc(v[1])}</span>` : '<span class="muted">bấm để xem nghĩa</span>'}</button>`).join('');
