@@ -1,0 +1,2523 @@
+{
+ "format": "len-trinh-pack",
+ "version": 1,
+ "grammar": [
+  {
+   "id": "gm-adjectives",
+   "title": "Adjectives",
+   "vi": "Tính từ",
+   "band": "A2–B2",
+   "intro": "Tính từ -ing / -ed, hậu tố và tiền tố, vị trí (trước danh từ, sau động từ nối, sau đại từ bất định), V + O + adj, the + adj, trật tự OSASCOMP và cụm tính từ.",
+   "theory": [
+    {
+     "t": "h",
+     "x": "1. Phân loại tính từ"
+    },
+    {
+     "t": "p",
+     "x": "Tính từ (adjective) bổ sung thông tin cho danh từ: kích thước, màu sắc, đặc điểm, cảm xúc… Bài này học các loại tính từ, cách nhận biết qua hậu tố và tiền tố, vị trí, trật tự khi dùng nhiều tính từ và cụm tính từ."
+    },
+    {
+     "t": "h3",
+     "x": "1.1. Tính từ miêu tả (descriptive adjectives)"
+    },
+    {
+     "t": "p",
+     "x": "Miêu tả kích thước, hình dáng, đặc điểm, màu sắc… của người, vật hoặc sự việc. Đây là loại phổ biến nhất."
+    },
+    {
+     "t": "ex",
+     "en": "That is a big house.",
+     "vi": "Đó là một ngôi nhà lớn.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Some dogs have long tails.",
+     "vi": "Một vài giống chó có đuôi dài.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I don’t like modern paintings.",
+     "vi": "Tôi không thích tranh hiện đại.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "1.2. Tính từ dạng phân từ: -ing và -ed"
+    },
+    {
+     "t": "p",
+     "x": "Hiện tại phân từ (V-ing) và quá khứ phân từ (V-ed / V3) có thể làm tính từ. Chọn đuôi nào phụ thuộc vào việc từ đó nói về <b>đặc điểm của sự việc</b> hay <b>cảm xúc của người</b>."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "",
+      "Tính từ đuôi -ing",
+      "Tính từ đuôi -ed"
+     ],
+     "rows": [
+      [
+       "Nghĩa",
+       "Đặc điểm, tính chất của người/vật (nghĩa chủ động: gây ra cảm xúc)",
+       "Trạng thái, cảm xúc của người về điều xảy ra (nghĩa bị động: bị tác động)"
+      ],
+      [
+       "Ví dụ",
+       "The film was terrifying. (đặc điểm của bộ phim)",
+       "I was terrified when I watched the film. (cảm xúc của tôi)"
+      ],
+      [
+       "Ví dụ 2",
+       "Julia is an interesting person. (Julia thú vị)",
+       "Julia is interested in politics. (Julia hứng thú với chính trị)"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "Because Jane’s job is boring, she is bored.",
+     "vi": "Vì công việc của Jane nhàm chán nên cô ấy thấy chán.",
+     "no": null
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Cặp thường gặp",
+      "-ing (gây ra)",
+      "-ed (cảm thấy)"
+     ],
+     "rows": [
+      [
+       "bore",
+       "boring: nhàm chán",
+       "bored: thấy chán"
+      ],
+      [
+       "interest",
+       "interesting: thú vị",
+       "interested: thấy hứng thú"
+      ],
+      [
+       "excite",
+       "exciting: gây hào hứng",
+       "excited: háo hức"
+      ],
+      [
+       "surprise",
+       "surprising",
+       "surprised"
+      ],
+      [
+       "tire",
+       "tiring: gây mệt",
+       "tired: mệt"
+      ],
+      [
+       "confuse",
+       "confusing: gây khó hiểu",
+       "confused: bối rối"
+      ],
+      [
+       "disappoint",
+       "disappointing",
+       "disappointed"
+      ],
+      [
+       "shock / terrify",
+       "shocking / terrifying",
+       "shocked / terrified"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Mẹo:</b> chủ ngữ là <b>người</b> và nói về cảm xúc của họ → thường dùng <b>-ed</b>. Chủ ngữ là <b>vật, sự việc</b> hoặc nói về tính chất của người → thường dùng <b>-ing</b>."
+    },
+    {
+     "t": "h3",
+     "x": "1.3. Tính từ sở hữu (possessive adjectives)"
+    },
+    {
+     "t": "p",
+     "x": "Còn gọi là từ hạn định sở hữu, đứng trước (cụm) danh từ để chỉ nó thuộc về ai."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Đại từ nhân xưng",
+      "I",
+      "you",
+      "he",
+      "she",
+      "it",
+      "we",
+      "they"
+     ],
+     "rows": [
+      [
+       "Tính từ sở hữu",
+       "my",
+       "your",
+       "his",
+       "her",
+       "its",
+       "our",
+       "their"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "He is my father.",
+     "vi": "Ông ấy là bố tôi.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Have you seen my MP3 player anywhere?",
+     "vi": "Bạn có thấy máy MP3 của tôi ở đâu không?",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "1.4. Tính từ ghép (compound adjectives)"
+    },
+    {
+     "t": "p",
+     "x": "Một số tính từ là sự ghép của hai hay nhiều từ. Có từ viết liền (<i>lifelong, homesick</i>), có từ viết rời (<i>duty free, well known, world famous, high tech, up to date</i>). Khi đứng <b>trước danh từ</b>, các tính từ viết rời cần <b>dấu gạch nối</b>."
+    },
+    {
+     "t": "ex",
+     "en": "We work hard to keep our database up to date.",
+     "vi": "Chúng tôi làm việc chăm chỉ để cơ sở dữ liệu luôn được cập nhật. (sau danh từ: không cần gạch nối)",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The hospital has some of the most up-to-date equipment in the country.",
+     "vi": "Bệnh viện có một số thiết bị hiện đại nhất cả nước. (trước danh từ: có gạch nối)",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Số + danh từ làm tính từ: danh từ ở <b>số ít</b>, có gạch nối: <i>a ten-minute walk, a three-year-old boy</i>. Nhưng <i>The boy is three years old</i> (khi đứng sau, không gạch nối, có -s)."
+    },
+    {
+     "t": "h3",
+     "x": "1.5. Tính từ có thể phân cấp và không thể phân cấp"
+    },
+    {
+     "t": "p",
+     "x": "Hầu hết tính từ có thể phân cấp (gradable): thêm trạng từ chỉ mức độ như <i>quite, very, extremely, fairly, pretty</i>. Còn tính từ mang nghĩa phân loại (non-gradable) thì không thêm được."
+    },
+    {
+     "t": "ex",
+     "en": "It was quite hot in Hanoi this summer. It was extremely hot in Ho Chi Minh City.",
+     "vi": "Mùa hè này Hà Nội khá nóng, TP. Hồ Chí Minh cực kỳ nóng.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "These vegetables are organic. (KHÔNG: very organic)",
+     "vi": "Những loại rau này là rau hữu cơ.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I like salmon, especially when it is wild. (KHÔNG: quite wild)",
+     "vi": "Tôi thích cá hồi, nhất là cá hồi tự nhiên.",
+     "no": null
+    },
+    {
+     "t": "h",
+     "x": "2. Dấu hiệu nhận biết tính từ"
+    },
+    {
+     "t": "p",
+     "x": "Không có quy tắc chung nhận ra mọi tính từ; ta thường dựa vào <b>vai trò trong câu</b>. Tuy vậy, nhiều tính từ có <b>hậu tố</b> đặc trưng."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Gốc từ",
+      "Hậu tố",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Danh từ",
+       "-ic",
+       "hero → heroic; drama → dramatic"
+      ],
+      [
+       "Danh từ",
+       "-ful",
+       "care → careful; wonder → wonderful"
+      ],
+      [
+       "Danh từ",
+       "-en",
+       "gold → golden; wood → wooden"
+      ],
+      [
+       "Danh từ",
+       "-y",
+       "wind → windy; rain → rainy"
+      ],
+      [
+       "Danh từ",
+       "-less",
+       "hope → hopeless; care → careless"
+      ],
+      [
+       "Danh từ",
+       "-ish",
+       "child → childish; fool → foolish"
+      ],
+      [
+       "Danh từ",
+       "-al",
+       "culture → cultural; tradition → traditional"
+      ],
+      [
+       "Động từ",
+       "-able",
+       "read → readable; respect → respectable"
+      ],
+      [
+       "Động từ",
+       "-ive",
+       "destroy → destructive; act → active"
+      ],
+      [
+       "Động từ",
+       "-ed",
+       "interest → interested; tire → tired"
+      ],
+      [
+       "Động từ",
+       "-ing",
+       "interest → interesting; bore → boring"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Một gốc từ, nhiều tính từ nghĩa khác nhau"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Gốc",
+      "Tính từ 1",
+      "Tính từ 2"
+     ],
+     "rows": [
+      [
+       "compare",
+       "comparable: có thể so sánh",
+       "comparative: mang tính so sánh"
+      ],
+      [
+       "consider",
+       "considerable: đáng kể",
+       "considerate: chu đáo"
+      ],
+      [
+       "economy",
+       "economic: liên quan đến kinh tế",
+       "economical: tiết kiệm"
+      ],
+      [
+       "history",
+       "historic: có giá trị lịch sử (a historic moment)",
+       "historical: liên quan đến lịch sử (historical records)"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Tiền tố tạo nghĩa trái ngược"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Tiền tố",
+      "Ví dụ",
+      "Thường gặp trước"
+     ],
+     "rows": [
+      [
+       "un-",
+       "fair → unfair; healthy → unhealthy",
+       "Hầu hết tính từ thông dụng"
+      ],
+      [
+       "il-",
+       "logical → illogical; legal → illegal",
+       "Chữ l"
+      ],
+      [
+       "in-",
+       "convenient → inconvenient; dependent → independent",
+       "Nhiều tính từ gốc Latin"
+      ],
+      [
+       "dis-",
+       "honest → dishonest",
+       "Một số tính từ"
+      ],
+      [
+       "ir-",
+       "regular → irregular; relevant → irrelevant",
+       "Chữ r"
+      ],
+      [
+       "im-",
+       "possible → impossible; polite → impolite; patient → impatient",
+       "Chữ m, p"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3. Vị trí của tính từ"
+    },
+    {
+     "t": "h3",
+     "x": "3.1. Trước danh từ"
+    },
+    {
+     "t": "ex",
+     "en": "She is a kind woman.",
+     "vi": "Cô ấy là người phụ nữ tốt bụng.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The economic policy of this government has failed.",
+     "vi": "Chính sách kinh tế của chính phủ này đã thất bại.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "3.2. Sau động từ nối (linking verbs)"
+    },
+    {
+     "t": "p",
+     "x": "Động từ nối: <b>be, seem, look, become, get, feel, sound, taste, smell, appear, stay, remain, turn</b>. Sau chúng dùng <b>tính từ</b>, không dùng trạng từ."
+    },
+    {
+     "t": "ex",
+     "en": "The children seemed happy.",
+     "vi": "Bọn trẻ có vẻ vui.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The soup tastes delicious. (KHÔNG: deliciously)",
+     "vi": "Món súp có vị rất ngon.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Phân biệt: <i>She looks <b>beautiful</b></i> (trông đẹp, tính từ) và <i>She sings <b>beautifully</b></i> (hát hay, trạng từ bổ nghĩa động từ thường). Một số trạng từ giống tính từ: <i>hard, fast, late, early</i>. Chú ý <i>hardly</i> = hầu như không, <i>lately</i> = gần đây."
+    },
+    {
+     "t": "h3",
+     "x": "3.3. Tính từ chỉ đứng trước danh từ / chỉ đứng sau động từ nối"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Chỉ đứng TRƯỚC danh từ",
+      "Chỉ đứng SAU động từ nối"
+     ],
+     "rows": [
+      [
+       "main, chief, indoor, outdoor, elder, only, former, total, utter",
+       "Nhóm a-: asleep, afraid, alike, awake, alone, alive, aware"
+      ],
+      [
+       "I’ll meet you at the main entrance. You’re the only person here I know.",
+       "Nhóm khác: ill, well, content, fine, glad, upset"
+      ],
+      [
+       "",
+       "The baby is asleep. (KHÔNG: an asleep baby). The girl is alone. (KHÔNG: an alone girl)"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "3.4. Sau đại từ bất định và sau cụm đo lường"
+    },
+    {
+     "t": "ex",
+     "en": "I want to find somewhere nice to go on vacation.",
+     "vi": "Tôi muốn tìm chỗ nào đẹp để đi nghỉ.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "There’s nothing better than a good meal.",
+     "vi": "Không gì tuyệt hơn một bữa ăn ngon.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "This table is three meters long. My brother is 15 years old.",
+     "vi": "Cái bàn dài 3 mét. Em trai tôi 15 tuổi.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "3.5. Động từ + tân ngữ + tính từ"
+    },
+    {
+     "t": "p",
+     "x": "Mẫu: <b>make / find / keep / leave / drive / consider + tân ngữ + tính từ</b>. Tính từ bổ nghĩa cho tân ngữ."
+    },
+    {
+     "t": "ex",
+     "en": "Chocolate makes Tanya happy.",
+     "vi": "Sô-cô-la khiến Tanya vui.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The students found the test easy.",
+     "vi": "Học sinh thấy bài kiểm tra dễ.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "We should keep this planet clean and green.",
+     "vi": "Chúng ta nên giữ hành tinh này sạch và xanh.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "3.6. The + tính từ"
+    },
+    {
+     "t": "p",
+     "x": "Một số tính từ đi với the để chỉ <b>một nhóm người</b>, nhất là người có hoàn cảnh đặc biệt. Động từ chia <b>số nhiều</b>."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Cụm",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "the blind / the deaf",
+       "người mù / người điếc"
+      ],
+      [
+       "the rich / the poor",
+       "người giàu / người nghèo"
+      ],
+      [
+       "the unemployed",
+       "người thất nghiệp"
+      ],
+      [
+       "the young / the old / the elderly",
+       "người trẻ / người già"
+      ],
+      [
+       "the injured / the dead",
+       "người bị thương / người chết"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "She trains dogs for the blind.",
+     "vi": "Cô ấy huấn luyện chó cho người mù.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The resort is crowded with the rich and famous in winter.",
+     "vi": "Khu nghỉ dưỡng đông người giàu và nổi tiếng vào mùa đông.",
+     "no": null
+    },
+    {
+     "t": "h",
+     "x": "4. Trật tự của tính từ"
+    },
+    {
+     "t": "h3",
+     "x": "4.1. Tính từ khác loại: OSASCOMP"
+    },
+    {
+     "t": "p",
+     "x": "Khi nhiều tính từ khác loại cùng bổ nghĩa cho danh từ, sắp xếp theo thứ tự <b>OSASCOMP</b>. Có thể ngăn bằng dấu phẩy."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Thứ tự",
+      "Loại",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "1",
+       "Opinion (ý kiến)",
+       "unusual, lovely, beautiful"
+      ],
+      [
+       "2",
+       "Size (kích thước)",
+       "big, small, tall"
+      ],
+      [
+       "3",
+       "Age (tuổi)",
+       "young, old, new"
+      ],
+      [
+       "4",
+       "Shape (hình dạng)",
+       "round, square"
+      ],
+      [
+       "5",
+       "Colour (màu)",
+       "blue, red, pink"
+      ],
+      [
+       "6",
+       "Origin (nguồn gốc)",
+       "Dutch, Japanese, Turkish"
+      ],
+      [
+       "7",
+       "Material (chất liệu)",
+       "metal, wood, plastic"
+      ],
+      [
+       "8",
+       "Purpose (mục đích)",
+       "cleaning, cooking, hammering"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "It’s a long, narrow, plastic brush.",
+     "vi": "Đó là một chiếc bàn chải nhựa dài và hẹp. (size, shape, material)",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "What an amazing, little, old, Chinese cup!",
+     "vi": "Thật là một chiếc cốc Trung Quốc cũ bé xíu tuyệt đẹp! (opinion, size, age, origin)",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "Shape và age có thể đổi chỗ tùy ý muốn nhấn mạnh: <i>a fat, old man</i> hoặc <i>an old, round table</i>."
+    },
+    {
+     "t": "h3",
+     "x": "4.2. Tính từ cùng loại"
+    },
+    {
+     "t": "p",
+     "x": "Hai tính từ cùng loại (cùng chỉ màu, cùng chỉ kích thước…) nối bằng <b>and</b>."
+    },
+    {
+     "t": "ex",
+     "en": "It was a blue and green cotton shirt.",
+     "vi": "Đó là chiếc áo cotton xanh dương và xanh lá.",
+     "no": null
+    },
+    {
+     "t": "h",
+     "x": "5. Cụm tính từ (adjective phrase)"
+    },
+    {
+     "t": "p",
+     "x": "Cụm tính từ gồm một tính từ chính cùng các thành phần đi kèm, đứng trước hoặc sau."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Thành phần",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Trạng từ đứng trước",
+       "That soup is pretty cold. Many of the exercises are fairly difficult."
+      ],
+      [
+       "enough đứng sau",
+       "The food was tasty enough."
+      ],
+      [
+       "Cụm giới từ",
+       "She was aware of the danger of travelling alone."
+      ],
+      [
+       "to V",
+       "You’re free to leave at any time."
+      ],
+      [
+       "V-ing",
+       "He was busy doing his homework."
+      ],
+      [
+       "Mệnh đề that",
+       "He became worried (that) she might leap out from behind a door."
+      ],
+      [
+       "Mệnh đề wh-",
+       "I’m not certain (of / about) why he wants to borrow the money."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Enough</b> đứng SAU tính từ (<i>tall enough</i>) nhưng đứng TRƯỚC danh từ (<i>enough money</i>)."
+    },
+    {
+     "t": "h",
+     "x": "6. Lỗi người học hay gặp"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Sai",
+      "Đúng",
+      "Lý do"
+     ],
+     "rows": [
+      [
+       "I am very boring in this class.",
+       "I am very bored in this class.",
+       "Cảm xúc của người → -ed"
+      ],
+      [
+       "The film was excited.",
+       "The film was exciting.",
+       "Tính chất của phim → -ing"
+      ],
+      [
+       "She looks beautifully.",
+       "She looks beautiful.",
+       "Sau linking verb dùng tính từ"
+      ],
+      [
+       "an asleep baby",
+       "a sleeping baby / The baby is asleep.",
+       "asleep chỉ đứng sau động từ nối"
+      ],
+      [
+       "a red long dress",
+       "a long red dress",
+       "Size trước colour"
+      ],
+      [
+       "very organic",
+       "organic",
+       "Tính từ không phân cấp"
+      ],
+      [
+       "nice somewhere",
+       "somewhere nice",
+       "Tính từ đứng sau đại từ bất định"
+      ],
+      [
+       "long three meters",
+       "three meters long",
+       "Đo lường đứng trước tính từ"
+      ],
+      [
+       "The rich is happy.",
+       "The rich are happy.",
+       "the + adj = nhóm người, số nhiều"
+      ],
+      [
+       "a illegal act",
+       "an illegal act",
+       "illegal bắt đầu bằng nguyên âm"
+      ],
+      [
+       "found the test easily",
+       "found the test easy",
+       "V + O + tính từ"
+      ],
+      [
+       "a ten-minutes walk",
+       "a ten-minute walk",
+       "Danh từ làm tính từ ở số ít"
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    [
+     "Tính từ -ing",
+     "Đặc điểm của sự việc; chủ động",
+     "The film was boring."
+    ],
+    [
+     "Tính từ -ed",
+     "Cảm xúc của người; bị động",
+     "I was bored."
+    ],
+    [
+     "Tính từ sở hữu",
+     "my, your, his, her, its, our, their + N",
+     "my father"
+    ],
+    [
+     "Tính từ ghép",
+     "Trước N có gạch nối; số + N số ít",
+     "up-to-date equipment; a ten-minute walk"
+    ],
+    [
+     "Phân cấp",
+     "gradable + very/quite/extremely; non-gradable thì không",
+     "very hot / organic"
+    ],
+    [
+     "Hậu tố",
+     "-ful, -less, -y, -en, -ish, -al, -ic, -able, -ive",
+     "careful, rainy, wooden"
+    ],
+    [
+     "Tiền tố trái nghĩa",
+     "un-, il-, in-, im-, ir-, dis-",
+     "unfair, illegal, impossible, irregular"
+    ],
+    [
+     "Gốc giống, nghĩa khác",
+     "economic / economical; historic / historical; considerable / considerate",
+     "an economical car"
+    ],
+    [
+     "Trước danh từ",
+     "a kind woman",
+     "the main entrance"
+    ],
+    [
+     "Sau linking verb",
+     "be, seem, look, feel, taste, sound, become, get",
+     "The soup tastes good."
+    ],
+    [
+     "Chỉ trước N",
+     "main, chief, indoor, outdoor, elder, only, former",
+     "the only person"
+    ],
+    [
+     "Chỉ sau linking verb",
+     "asleep, afraid, alone, alive, aware, ill, glad…",
+     "The girl is alone."
+    ],
+    [
+     "Sau đại từ bất định / đo lường",
+     "somewhere nice; three meters long",
+     "nothing better"
+    ],
+    [
+     "V + O + adj",
+     "make, find, keep, leave + O + adj",
+     "Chocolate makes me happy."
+    ],
+    [
+     "The + adj",
+     "Nhóm người, động từ số nhiều",
+     "the rich, the blind"
+    ],
+    [
+     "OSASCOMP",
+     "opinion-size-age-shape-colour-origin-material-purpose",
+     "a lovely small old round red…"
+    ],
+    [
+     "Cùng loại",
+     "nối bằng and",
+     "a blue and green shirt"
+    ],
+    [
+     "Cụm tính từ",
+     "adv + adj; adj + enough / prep / to V / V-ing / that / wh-",
+     "tasty enough; free to leave"
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: Tính từ -ing và -ed",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "The film was so ____ that I fell asleep.",
+       "o": [
+        "boring",
+        "bored",
+        "bore",
+        "bores"
+       ],
+       "a": 0,
+       "exp": "Tính chất của bộ phim → boring."
+      },
+      {
+       "t": "mcq",
+       "q": "I was ____ when I watched the horror film.",
+       "o": [
+        "terrifying",
+        "terrify",
+        "terrifies",
+        "terrified"
+       ],
+       "a": 3,
+       "exp": "Cảm xúc của người → terrified."
+      },
+      {
+       "t": "mcq",
+       "q": "Julia is an ____ person.",
+       "o": [
+        "interested",
+        "interest",
+        "interesting",
+        "interests"
+       ],
+       "a": 2,
+       "exp": "Đặc điểm của Julia → interesting."
+      },
+      {
+       "t": "mcq",
+       "q": "Julia is ____ in politics.",
+       "o": [
+        "interesting",
+        "interested",
+        "interest",
+        "interests"
+       ],
+       "a": 1,
+       "exp": "Cảm xúc của Julia → interested."
+      },
+      {
+       "t": "mcq",
+       "q": "The news was ____. I couldn’t believe it.",
+       "o": [
+        "shocked",
+        "shocking",
+        "shock",
+        "shocks"
+       ],
+       "a": 1,
+       "exp": "Tính chất của tin tức → shocking."
+      },
+      {
+       "t": "mcq",
+       "q": "We were ____ after the long journey.",
+       "o": [
+        "exhausted",
+        "exhausting",
+        "exhaust",
+        "exhausts"
+       ],
+       "a": 0,
+       "exp": "Cảm xúc → exhausted."
+      },
+      {
+       "t": "mcq",
+       "q": "It was an ____ experience; I learned a lot.",
+       "o": [
+        "amazed",
+        "amaze",
+        "amazingly",
+        "amazing"
+       ],
+       "a": 3,
+       "exp": "Tính chất của trải nghiệm → amazing."
+      },
+      {
+       "t": "mcq",
+       "q": "She felt ____ because her job is boring.",
+       "o": [
+        "boring",
+        "bore",
+        "bored",
+        "bores"
+       ],
+       "a": 2,
+       "exp": "Cảm xúc → bored."
+      },
+      {
+       "t": "mcq",
+       "q": "He gave a very ____ speech, and everyone felt inspired.",
+       "o": [
+        "inspired",
+        "inspire",
+        "inspiring",
+        "inspires"
+       ],
+       "a": 2,
+       "exp": "Bài phát biểu gây cảm hứng → inspiring."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m ____ of waiting. Let’s go.",
+       "o": [
+        "tiring",
+        "tired",
+        "tire",
+        "tires"
+       ],
+       "a": 1,
+       "exp": "Cảm xúc → tired of."
+      },
+      {
+       "t": "mcq",
+       "q": "We were very ____ with the results.",
+       "o": [
+        "disappointed",
+        "disappointing",
+        "disappoint",
+        "disappoints"
+       ],
+       "a": 0,
+       "exp": "Cảm xúc → disappointed."
+      },
+      {
+       "t": "mcq",
+       "q": "What an ____ story! I can’t stop reading it.",
+       "o": [
+        "excited",
+        "excite",
+        "excitement",
+        "exciting"
+       ],
+       "a": 3,
+       "exp": "Tính chất của câu chuyện → exciting."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Động từ nối và tính từ / trạng từ",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "The children seemed ____.",
+       "o": [
+        "happily",
+        "happy",
+        "happiness",
+        "happying"
+       ],
+       "a": 1,
+       "exp": "seem + tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "The soup tastes ____.",
+       "o": [
+        "delicious",
+        "deliciously",
+        "deliciousness",
+        "deliciousy"
+       ],
+       "a": 0,
+       "exp": "taste + tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "She looked ____ in her new dress.",
+       "o": [
+        "beautifully",
+        "beauty",
+        "beautify",
+        "beautiful"
+       ],
+       "a": 3,
+       "exp": "look + tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "He sings ____.",
+       "o": [
+        "beautiful",
+        "beauty",
+        "beautifully",
+        "beautify"
+       ],
+       "a": 2,
+       "exp": "sing là động từ thường → trạng từ."
+      },
+      {
+       "t": "mcq",
+       "q": "It’s getting ____ outside. Take a jacket.",
+       "o": [
+        "coldly",
+        "coldness",
+        "cold",
+        "colding"
+       ],
+       "a": 2,
+       "exp": "get + tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "That sounds ____! Let’s do it.",
+       "o": [
+        "greatly",
+        "great",
+        "greatness",
+        "greatful"
+       ],
+       "a": 1,
+       "exp": "sound + tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "The flowers smell ____.",
+       "o": [
+        "lovely",
+        "lovelily",
+        "love",
+        "loved"
+       ],
+       "a": 0,
+       "exp": "smell + tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "He became ____ after the long trip.",
+       "o": [
+        "tiredly",
+        "tiredness",
+        "tires",
+        "tired"
+       ],
+       "a": 3,
+       "exp": "become + tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "She spoke ____ to the customer.",
+       "o": [
+        "polite",
+        "politeness",
+        "impolite",
+        "politely"
+       ],
+       "a": 3,
+       "exp": "Bổ nghĩa cho động từ spoke → trạng từ."
+      },
+      {
+       "t": "mcq",
+       "q": "The meeting was very ____.",
+       "o": [
+        "bored",
+        "bore",
+        "boring",
+        "boringly"
+       ],
+       "a": 2,
+       "exp": "Tính chất của cuộc họp."
+      },
+      {
+       "t": "mcq",
+       "q": "He works ____ and never complains.",
+       "o": [
+        "hardly",
+        "hard",
+        "hardness",
+        "harden"
+       ],
+       "a": 1,
+       "exp": "hard là trạng từ (cùng dạng với tính từ). hardly = hầu như không."
+      },
+      {
+       "t": "mcq",
+       "q": "The baby is ____ in the bedroom.",
+       "o": [
+        "asleep",
+        "sleepily",
+        "sleepness",
+        "sleeps"
+       ],
+       "a": 0,
+       "exp": "asleep đứng sau be."
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: Hậu tố tạo tính từ",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "She is a very ____ driver, so she never has accidents.",
+       "o": [
+        "careless",
+        "carefully",
+        "careful",
+        "caring"
+       ],
+       "a": 2,
+       "exp": "care + ful = careful (cẩn thận)."
+      },
+      {
+       "t": "mcq",
+       "q": "It’s a ____ morning; the wind is strong.",
+       "o": [
+        "windly",
+        "windy",
+        "wind",
+        "winded"
+       ],
+       "a": 1,
+       "exp": "wind + y."
+      },
+      {
+       "t": "mcq",
+       "q": "This car is very ____; it uses little petrol.",
+       "o": [
+        "economical",
+        "economic",
+        "economy",
+        "economics"
+       ],
+       "a": 0,
+       "exp": "economical = tiết kiệm."
+      },
+      {
+       "t": "mcq",
+       "q": "The government announced a new ____ policy.",
+       "o": [
+        "economical",
+        "economy",
+        "economics",
+        "economic"
+       ],
+       "a": 3,
+       "exp": "economic = liên quan đến kinh tế."
+      },
+      {
+       "t": "mcq",
+       "q": "He is thirty but still very ____ and immature.",
+       "o": [
+        "childless",
+        "childly",
+        "children",
+        "childish"
+       ],
+       "a": 3,
+       "exp": "child + ish: trẻ con (nghĩa xấu)."
+      },
+      {
+       "t": "mcq",
+       "q": "It’s ____ to try again; we’ve already lost.",
+       "o": [
+        "hopeful",
+        "hopely",
+        "hopeless",
+        "hoped"
+       ],
+       "a": 2,
+       "exp": "hope + less = vô vọng."
+      },
+      {
+       "t": "mcq",
+       "q": "The table is made of wood: it is a ____ table.",
+       "o": [
+        "woody",
+        "wooden",
+        "woodful",
+        "woodless"
+       ],
+       "a": 1,
+       "exp": "wood + en."
+      },
+      {
+       "t": "mcq",
+       "q": "The tour was ____; we all loved it.",
+       "o": [
+        "wonderful",
+        "wonderous",
+        "wondered",
+        "wonderless"
+       ],
+       "a": 0,
+       "exp": "wonder + ful."
+      },
+      {
+       "t": "mcq",
+       "q": "Her handwriting is ____, so I can understand it.",
+       "o": [
+        "readable",
+        "readish",
+        "readful",
+        "readly"
+       ],
+       "a": 0,
+       "exp": "read + able."
+      },
+      {
+       "t": "mcq",
+       "q": "The ____ weather ruined our picnic.",
+       "o": [
+        "rainly",
+        "rainless",
+        "rained",
+        "rainy"
+       ],
+       "a": 3,
+       "exp": "rain + y."
+      },
+      {
+       "t": "mcq",
+       "q": "She is a very ____ person; she always thinks of others.",
+       "o": [
+        "considerable",
+        "considering",
+        "considerate",
+        "considerably"
+       ],
+       "a": 2,
+       "exp": "considerate = chu đáo."
+      },
+      {
+       "t": "mcq",
+       "q": "She made a ____ improvement in her English.",
+       "o": [
+        "considerate",
+        "considerable",
+        "considerably",
+        "considering"
+       ],
+       "a": 1,
+       "exp": "considerable = đáng kể."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: Tiền tố tạo tính từ trái nghĩa",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Trái nghĩa của “fair” là gì?",
+       "o": [
+        "infair",
+        "disfair",
+        "irfair",
+        "unfair"
+       ],
+       "a": 3,
+       "exp": "un- + fair."
+      },
+      {
+       "t": "mcq",
+       "q": "Parking here is ____. You can be fined. (legal)",
+       "o": [
+        "unlegal",
+        "inlegal",
+        "illegal",
+        "dislegal"
+       ],
+       "a": 2,
+       "exp": "il- trước l."
+      },
+      {
+       "t": "mcq",
+       "q": "His argument is ____. It makes no sense. (logical)",
+       "o": [
+        "unlogical",
+        "illogical",
+        "inlogical",
+        "dislogical"
+       ],
+       "a": 1,
+       "exp": "il- + logical."
+      },
+      {
+       "t": "mcq",
+       "q": "This location is ____ for me. It is too far. (convenient)",
+       "o": [
+        "inconvenient",
+        "unconvenient",
+        "disconvenient",
+        "irconvenient"
+       ],
+       "a": 0,
+       "exp": "in- + convenient."
+      },
+      {
+       "t": "mcq",
+       "q": "She wants to be ____ and live on her own. (dependent)",
+       "o": [
+        "independent",
+        "undependent",
+        "disdependent",
+        "irdependent"
+       ],
+       "a": 0,
+       "exp": "in- + dependent."
+      },
+      {
+       "t": "mcq",
+       "q": "It is ____ to lie to your friends. (honest)",
+       "o": [
+        "unhonest",
+        "inhonest",
+        "irhonest",
+        "dishonest"
+       ],
+       "a": 3,
+       "exp": "dis- + honest."
+      },
+      {
+       "t": "mcq",
+       "q": "The bus service is very ____. (regular)",
+       "o": [
+        "unregular",
+        "inregular",
+        "irregular",
+        "disregular"
+       ],
+       "a": 2,
+       "exp": "ir- + regular."
+      },
+      {
+       "t": "mcq",
+       "q": "Your comment is ____ to the topic. (relevant)",
+       "o": [
+        "unrelevant",
+        "irrelevant",
+        "inrelevant",
+        "disrelevant"
+       ],
+       "a": 1,
+       "exp": "ir- + relevant."
+      },
+      {
+       "t": "mcq",
+       "q": "It is ____ to finish in one hour. (possible)",
+       "o": [
+        "unpossible",
+        "impossible",
+        "inpossible",
+        "dispossible"
+       ],
+       "a": 1,
+       "exp": "im- + possible."
+      },
+      {
+       "t": "mcq",
+       "q": "He is rude and ____ to the waiters. (polite)",
+       "o": [
+        "impolite",
+        "unpolite",
+        "inpolite",
+        "dispolite"
+       ],
+       "a": 0,
+       "exp": "im- + polite."
+      },
+      {
+       "t": "mcq",
+       "q": "Eating too much fast food is ____. (healthy)",
+       "o": [
+        "inhealthy",
+        "dishealthy",
+        "irhealthy",
+        "unhealthy"
+       ],
+       "a": 3,
+       "exp": "un- + healthy."
+      },
+      {
+       "t": "mcq",
+       "q": "The boy is very ____ and cannot wait. (patient)",
+       "o": [
+        "unpatient",
+        "inpatient",
+        "impatient",
+        "dispatient"
+       ],
+       "a": 2,
+       "exp": "im- + patient."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: Vị trí: chỉ trước danh từ hoặc chỉ sau động từ nối",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "I’ll meet you at the ____ entrance.",
+       "o": [
+        "main",
+        "alone",
+        "asleep",
+        "afraid"
+       ],
+       "a": 0,
+       "exp": "main chỉ đứng trước danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "We saw an asleep baby.",
+        "The asleep baby is cute.",
+        "An asleep baby is here.",
+        "The baby is asleep."
+       ],
+       "a": 3,
+       "exp": "asleep không đứng trước danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "The engineer is chief.",
+        "The engineer is very chief.",
+        "He is the chief engineer.",
+        "He is chief of the engineer."
+       ],
+       "a": 2,
+       "exp": "chief chỉ đứng trước danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "The alone girl is crying.",
+        "The girl is alone.",
+        "An alone girl sat there.",
+        "She is a alone girl."
+       ],
+       "a": 1,
+       "exp": "alone chỉ đứng sau động từ nối."
+      },
+      {
+       "t": "mcq",
+       "q": "I want to find somewhere ____ to go on vacation.",
+       "o": [
+        "nicely",
+        "nice",
+        "niceness",
+        "a nice"
+       ],
+       "a": 1,
+       "exp": "Tính từ đứng sau somewhere."
+      },
+      {
+       "t": "mcq",
+       "q": "There’s nothing ____ than a good meal.",
+       "o": [
+        "better",
+        "good",
+        "well",
+        "best"
+       ],
+       "a": 0,
+       "exp": "Tính từ sau đại từ bất định; so sánh hơn."
+      },
+      {
+       "t": "mcq",
+       "q": "This table is three meters ____.",
+       "o": [
+        "length",
+        "lengthy",
+        "longer",
+        "long"
+       ],
+       "a": 3,
+       "exp": "Số đo + tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "My brother is 15 years ____.",
+       "o": [
+        "age",
+        "aged",
+        "old",
+        "oldest"
+       ],
+       "a": 2,
+       "exp": "15 years old."
+      },
+      {
+       "t": "mcq",
+       "q": "Would you like something ____ to drink?",
+       "o": [
+        "coldly",
+        "a cold",
+        "cold",
+        "coldness"
+       ],
+       "a": 2,
+       "exp": "Tính từ sau something."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "The pool is outdoor.",
+        "The outdoor pool is open.",
+        "The pool is very outdoor.",
+        "Outdoor is the pool."
+       ],
+       "a": 1,
+       "exp": "outdoor chỉ đứng trước danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "She is afraid of snakes.",
+        "She is an afraid girl.",
+        "The afraid girl ran away.",
+        "An afraid man came."
+       ],
+       "a": 0,
+       "exp": "afraid đứng sau động từ nối."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "The president is former.",
+        "The president attended was former.",
+        "The president is very former.",
+        "The former president attended the meeting."
+       ],
+       "a": 3,
+       "exp": "former chỉ đứng trước danh từ."
+      }
+     ]
+    },
+    {
+     "title": "Bài 6: V + O + tính từ, the + tính từ",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Chocolate makes Tanya ____.",
+       "o": [
+        "happily",
+        "happy",
+        "happiness",
+        "happier than"
+       ],
+       "a": 1,
+       "exp": "make + O + adj."
+      },
+      {
+       "t": "mcq",
+       "q": "The students found the test ____.",
+       "o": [
+        "easy",
+        "easily",
+        "ease",
+        "easier than"
+       ],
+       "a": 0,
+       "exp": "find + O + adj."
+      },
+      {
+       "t": "mcq",
+       "q": "We should keep this planet ____.",
+       "o": [
+        "cleanly",
+        "cleanness",
+        "cleaning",
+        "clean"
+       ],
+       "a": 3,
+       "exp": "keep + O + adj."
+      },
+      {
+       "t": "mcq",
+       "q": "The noise drove me ____.",
+       "o": [
+        "crazily",
+        "craziness",
+        "crazy",
+        "craze"
+       ],
+       "a": 2,
+       "exp": "drive + O + adj."
+      },
+      {
+       "t": "mcq",
+       "q": "She trains dogs for ____ blind.",
+       "o": [
+        "a",
+        "an",
+        "the",
+        "this"
+       ],
+       "a": 2,
+       "exp": "the + adj = nhóm người."
+      },
+      {
+       "t": "mcq",
+       "q": "____ unemployed need support from the government.",
+       "o": [
+        "A",
+        "The",
+        "An",
+        "This"
+       ],
+       "a": 1,
+       "exp": "the + adj."
+      },
+      {
+       "t": "mcq",
+       "q": "The resort is crowded with the rich and ____ in winter.",
+       "o": [
+        "famous",
+        "fame",
+        "famously",
+        "fames"
+       ],
+       "a": 0,
+       "exp": "the rich and famous."
+      },
+      {
+       "t": "mcq",
+       "q": "The rich ____ not always happy.",
+       "o": [
+        "is",
+        "be",
+        "being",
+        "are"
+       ],
+       "a": 3,
+       "exp": "the + adj → số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "Please leave the door ____.",
+       "o": [
+        "openly",
+        "opening",
+        "openness",
+        "open"
+       ],
+       "a": 3,
+       "exp": "leave + O + adj."
+      },
+      {
+       "t": "mcq",
+       "q": "The news made her ____.",
+       "o": [
+        "sadly",
+        "sadness",
+        "sad",
+        "sadden"
+       ],
+       "a": 2,
+       "exp": "make + O + adj."
+      },
+      {
+       "t": "mcq",
+       "q": "I find this exercise ____ difficult than the last one.",
+       "o": [
+        "most",
+        "more",
+        "much",
+        "very"
+       ],
+       "a": 1,
+       "exp": "find + O + so sánh hơn."
+      },
+      {
+       "t": "mcq",
+       "q": "He painted the wall ____.",
+       "o": [
+        "red",
+        "redly",
+        "redness",
+        "reds"
+       ],
+       "a": 0,
+       "exp": "paint + O + adj."
+      }
+     ]
+    },
+    {
+     "title": "Bài 7: Trật tự tính từ OSASCOMP",
+     "lv": 3,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "She has a white small lovely cat.",
+        "She has a small lovely white cat.",
+        "She has a lovely small white cat.",
+        "She has a lovely white small cat."
+       ],
+       "a": 2,
+       "exp": "Opinion – size – colour."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "He bought an Italian old leather bag.",
+        "He bought an old Italian leather bag.",
+        "He bought a leather Italian old bag.",
+        "He bought an old leather Italian bag."
+       ],
+       "a": 1,
+       "exp": "Age – origin – material."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "I like that big round wooden table.",
+        "I like that wooden round big table.",
+        "I like that round big wooden table.",
+        "I like that big wooden round table."
+       ],
+       "a": 0,
+       "exp": "Size – shape – material."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "She wore a red long beautiful dress.",
+        "She wore a long beautiful red dress.",
+        "She wore a beautiful red long dress.",
+        "She wore a beautiful long red dress."
+       ],
+       "a": 3,
+       "exp": "Opinion – size – colour."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "They live in a stone old nice house.",
+        "They live in a nice stone old house.",
+        "They live in an old nice stone house.",
+        "They live in a nice old stone house."
+       ],
+       "a": 3,
+       "exp": "Opinion – age – material."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "What an old amazing little Chinese cup!",
+        "What a little amazing old Chinese cup!",
+        "What an amazing little old Chinese cup!",
+        "What an amazing Chinese little old cup!"
+       ],
+       "a": 2,
+       "exp": "Opinion – size – age – origin."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "It’s a plastic long narrow brush.",
+        "It’s a long narrow plastic brush.",
+        "It’s a narrow plastic long brush.",
+        "It’s a plastic narrow long brush."
+       ],
+       "a": 1,
+       "exp": "Size – shape – material."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "He drives a fast red Japanese car.",
+        "He drives a red fast Japanese car.",
+        "He drives a Japanese red fast car.",
+        "He drives a fast Japanese red car."
+       ],
+       "a": 0,
+       "exp": "Opinion/size – colour – origin."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "It was a blue and green cotton shirt.",
+        "It was a blue cotton and green shirt.",
+        "It was a cotton blue and green shirt.",
+        "It was a blue and cotton green shirt."
+       ],
+       "a": 0,
+       "exp": "Hai tính từ cùng loại nối bằng and."
+      },
+      {
+       "t": "mcq",
+       "q": "Thứ tự OSASCOMP đúng là:",
+       "o": [
+        "size – opinion – age – shape – colour – origin – material – purpose",
+        "age – opinion – size – shape – colour – material – origin – purpose",
+        "colour – shape – age – size – opinion – origin – material – purpose",
+        "opinion – size – age – shape – colour – origin – material – purpose"
+       ],
+       "a": 3,
+       "exp": "Theo bảng OSASCOMP."
+      },
+      {
+       "t": "mcq",
+       "q": "Tính từ chỉ ý kiến (opinion) đứng ____ tính từ chỉ kích thước.",
+       "o": [
+        "sau",
+        "cùng lúc với",
+        "trước",
+        "không có quy tắc so với"
+       ],
+       "a": 2,
+       "exp": "Opinion đứng đầu tiên."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn cụm đúng:",
+       "o": [
+        "a cooking wooden small spoon",
+        "a small wooden cooking spoon",
+        "a wooden small cooking spoon",
+        "a small cooking wooden spoon"
+       ],
+       "a": 1,
+       "exp": "Size – material – purpose."
+      }
+     ]
+    },
+    {
+     "title": "Bài 8: Cụm tính từ và tính từ phân cấp",
+     "lv": 3,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Chọn từ có thể đứng TRƯỚC tính từ “cold”:",
+       "o": [
+        "enough",
+        "for",
+        "of",
+        "pretty"
+       ],
+       "a": 3,
+       "exp": "Trạng từ mức độ đứng trước tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "The food was tasty ____.",
+       "o": [
+        "pretty",
+        "extremely",
+        "enough",
+        "quite"
+       ],
+       "a": 2,
+       "exp": "enough đứng sau tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "She was aware ____ the danger of travelling alone.",
+       "o": [
+        "to",
+        "of",
+        "for",
+        "with"
+       ],
+       "a": 1,
+       "exp": "aware of."
+      },
+      {
+       "t": "mcq",
+       "q": "You’re free ____ leave at any time.",
+       "o": [
+        "to",
+        "of",
+        "for",
+        "that"
+       ],
+       "a": 0,
+       "exp": "adj + to V."
+      },
+      {
+       "t": "mcq",
+       "q": "He was busy ____ his homework.",
+       "o": [
+        "doing",
+        "do",
+        "to do",
+        "done"
+       ],
+       "a": 0,
+       "exp": "busy + V-ing."
+      },
+      {
+       "t": "mcq",
+       "q": "He became worried ____ she might leap out from behind a door.",
+       "o": [
+        "what",
+        "which",
+        "to",
+        "that"
+       ],
+       "a": 3,
+       "exp": "adj + that-clause."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m not certain ____ why he wants to borrow the money.",
+       "o": [
+        "at",
+        "to",
+        "about",
+        "from"
+       ],
+       "a": 2,
+       "exp": "certain about + wh-clause."
+      },
+      {
+       "t": "mcq",
+       "q": "Từ nào KHÔNG thể phân cấp (không dùng với very)?",
+       "o": [
+        "tired",
+        "organic",
+        "small",
+        "hot"
+       ],
+       "a": 1,
+       "exp": "organic là tính từ phân loại."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "These vegetables are very organic.",
+        "These vegetables are organic.",
+        "These vegetables are quite organic.",
+        "These vegetables are extremely organic."
+       ],
+       "a": 1,
+       "exp": "organic không phân cấp."
+      },
+      {
+       "t": "mcq",
+       "q": "It was ____ hot in Ho Chi Minh City this summer.",
+       "o": [
+        "extremely",
+        "enough",
+        "very much",
+        "of"
+       ],
+       "a": 0,
+       "exp": "Trạng từ mức độ + adj."
+      },
+      {
+       "t": "mcq",
+       "q": "Many of the exercises are ____ difficult.",
+       "o": [
+        "enough",
+        "to",
+        "much",
+        "fairly"
+       ],
+       "a": 3,
+       "exp": "fairly + adj."
+      },
+      {
+       "t": "mcq",
+       "q": "The water is clean ____ to drink.",
+       "o": [
+        "very",
+        "too much",
+        "enough",
+        "so"
+       ],
+       "a": 2,
+       "exp": "adj + enough + to V."
+      }
+     ]
+    },
+    {
+     "title": "Bài 9: Điền từ (tự gõ đáp án)",
+     "lv": 2,
+     "items": [
+      {
+       "t": "fill",
+       "q": "I was very ___ (bore) in the lesson.",
+       "a": [
+        "bored"
+       ],
+       "exp": "Cảm xúc → -ed."
+      },
+      {
+       "t": "fill",
+       "q": "The lesson was ___ (bore).",
+       "a": [
+        "boring"
+       ],
+       "exp": "Tính chất → -ing."
+      },
+      {
+       "t": "fill",
+       "q": "She is ___ (interest) in music.",
+       "a": [
+        "interested"
+       ],
+       "exp": "Cảm xúc → -ed."
+      },
+      {
+       "t": "fill",
+       "q": "He told us an ___ (amaze) story.",
+       "a": [
+        "amazing"
+       ],
+       "exp": "Tính chất → -ing."
+      },
+      {
+       "t": "fill",
+       "q": "This soup tastes ___ (terrible).",
+       "a": [
+        "terrible"
+       ],
+       "exp": "taste + tính từ."
+      },
+      {
+       "t": "fill",
+       "q": "She sings ___ (beautiful).",
+       "a": [
+        "beautifully"
+       ],
+       "exp": "Trạng từ bổ nghĩa động từ sing."
+      },
+      {
+       "t": "fill",
+       "q": "It is ___ (fair) to treat people like that. (nghĩa ngược lại)",
+       "a": [
+        "unfair"
+       ],
+       "exp": "un- + fair."
+      },
+      {
+       "t": "fill",
+       "q": "My brother never does his homework. He is so ___ (responsible → nghĩa ngược lại).",
+       "a": [
+        "irresponsible"
+       ],
+       "exp": "ir- + responsible."
+      },
+      {
+       "t": "fill",
+       "q": "The baby is ___ (đang ngủ; tính từ bắt đầu bằng a-).",
+       "a": [
+        "asleep"
+       ],
+       "exp": "asleep."
+      },
+      {
+       "t": "fill",
+       "q": "I want to find somewhere ___ (quiet) to study.",
+       "a": [
+        "quiet"
+       ],
+       "exp": "Tính từ sau somewhere."
+      },
+      {
+       "t": "fill",
+       "q": "She is a ___ (care) driver; she never has accidents.",
+       "a": [
+        "careful"
+       ],
+       "exp": "care + ful."
+      },
+      {
+       "t": "fill",
+       "q": "This table is two metres ___ (length → tính từ).",
+       "a": [
+        "long"
+       ],
+       "exp": "two metres long."
+      },
+      {
+       "t": "fill",
+       "q": "Chocolate makes me ___ (happiness → tính từ).",
+       "a": [
+        "happy"
+       ],
+       "exp": "make + O + adj."
+      },
+      {
+       "t": "fill",
+       "q": "She trains dogs for the ___ (người mù).",
+       "a": [
+        "blind"
+       ],
+       "exp": "the + adj."
+      }
+     ]
+    },
+    {
+     "title": "Bài 10: Tìm và sửa lỗi sai",
+     "lv": 3,
+     "items": [
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I am very boring in this class.",
+       "a": [
+        "I am very bored in this class."
+       ],
+       "exp": "Cảm xúc của người → bored."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "The film was really excited.",
+       "a": [
+        "The film was really exciting."
+       ],
+       "exp": "Tính chất của phim → exciting."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She looks beautifully today.",
+       "a": [
+        "She looks beautiful today."
+       ],
+       "exp": "look + tính từ."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "The asleep baby is cute.",
+       "a": [
+        "The sleeping baby is cute.",
+        "The baby is asleep."
+       ],
+       "exp": "asleep không đứng trước danh từ."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She has a red long beautiful dress.",
+       "a": [
+        "She has a beautiful long red dress."
+       ],
+       "exp": "Opinion – size – colour."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "These vegetables are very organic.",
+       "a": [
+        "These vegetables are organic."
+       ],
+       "exp": "organic không phân cấp."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I want to find nice somewhere to go.",
+       "a": [
+        "I want to find somewhere nice to go."
+       ],
+       "exp": "Tính từ sau somewhere."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "This table is long three meters.",
+       "a": [
+        "This table is three meters long."
+       ],
+       "exp": "Số đo đứng trước tính từ."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "The rich is not always happy.",
+       "a": [
+        "The rich are not always happy."
+       ],
+       "exp": "the + adj → số nhiều."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She trains dogs for blind.",
+       "a": [
+        "She trains dogs for the blind."
+       ],
+       "exp": "the + adj."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "It is a illegal act.",
+       "a": [
+        "It is an illegal act."
+       ],
+       "exp": "illegal bắt đầu bằng nguyên âm."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "He is very unpatient.",
+       "a": [
+        "He is very impatient."
+       ],
+       "exp": "im- + patient."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "The students found the test easily.",
+       "a": [
+        "The students found the test easy."
+       ],
+       "exp": "find + O + adj."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "The hospital has some up to date equipment.",
+       "a": [
+        "The hospital has some up-to-date equipment."
+       ],
+       "exp": "Tính từ ghép trước danh từ cần gạch nối."
+      }
+     ]
+    },
+    {
+     "title": "Bài 11: Sắp xếp câu",
+     "lv": 2,
+     "items": [
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "She has a lovely small white cat."
+       ],
+       "vi": "Cô ấy có một con mèo trắng nhỏ đáng yêu.",
+       "exp": "Opinion – size – colour."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "The baby is asleep."
+       ],
+       "vi": "Em bé đang ngủ.",
+       "exp": "asleep sau to be.",
+       "x": [
+        "sleepy"
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "I want to find somewhere nice to go."
+       ],
+       "vi": "Tôi muốn tìm chỗ nào đẹp để đi.",
+       "exp": "Tính từ sau somewhere."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "This table is three meters long."
+       ],
+       "vi": "Cái bàn này dài ba mét.",
+       "exp": "Số đo + tính từ."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "The film was boring, so I felt bored."
+       ],
+       "vi": "Phim chán nên tôi thấy chán.",
+       "exp": "-ing vs -ed."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "Chocolate makes Tanya very happy."
+       ],
+       "vi": "Sô-cô-la khiến Tanya rất vui.",
+       "exp": "make + O + adj."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "She trains dogs for the blind."
+       ],
+       "vi": "Cô ấy huấn luyện chó cho người mù.",
+       "exp": "the + adj."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "He bought an old Italian leather bag."
+       ],
+       "vi": "Anh ấy mua một chiếc túi da Ý cũ.",
+       "exp": "Age – origin – material."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "The food was tasty enough."
+       ],
+       "vi": "Đồ ăn ngon vừa đủ.",
+       "exp": "enough sau tính từ.",
+       "x": [
+        "enoughly"
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "I’ll meet you at the main entrance."
+       ],
+       "vi": "Tôi sẽ gặp bạn ở lối vào chính.",
+       "exp": "main trước danh từ."
+      }
+     ]
+    },
+    {
+     "title": "Bài 12: Tính từ ghép và dấu gạch nối",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "The hospital has some up-to-date equipment.",
+        "The hospital has some up to date equipment.",
+        "The hospital has some up-to-date-equipment.",
+        "The hospital has some up to-date equipment."
+       ],
+       "a": 0,
+       "exp": "Trước danh từ cần gạch nối."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "She is a world famous singer.",
+        "She is a worlds-famous singer.",
+        "She is a world-famously singer.",
+        "She is a world-famous singer."
+       ],
+       "a": 3,
+       "exp": "world-famous trước danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "We took a ____ walk after dinner.",
+       "o": [
+        "ten-minutes",
+        "ten minutes",
+        "ten-minute",
+        "tens-minute"
+       ],
+       "a": 2,
+       "exp": "Số + danh từ số ít, gạch nối."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "He is a three-years-old boy.",
+        "He is a three-year-old boy.",
+        "He is a three years old boy.",
+        "He is a three-year-olds boy."
+       ],
+       "a": 1,
+       "exp": "three-year-old."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "The boy is three-year-old.",
+        "The boy is three years old.",
+        "The boy is three year old.",
+        "The boy is three-years-old."
+       ],
+       "a": 1,
+       "exp": "Sau động từ nối, viết rời và có -s."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "It is a high-tech factory.",
+        "It is a high tech factory.",
+        "It is a highs-tech factory.",
+        "It is a high-techs factory."
+       ],
+       "a": 0,
+       "exp": "high-tech."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "We bought it at the duty free shop.",
+        "We bought it at the duties-free shop.",
+        "We bought it at the duty-frees shop.",
+        "We bought it at the duty-free shop."
+       ],
+       "a": 3,
+       "exp": "duty-free trước danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn từ viết liền đúng:",
+       "o": [
+        "He felt home-sick.",
+        "He felt home sick.",
+        "He felt homesick.",
+        "He felt homesicks."
+       ],
+       "a": 2,
+       "exp": "homesick viết liền."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
