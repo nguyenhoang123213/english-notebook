@@ -1,0 +1,3067 @@
+{
+ "format": "len-trinh-pack",
+ "version": 1,
+ "grammar": [
+  {
+   "id": "gm-prepositions",
+   "title": "Prepositions",
+   "vi": "Giới từ",
+   "band": "A2–C1",
+   "intro": "Giới từ chỉ nơi chốn, thời gian, chuyển động; giới từ đi với tính từ, danh từ, động từ; cụm giới từ cố định (by accident, on time, in advance…).",
+   "theory": [
+    {
+     "t": "h",
+     "x": "1. Phân loại giới từ"
+    },
+    {
+     "t": "p",
+     "x": "Giới từ (preposition) đứng trước danh từ, đại từ hoặc V-ing để chỉ <b>nơi chốn, thời gian, sự chuyển động, mục đích, nguyên nhân, phương tiện…</b>. Mỗi giới từ có nhiều nghĩa, nên cách học hiệu quả nhất là học theo <b>cụm từ cố định</b>."
+    },
+    {
+     "t": "h",
+     "x": "1.1. Giới từ chỉ nơi chốn"
+    },
+    {
+     "t": "h3",
+     "x": "1.1.1. In"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Cách dùng",
+      "Cụm từ",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Bên trong một không gian, một hàng",
+       "in the room / building / restaurant / office / park / pool / sea / river / village / town / city; in the world / sky / air / space; in line / queue / row",
+       "I know my book is somewhere in this room. Are you in the queue for tickets?"
+      ],
+      [
+       "Trước tên làng, thị trấn, thành phố, quốc gia",
+       "in Vietnam / Hanoi / Paris",
+       "When we were in Vietnam, we spent a few days in Hanoi."
+      ],
+      [
+       "Trước tên đường (người Mỹ hay dùng on)",
+       "in the street / road; in Wall Street",
+       "I’ve lived in this road for 20 years."
+      ],
+      [
+       "Phương tiện nhỏ, ngồi bên trong",
+       "in a car / taxi / van / truck",
+       "I prefer travelling in my car to taking the bus."
+      ],
+      [
+       "Một số nơi chốn không cần mạo từ",
+       "in bed / hospital / prison / church",
+       "She spent a week in hospital last year."
+      ],
+      [
+       "Phương hướng",
+       "in the north / south / east / west",
+       "House prices in the north are rocketing."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "1.1.2. On"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Cách dùng",
+      "Cụm từ",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Trên bề mặt",
+       "on the table / wall / ceiling / screen / door / map / page",
+       "We could hang this picture on the wall next to the door."
+      ],
+      [
+       "Nơi chốn hoặc số tầng",
+       "on the island / railway / farm / beach / coast; on the ground / first / second floor",
+       "We spent all day on the beach."
+      ],
+      [
+       "Phương tiện lớn, khách có thể đứng và đi lại bên trong",
+       "on a bus / plane / yacht / train / ship",
+       "She fell asleep on the train."
+      ],
+      [
+       "Vị trí",
+       "on the left / right; on the front / back of",
+       "The speaker sitting on my left is from Japan."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "1.1.3. At"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Cách dùng",
+      "Cụm từ",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Một điểm",
+       "at home; at the office / door / station / airport; at the top / bottom (of a page); at the front / back (of a building); at the beginning / end (of a lesson)",
+       "Write your name at the end of the page."
+      ],
+      [
+       "Một điểm dừng trong hành trình, điểm gặp mặt",
+       "at the club / shop / store / mall",
+       "The train stops for an hour at London. Where are you? I’m at the shopping mall."
+      ],
+      [
+       "Nơi làm việc, học tập",
+       "at work / school / college / university",
+       "What did you learn at school today?"
+      ],
+      [
+       "Có mặt tại sự kiện",
+       "at the party / meeting / concert / match / lecture",
+       "Who was she dancing with at the party last night?"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "So sánh: <i>She lives <b>in</b> London</i> (sống ở thành phố), <i>The train stops <b>at</b> London</i> (điểm dừng trên đường). <i>I’m <b>at</b> the mall</i> (điểm hẹn) khác <i>I’m <b>in</b> the mall to buy clothes</i> (đang ở bên trong)."
+    },
+    {
+     "t": "h3",
+     "x": "1.1.4. Các giới từ chỉ nơi chốn khác"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Giới từ",
+      "Nghĩa",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "above",
+       "cao hơn, trên (không tiếp xúc)",
+       "There’s a mirror above the sink."
+      ],
+      [
+       "below",
+       "thấp hơn, dưới",
+       "There’s a basement below the first floor."
+      ],
+      [
+       "over",
+       "ngay trên, che phủ",
+       "Put a clean cloth over the cakes while they cool."
+      ],
+      [
+       "under",
+       "dưới, ngay dưới",
+       "They stood under a tree to avoid getting wet."
+      ],
+      [
+       "by / beside / next to",
+       "bên cạnh",
+       "Come and sit by / next to / beside me."
+      ],
+      [
+       "between",
+       "ở giữa (hai người, vật, nơi)",
+       "The town lies between Rome and Florence."
+      ],
+      [
+       "among",
+       "ở giữa (đám đông, nhóm)",
+       "I saw a few familiar faces among the crowd."
+      ],
+      [
+       "against",
+       "tựa vào",
+       "I put the ladder against the wall."
+      ],
+      [
+       "opposite",
+       "đối diện",
+       "The bank is opposite the supermarket."
+      ],
+      [
+       "across",
+       "bên kia, ngang qua",
+       "My house is just across the street."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Phân biệt on / above / over và under / below"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Từ",
+      "Nghĩa",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "on",
+       "trên bề mặt, có tiếp xúc",
+       "There’s a book on the desk."
+      ],
+      [
+       "above",
+       "phía trên, cao hơn, không tiếp xúc",
+       "There’s a mirror above the sink."
+      ],
+      [
+       "over",
+       "1) che phủ lên; 2) trải khắp; 3) qua bên kia bằng cách lên xuống",
+       "I put my hands over my eyes. Helicopters dropped leaflets over the city. She jumped over the gate."
+      ],
+      [
+       "under",
+       "bên dưới và bị che phủ (trái với over)",
+       "They stood under a tree."
+      ],
+      [
+       "below",
+       "phía dưới, thấp hơn (trái với above)",
+       "The author’s name was printed below the title."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "1.2. Giới từ chỉ thời gian"
+    },
+    {
+     "t": "h3",
+     "x": "1.2.1. In, on, at"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Giới từ",
+      "Dùng với",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "in",
+       "Tháng, năm, mùa, thập niên, thế kỷ: in August, in 2002, in the 1980s, in winter, in the 21st century",
+       "I tend to eat more in (the) winter."
+      ],
+      [
+       "in",
+       "Các buổi trong ngày: in the morning / afternoon / evening",
+       "She only works in the mornings."
+      ],
+      [
+       "in",
+       "Sau bao lâu: in 10 minutes, in three weeks",
+       "Dinner will be ready in ten minutes."
+      ],
+      [
+       "on",
+       "Ngày: on Saturday, on Mondays, on 16th August, on 18th December 2002",
+       "Hair salons don’t usually open on Sundays."
+      ],
+      [
+       "on",
+       "Ngày lễ, buổi cụ thể: on Christmas Day, on New Year’s Day, on Saturday morning, on her birthday",
+       "They’re having a party on Christmas Day."
+      ],
+      [
+       "at",
+       "Thời điểm: at 7 a.m., at midnight, at night, at noon, at lunch time, at dawn",
+       "There’s a meeting at 2.30 this afternoon."
+      ],
+      [
+       "at",
+       "Cả kỳ nghỉ: at Christmas, at New Year, at the weekend, at weekends (Mỹ: on the weekend)",
+       "What did you do at the weekend?"
+      ],
+      [
+       "at",
+       "Cụm cố định: at the moment, at present, at the same time, at first, at that time",
+       "Sorry, she’s not here at the moment."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Không dùng in / on / at</b> trước <i>all, each, every, some, next, last, this, tomorrow, yesterday</i>: <i>They’re getting married next month.</i> (KHÔNG: in next month)"
+    },
+    {
+     "t": "h3",
+     "x": "1.2.2. Các giới từ chỉ thời gian khác"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Giới từ",
+      "Cách dùng",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "for + khoảng thời gian",
+       "Kéo dài bao lâu",
+       "for five years; for the last three months"
+      ],
+      [
+       "during + sự kiện",
+       "Trong suốt một sự kiện, tình huống",
+       "during the meeting; during the last recession"
+      ],
+      [
+       "from + mốc",
+       "Thời điểm bắt đầu, chưa rõ còn tiếp diễn không (thông báo)",
+       "Tickets are on sale from Monday."
+      ],
+      [
+       "since + mốc",
+       "Từ mốc quá khứ đến nay, vẫn tiếp diễn",
+       "Tickets have been on sale since Monday."
+      ],
+      [
+       "by + mốc",
+       "Muộn nhất vào lúc đó (đi với finish, complete, submit…)",
+       "He will complete the inquiry by Thursday."
+      ],
+      [
+       "until / till + mốc",
+       "Trạng thái kéo dài đến lúc đó rồi kết thúc (đi với open, valid, last…)",
+       "Our service centre is open until 6 o’clock."
+      ],
+      [
+       "in + khoảng thời gian",
+       "Sau bao lâu nữa",
+       "Dinner will be ready in ten minutes."
+      ],
+      [
+       "within + khoảng thời gian",
+       "Trong vòng, nội trong",
+       "The customers will receive a refund within three days."
+      ],
+      [
+       "over + khoảng thời gian / sự kiện",
+       "Trong suốt…, khi đang làm gì",
+       "Over the last several years, our import volume has doubled. Shall we discuss it over lunch?"
+      ],
+      [
+       "through / throughout",
+       "Từ đầu đến cuối, liên tục",
+       "I will monitor the price changes throughout next month."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>By</b> là hạn chót (làm xong trước đó); <b>until</b> là kéo dài đến đó rồi dừng. <i>Submit it by Friday. / Stay until Friday.</i> <b>For</b> trả lời How long? (một khoảng); <b>since</b> trả lời Since when? (một mốc); <b>during</b> trả lời When? (trong sự kiện nào)."
+    },
+    {
+     "t": "h",
+     "x": "1.3. Giới từ chỉ sự chuyển động"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Giới từ",
+      "Nghĩa",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "to",
+       "đến, tới",
+       "We went to Hanoi last year."
+      ],
+      [
+       "from",
+       "từ",
+       "The wind is coming from the north."
+      ],
+      [
+       "across",
+       "ngang qua, qua",
+       "When I reached the river, I simply swam across."
+      ],
+      [
+       "along",
+       "dọc theo",
+       "We walked along the canal path."
+      ],
+      [
+       "about",
+       "quanh, lung tung",
+       "Their belongings were flung about the room."
+      ],
+      [
+       "into",
+       "vào trong",
+       "Let’s go into the garden."
+      ],
+      [
+       "out of",
+       "ra khỏi",
+       "An apple rolled out of the bag."
+      ],
+      [
+       "up",
+       "lên",
+       "He ran up the stairs hurriedly."
+      ],
+      [
+       "down",
+       "xuống (điểm thấp hơn)",
+       "The space capsule came down in the ocean."
+      ],
+      [
+       "through",
+       "xuyên qua",
+       "They walked slowly through the woods."
+      ],
+      [
+       "toward(s)",
+       "về phía",
+       "She kept glancing towards the phone."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "1.4. Các loại giới từ khác"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Chức năng",
+      "Giới từ",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Mục đích, chức năng",
+       "for + V-ing / N; to, in order to, so as to + V",
+       "I wear these old trousers for painting. We need stress in order to achieve our best."
+      ],
+      [
+       "Nguyên nhân",
+       "for (vì); because of, owing to (bởi vì)",
+       "Because of the rain, the match was stopped."
+      ],
+      [
+       "Tác nhân, phương tiện",
+       "by, with",
+       "Did you travel by plane?"
+      ],
+      [
+       "Sở hữu",
+       "with (có); of (của)",
+       "It’s a house with really big gates."
+      ],
+      [
+       "Cách thức",
+       "by (bằng cách); with; without; in",
+       "She spoke to him in Russian."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2. Giới từ đi với từ loại khác"
+    },
+    {
+     "t": "h3",
+     "x": "2.1. Giới từ sau tính từ"
+    },
+    {
+     "t": "p",
+     "x": "Mỗi tính từ đi với một giới từ nhất định. Hãy học theo nhóm giới từ."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Giới từ",
+      "Tính từ + giới từ"
+     ],
+     "rows": [
+      [
+       "OF",
+       "ashamed of (xấu hổ), afraid of (sợ), ahead of (trước), confident of (tự tin), tired of (chán), fond of (thích), full of (đầy), sick of (chán ngấy), hopeful of, suspicious of (nghi ngờ), proud of (tự hào), aware of / conscious of (nhận thức), (in)capable of, envious of, jealous of (ghen tị), guilty of (có tội), terrified / frightened / scared of (sợ), independent of (độc lập), short of (thiếu)"
+      ],
+      [
+       "TO",
+       "important to, likely to (có thể), open to, pleasant to, addicted to (nghiện), engaged to (đính hôn với), grateful to sb, responsible to sb, harmful to sb (có hại cho), necessary to, acceptable to, accustomed to (quen với), rude to, familiar to sb, similar to (giống), equal to (tương đương), available to"
+      ],
+      [
+       "FOR",
+       "difficult for, late for, dangerous for, famous for (nổi tiếng), greedy for, perfect for, fit for, helpful / useful for, ready for, good / bad for, responsible for sth (chịu trách nhiệm về), convenient for, necessary for, suitable for"
+      ],
+      [
+       "AT",
+       "good at, bad at, clever at, quick at, excellent at, skilful at, surprised at, shocked at, amazed at, clumsy at, angry at sb / about sth"
+      ],
+      [
+       "WITH",
+       "bored with, fed up with, busy with, popular with, pleased with, familiar with (quen thuộc với), satisfied with, disappointed with sth, delighted with / at, acquainted with, crowded with, angry with sb, contrast with, furious with, impressed with / by"
+      ],
+      [
+       "ABOUT",
+       "sad about, doubtful about, angry about, serious about, disappointed about sth, happy about / with, confused about, excited about, sorry about sth, worried about, anxious about"
+      ],
+      [
+       "IN",
+       "rich in, successful in, confident in, interested in, involved in, experienced in, talented in, engaged in (tham gia), deficient in (thiếu)"
+      ],
+      [
+       "FROM",
+       "absent from, away from, different from, distinct from, separate from, free from, safe from"
+      ],
+      [
+       "ON",
+       "based on, keen on (thích), dependent on, concentrate on, decide on sth, call on sb to do sth, comment on"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Chú ý hai nghĩa của <b>familiar</b>: <i>familiar <b>to</b> sb</i> (quen thuộc với ai; người đó nhận ra nó) và <i>familiar <b>with</b> sth</i> (am hiểu cái gì). Tương tự <b>responsible to sb</b> (chịu trách nhiệm trước ai) / <b>responsible for sth</b> (chịu trách nhiệm về cái gì)."
+    },
+    {
+     "t": "h3",
+     "x": "2.2. Giới từ đi với danh từ"
+    },
+    {
+     "t": "h3",
+     "x": "Giới từ đứng sau danh từ"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Giới từ",
+      "Danh từ + giới từ"
+     ],
+     "rows": [
+      [
+       "FOR",
+       "a request for, a demand for (nhu cầu), a desire for, a reason for, a wish for, admiration for, an appetite for, an application for (đơn xin), approval for, an argument for, a preference for, a reputation for, respect for, search for, a thirst for"
+      ],
+      [
+       "IN",
+       "a decrease / fall in, a rise / an increase in, an interest in, a belief in, a change in, a difference in, a difficulty in, experience in, growth in, participation in, success in"
+      ],
+      [
+       "OF",
+       "a cause of, an advantage of, a disadvantage of, an awareness of, experience of (trải nghiệm), a grasp of, knowledge of, a possibility of, a process of"
+      ],
+      [
+       "TO",
+       "access to, a solution to / for, a key to, a reply to, a reaction to, a contrast to, an addiction to, an attitude to, damage to, an answer to, an approach to, a contribution to, dedication to, relevance to, transition to"
+      ],
+      [
+       "WITH / BETWEEN",
+       "concern with; connection with / between; contact with / between; a link with / between; a relationship with / between; quarrel with; a difference between"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Giới từ đứng trước danh từ (cụm cố định)"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Giới từ",
+      "Cụm cố định"
+     ],
+     "rows": [
+      [
+       "BY",
+       "by accident / chance / mistake / coincidence (tình cờ), by air (bằng đường hàng không), by far (hơn hẳn, xa nhất), by oneself (một mình), by the way (nhân tiện), by the time (vào lúc), by heart (thuộc lòng), by surprise (bất ngờ), by all means (nhất định, cứ việc)"
+      ],
+      [
+       "IN",
+       "in addition (ngoài ra), in advance (trước), in common (điểm chung), in charge of (phụ trách), in dispute with, in the end (cuối cùng), in favour of (ủng hộ), in (good / bad) condition, in a hurry (vội), in short (tóm lại), in time (kịp giờ), in turn (lần lượt), in silence, in love with, in debt (nợ nần), in vain (vô ích), in danger of (có nguy cơ)"
+      ],
+      [
+       "ON",
+       "on average (trung bình), on behalf of (thay mặt), on duty (đang làm nhiệm vụ), on foot (đi bộ), on fire (đang cháy), on the contrary (ngược lại), on time (đúng giờ), on a diet (đang ăn kiêng), on purpose (cố ý), on trial (dùng thử), on sale (giảm giá), on display (được trưng bày)"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>In time</b> = kịp giờ (chưa muộn): <i>We arrived in time for the film.</i> <b>On time</b> = đúng giờ đã định: <i>The train left on time.</i> <b>In the end</b> = cuối cùng (sau cả quá trình); <b>at the end of</b> + N = tại điểm cuối của."
+    },
+    {
+     "t": "h3",
+     "x": "2.3. Giới từ sau động từ"
+    },
+    {
+     "t": "p",
+     "x": "Động từ + giới từ có thể tạo thành cụm động từ (phrasal verbs, sẽ học kỹ ở bài Cụm động từ)."
+    },
+    {
+     "t": "ex",
+     "en": "Somebody broke into his car and stole his radio.",
+     "vi": "Ai đó đột nhập vào ô tô của anh ấy và lấy trộm cái đài.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "I don’t like this CD. I don’t want to listen to it any more.",
+     "vi": "Tôi không thích đĩa này. Tôi không muốn nghe nó nữa.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Can you turn down the radio?",
+     "vi": "Bạn vặn nhỏ đài được không?",
+     "no": null
+    },
+    {
+     "t": "rule",
+     "tag": "Prepositional verb",
+     "x": "Tân ngữ <b>luôn đứng sau giới từ</b>.",
+     "ex": [
+      [
+       "Could you look after my bag while I buy the tickets? (KHÔNG: look my bag after)",
+       "Bạn trông túi giúp tôi khi tôi mua vé nhé?"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "Phrasal verb",
+     "x": "Tân ngữ có thể đứng <b>trước hoặc sau</b> tiểu từ; nếu là đại từ thì BẮT BUỘC đứng giữa.",
+     "ex": [
+      [
+       "Do you always look up every new word? = Do you always look every new word up?",
+       "Bạn luôn tra từ mới à?"
+      ],
+      [
+       "I looked it up in the dictionary. (KHÔNG: looked up it)",
+       "Tôi đã tra nó trong từ điển."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Sau giới từ dùng V-ing"
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "Sau giới từ, động từ ở dạng <b>V-ing</b>: <i>I’m looking forward to meeting you. He is good at playing the guitar. She apologised for being late.</i> Chú ý <b>to</b> trong <i>look forward to, be used to, be addicted to</i> là giới từ nên theo sau là V-ing."
+    },
+    {
+     "t": "h",
+     "x": "3. Lỗi người học hay gặp"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Sai",
+      "Đúng",
+      "Lý do"
+     ],
+     "rows": [
+      [
+       "interested on music",
+       "interested in music",
+       "interested + in"
+      ],
+      [
+       "good in English",
+       "good at English",
+       "good + at"
+      ],
+      [
+       "arrive to the station",
+       "arrive at the station",
+       "arrive at / in"
+      ],
+      [
+       "in Monday",
+       "on Monday",
+       "Thứ → on"
+      ],
+      [
+       "since five years",
+       "for five years",
+       "for + khoảng thời gian"
+      ],
+      [
+       "afraid from spiders",
+       "afraid of spiders",
+       "afraid + of"
+      ],
+      [
+       "depend of",
+       "depend on",
+       "depend + on"
+      ],
+      [
+       "married with a doctor",
+       "married to a doctor",
+       "married + to"
+      ],
+      [
+       "at Sunday",
+       "on Sunday",
+       "Thứ → on"
+      ],
+      [
+       "in 9 a.m.",
+       "at 9 a.m.",
+       "Giờ → at"
+      ],
+      [
+       "wait the bus",
+       "wait for the bus",
+       "wait + for"
+      ],
+      [
+       "look forward to see",
+       "look forward to seeing",
+       "to là giới từ"
+      ],
+      [
+       "proud about",
+       "proud of",
+       "proud + of"
+      ],
+      [
+       "in next month",
+       "next month",
+       "Không dùng giới từ trước next"
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    [
+     "in (nơi chốn)",
+     "Không gian bên trong; thành phố, quốc gia; xe nhỏ; in bed/hospital",
+     "in the room; in Hanoi; in a taxi"
+    ],
+    [
+     "on (nơi chốn)",
+     "Bề mặt; tầng; phương tiện lớn",
+     "on the wall; on the second floor; on a bus"
+    ],
+    [
+     "at (nơi chốn)",
+     "Điểm; nơi làm việc; sự kiện",
+     "at the station; at work; at the party"
+    ],
+    [
+     "above / below / over / under",
+     "above-below (cao-thấp); over (che phủ, qua); under (dưới, bị che)",
+     "a mirror above the sink; under a tree"
+    ],
+    [
+     "between / among",
+     "between (hai), among (nhóm)",
+     "between Rome and Florence; among the crowd"
+    ],
+    [
+     "in / on / at (thời gian)",
+     "in tháng, năm, mùa, buổi; on thứ, ngày; at giờ, cụm cố định",
+     "in 2002; on Monday; at 7 a.m."
+    ],
+    [
+     "for / since / during",
+     "for + khoảng; since + mốc; during + sự kiện",
+     "for five years; since Monday; during the meeting"
+    ],
+    [
+     "by / until",
+     "by = hạn chót; until = kéo dài đến",
+     "submit by Friday; open until 6"
+    ],
+    [
+     "in / within",
+     "in = sau bao lâu; within = trong vòng",
+     "in ten minutes; within three days"
+    ],
+    [
+     "Chuyển động",
+     "to, from, across, along, into, out of, up, down, through, towards",
+     "swim across; walk along; go into"
+    ],
+    [
+     "Mục đích / nguyên nhân / cách thức",
+     "for + V-ing; because of; by + V-ing; with; without",
+     "Because of the rain…"
+    ],
+    [
+     "Adj + prep",
+     "of, to, for, at, with, about, in, from, on",
+     "afraid of; similar to; good at"
+    ],
+    [
+     "Noun + prep",
+     "demand for; rise in; knowledge of; access to; link between",
+     "a solution to the problem"
+    ],
+    [
+     "Prep + noun",
+     "by accident; in advance; on time; on purpose",
+     "in time ≠ on time"
+    ],
+    [
+     "Verb + prep",
+     "Prepositional: tân ngữ sau giới từ; Phrasal: tân ngữ có thể ở giữa",
+     "look after my bag; look it up"
+    ],
+    [
+     "Prep + V-ing",
+     "Sau giới từ dùng V-ing",
+     "look forward to meeting you"
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: Giới từ chỉ nơi chốn: in, on, at",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "I know my book is somewhere ____ this room.",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "to"
+       ],
+       "a": 0,
+       "exp": "Bên trong một không gian → in."
+      },
+      {
+       "t": "mcq",
+       "q": "Can you see those birds high up ____ the sky?",
+       "o": [
+        "on",
+        "at",
+        "to",
+        "in"
+       ],
+       "a": 3,
+       "exp": "in the sky."
+      },
+      {
+       "t": "mcq",
+       "q": "Are you ____ the queue for tickets?",
+       "o": [
+        "on",
+        "at",
+        "in",
+        "to"
+       ],
+       "a": 2,
+       "exp": "in the queue."
+      },
+      {
+       "t": "mcq",
+       "q": "We spent a few days ____ Hanoi.",
+       "o": [
+        "on",
+        "in",
+        "at",
+        "to"
+       ],
+       "a": 1,
+       "exp": "Thành phố → in."
+      },
+      {
+       "t": "mcq",
+       "q": "I prefer travelling ____ my car to taking the bus.",
+       "o": [
+        "on",
+        "in",
+        "at",
+        "by"
+       ],
+       "a": 1,
+       "exp": "Xe nhỏ → in a car."
+      },
+      {
+       "t": "mcq",
+       "q": "She spent a week ____ hospital last year.",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "to"
+       ],
+       "a": 0,
+       "exp": "in hospital."
+      },
+      {
+       "t": "mcq",
+       "q": "We could hang this picture ____ the wall.",
+       "o": [
+        "in",
+        "at",
+        "to",
+        "on"
+       ],
+       "a": 3,
+       "exp": "Bề mặt → on."
+      },
+      {
+       "t": "mcq",
+       "q": "We spent all day ____ the beach.",
+       "o": [
+        "in",
+        "at",
+        "on",
+        "by"
+       ],
+       "a": 2,
+       "exp": "on the beach."
+      },
+      {
+       "t": "mcq",
+       "q": "She fell asleep ____ the train.",
+       "o": [
+        "in",
+        "at",
+        "on",
+        "by"
+       ],
+       "a": 2,
+       "exp": "Phương tiện lớn → on."
+      },
+      {
+       "t": "mcq",
+       "q": "She lives ____ the second floor.",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "by"
+       ],
+       "a": 1,
+       "exp": "on the second floor."
+      },
+      {
+       "t": "mcq",
+       "q": "Write your name ____ the end of the page.",
+       "o": [
+        "at",
+        "in",
+        "on",
+        "by"
+       ],
+       "a": 0,
+       "exp": "at the end of."
+      },
+      {
+       "t": "mcq",
+       "q": "What did you learn ____ school today?",
+       "o": [
+        "in",
+        "on",
+        "by",
+        "at"
+       ],
+       "a": 3,
+       "exp": "at school."
+      },
+      {
+       "t": "mcq",
+       "q": "Who was she dancing with ____ the party last night?",
+       "o": [
+        "in",
+        "on",
+        "by",
+        "at"
+       ],
+       "a": 3,
+       "exp": "at the party."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m ____ the shopping mall. Come and meet me. (điểm hẹn)",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "by"
+       ],
+       "a": 2,
+       "exp": "Điểm gặp mặt → at."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Giới từ chỉ nơi chốn khác",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "There’s a mirror ____ the sink.",
+       "o": [
+        "between",
+        "above",
+        "against",
+        "opposite"
+       ],
+       "a": 1,
+       "exp": "above = cao hơn, không tiếp xúc."
+      },
+      {
+       "t": "mcq",
+       "q": "There’s a basement ____ the first floor.",
+       "o": [
+        "below",
+        "above",
+        "over",
+        "among"
+       ],
+       "a": 0,
+       "exp": "below = thấp hơn."
+      },
+      {
+       "t": "mcq",
+       "q": "Put a clean cloth ____ the cakes while they cool.",
+       "o": [
+        "among",
+        "against",
+        "opposite",
+        "over"
+       ],
+       "a": 3,
+       "exp": "over = che phủ lên."
+      },
+      {
+       "t": "mcq",
+       "q": "They stood ____ a tree to avoid getting wet.",
+       "o": [
+        "above",
+        "between",
+        "under",
+        "against"
+       ],
+       "a": 2,
+       "exp": "under = ngay dưới."
+      },
+      {
+       "t": "mcq",
+       "q": "Come and sit ____ me.",
+       "o": [
+        "among",
+        "above",
+        "beside",
+        "against"
+       ],
+       "a": 2,
+       "exp": "beside = bên cạnh."
+      },
+      {
+       "t": "mcq",
+       "q": "The town lies ____ Rome and Florence.",
+       "o": [
+        "among",
+        "between",
+        "against",
+        "across"
+       ],
+       "a": 1,
+       "exp": "between hai điểm."
+      },
+      {
+       "t": "mcq",
+       "q": "I saw a few familiar faces ____ the crowd.",
+       "o": [
+        "among",
+        "between",
+        "against",
+        "opposite"
+       ],
+       "a": 0,
+       "exp": "among + đám đông."
+      },
+      {
+       "t": "mcq",
+       "q": "I put the ladder ____ the wall.",
+       "o": [
+        "among",
+        "between",
+        "opposite",
+        "against"
+       ],
+       "a": 3,
+       "exp": "against = tựa vào."
+      },
+      {
+       "t": "mcq",
+       "q": "The bank is ____ the supermarket.",
+       "o": [
+        "among",
+        "against",
+        "above",
+        "opposite"
+       ],
+       "a": 3,
+       "exp": "opposite = đối diện."
+      },
+      {
+       "t": "mcq",
+       "q": "My house is just ____ the street.",
+       "o": [
+        "among",
+        "against",
+        "across",
+        "between"
+       ],
+       "a": 2,
+       "exp": "across = bên kia."
+      },
+      {
+       "t": "mcq",
+       "q": "The author’s name was printed ____ the title.",
+       "o": [
+        "among",
+        "below",
+        "against",
+        "opposite"
+       ],
+       "a": 1,
+       "exp": "below = ở dưới."
+      },
+      {
+       "t": "mcq",
+       "q": "I put my hands ____ my eyes.",
+       "o": [
+        "over",
+        "above",
+        "below",
+        "among"
+       ],
+       "a": 0,
+       "exp": "over = che phủ."
+      },
+      {
+       "t": "mcq",
+       "q": "Helicopters dropped leaflets ____ the city.",
+       "o": [
+        "over",
+        "against",
+        "opposite",
+        "beside"
+       ],
+       "a": 0,
+       "exp": "over = trải khắp."
+      },
+      {
+       "t": "mcq",
+       "q": "She jumped ____ the gate.",
+       "o": [
+        "among",
+        "against",
+        "below",
+        "over"
+       ],
+       "a": 3,
+       "exp": "over = qua bên kia."
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: Giới từ chỉ thời gian: in, on, at",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "I think you tend to eat more ____ winter.",
+       "o": [
+        "on",
+        "at",
+        "in",
+        "for"
+       ],
+       "a": 2,
+       "exp": "Mùa → in."
+      },
+      {
+       "t": "mcq",
+       "q": "She only works ____ the mornings.",
+       "o": [
+        "on",
+        "in",
+        "at",
+        "for"
+       ],
+       "a": 1,
+       "exp": "Buổi trong ngày → in."
+      },
+      {
+       "t": "mcq",
+       "q": "Dinner will be ready ____ ten minutes.",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "for"
+       ],
+       "a": 0,
+       "exp": "Sau bao lâu → in."
+      },
+      {
+       "t": "mcq",
+       "q": "Hair salons don’t usually open ____ Sundays.",
+       "o": [
+        "in",
+        "at",
+        "for",
+        "on"
+       ],
+       "a": 3,
+       "exp": "Thứ → on."
+      },
+      {
+       "t": "mcq",
+       "q": "They’re having a party ____ Christmas Day.",
+       "o": [
+        "in",
+        "at",
+        "for",
+        "on"
+       ],
+       "a": 3,
+       "exp": "Ngày lễ → on."
+      },
+      {
+       "t": "mcq",
+       "q": "There’s a meeting ____ 2.30 this afternoon.",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "for"
+       ],
+       "a": 2,
+       "exp": "Giờ → at."
+      },
+      {
+       "t": "mcq",
+       "q": "What did you do ____ the weekend? (Anh)",
+       "o": [
+        "in",
+        "at",
+        "during",
+        "from"
+       ],
+       "a": 1,
+       "exp": "at the weekend."
+      },
+      {
+       "t": "mcq",
+       "q": "Sorry, she’s not here ____ the moment.",
+       "o": [
+        "at",
+        "in",
+        "on",
+        "for"
+       ],
+       "a": 0,
+       "exp": "at the moment."
+      },
+      {
+       "t": "mcq",
+       "q": "My birthday is ____ 16th August.",
+       "o": [
+        "on",
+        "in",
+        "at",
+        "for"
+       ],
+       "a": 0,
+       "exp": "Ngày tháng → on."
+      },
+      {
+       "t": "mcq",
+       "q": "He was born ____ 1998.",
+       "o": [
+        "on",
+        "at",
+        "for",
+        "in"
+       ],
+       "a": 3,
+       "exp": "Năm → in."
+      },
+      {
+       "t": "mcq",
+       "q": "We never go out ____ night.",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "for"
+       ],
+       "a": 2,
+       "exp": "at night."
+      },
+      {
+       "t": "mcq",
+       "q": "They’re getting married ____ next month.",
+       "o": [
+        "in",
+        "(không cần)",
+        "on",
+        "at"
+       ],
+       "a": 1,
+       "exp": "Không dùng giới từ trước next."
+      },
+      {
+       "t": "mcq",
+       "q": "I’ll see you ____ Saturday morning.",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "for"
+       ],
+       "a": 1,
+       "exp": "Buổi của một ngày cụ thể → on."
+      },
+      {
+       "t": "mcq",
+       "q": "The company was founded ____ the 1980s.",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "for"
+       ],
+       "a": 0,
+       "exp": "Thập niên → in."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: Giới từ thời gian khác: for, since, by, until, within…",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "He has lived here ____ five years.",
+       "o": [
+        "since",
+        "during",
+        "from",
+        "for"
+       ],
+       "a": 3,
+       "exp": "for + khoảng thời gian."
+      },
+      {
+       "t": "mcq",
+       "q": "He has lived here ____ 2019.",
+       "o": [
+        "for",
+        "during",
+        "since",
+        "by"
+       ],
+       "a": 2,
+       "exp": "since + mốc."
+      },
+      {
+       "t": "mcq",
+       "q": "Tickets are on sale ____ Monday. (thông báo)",
+       "o": [
+        "since",
+        "from",
+        "for",
+        "until"
+       ],
+       "a": 1,
+       "exp": "from + mốc bắt đầu."
+      },
+      {
+       "t": "mcq",
+       "q": "Tickets have been on sale ____ Monday.",
+       "o": [
+        "since",
+        "from",
+        "for",
+        "by"
+       ],
+       "a": 0,
+       "exp": "since + mốc, kéo dài đến nay."
+      },
+      {
+       "t": "mcq",
+       "q": "He will complete the inquiry ____ Thursday. (muộn nhất)",
+       "o": [
+        "by",
+        "until",
+        "for",
+        "since"
+       ],
+       "a": 0,
+       "exp": "by = hạn chót."
+      },
+      {
+       "t": "mcq",
+       "q": "Our service centre is open ____ 6 o’clock.",
+       "o": [
+        "by",
+        "for",
+        "since",
+        "until"
+       ],
+       "a": 3,
+       "exp": "until = kéo dài đến."
+      },
+      {
+       "t": "mcq",
+       "q": "Dinner will be ready ____ ten minutes. (sau)",
+       "o": [
+        "within",
+        "for",
+        "in",
+        "by"
+       ],
+       "a": 2,
+       "exp": "in + khoảng thời gian."
+      },
+      {
+       "t": "mcq",
+       "q": "The customers will receive a refund ____ three days. (trong vòng)",
+       "o": [
+        "for",
+        "within",
+        "since",
+        "until"
+       ],
+       "a": 1,
+       "exp": "within = trong vòng."
+      },
+      {
+       "t": "mcq",
+       "q": "Shall we discuss it ____ lunch?",
+       "o": [
+        "since",
+        "over",
+        "until",
+        "within"
+       ],
+       "a": 1,
+       "exp": "over lunch."
+      },
+      {
+       "t": "mcq",
+       "q": "I will monitor the price changes ____ next month. (suốt)",
+       "o": [
+        "throughout",
+        "by",
+        "within",
+        "since"
+       ],
+       "a": 0,
+       "exp": "throughout = từ đầu đến cuối."
+      },
+      {
+       "t": "mcq",
+       "q": "Everyone was silent ____ the meeting.",
+       "o": [
+        "for",
+        "since",
+        "by",
+        "during"
+       ],
+       "a": 3,
+       "exp": "during + sự kiện."
+      },
+      {
+       "t": "mcq",
+       "q": "Please submit your report ____ Friday. (hạn chót)",
+       "o": [
+        "until",
+        "for",
+        "by",
+        "since"
+       ],
+       "a": 2,
+       "exp": "by + hạn chót."
+      },
+      {
+       "t": "mcq",
+       "q": "I stayed in Hue ____ three days.",
+       "o": [
+        "during",
+        "since",
+        "for",
+        "by"
+       ],
+       "a": 2,
+       "exp": "for + khoảng thời gian."
+      },
+      {
+       "t": "mcq",
+       "q": "____ the last several years, our import volume has doubled.",
+       "o": [
+        "By",
+        "Over",
+        "Until",
+        "At"
+       ],
+       "a": 1,
+       "exp": "Over + khoảng thời gian."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: Giới từ chỉ sự chuyển động",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "We went ____ Hanoi last year.",
+       "o": [
+        "to",
+        "at",
+        "in",
+        "into"
+       ],
+       "a": 0,
+       "exp": "to = đến."
+      },
+      {
+       "t": "mcq",
+       "q": "The wind is coming ____ the north.",
+       "o": [
+        "to",
+        "at",
+        "toward",
+        "from"
+       ],
+       "a": 3,
+       "exp": "from = từ."
+      },
+      {
+       "t": "mcq",
+       "q": "When I reached the river, I simply swam ____.",
+       "o": [
+        "along",
+        "into",
+        "across",
+        "up"
+       ],
+       "a": 2,
+       "exp": "across = qua bên kia."
+      },
+      {
+       "t": "mcq",
+       "q": "We walked ____ the canal path.",
+       "o": [
+        "across",
+        "along",
+        "into",
+        "about"
+       ],
+       "a": 1,
+       "exp": "along = dọc theo."
+      },
+      {
+       "t": "mcq",
+       "q": "Let’s go ____ the garden.",
+       "o": [
+        "out of",
+        "into",
+        "up",
+        "about"
+       ],
+       "a": 1,
+       "exp": "into = vào trong."
+      },
+      {
+       "t": "mcq",
+       "q": "An apple rolled ____ the bag.",
+       "o": [
+        "out of",
+        "into",
+        "up",
+        "across"
+       ],
+       "a": 0,
+       "exp": "out of = ra khỏi."
+      },
+      {
+       "t": "mcq",
+       "q": "He ran ____ the stairs to reach the third floor.",
+       "o": [
+        "down",
+        "along",
+        "out of",
+        "up"
+       ],
+       "a": 3,
+       "exp": "up = lên."
+      },
+      {
+       "t": "mcq",
+       "q": "The space capsule came ____ in the ocean.",
+       "o": [
+        "up",
+        "along",
+        "down",
+        "across"
+       ],
+       "a": 2,
+       "exp": "down = xuống."
+      },
+      {
+       "t": "mcq",
+       "q": "The bullet went ____ the wall.",
+       "o": [
+        "along",
+        "up",
+        "through",
+        "toward"
+       ],
+       "a": 2,
+       "exp": "through = xuyên qua."
+      },
+      {
+       "t": "mcq",
+       "q": "She kept glancing ____ the phone.",
+       "o": [
+        "into",
+        "towards",
+        "out of",
+        "across"
+       ],
+       "a": 1,
+       "exp": "towards = về phía."
+      },
+      {
+       "t": "mcq",
+       "q": "Their belongings were flung ____ the room. (lung tung)",
+       "o": [
+        "about",
+        "through",
+        "along",
+        "up"
+       ],
+       "a": 0,
+       "exp": "about = quanh, lung tung."
+      },
+      {
+       "t": "mcq",
+       "q": "He walked ____ the room and closed the door. (đi ra)",
+       "o": [
+        "into",
+        "up",
+        "along",
+        "out of"
+       ],
+       "a": 3,
+       "exp": "out of = ra khỏi."
+      }
+     ]
+    },
+    {
+     "title": "Bài 6: Mục đích, nguyên nhân, phương tiện, cách thức",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "I wear these old trousers ____ painting.",
+       "o": [
+        "to",
+        "for",
+        "by",
+        "with"
+       ],
+       "a": 1,
+       "exp": "for + V-ing = mục đích."
+      },
+      {
+       "t": "mcq",
+       "q": "We need stress ____ order to do our best work.",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "by"
+       ],
+       "a": 0,
+       "exp": "in order to."
+      },
+      {
+       "t": "mcq",
+       "q": "____ the rain, the match was stopped.",
+       "o": [
+        "Because",
+        "Although",
+        "So",
+        "Because of"
+       ],
+       "a": 3,
+       "exp": "because of + N."
+      },
+      {
+       "t": "mcq",
+       "q": "Did you travel ____ plane?",
+       "o": [
+        "with",
+        "on",
+        "by",
+        "at"
+       ],
+       "a": 2,
+       "exp": "by + phương tiện."
+      },
+      {
+       "t": "mcq",
+       "q": "It’s a house ____ really big gates.",
+       "o": [
+        "by",
+        "of",
+        "with",
+        "in"
+       ],
+       "a": 2,
+       "exp": "with = có."
+      },
+      {
+       "t": "mcq",
+       "q": "She spoke to him ____ Russian.",
+       "o": [
+        "by",
+        "in",
+        "with",
+        "on"
+       ],
+       "a": 1,
+       "exp": "in + ngôn ngữ."
+      },
+      {
+       "t": "mcq",
+       "q": "He opened the door ____ a key.",
+       "o": [
+        "with",
+        "by",
+        "in",
+        "of"
+       ],
+       "a": 0,
+       "exp": "with = bằng (dụng cụ)."
+      },
+      {
+       "t": "mcq",
+       "q": "He left ____ saying goodbye.",
+       "o": [
+        "with",
+        "by",
+        "for",
+        "without"
+       ],
+       "a": 3,
+       "exp": "without = không."
+      },
+      {
+       "t": "mcq",
+       "q": "You can improve your English ____ reading every day.",
+       "o": [
+        "for",
+        "at",
+        "on",
+        "by"
+       ],
+       "a": 3,
+       "exp": "by + V-ing = bằng cách."
+      },
+      {
+       "t": "mcq",
+       "q": "He was punished ____ breaking the rules.",
+       "o": [
+        "to",
+        "at",
+        "for",
+        "with"
+       ],
+       "a": 2,
+       "exp": "punished for."
+      }
+     ]
+    },
+    {
+     "title": "Bài 7: Tính từ + giới từ: of, to, for",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "She is afraid ____ spiders.",
+       "o": [
+        "to",
+        "for",
+        "of",
+        "with"
+       ],
+       "a": 2,
+       "exp": "afraid of."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m tired ____ waiting.",
+       "o": [
+        "at",
+        "of",
+        "to",
+        "for"
+       ],
+       "a": 1,
+       "exp": "tired of."
+      },
+      {
+       "t": "mcq",
+       "q": "He is proud ____ his son.",
+       "o": [
+        "of",
+        "at",
+        "to",
+        "for"
+       ],
+       "a": 0,
+       "exp": "proud of."
+      },
+      {
+       "t": "mcq",
+       "q": "She is fond ____ chocolate.",
+       "o": [
+        "at",
+        "to",
+        "for",
+        "of"
+       ],
+       "a": 3,
+       "exp": "fond of."
+      },
+      {
+       "t": "mcq",
+       "q": "The box is full ____ toys.",
+       "o": [
+        "at",
+        "to",
+        "for",
+        "of"
+       ],
+       "a": 3,
+       "exp": "full of."
+      },
+      {
+       "t": "mcq",
+       "q": "He is addicted ____ games.",
+       "o": [
+        "of",
+        "at",
+        "to",
+        "for"
+       ],
+       "a": 2,
+       "exp": "addicted to."
+      },
+      {
+       "t": "mcq",
+       "q": "This film is similar ____ the first one.",
+       "o": [
+        "of",
+        "to",
+        "at",
+        "for"
+       ],
+       "a": 1,
+       "exp": "similar to."
+      },
+      {
+       "t": "mcq",
+       "q": "We are grateful ____ you for your help.",
+       "o": [
+        "to",
+        "of",
+        "at",
+        "with"
+       ],
+       "a": 0,
+       "exp": "grateful to sb."
+      },
+      {
+       "t": "mcq",
+       "q": "She is rude ____ everyone.",
+       "o": [
+        "to",
+        "of",
+        "at",
+        "for"
+       ],
+       "a": 0,
+       "exp": "rude to."
+      },
+      {
+       "t": "mcq",
+       "q": "Smoking is harmful ____ health.",
+       "o": [
+        "of",
+        "at",
+        "for",
+        "to"
+       ],
+       "a": 3,
+       "exp": "harmful to."
+      },
+      {
+       "t": "mcq",
+       "q": "The area is famous ____ its beaches.",
+       "o": [
+        "of",
+        "at",
+        "for",
+        "to"
+       ],
+       "a": 2,
+       "exp": "famous for."
+      },
+      {
+       "t": "mcq",
+       "q": "He is ready ____ the exam.",
+       "o": [
+        "of",
+        "for",
+        "at",
+        "to"
+       ],
+       "a": 1,
+       "exp": "ready for."
+      },
+      {
+       "t": "mcq",
+       "q": "Fruit is good ____ you. (tốt cho sức khỏe)",
+       "o": [
+        "of",
+        "for",
+        "at",
+        "to"
+       ],
+       "a": 1,
+       "exp": "good for."
+      },
+      {
+       "t": "mcq",
+       "q": "Who is responsible ____ this project?",
+       "o": [
+        "for",
+        "of",
+        "at",
+        "to"
+       ],
+       "a": 0,
+       "exp": "responsible for sth."
+      }
+     ]
+    },
+    {
+     "title": "Bài 8: Tính từ + giới từ: at, with, about, in, from, on",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "She is good ____ maths.",
+       "o": [
+        "with",
+        "about",
+        "from",
+        "at"
+       ],
+       "a": 3,
+       "exp": "good at."
+      },
+      {
+       "t": "mcq",
+       "q": "He is clumsy ____ using chopsticks.",
+       "o": [
+        "with",
+        "about",
+        "at",
+        "from"
+       ],
+       "a": 2,
+       "exp": "clumsy at."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m bored ____ this film.",
+       "o": [
+        "at",
+        "with",
+        "from",
+        "on"
+       ],
+       "a": 1,
+       "exp": "bored with."
+      },
+      {
+       "t": "mcq",
+       "q": "She is pleased ____ her results.",
+       "o": [
+        "with",
+        "at",
+        "from",
+        "on"
+       ],
+       "a": 0,
+       "exp": "pleased with."
+      },
+      {
+       "t": "mcq",
+       "q": "The room was crowded ____ people.",
+       "o": [
+        "with",
+        "at",
+        "from",
+        "on"
+       ],
+       "a": 0,
+       "exp": "crowded with."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m worried ____ my exam.",
+       "o": [
+        "at",
+        "from",
+        "on",
+        "about"
+       ],
+       "a": 3,
+       "exp": "worried about."
+      },
+      {
+       "t": "mcq",
+       "q": "He is excited ____ the trip.",
+       "o": [
+        "at",
+        "from",
+        "about",
+        "on"
+       ],
+       "a": 2,
+       "exp": "excited about."
+      },
+      {
+       "t": "mcq",
+       "q": "We are interested ____ learning Chinese.",
+       "o": [
+        "at",
+        "in",
+        "from",
+        "on"
+       ],
+       "a": 1,
+       "exp": "interested in."
+      },
+      {
+       "t": "mcq",
+       "q": "She is successful ____ her career.",
+       "o": [
+        "at",
+        "in",
+        "from",
+        "on"
+       ],
+       "a": 1,
+       "exp": "successful in."
+      },
+      {
+       "t": "mcq",
+       "q": "This town is rich ____ history.",
+       "o": [
+        "in",
+        "at",
+        "from",
+        "on"
+       ],
+       "a": 0,
+       "exp": "rich in."
+      },
+      {
+       "t": "mcq",
+       "q": "He was absent ____ school yesterday.",
+       "o": [
+        "at",
+        "in",
+        "on",
+        "from"
+       ],
+       "a": 3,
+       "exp": "absent from."
+      },
+      {
+       "t": "mcq",
+       "q": "Your phone is different ____ mine.",
+       "o": [
+        "at",
+        "in",
+        "from",
+        "on"
+       ],
+       "a": 2,
+       "exp": "different from."
+      },
+      {
+       "t": "mcq",
+       "q": "The film is based ____ a true story.",
+       "o": [
+        "at",
+        "in",
+        "on",
+        "from"
+       ],
+       "a": 2,
+       "exp": "based on."
+      },
+      {
+       "t": "mcq",
+       "q": "She is keen ____ tennis.",
+       "o": [
+        "at",
+        "on",
+        "in",
+        "from"
+       ],
+       "a": 1,
+       "exp": "keen on."
+      },
+      {
+       "t": "mcq",
+       "q": "He is dependent ____ his parents.",
+       "o": [
+        "on",
+        "at",
+        "in",
+        "from"
+       ],
+       "a": 0,
+       "exp": "dependent on."
+      },
+      {
+       "t": "mcq",
+       "q": "Everyone was impressed ____ her speech.",
+       "o": [
+        "at",
+        "from",
+        "on",
+        "with"
+       ],
+       "a": 3,
+       "exp": "impressed with / by."
+      }
+     ]
+    },
+    {
+     "title": "Bài 9: Danh từ + giới từ",
+     "lv": 3,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "There is a high demand ____ English teachers.",
+       "o": [
+        "for",
+        "of",
+        "to",
+        "at"
+       ],
+       "a": 0,
+       "exp": "demand for."
+      },
+      {
+       "t": "mcq",
+       "q": "There was a sharp rise ____ prices.",
+       "o": [
+        "of",
+        "to",
+        "for",
+        "in"
+       ],
+       "a": 3,
+       "exp": "rise in."
+      },
+      {
+       "t": "mcq",
+       "q": "She has no interest ____ sports.",
+       "o": [
+        "of",
+        "to",
+        "in",
+        "for"
+       ],
+       "a": 2,
+       "exp": "interest in."
+      },
+      {
+       "t": "mcq",
+       "q": "He has a great knowledge ____ history.",
+       "o": [
+        "in",
+        "of",
+        "to",
+        "for"
+       ],
+       "a": 1,
+       "exp": "knowledge of."
+      },
+      {
+       "t": "mcq",
+       "q": "Do you have access ____ the internet?",
+       "o": [
+        "of",
+        "to",
+        "in",
+        "for"
+       ],
+       "a": 1,
+       "exp": "access to."
+      },
+      {
+       "t": "mcq",
+       "q": "We need a solution ____ this problem.",
+       "o": [
+        "to",
+        "of",
+        "in",
+        "at"
+       ],
+       "a": 0,
+       "exp": "solution to."
+      },
+      {
+       "t": "mcq",
+       "q": "What was her reaction ____ the news?",
+       "o": [
+        "of",
+        "in",
+        "at",
+        "to"
+       ],
+       "a": 3,
+       "exp": "reaction to."
+      },
+      {
+       "t": "mcq",
+       "q": "There is a close relationship ____ diet and health.",
+       "o": [
+        "of",
+        "to",
+        "between",
+        "at"
+       ],
+       "a": 2,
+       "exp": "relationship between."
+      },
+      {
+       "t": "mcq",
+       "q": "She has a reputation ____ honesty.",
+       "o": [
+        "of",
+        "to",
+        "for",
+        "at"
+       ],
+       "a": 2,
+       "exp": "reputation for."
+      },
+      {
+       "t": "mcq",
+       "q": "I have a lot of respect ____ my teacher.",
+       "o": [
+        "of",
+        "for",
+        "to",
+        "at"
+       ],
+       "a": 1,
+       "exp": "respect for."
+      },
+      {
+       "t": "mcq",
+       "q": "There is a difference ____ the two plans.",
+       "o": [
+        "between",
+        "of",
+        "to",
+        "at"
+       ],
+       "a": 0,
+       "exp": "difference between."
+      },
+      {
+       "t": "mcq",
+       "q": "He has experience ____ marketing.",
+       "o": [
+        "to",
+        "for",
+        "at",
+        "in"
+       ],
+       "a": 3,
+       "exp": "experience in."
+      },
+      {
+       "t": "mcq",
+       "q": "What’s the cause ____ the problem?",
+       "o": [
+        "in",
+        "to",
+        "for",
+        "of"
+       ],
+       "a": 3,
+       "exp": "cause of."
+      },
+      {
+       "t": "mcq",
+       "q": "He made a great contribution ____ the project.",
+       "o": [
+        "of",
+        "in",
+        "to",
+        "at"
+       ],
+       "a": 2,
+       "exp": "contribution to."
+      },
+      {
+       "t": "mcq",
+       "q": "She had a quarrel ____ her neighbour.",
+       "o": [
+        "of",
+        "with",
+        "to",
+        "at"
+       ],
+       "a": 1,
+       "exp": "quarrel with."
+      }
+     ]
+    },
+    {
+     "title": "Bài 10: Giới từ + danh từ: cụm cố định",
+     "lv": 3,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "We met ____ accident.",
+       "o": [
+        "in",
+        "by",
+        "on",
+        "at"
+       ],
+       "a": 1,
+       "exp": "by accident."
+      },
+      {
+       "t": "mcq",
+       "q": "She learned the poem ____ heart.",
+       "o": [
+        "by",
+        "in",
+        "on",
+        "at"
+       ],
+       "a": 0,
+       "exp": "by heart."
+      },
+      {
+       "t": "mcq",
+       "q": "I opened the wrong door ____ mistake.",
+       "o": [
+        "in",
+        "on",
+        "at",
+        "by"
+       ],
+       "a": 3,
+       "exp": "by mistake."
+      },
+      {
+       "t": "mcq",
+       "q": "Please book your tickets ____ advance.",
+       "o": [
+        "on",
+        "by",
+        "in",
+        "at"
+       ],
+       "a": 2,
+       "exp": "in advance."
+      },
+      {
+       "t": "mcq",
+       "q": "We have a lot ____ common.",
+       "o": [
+        "on",
+        "by",
+        "in",
+        "at"
+       ],
+       "a": 2,
+       "exp": "in common."
+      },
+      {
+       "t": "mcq",
+       "q": "He is ____ charge of the team.",
+       "o": [
+        "on",
+        "in",
+        "by",
+        "at"
+       ],
+       "a": 1,
+       "exp": "in charge of."
+      },
+      {
+       "t": "mcq",
+       "q": "____ the end, we decided to stay.",
+       "o": [
+        "In",
+        "On",
+        "By",
+        "At"
+       ],
+       "a": 0,
+       "exp": "in the end = cuối cùng."
+      },
+      {
+       "t": "mcq",
+       "q": "She is ____ a hurry.",
+       "o": [
+        "on",
+        "by",
+        "at",
+        "in"
+       ],
+       "a": 3,
+       "exp": "in a hurry."
+      },
+      {
+       "t": "mcq",
+       "q": "We arrived just ____ time to catch the train.",
+       "o": [
+        "on",
+        "by",
+        "at",
+        "in"
+       ],
+       "a": 3,
+       "exp": "in time = kịp giờ."
+      },
+      {
+       "t": "mcq",
+       "q": "The train left ____ time. (đúng giờ)",
+       "o": [
+        "in",
+        "by",
+        "on",
+        "at"
+       ],
+       "a": 2,
+       "exp": "on time."
+      },
+      {
+       "t": "mcq",
+       "q": "He did it ____ purpose.",
+       "o": [
+        "in",
+        "on",
+        "by",
+        "at"
+       ],
+       "a": 1,
+       "exp": "on purpose."
+      },
+      {
+       "t": "mcq",
+       "q": "____ average, we get ten emails a day.",
+       "o": [
+        "On",
+        "In",
+        "By",
+        "At"
+       ],
+       "a": 0,
+       "exp": "on average."
+      },
+      {
+       "t": "mcq",
+       "q": "He is ____ a diet.",
+       "o": [
+        "on",
+        "in",
+        "by",
+        "at"
+       ],
+       "a": 0,
+       "exp": "on a diet."
+      },
+      {
+       "t": "mcq",
+       "q": "Many people are ____ favour of the plan.",
+       "o": [
+        "on",
+        "by",
+        "at",
+        "in"
+       ],
+       "a": 3,
+       "exp": "in favour of."
+      }
+     ]
+    },
+    {
+     "title": "Bài 11: Động từ + giới từ",
+     "lv": 3,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Chọn cụm có nghĩa “trông nom”: Could you ____ my bag while I buy tickets?",
+       "o": [
+        "look up",
+        "look into",
+        "look after",
+        "look out"
+       ],
+       "a": 2,
+       "exp": "look after = trông nom."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "Could you look my bag after?",
+        "Could you look after my bag?",
+        "Could you after look my bag?",
+        "Could you look after to my bag?"
+       ],
+       "a": 1,
+       "exp": "Prepositional verb: tân ngữ sau giới từ."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng (tân ngữ là đại từ):",
+       "o": [
+        "I looked it up in a dictionary.",
+        "I looked up it in a dictionary.",
+        "I up looked it in a dictionary.",
+        "I looked in it up a dictionary."
+       ],
+       "a": 0,
+       "exp": "Phrasal verb: đại từ đứng giữa."
+      },
+      {
+       "t": "mcq",
+       "q": "Somebody broke ____ his car and stole his radio.",
+       "o": [
+        "up",
+        "off",
+        "over",
+        "into"
+       ],
+       "a": 3,
+       "exp": "break into = đột nhập."
+      },
+      {
+       "t": "mcq",
+       "q": "I don’t want to listen ____ it any more.",
+       "o": [
+        "at",
+        "for",
+        "with",
+        "to"
+       ],
+       "a": 3,
+       "exp": "listen to."
+      },
+      {
+       "t": "mcq",
+       "q": "Can you turn ____ the radio? (vặn nhỏ)",
+       "o": [
+        "up",
+        "into",
+        "down",
+        "after"
+       ],
+       "a": 2,
+       "exp": "turn down."
+      },
+      {
+       "t": "mcq",
+       "q": "They are waiting ____ the bus.",
+       "o": [
+        "to",
+        "for",
+        "at",
+        "after"
+       ],
+       "a": 1,
+       "exp": "wait for."
+      },
+      {
+       "t": "mcq",
+       "q": "I agree ____ you.",
+       "o": [
+        "with",
+        "to",
+        "on",
+        "at"
+       ],
+       "a": 0,
+       "exp": "agree with."
+      },
+      {
+       "t": "mcq",
+       "q": "She depends ____ her parents.",
+       "o": [
+        "on",
+        "of",
+        "at",
+        "from"
+       ],
+       "a": 0,
+       "exp": "depend on."
+      },
+      {
+       "t": "mcq",
+       "q": "He apologised ____ being late.",
+       "o": [
+        "to",
+        "at",
+        "of",
+        "for"
+       ],
+       "a": 3,
+       "exp": "apologise for."
+      },
+      {
+       "t": "mcq",
+       "q": "Don’t laugh ____ me.",
+       "o": [
+        "to",
+        "for",
+        "at",
+        "of"
+       ],
+       "a": 2,
+       "exp": "laugh at."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m looking forward ____ meeting you.",
+       "o": [
+        "at",
+        "to",
+        "for",
+        "of"
+       ],
+       "a": 1,
+       "exp": "look forward to + V-ing."
+      }
+     ]
+    },
+    {
+     "title": "Bài 12: Điền giới từ (tự gõ đáp án)",
+     "lv": 2,
+     "items": [
+      {
+       "t": "fill",
+       "q": "She is afraid ___ dogs.",
+       "a": [
+        "of"
+       ],
+       "exp": "afraid of."
+      },
+      {
+       "t": "fill",
+       "q": "He is good ___ football.",
+       "a": [
+        "at"
+       ],
+       "exp": "good at."
+      },
+      {
+       "t": "fill",
+       "q": "We arrived ___ the airport at noon.",
+       "a": [
+        "at"
+       ],
+       "exp": "arrive at."
+      },
+      {
+       "t": "fill",
+       "q": "My birthday is ___ June.",
+       "a": [
+        "in"
+       ],
+       "exp": "Tháng → in."
+      },
+      {
+       "t": "fill",
+       "q": "I will see you ___ Monday.",
+       "a": [
+        "on"
+       ],
+       "exp": "Thứ → on."
+      },
+      {
+       "t": "fill",
+       "q": "She has lived here ___ 2015.",
+       "a": [
+        "since"
+       ],
+       "exp": "since + mốc."
+      },
+      {
+       "t": "fill",
+       "q": "He studied ___ three hours.",
+       "a": [
+        "for"
+       ],
+       "exp": "for + khoảng thời gian."
+      },
+      {
+       "t": "fill",
+       "q": "Submit the essay ___ Friday. (không muộn hơn)",
+       "a": [
+        "by"
+       ],
+       "exp": "by = hạn chót."
+      },
+      {
+       "t": "fill",
+       "q": "The shop is open ___ 9 p.m.",
+       "a": [
+        "until",
+        "till"
+       ],
+       "exp": "until / till."
+      },
+      {
+       "t": "fill",
+       "q": "She is interested ___ music.",
+       "a": [
+        "in"
+       ],
+       "exp": "interested in."
+      },
+      {
+       "t": "fill",
+       "q": "The picture is ___ the wall.",
+       "a": [
+        "on"
+       ],
+       "exp": "on the wall."
+      },
+      {
+       "t": "fill",
+       "q": "He walked ___ the room. (đi vào)",
+       "a": [
+        "into"
+       ],
+       "exp": "into."
+      },
+      {
+       "t": "fill",
+       "q": "There is a bridge ___ the river. (bắc qua)",
+       "a": [
+        "over",
+        "across"
+       ],
+       "exp": "over / across."
+      },
+      {
+       "t": "fill",
+       "q": "I’m looking forward ___ your reply.",
+       "a": [
+        "to"
+       ],
+       "exp": "look forward to."
+      },
+      {
+       "t": "fill",
+       "q": "He is married ___ a doctor.",
+       "a": [
+        "to"
+       ],
+       "exp": "married to."
+      },
+      {
+       "t": "fill",
+       "q": "This book is different ___ that one.",
+       "a": [
+        "from",
+        "to"
+       ],
+       "exp": "different from / to."
+      }
+     ]
+    },
+    {
+     "title": "Bài 13: Tìm và sửa lỗi sai",
+     "lv": 3,
+     "items": [
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I’m interested on music.",
+       "a": [
+        "I’m interested in music."
+       ],
+       "exp": "interested in."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She is good in English.",
+       "a": [
+        "She is good at English."
+       ],
+       "exp": "good at."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "He arrived to the station at 5.",
+       "a": [
+        "He arrived at the station at 5."
+       ],
+       "exp": "arrive at."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "We will meet in Monday.",
+       "a": [
+        "We will meet on Monday."
+       ],
+       "exp": "Thứ → on."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I have worked here since five years.",
+       "a": [
+        "I have worked here for five years."
+       ],
+       "exp": "for + khoảng thời gian."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I’m afraid from spiders.",
+       "a": [
+        "I’m afraid of spiders."
+       ],
+       "exp": "afraid of."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She depends of her parents.",
+       "a": [
+        "She depends on her parents."
+       ],
+       "exp": "depend on."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "He is married with a doctor.",
+       "a": [
+        "He is married to a doctor."
+       ],
+       "exp": "married to."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I’ll see you at Sunday.",
+       "a": [
+        "I’ll see you on Sunday."
+       ],
+       "exp": "Thứ → on."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "The meeting starts in 9 a.m.",
+       "a": [
+        "The meeting starts at 9 a.m."
+       ],
+       "exp": "Giờ → at."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "They are waiting the bus.",
+       "a": [
+        "They are waiting for the bus."
+       ],
+       "exp": "wait for."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I look forward to see you.",
+       "a": [
+        "I look forward to seeing you."
+       ],
+       "exp": "to là giới từ → V-ing."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "Could you look my bag after?",
+       "a": [
+        "Could you look after my bag?"
+       ],
+       "exp": "Prepositional verb."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She is proud about her son.",
+       "a": [
+        "She is proud of her son."
+       ],
+       "exp": "proud of."
+      }
+     ]
+    },
+    {
+     "title": "Bài 14: Sắp xếp câu",
+     "lv": 2,
+     "items": [
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "I’ll see you on Monday at nine."
+       ],
+       "vi": "Hẹn gặp bạn thứ Hai lúc chín giờ.",
+       "exp": "on + thứ, at + giờ."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "The bank is opposite the supermarket."
+       ],
+       "vi": "Ngân hàng đối diện siêu thị.",
+       "exp": "opposite."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "She has lived here since 2015."
+       ],
+       "vi": "Cô ấy sống ở đây từ năm 2015.",
+       "exp": "since + mốc.",
+       "x": [
+        "for"
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "We are looking forward to meeting you."
+       ],
+       "vi": "Chúng tôi mong được gặp bạn.",
+       "exp": "look forward to + V-ing."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "He is good at playing the guitar."
+       ],
+       "vi": "Anh ấy chơi guitar giỏi.",
+       "exp": "good at + V-ing."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "The picture is hanging on the wall."
+       ],
+       "vi": "Bức tranh đang treo trên tường.",
+       "exp": "on the wall."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "Submit your report by Friday."
+       ],
+       "vi": "Hãy nộp báo cáo trước thứ Sáu.",
+       "exp": "by = hạn chót."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "She is afraid of dogs."
+       ],
+       "vi": "Cô ấy sợ chó.",
+       "exp": "afraid of."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "They walked along the river for an hour."
+       ],
+       "vi": "Họ đi bộ dọc sông một tiếng.",
+       "exp": "along; for + khoảng thời gian."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "I’m interested in learning Chinese."
+       ],
+       "vi": "Tôi quan tâm đến việc học tiếng Trung.",
+       "exp": "interested in + V-ing."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
