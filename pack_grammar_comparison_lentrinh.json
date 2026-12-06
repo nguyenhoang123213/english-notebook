@@ -1,0 +1,2256 @@
+{
+ "format": "len-trinh-pack",
+ "version": 1,
+ "grammar": [
+  {
+   "id": "gm-comparison",
+   "title": "Comparisons",
+   "vi": "Cấu trúc so sánh",
+   "band": "A2–C1",
+   "intro": "So sánh hơn, so sánh nhất, so sánh bằng, so sánh kép (the more…the more…), bất quy tắc, as…as mở rộng, as do I, và so sánh với danh từ (more / fewer / less).",
+   "theory": [
+    {
+     "t": "h",
+     "x": "1. Các cấu trúc so sánh: tổng quan"
+    },
+    {
+     "t": "p",
+     "x": "Tính từ, trạng từ và danh từ có thể dùng trong cấu trúc so sánh để nói đối tượng <b>hơn, kém hay bằng</b> đối tượng khác. Có ba dạng chính: <b>so sánh hơn</b> (2 đối tượng), <b>so sánh nhất</b> (từ 3 đối tượng trở lên) và <b>so sánh bằng</b>."
+    },
+    {
+     "t": "h",
+     "x": "2. So sánh hơn (comparative)"
+    },
+    {
+     "t": "h3",
+     "x": "2.1. Hình thức"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Loại",
+      "Quy tắc",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Tính từ / trạng từ ngắn",
+       "Thêm <b>-er</b>. Tính từ ngắn: 1 âm tiết, hoặc 2 âm tiết tận cùng -y, -le, -ow, -er, -et",
+       "fast → faster; big → bigger; quiet → quieter; happy → happier; clever → cleverer; narrow → narrower; simple → simpler"
+      ],
+      [
+       "Tính từ / trạng từ dài",
+       "<b>more</b> + từ gốc. Từ có 2 âm tiết trở lên (trừ các đuôi trên); trạng từ đuôi -ly",
+       "useful → more useful; boring → more boring; tired → more tired; quickly → more quickly; beautiful → more beautiful"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "Quy tắc thêm -er / -est"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Trường hợp",
+      "Cách làm",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Tận cùng -e",
+       "Chỉ thêm -r / -st",
+       "large → larger → largest"
+      ],
+      [
+       "2 âm tiết, tận cùng phụ âm + y",
+       "Đổi y → i rồi thêm -er / -est",
+       "happy → happier → happiest; pretty → prettier → prettiest"
+      ],
+      [
+       "1 âm tiết, tận cùng nguyên âm + phụ âm (trừ w)",
+       "Gấp đôi phụ âm",
+       "thin → thinner → thinnest; big → bigger → biggest; new → newer → newest (w không gấp đôi)"
+      ],
+      [
+       "Trạng từ có dạng giống tính từ",
+       "Thêm -er / -est",
+       "hard, fast, straight, late, quick: Sam drives faster than Betty."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "2.2. Cấu trúc"
+    },
+    {
+     "t": "p",
+     "x": "<b>S + V + tính từ/trạng từ ngắn-er + than + danh từ / đại từ / mệnh đề</b><br><b>S + V + more + tính từ/trạng từ dài + than + …</b>"
+    },
+    {
+     "t": "ex",
+     "en": "The giraffe is taller than the man.",
+     "vi": "Hươu cao cổ cao hơn người đàn ông.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "This book is more interesting than I expected.",
+     "vi": "Cuốn sách này thú vị hơn tôi kỳ vọng.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "In spring, sparrows are more common than any other birds.",
+     "vi": "Vào mùa xuân, chim sẻ phổ biến hơn bất kỳ loài chim nào khác.",
+     "no": null
+    },
+    {
+     "t": "rule",
+     "tag": "① Nhấn mạnh mức độ lớn",
+     "x": "Thêm <b>much, far, a lot</b> trước so sánh hơn.",
+     "ex": [
+      [
+       "Her boyfriend is far / much older than her.",
+       "Bạn trai cô ấy lớn hơn cô ấy rất nhiều."
+      ],
+      [
+       "He finds physics far / much more difficult than other science subjects.",
+       "Anh ấy thấy vật lý khó hơn các môn khoa học khác rất nhiều."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Nhấn mạnh mức độ nhỏ",
+     "x": "Thêm <b>a little, rather, slightly</b>.",
+     "ex": [
+      [
+       "I got up a little later than usual.",
+       "Tôi dậy muộn hơn bình thường một chút."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Rút gọn mệnh đề sau than",
+     "x": "Có thể lược chủ ngữ và động từ khi nghĩa rõ.",
+     "ex": [
+      [
+       "The job was more difficult than I expected. → The job was more difficult than expected.",
+       "Công việc khó hơn tôi nghĩ."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Sau than:</b> lối ít trang trọng dùng đại từ tân ngữ (<i>He is stronger than me. They had more money than us.</i>). Lối trang trọng dùng đại từ chủ ngữ + động từ / trợ động từ (<i>He is stronger than I am. They had more money than we did.</i>)."
+    },
+    {
+     "t": "h3",
+     "x": "2.3. So sánh kép"
+    },
+    {
+     "t": "rule",
+     "tag": "The + so sánh hơn …, the + so sánh hơn …",
+     "x": "Càng … càng …: hai thứ tăng song song, cái đầu dẫn đến cái sau. Có thể dùng với danh từ.",
+     "ex": [
+      [
+       "The colder it is, the hungrier I get.",
+       "Trời càng lạnh, tôi càng đói."
+      ],
+      [
+       "The more generous you are towards others, the more generous they are likely to be towards you.",
+       "Bạn càng rộng lượng, họ càng rộng lượng với bạn."
+      ],
+      [
+       "The more electricity you use, the higher your bill will be.",
+       "Dùng điện càng nhiều, hóa đơn càng cao."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "Adj-er and adj-er / more and more adj",
+     "x": "Càng ngày càng …",
+     "ex": [
+      [
+       "The weather is getting hotter and hotter.",
+       "Thời tiết ngày càng nóng."
+      ],
+      [
+       "I’m getting more and more interested in marketing these days.",
+       "Tôi ngày càng hứng thú với marketing."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3. So sánh nhất (superlative)"
+    },
+    {
+     "t": "h3",
+     "x": "3.1. Hình thức"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Loại",
+      "Quy tắc",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "Ngắn",
+       "the + adj/adv + <b>-est</b>",
+       "fast → the fastest; big → the biggest; happy → the happiest; simple → the simplest"
+      ],
+      [
+       "Dài",
+       "the <b>most</b> + adj/adv",
+       "useful → the most useful; tired → the most tired; quickly → the most quickly"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "<b>Cấu trúc:</b> S + V + the + adj-est / the most + adj + danh từ / đại từ / mệnh đề."
+    },
+    {
+     "t": "ex",
+     "en": "Joe used to be the slowest runner in the class.",
+     "vi": "Joe từng là người chạy chậm nhất lớp.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Sheila is the most beautiful girl in the family.",
+     "vi": "Sheila là cô gái xinh nhất trong gia đình.",
+     "no": null
+    },
+    {
+     "t": "h3",
+     "x": "3.2. Các cách dùng và mở rộng"
+    },
+    {
+     "t": "rule",
+     "tag": "① Nhấn mạnh",
+     "x": "So sánh nhất có thể kèm <b>ever, by far, of all</b>.",
+     "ex": [
+      [
+       "They are by far the smartest students in the class.",
+       "Họ là những học sinh thông minh nhất lớp, hơn hẳn các bạn."
+      ],
+      [
+       "This is the greatest song ever.",
+       "Đây là bài hát tuyệt nhất từ trước đến giờ."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Không có danh từ",
+     "x": "Khi danh từ đã hoặc sẽ được nhắc đến.",
+     "ex": [
+      [
+       "This room is the warmest in the house.",
+       "Phòng này ấm nhất trong nhà."
+      ],
+      [
+       "It’s the hottest of the three days.",
+       "Đó là ngày nóng nhất trong ba ngày."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Phạm vi: in / of",
+     "x": "<b>in</b> + nơi chốn, nhóm người; <b>of</b> + khoảng thời gian, tập hợp xác định.",
+     "ex": [
+      [
+       "The castle is the oldest building in the city.",
+       "Tòa lâu đài là công trình cổ nhất thành phố."
+      ],
+      [
+       "August is the wettest month of the year.",
+       "Tháng Tám là tháng mưa nhiều nhất trong năm."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "④ One of the …",
+     "x": "<b>one of the / some of the + so sánh nhất + danh từ số nhiều</b>.",
+     "ex": [
+      [
+       "She is one of the most intelligent people I have ever met.",
+       "Cô ấy là một trong những người thông minh nhất tôi từng gặp."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑤ Mệnh đề that (thì hoàn thành)",
+     "x": "Thêm mệnh đề that, thường chia ở thì hoàn thành, để nhấn mạnh.",
+     "ex": [
+      [
+       "What’s the most important decision (that) you’ve ever had to make?",
+       "Quyết định quan trọng nhất bạn từng đưa ra là gì?"
+      ],
+      [
+       "It was the biggest fire (that) anyone had ever seen.",
+       "Đó là đám cháy lớn nhất mà ai cũng từng thấy."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑥ To V thay mệnh đề quan hệ",
+     "x": "Sau so sánh nhất có thể dùng to V với nghĩa như who / which / that.",
+     "ex": [
+      [
+       "Who was the oldest person to compete in the London Marathon of 2008?",
+       "Ai là người lớn tuổi nhất thi đấu giải London Marathon 2008?"
+      ],
+      [
+       "He was the youngest person to run for election.",
+       "Ông ấy là người trẻ nhất ra tranh cử."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑦ Có thể bỏ the",
+     "x": "Khi so sánh nhất đứng sau danh từ (nghĩa 'cao nhất ở…'), hoặc đứng sau tính từ sở hữu / sở hữu cách.",
+     "ex": [
+      [
+       "Revenue from bananas was highest in the UK.",
+       "Doanh thu từ chuối cao nhất ở Anh."
+      ],
+      [
+       "My highest score was 10. Britain’s oldest person is a woman.",
+       "Điểm cao nhất của tôi là 10. Người cao tuổi nhất nước Anh là một cụ bà."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "3.3. Bất quy tắc và các điểm đặc biệt"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Tính từ / trạng từ",
+      "So sánh hơn",
+      "So sánh nhất"
+     ],
+     "rows": [
+      [
+       "good / well",
+       "better",
+       "best"
+      ],
+      [
+       "bad / badly",
+       "worse",
+       "worst"
+      ],
+      [
+       "many / much",
+       "more",
+       "most"
+      ],
+      [
+       "little",
+       "less",
+       "least"
+      ],
+      [
+       "far",
+       "farther / further",
+       "farthest / furthest"
+      ],
+      [
+       "old",
+       "older / elder",
+       "oldest / eldest"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Less / least</b> trái nghĩa với more / most: <i>Getting out of bed in summer is less difficult than in winter. The least environmentally damaging power source is also the most expensive.</i>"
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "<b>Farther / further</b> đều chỉ khoảng cách: <i>It was farther to the shop than I expected.</i> Riêng <b>further</b> còn nghĩa 'thêm nữa': <i>If you have any further problems, let me know.</i>"
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Trong so sánh hơn với <b>than</b>, chỉ dùng <b>older</b>, không dùng elder: <i>She’s three years older than me.</i> (KHÔNG: elder than)."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Tính từ 2 âm tiết có hai cách",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "clever, common, cruel, gentle, narrow, pleasant, polite, quiet, simple, stupid",
+       "This room is quieter / more quiet than that one. It’s the simplest / the most simple question."
+      ],
+      [
+       "Tính từ ghép: good-looking, well-known",
+       "better-looking / more good-looking; the best-looking / the most good-looking; better-known / more well-known"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4. So sánh bằng (equality)"
+    },
+    {
+     "t": "p",
+     "x": "<b>as + adj/adv + as + danh từ / mệnh đề (thường rút gọn)</b>"
+    },
+    {
+     "t": "ex",
+     "en": "He’s grown so much. He’s as tall as his father now.",
+     "vi": "Cậu ấy lớn quá. Giờ cậu cao bằng bố rồi.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The second game didn’t go as well as the first one.",
+     "vi": "Trận thứ hai không suôn sẻ như trận đầu.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The company is not performing as successfully as it did when Arthur was President.",
+     "vi": "Công ty không hoạt động hiệu quả như thời ông Arthur làm chủ tịch.",
+     "no": null
+    },
+    {
+     "t": "rule",
+     "tag": "① Phủ định",
+     "x": "<b>not as / so + adj/adv + as</b> = ít hơn (= less … than).",
+     "ex": [
+      [
+       "His story is not as / so interesting as her story. (= less interesting than)",
+       "Chuyện của anh ấy không hấp dẫn bằng chuyện của cô ấy."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② The same … as",
+     "x": "<b>the same + (N) + as</b> = bằng nhau.",
+     "ex": [
+      [
+       "Their house is the same height as mine. (= as high as mine)",
+       "Nhà họ cao bằng nhà tôi."
+      ],
+      [
+       "Sam is the same age as John. (= as old as John)",
+       "Sam bằng tuổi John."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Gấp bao nhiêu lần",
+     "x": "<b>twice / three times… as + adj + as</b>.",
+     "ex": [
+      [
+       "The state is at least twice as big as England.",
+       "Bang này lớn gấp ít nhất hai lần nước Anh."
+      ],
+      [
+       "Petrol is four times as expensive as it was a few years ago.",
+       "Xăng đắt gấp bốn lần vài năm trước."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "④ Mức độ khác biệt",
+     "x": "<b>nowhere near / nothing like</b> + as … as → khác biệt lớn; <b>almost / nearly / not quite / roughly / more or less / about</b> + as … as → khác biệt nhỏ; <b>just</b> + as … as → giống nhau.",
+     "ex": [
+      [
+       "The interview was nowhere near as difficult as the written exam.",
+       "Phỏng vấn dễ hơn nhiều so với bài thi viết."
+      ],
+      [
+       "She’s almost as old as I am.",
+       "Cô ấy gần bằng tuổi tôi."
+      ],
+      [
+       "A new phone can be just as expensive as a new computer these days.",
+       "Điện thoại mới có thể đắt như máy tính mới."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑤ Đảo ngữ với as",
+     "x": "<b>Mệnh đề chính, as + trợ động từ / be / modal + chủ ngữ</b>: nói điều tương tự cũng đúng với đối tượng khác, tránh lặp từ.",
+     "ex": [
+      [
+       "My brother has a lot in common with our dad, as do I.",
+       "Anh tôi có nhiều điểm chung với bố, tôi cũng vậy."
+      ],
+      [
+       "She can swim well, as can her sister.",
+       "Cô ấy bơi giỏi, chị cô ấy cũng vậy."
+      ],
+      [
+       "The weather is terrible today, as it was yesterday.",
+       "Hôm nay thời tiết tệ, hôm qua cũng vậy. (với it: as + it + trợ động từ)"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "5. So sánh với danh từ"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Lượng từ",
+      "So sánh hơn",
+      "So sánh nhất"
+     ],
+     "rows": [
+      [
+       "a lot, much, many",
+       "more + N",
+       "the most + N"
+      ],
+      [
+       "a few (đếm được số nhiều)",
+       "fewer + N đếm được số nhiều",
+       "the fewest + N đếm được số nhiều"
+      ],
+      [
+       "a little (không đếm được)",
+       "less + N không đếm được",
+       "the least + N không đếm được"
+      ]
+     ]
+    },
+    {
+     "t": "ex",
+     "en": "I’m getting more money for my new job than my old one.",
+     "vi": "Việc mới tôi kiếm nhiều tiền hơn việc cũ.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "There used to be less air pollution in the city.",
+     "vi": "Trước đây thành phố ít ô nhiễm không khí hơn.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Fewer people are interested in printed newspapers than in the past.",
+     "vi": "Ít người thích báo giấy hơn trước.",
+     "no": null
+    },
+    {
+     "t": "p",
+     "x": "Có thể thêm <b>a lot / many</b> trước <b>more / fewer + N số nhiều</b>, và <b>a lot / much</b> trước <b>more / less + N không đếm được</b>."
+    },
+    {
+     "t": "ex",
+     "en": "A lot more opportunities are available for graduates.",
+     "vi": "Sinh viên tốt nghiệp có nhiều cơ hội hơn hẳn.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "People eat much more food than they should.",
+     "vi": "Người ta ăn nhiều thức ăn hơn mức cần thiết.",
+     "no": null
+    },
+    {
+     "t": "h",
+     "x": "6. Lỗi người học hay gặp"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Sai",
+      "Đúng",
+      "Lý do"
+     ],
+     "rows": [
+      [
+       "more taller",
+       "taller",
+       "Không dùng cả more và -er"
+      ],
+      [
+       "the most tallest",
+       "the tallest",
+       "Không dùng cả most và -est"
+      ],
+      [
+       "more interesting that",
+       "more interesting than",
+       "So sánh dùng than"
+      ],
+      [
+       "as taller as",
+       "as tall as",
+       "as … as dùng dạng gốc"
+      ],
+      [
+       "the same size with",
+       "the same size as",
+       "the same … as"
+      ],
+      [
+       "more better",
+       "better",
+       "better đã là so sánh hơn"
+      ],
+      [
+       "less friends",
+       "fewer friends",
+       "Đếm được → fewer"
+      ],
+      [
+       "elder than me",
+       "older than me",
+       "Chỉ dùng older với than"
+      ],
+      [
+       "the most you learn",
+       "the more you learn",
+       "So sánh kép: the + so sánh hơn"
+      ],
+      [
+       "more hot and more hot",
+       "hotter and hotter",
+       "Tính từ ngắn: adj-er and adj-er"
+      ],
+      [
+       "the better restaurant in town",
+       "the best restaurant in town",
+       "Từ 3 đối tượng trở lên: so sánh nhất"
+      ],
+      [
+       "not so tall than",
+       "not as tall as",
+       "not as / so … as"
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    [
+     "So sánh hơn (ngắn)",
+     "adj-er + than",
+     "faster than; bigger; happier; larger"
+    ],
+    [
+     "So sánh hơn (dài)",
+     "more + adj/adv + than",
+     "more useful than; more quickly"
+    ],
+    [
+     "Nhấn mạnh",
+     "much / far / a lot + so sánh hơn; a little / slightly / rather",
+     "far older; a little later"
+    ],
+    [
+     "Sau than",
+     "than me (thân mật); than I am (trang trọng)",
+     "stronger than me / than I am"
+    ],
+    [
+     "So sánh kép",
+     "the + comp …, the + comp …",
+     "The colder it is, the hungrier I get."
+    ],
+    [
+     "Càng ngày càng",
+     "adj-er and adj-er; more and more adj",
+     "hotter and hotter; more and more interested"
+    ],
+    [
+     "So sánh nhất",
+     "the adj-est / the most adj + N + in / of",
+     "the oldest building in the city"
+    ],
+    [
+     "Mở rộng",
+     "by far, ever, one of the + sup + N số nhiều, that + hoàn thành, to V",
+     "one of the most intelligent people I have met"
+    ],
+    [
+     "Bỏ the",
+     "sau danh từ, sau tính từ sở hữu / sở hữu cách",
+     "My highest score; Britain’s oldest person"
+    ],
+    [
+     "Bất quy tắc",
+     "good-better-best; bad-worse-worst; much-more-most; little-less-least; far-farther/further",
+     "best, worst"
+    ],
+    [
+     "older / elder",
+     "chỉ dùng older với than",
+     "three years older than me"
+    ],
+    [
+     "2 âm tiết hai cách",
+     "quiet, clever, simple, narrow, polite…",
+     "quieter / more quiet"
+    ],
+    [
+     "So sánh bằng",
+     "as + adj/adv + as; not as/so … as",
+     "as tall as his father"
+    ],
+    [
+     "The same … as",
+     "the same + N + as",
+     "the same age as John"
+    ],
+    [
+     "Gấp bao nhiêu lần",
+     "twice / three times as … as",
+     "four times as expensive as"
+    ],
+    [
+     "Mức khác biệt",
+     "nowhere near / almost / just + as … as",
+     "nowhere near as difficult as"
+    ],
+    [
+     "Đảo ngữ as",
+     "…, as + aux + S",
+     "She can swim well, as can her sister."
+    ],
+    [
+     "So sánh danh từ",
+     "more N; fewer + đếm được; less + không đếm được; the most / the fewest / the least",
+     "fewer people; less traffic"
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: Hình thức so sánh hơn",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "fast → ____",
+       "o": [
+        "faster",
+        "more fast",
+        "fastest",
+        "most fast"
+       ],
+       "a": 0,
+       "exp": "Tính từ ngắn + -er."
+      },
+      {
+       "t": "mcq",
+       "q": "big → ____",
+       "o": [
+        "biger",
+        "more big",
+        "bigest",
+        "bigger"
+       ],
+       "a": 3,
+       "exp": "Gấp đôi phụ âm."
+      },
+      {
+       "t": "mcq",
+       "q": "happy → ____",
+       "o": [
+        "happyer",
+        "more happy",
+        "happier",
+        "happiest"
+       ],
+       "a": 2,
+       "exp": "Đổi y → i."
+      },
+      {
+       "t": "mcq",
+       "q": "beautiful → ____",
+       "o": [
+        "beautifuler",
+        "more beautiful",
+        "most beautiful",
+        "beautifulest"
+       ],
+       "a": 1,
+       "exp": "Tính từ dài → more."
+      },
+      {
+       "t": "mcq",
+       "q": "large → ____",
+       "o": [
+        "largeer",
+        "larger",
+        "more large",
+        "larges"
+       ],
+       "a": 1,
+       "exp": "Tận cùng -e chỉ thêm -r."
+      },
+      {
+       "t": "mcq",
+       "q": "quietly → ____",
+       "o": [
+        "more quietly",
+        "quietlier",
+        "most quietly",
+        "quietlyer"
+       ],
+       "a": 0,
+       "exp": "Trạng từ đuôi -ly → more."
+      },
+      {
+       "t": "mcq",
+       "q": "thin → ____",
+       "o": [
+        "thiner",
+        "more thin",
+        "thinnest",
+        "thinner"
+       ],
+       "a": 3,
+       "exp": "Gấp đôi phụ âm."
+      },
+      {
+       "t": "mcq",
+       "q": "narrow → ____",
+       "o": [
+        "narrowwer",
+        "most narrow",
+        "narrower",
+        "narrowest"
+       ],
+       "a": 2,
+       "exp": "narrow + er (w không gấp đôi)."
+      },
+      {
+       "t": "mcq",
+       "q": "useful → ____",
+       "o": [
+        "usefuller",
+        "most useful",
+        "more useful",
+        "usefulest"
+       ],
+       "a": 2,
+       "exp": "Tính từ dài."
+      },
+      {
+       "t": "mcq",
+       "q": "simple → ____",
+       "o": [
+        "simplier",
+        "simpler",
+        "more simpler",
+        "simplest"
+       ],
+       "a": 1,
+       "exp": "Tận cùng -le + r."
+      },
+      {
+       "t": "mcq",
+       "q": "pretty → ____",
+       "o": [
+        "prettier",
+        "prettyer",
+        "prettiest",
+        "most pretty"
+       ],
+       "a": 0,
+       "exp": "y → ier."
+      },
+      {
+       "t": "mcq",
+       "q": "tired → ____",
+       "o": [
+        "tireder",
+        "most tired",
+        "tiredest",
+        "more tired"
+       ],
+       "a": 3,
+       "exp": "tired dùng more."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Cấu trúc so sánh hơn",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "The giraffe is ____ the man.",
+       "o": [
+        "more tall than",
+        "taller than",
+        "tallest than",
+        "taller as"
+       ],
+       "a": 1,
+       "exp": "adj-er + than."
+      },
+      {
+       "t": "mcq",
+       "q": "This book is ____ I expected.",
+       "o": [
+        "more interesting than",
+        "interestinger than",
+        "most interesting than",
+        "more interesting as"
+       ],
+       "a": 0,
+       "exp": "more + adj dài + than."
+      },
+      {
+       "t": "mcq",
+       "q": "He is stronger than ____. (ít trang trọng)",
+       "o": [
+        "I",
+        "my",
+        "mine",
+        "me"
+       ],
+       "a": 3,
+       "exp": "Sau than dùng tân ngữ."
+      },
+      {
+       "t": "mcq",
+       "q": "He is stronger than ____. (trang trọng)",
+       "o": [
+        "me am",
+        "my am",
+        "I am",
+        "mine am"
+       ],
+       "a": 2,
+       "exp": "Chủ ngữ + trợ động từ."
+      },
+      {
+       "t": "mcq",
+       "q": "Her boyfriend is ____ older than her. (rất nhiều)",
+       "o": [
+        "very",
+        "so",
+        "much",
+        "most"
+       ],
+       "a": 2,
+       "exp": "much + so sánh hơn."
+      },
+      {
+       "t": "mcq",
+       "q": "He finds physics ____ more difficult than other subjects.",
+       "o": [
+        "very",
+        "far",
+        "most",
+        "too"
+       ],
+       "a": 1,
+       "exp": "far + so sánh hơn."
+      },
+      {
+       "t": "mcq",
+       "q": "I got up ____ later than usual. (một chút)",
+       "o": [
+        "a little",
+        "a lot of",
+        "very",
+        "most"
+       ],
+       "a": 0,
+       "exp": "a little + so sánh hơn."
+      },
+      {
+       "t": "mcq",
+       "q": "The job was more difficult than ____. (rút gọn)",
+       "o": [
+        "expect",
+        "expecting",
+        "to expect",
+        "expected"
+       ],
+       "a": 3,
+       "exp": "Rút gọn mệnh đề sau than."
+      },
+      {
+       "t": "mcq",
+       "q": "They had more money than ____. (ít trang trọng)",
+       "o": [
+        "we",
+        "our",
+        "ours",
+        "us"
+       ],
+       "a": 3,
+       "exp": "Tân ngữ."
+      },
+      {
+       "t": "mcq",
+       "q": "They had more money than ____ did. (trang trọng)",
+       "o": [
+        "us",
+        "our",
+        "we",
+        "ours"
+       ],
+       "a": 2,
+       "exp": "Chủ ngữ + did."
+      },
+      {
+       "t": "mcq",
+       "q": "In spring, sparrows are more common than ____ other birds.",
+       "o": [
+        "every",
+        "any",
+        "all",
+        "some"
+       ],
+       "a": 1,
+       "exp": "any other + N."
+      },
+      {
+       "t": "mcq",
+       "q": "She is ____ than her sister.",
+       "o": [
+        "more intelligent",
+        "intelligenter",
+        "most intelligent",
+        "more intelligently"
+       ],
+       "a": 0,
+       "exp": "Tính từ dài."
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: So sánh nhất",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Joe used to be ____ runner in the class.",
+       "o": [
+        "slowest",
+        "more slow",
+        "the slowest",
+        "the most slow"
+       ],
+       "a": 2,
+       "exp": "the + adj-est."
+      },
+      {
+       "t": "mcq",
+       "q": "Sheila is ____ girl in the family.",
+       "o": [
+        "the beautifulest",
+        "the most beautiful",
+        "the more beautiful",
+        "beautifullest"
+       ],
+       "a": 1,
+       "exp": "the most + adj dài."
+      },
+      {
+       "t": "mcq",
+       "q": "The castle is the oldest building ____ the city.",
+       "o": [
+        "in",
+        "of",
+        "at",
+        "on"
+       ],
+       "a": 0,
+       "exp": "in + nơi chốn."
+      },
+      {
+       "t": "mcq",
+       "q": "It’s the hottest ____ the three days.",
+       "o": [
+        "in",
+        "at",
+        "on",
+        "of"
+       ],
+       "a": 3,
+       "exp": "of + tập hợp xác định."
+      },
+      {
+       "t": "mcq",
+       "q": "She is one of the most ____ people I have ever met.",
+       "o": [
+        "intelligently",
+        "intelligence",
+        "more intelligent",
+        "intelligent"
+       ],
+       "a": 3,
+       "exp": "one of the most + adj + N số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "This is the greatest song ____.",
+       "o": [
+        "yet",
+        "still",
+        "ever",
+        "already"
+       ],
+       "a": 2,
+       "exp": "ever nhấn mạnh."
+      },
+      {
+       "t": "mcq",
+       "q": "They are ____ the smartest students in the class.",
+       "o": [
+        "by long",
+        "by far",
+        "far by",
+        "by much"
+       ],
+       "a": 1,
+       "exp": "by far + so sánh nhất."
+      },
+      {
+       "t": "mcq",
+       "q": "It was the biggest fire that anyone ____ ever seen.",
+       "o": [
+        "had",
+        "has",
+        "have",
+        "was"
+       ],
+       "a": 0,
+       "exp": "Mệnh đề that dùng hoàn thành."
+      },
+      {
+       "t": "mcq",
+       "q": "Who was the oldest person ____ in the marathon?",
+       "o": [
+        "to compete",
+        "who competing",
+        "what compete",
+        "competed to"
+       ],
+       "a": 0,
+       "exp": "Superlative + to V."
+      },
+      {
+       "t": "mcq",
+       "q": "Revenue from bananas was ____ in the UK.",
+       "o": [
+        "higher",
+        "more high",
+        "the more high",
+        "highest"
+       ],
+       "a": 3,
+       "exp": "Bỏ the sau danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "My ____ score was 10.",
+       "o": [
+        "the highest",
+        "higher",
+        "highest",
+        "most high"
+       ],
+       "a": 2,
+       "exp": "Sau tính từ sở hữu không dùng the."
+      },
+      {
+       "t": "mcq",
+       "q": "What’s the ____ decision you’ve ever had to make?",
+       "o": [
+        "importantest",
+        "most important",
+        "more important",
+        "most importantly"
+       ],
+       "a": 1,
+       "exp": "the most + adj dài."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: So sánh bằng",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "He is as tall ____ his father now.",
+       "o": [
+        "than",
+        "like",
+        "that",
+        "as"
+       ],
+       "a": 3,
+       "exp": "as … as."
+      },
+      {
+       "t": "mcq",
+       "q": "The second game didn’t go as ____ as the first one.",
+       "o": [
+        "good",
+        "better",
+        "well",
+        "best"
+       ],
+       "a": 2,
+       "exp": "Trạng từ → well."
+      },
+      {
+       "t": "mcq",
+       "q": "His story is not as ____ as her story.",
+       "o": [
+        "more interesting",
+        "interesting",
+        "interestinger",
+        "interestingly"
+       ],
+       "a": 1,
+       "exp": "not as + adj gốc + as."
+      },
+      {
+       "t": "mcq",
+       "q": "Their house is the same height ____ mine.",
+       "o": [
+        "as",
+        "than",
+        "to",
+        "like"
+       ],
+       "a": 0,
+       "exp": "the same … as."
+      },
+      {
+       "t": "mcq",
+       "q": "Sam is the same ____ as John.",
+       "o": [
+        "age",
+        "old",
+        "aged",
+        "ages"
+       ],
+       "a": 0,
+       "exp": "the same age as."
+      },
+      {
+       "t": "mcq",
+       "q": "The state is at least ____ as big as England.",
+       "o": [
+        "two",
+        "second",
+        "double as",
+        "twice"
+       ],
+       "a": 3,
+       "exp": "twice as … as."
+      },
+      {
+       "t": "mcq",
+       "q": "Petrol is four ____ as expensive as it was.",
+       "o": [
+        "time",
+        "fold",
+        "times",
+        "multiples"
+       ],
+       "a": 2,
+       "exp": "four times as … as."
+      },
+      {
+       "t": "mcq",
+       "q": "The interview was nowhere near ____ difficult as the written exam.",
+       "o": [
+        "than",
+        "as",
+        "more",
+        "very"
+       ],
+       "a": 1,
+       "exp": "nowhere near as … as."
+      },
+      {
+       "t": "mcq",
+       "q": "She’s almost ____ old as I am.",
+       "o": [
+        "than",
+        "as",
+        "more",
+        "most"
+       ],
+       "a": 1,
+       "exp": "almost as … as."
+      },
+      {
+       "t": "mcq",
+       "q": "A new phone can be ____ as expensive as a new computer.",
+       "o": [
+        "just",
+        "so",
+        "very",
+        "much"
+       ],
+       "a": 0,
+       "exp": "just as … as."
+      },
+      {
+       "t": "mcq",
+       "q": "He is not ____ clever as his brother.",
+       "o": [
+        "more",
+        "than",
+        "most",
+        "as"
+       ],
+       "a": 3,
+       "exp": "not as … as."
+      },
+      {
+       "t": "mcq",
+       "q": "My brother has a lot in common with our dad, as ____ I.",
+       "o": [
+        "does",
+        "am",
+        "do",
+        "have"
+       ],
+       "a": 2,
+       "exp": "as do I."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: So sánh kép",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "The colder it is, the ____ I get.",
+       "o": [
+        "hungrier",
+        "more hungry",
+        "hungriest",
+        "hungry"
+       ],
+       "a": 0,
+       "exp": "the + so sánh hơn."
+      },
+      {
+       "t": "mcq",
+       "q": "The more electricity you use, the ____ your bill will be.",
+       "o": [
+        "high",
+        "highest",
+        "more high",
+        "higher"
+       ],
+       "a": 3,
+       "exp": "the higher."
+      },
+      {
+       "t": "mcq",
+       "q": "The weather is getting ____ and hotter.",
+       "o": [
+        "hot",
+        "more hot",
+        "hotter",
+        "hottest"
+       ],
+       "a": 2,
+       "exp": "adj-er and adj-er."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m getting more and ____ interested in marketing.",
+       "o": [
+        "most",
+        "more",
+        "much",
+        "very"
+       ],
+       "a": 1,
+       "exp": "more and more."
+      },
+      {
+       "t": "mcq",
+       "q": "The more you practise, the ____ you speak.",
+       "o": [
+        "good",
+        "better",
+        "well",
+        "best"
+       ],
+       "a": 1,
+       "exp": "the better."
+      },
+      {
+       "t": "mcq",
+       "q": "The ____ you are, the more people trust you.",
+       "o": [
+        "more generous",
+        "generous",
+        "most generous",
+        "generouser"
+       ],
+       "a": 0,
+       "exp": "the more + adj."
+      },
+      {
+       "t": "mcq",
+       "q": "The harder you work, the ____ you will earn.",
+       "o": [
+        "most",
+        "much",
+        "many",
+        "more"
+       ],
+       "a": 3,
+       "exp": "the more."
+      },
+      {
+       "t": "mcq",
+       "q": "Life in the city is becoming more and ____ expensive.",
+       "o": [
+        "most",
+        "much",
+        "more",
+        "many"
+       ],
+       "a": 2,
+       "exp": "more and more."
+      },
+      {
+       "t": "mcq",
+       "q": "The ____ the better. (nhanh hơn)",
+       "o": [
+        "fast",
+        "fastest",
+        "faster",
+        "more fast"
+       ],
+       "a": 2,
+       "exp": "the faster the better."
+      },
+      {
+       "t": "mcq",
+       "q": "The older he gets, the ____ he becomes.",
+       "o": [
+        "wise",
+        "wiser",
+        "wisest",
+        "more wise"
+       ],
+       "a": 1,
+       "exp": "the wiser."
+      }
+     ]
+    },
+    {
+     "title": "Bài 6: Bất quy tắc, less / least, further, older",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "good → ____ → the best",
+       "o": [
+        "gooder",
+        "better",
+        "more good",
+        "best"
+       ],
+       "a": 1,
+       "exp": "Bất quy tắc."
+      },
+      {
+       "t": "mcq",
+       "q": "bad → ____ → the worst",
+       "o": [
+        "worse",
+        "badder",
+        "more bad",
+        "worst"
+       ],
+       "a": 0,
+       "exp": "Bất quy tắc."
+      },
+      {
+       "t": "mcq",
+       "q": "much / many → ____",
+       "o": [
+        "mucher",
+        "most",
+        "manier",
+        "more"
+       ],
+       "a": 3,
+       "exp": "Bất quy tắc."
+      },
+      {
+       "t": "mcq",
+       "q": "little → ____ → the least",
+       "o": [
+        "littler",
+        "more little",
+        "less",
+        "fewer"
+       ],
+       "a": 2,
+       "exp": "little – less – least."
+      },
+      {
+       "t": "mcq",
+       "q": "It was ____ to the shop than I expected.",
+       "o": [
+        "farer",
+        "more far",
+        "farther",
+        "fartest"
+       ],
+       "a": 2,
+       "exp": "far – farther."
+      },
+      {
+       "t": "mcq",
+       "q": "If you have any ____ problems, let me know.",
+       "o": [
+        "farther",
+        "further",
+        "farthest",
+        "far"
+       ],
+       "a": 1,
+       "exp": "further = thêm nữa."
+      },
+      {
+       "t": "mcq",
+       "q": "She’s three years ____ than me.",
+       "o": [
+        "older",
+        "elder",
+        "oldest",
+        "eldest"
+       ],
+       "a": 0,
+       "exp": "older than."
+      },
+      {
+       "t": "mcq",
+       "q": "This is the ____ test I’ve ever done.",
+       "o": [
+        "baddest",
+        "most bad",
+        "worse",
+        "worst"
+       ],
+       "a": 3,
+       "exp": "bad – worse – worst."
+      },
+      {
+       "t": "mcq",
+       "q": "Getting up in summer is ____ difficult than in winter.",
+       "o": [
+        "least",
+        "fewer",
+        "little",
+        "less"
+       ],
+       "a": 3,
+       "exp": "less … than."
+      },
+      {
+       "t": "mcq",
+       "q": "The ____ damaging power source is also the most expensive.",
+       "o": [
+        "less",
+        "fewest",
+        "least",
+        "lowest"
+       ],
+       "a": 2,
+       "exp": "the least."
+      },
+      {
+       "t": "mcq",
+       "q": "Of all the students, Mai speaks English ____.",
+       "o": [
+        "better",
+        "best",
+        "well",
+        "the good"
+       ],
+       "a": 1,
+       "exp": "well – better – best."
+      },
+      {
+       "t": "mcq",
+       "q": "This room is ____ than that one.",
+       "o": [
+        "quieter",
+        "more quieter",
+        "most quiet",
+        "quietest"
+       ],
+       "a": 0,
+       "exp": "quiet + er."
+      }
+     ]
+    },
+    {
+     "title": "Bài 7: So sánh với danh từ",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "I get ____ money in my new job than in my old one.",
+       "o": [
+        "most",
+        "much",
+        "more",
+        "many"
+       ],
+       "a": 2,
+       "exp": "more + N."
+      },
+      {
+       "t": "mcq",
+       "q": "There is ____ air pollution than before.",
+       "o": [
+        "fewer",
+        "less",
+        "least",
+        "little"
+       ],
+       "a": 1,
+       "exp": "less + N không đếm được."
+      },
+      {
+       "t": "mcq",
+       "q": "____ people read printed newspapers than in the past.",
+       "o": [
+        "Fewer",
+        "Less",
+        "Least",
+        "Little"
+       ],
+       "a": 0,
+       "exp": "fewer + N đếm được."
+      },
+      {
+       "t": "mcq",
+       "q": "Who has the ____ books in the class?",
+       "o": [
+        "more",
+        "many",
+        "mostly",
+        "most"
+       ],
+       "a": 3,
+       "exp": "the most + N."
+      },
+      {
+       "t": "mcq",
+       "q": "She has the ____ free time of all of us.",
+       "o": [
+        "fewest",
+        "less",
+        "little",
+        "least"
+       ],
+       "a": 3,
+       "exp": "the least + N không đếm được."
+      },
+      {
+       "t": "mcq",
+       "q": "He made the ____ mistakes of all.",
+       "o": [
+        "least",
+        "less",
+        "fewest",
+        "little"
+       ],
+       "a": 2,
+       "exp": "the fewest + N đếm được."
+      },
+      {
+       "t": "mcq",
+       "q": "A lot ____ opportunities are available for graduates.",
+       "o": [
+        "most",
+        "more",
+        "much",
+        "many"
+       ],
+       "a": 1,
+       "exp": "a lot more + N."
+      },
+      {
+       "t": "mcq",
+       "q": "People eat much ____ food than they should.",
+       "o": [
+        "more",
+        "most",
+        "many",
+        "mostly"
+       ],
+       "a": 0,
+       "exp": "much more + N."
+      },
+      {
+       "t": "mcq",
+       "q": "We need ____ chairs. There aren’t enough.",
+       "o": [
+        "more",
+        "most",
+        "much",
+        "mostly"
+       ],
+       "a": 0,
+       "exp": "more + N số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "There was ____ traffic this morning than usual.",
+       "o": [
+        "fewer",
+        "least",
+        "fewest",
+        "less"
+       ],
+       "a": 3,
+       "exp": "less + traffic."
+      }
+     ]
+    },
+    {
+     "title": "Bài 8: Tổng hợp so sánh",
+     "lv": 3,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "He is stronger than I ____.",
+       "o": [
+        "me",
+        "is",
+        "be",
+        "am"
+       ],
+       "a": 3,
+       "exp": "than I am."
+      },
+      {
+       "t": "mcq",
+       "q": "They had more money than we ____.",
+       "o": [
+        "does",
+        "are",
+        "did",
+        "do"
+       ],
+       "a": 2,
+       "exp": "than we did."
+      },
+      {
+       "t": "mcq",
+       "q": "She can swim well, as ____ her sister.",
+       "o": [
+        "is",
+        "can",
+        "does",
+        "has"
+       ],
+       "a": 1,
+       "exp": "as can her sister."
+      },
+      {
+       "t": "mcq",
+       "q": "The weather is terrible today, as ____ was yesterday.",
+       "o": [
+        "it",
+        "that",
+        "there",
+        "which"
+       ],
+       "a": 0,
+       "exp": "as it was yesterday."
+      },
+      {
+       "t": "mcq",
+       "q": "He is the youngest person ____ for election.",
+       "o": [
+        "to run",
+        "run",
+        "who running",
+        "ran"
+       ],
+       "a": 0,
+       "exp": "Superlative + to V."
+      },
+      {
+       "t": "mcq",
+       "q": "It’s ____ the best restaurant in town.",
+       "o": [
+        "by long",
+        "far by",
+        "by much",
+        "by far"
+       ],
+       "a": 3,
+       "exp": "by far."
+      },
+      {
+       "t": "mcq",
+       "q": "This is ____ I’ve ever seen.",
+       "o": [
+        "the boringest film",
+        "more boring film",
+        "the most boring film",
+        "the most bored film"
+       ],
+       "a": 2,
+       "exp": "the most + adj dài."
+      },
+      {
+       "t": "mcq",
+       "q": "My ____ result was in maths.",
+       "o": [
+        "the best",
+        "best",
+        "better",
+        "most good"
+       ],
+       "a": 1,
+       "exp": "Sau tính từ sở hữu không có the."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "He’s as taller as his father.",
+        "He’s as tall as his father.",
+        "He’s as tall than his father.",
+        "He’s tall as his father."
+       ],
+       "a": 1,
+       "exp": "as + adj gốc + as."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "She is three years older than me.",
+        "She is three years elder than me.",
+        "She is three years more old than me.",
+        "She is three years oldest than me."
+       ],
+       "a": 0,
+       "exp": "older than."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "The more you read, more you learn.",
+        "The most you read, the most you learn.",
+        "More you read, the more you learn.",
+        "The more you read, the more you learn."
+       ],
+       "a": 3,
+       "exp": "The more …, the more …"
+      },
+      {
+       "t": "mcq",
+       "q": "Tom is not as tall as Jim. Câu nào cùng nghĩa?",
+       "o": [
+        "Tom is taller than Jim.",
+        "Tom is as tall as Jim.",
+        "Tom is shorter than Jim.",
+        "Jim is shorter than Tom."
+       ],
+       "a": 2,
+       "exp": "not as tall as = shorter than."
+      }
+     ]
+    },
+    {
+     "title": "Bài 9: Điền từ (tự gõ đáp án)",
+     "lv": 2,
+     "items": [
+      {
+       "t": "fill",
+       "q": "This box is ___ (heavy) than that one.",
+       "a": [
+        "heavier"
+       ],
+       "exp": "y → ier."
+      },
+      {
+       "t": "fill",
+       "q": "She is the ___ (clever) student in the class.",
+       "a": [
+        "cleverest",
+        "most clever"
+       ],
+       "exp": "clever có hai cách."
+      },
+      {
+       "t": "fill",
+       "q": "Hanoi is ___ (big) than Hue.",
+       "a": [
+        "bigger"
+       ],
+       "exp": "Gấp đôi g."
+      },
+      {
+       "t": "fill",
+       "q": "This is the ___ (good) film I’ve ever seen.",
+       "a": [
+        "best"
+       ],
+       "exp": "good – better – best."
+      },
+      {
+       "t": "fill",
+       "q": "Mai speaks English ___ (fluently) than Nam.",
+       "a": [
+        "more fluently"
+       ],
+       "exp": "Trạng từ -ly → more."
+      },
+      {
+       "t": "fill",
+       "q": "He drives ___ (carefully) than me.",
+       "a": [
+        "more carefully"
+       ],
+       "exp": "more + trạng từ -ly."
+      },
+      {
+       "t": "fill",
+       "q": "My room is as ___ (large) as yours.",
+       "a": [
+        "large"
+       ],
+       "exp": "as + adj gốc + as."
+      },
+      {
+       "t": "fill",
+       "q": "Today is not as ___ (cold) as yesterday.",
+       "a": [
+        "cold"
+       ],
+       "exp": "not as + adj gốc + as."
+      },
+      {
+       "t": "fill",
+       "q": "The weather is getting hotter and ___ (hot).",
+       "a": [
+        "hotter"
+       ],
+       "exp": "adj-er and adj-er."
+      },
+      {
+       "t": "fill",
+       "q": "The ___ (far) you go, the colder it gets.",
+       "a": [
+        "farther",
+        "further"
+       ],
+       "exp": "The + so sánh hơn."
+      },
+      {
+       "t": "fill",
+       "q": "There are ___ (few) students today than yesterday.",
+       "a": [
+        "fewer"
+       ],
+       "exp": "fewer + N đếm được."
+      },
+      {
+       "t": "fill",
+       "q": "We have ___ (little) time than before.",
+       "a": [
+        "less"
+       ],
+       "exp": "less + N không đếm được."
+      },
+      {
+       "t": "fill",
+       "q": "Sam is the same ___ (age) as John.",
+       "a": [
+        "age"
+       ],
+       "exp": "the same age as."
+      },
+      {
+       "t": "fill",
+       "q": "This is the ___ (bad) day of my life.",
+       "a": [
+        "worst"
+       ],
+       "exp": "bad – worse – worst."
+      }
+     ]
+    },
+    {
+     "title": "Bài 10: Tìm và sửa lỗi sai",
+     "lv": 3,
+     "items": [
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "He is more taller than me.",
+       "a": [
+        "He is taller than me."
+       ],
+       "exp": "Không dùng cả more và -er."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "This book is more interesting that that one.",
+       "a": [
+        "This book is more interesting than that one."
+       ],
+       "exp": "So sánh dùng than."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She is the most tallest girl.",
+       "a": [
+        "She is the tallest girl."
+       ],
+       "exp": "Không dùng cả most và -est."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "He is as taller as his brother.",
+       "a": [
+        "He is as tall as his brother."
+       ],
+       "exp": "as + adj gốc + as."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "The Nile is the longest river of the world.",
+       "a": [
+        "The Nile is the longest river in the world."
+       ],
+       "exp": "in + nơi chốn."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "Her English is more better than mine.",
+       "a": [
+        "Her English is better than mine."
+       ],
+       "exp": "better đã là so sánh hơn."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I have less friends than you.",
+       "a": [
+        "I have fewer friends than you."
+       ],
+       "exp": "fewer + N đếm được."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She is elder than me.",
+       "a": [
+        "She is older than me."
+       ],
+       "exp": "Dùng older với than."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "The more you study, the most you learn.",
+       "a": [
+        "The more you study, the more you learn."
+       ],
+       "exp": "the more …, the more …"
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "It is getting more hot and more hot.",
+       "a": [
+        "It is getting hotter and hotter."
+       ],
+       "exp": "adj-er and adj-er."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "He runs fastest than me.",
+       "a": [
+        "He runs faster than me."
+       ],
+       "exp": "so sánh hơn + than."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "This is the better restaurant in town.",
+       "a": [
+        "This is the best restaurant in town."
+       ],
+       "exp": "So sánh nhất."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "My house is the same size with yours.",
+       "a": [
+        "My house is the same size as yours."
+       ],
+       "exp": "the same … as."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She isn’t so tall than her sister.",
+       "a": [
+        "She isn’t as tall as her sister.",
+        "She isn’t so tall as her sister."
+       ],
+       "exp": "not as / so … as."
+      }
+     ]
+    },
+    {
+     "title": "Bài 11: Sắp xếp câu",
+     "lv": 2,
+     "items": [
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "He is stronger than me."
+       ],
+       "vi": "Anh ấy khỏe hơn tôi.",
+       "exp": "adj-er + than."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "This book is more interesting than I expected."
+       ],
+       "vi": "Cuốn sách này thú vị hơn tôi nghĩ.",
+       "exp": "more + adj dài + than.",
+       "x": [
+        "interestinger"
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "She is the most beautiful girl in the family."
+       ],
+       "vi": "Cô ấy là cô gái xinh nhất trong gia đình.",
+       "exp": "the most + adj + in."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "He is as tall as his father."
+       ],
+       "vi": "Anh ấy cao bằng bố.",
+       "exp": "as … as."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "The colder it is, the hungrier I get."
+       ],
+       "vi": "Trời càng lạnh tôi càng đói.",
+       "exp": "So sánh kép."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "It is getting hotter and hotter."
+       ],
+       "vi": "Trời ngày càng nóng.",
+       "exp": "adj-er and adj-er."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "Petrol is four times as expensive as before."
+       ],
+       "vi": "Xăng đắt gấp bốn lần trước.",
+       "exp": "times as … as."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "I have fewer friends than you."
+       ],
+       "vi": "Tôi có ít bạn hơn bạn.",
+       "exp": "fewer + N đếm được."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "This is the greatest song ever."
+       ],
+       "vi": "Đây là bài hát tuyệt nhất từ trước đến giờ.",
+       "exp": "ever."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "She is one of the most intelligent people I know."
+       ],
+       "vi": "Cô ấy là một trong những người thông minh nhất tôi biết.",
+       "exp": "one of the most + adj + N số nhiều."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
