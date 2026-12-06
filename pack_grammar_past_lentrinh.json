@@ -2694,18 +2694,6 @@
       },
       {
        "t": "mcq",
-       "q": "____ he going to school?",
-       "o": [
-        "Was",
-        "Did",
-        "Does",
-        "Were"
-       ],
-       "a": 0,
-       "exp": "Nghi vấn: Was + he + V-ing?"
-      },
-      {
-       "t": "mcq",
        "q": "She ____ working. (phủ định)",
        "o": [
         "don’t",
@@ -2992,18 +2980,6 @@
       },
       {
        "t": "mcq",
-       "q": "At 7 p.m. last night they ____ TV.",
-       "o": [
-        "watch",
-        "are watching",
-        "were watching",
-        "watched"
-       ],
-       "a": 2,
-       "exp": "Thời điểm cụ thể: tiếp diễn."
-      },
-      {
-       "t": "mcq",
        "q": "I ____ the accident while I was cycling. (see)",
        "o": [
         "saw",
@@ -3275,33 +3251,6 @@
       },
       {
        "t": "fill",
-       "q": "Linda ____ (cycle) to school when she saw the accident.",
-       "a": [
-        "was cycling"
-       ],
-       "exp": "Hành động dài bị xen ngang.",
-       "hint": "2 từ"
-      },
-      {
-       "t": "fill",
-       "q": "They were camping when it ____ (start) to rain.",
-       "a": [
-        "started"
-       ],
-       "exp": "Hành động ngắn xen vào.",
-       "hint": "1 từ"
-      },
-      {
-       "t": "fill",
-       "q": "She ____ (do) the dishes while I was listening to music.",
-       "a": [
-        "was doing"
-       ],
-       "exp": "Hai hành động cùng lúc.",
-       "hint": "2 từ"
-      },
-      {
-       "t": "fill",
        "q": "I ____ (phone) you four times last night.",
        "a": [
         "phoned"
@@ -3330,24 +3279,6 @@
       },
       {
        "t": "fill",
-       "q": "We ____ (cook) all morning because we had 15 guests.",
-       "a": [
-        "were cooking"
-       ],
-       "exp": "Nhấn mạnh sự kéo dài.",
-       "hint": "2 từ"
-      },
-      {
-       "t": "fill",
-       "q": "I ____ (know) the answer. (stative)",
-       "a": [
-        "knew"
-       ],
-       "exp": "know là động từ trạng thái, không tiếp diễn.",
-       "hint": "1 từ"
-      },
-      {
-       "t": "fill",
        "q": "She was ____ losing her keys! (phàn nàn: forever / always)",
        "a": [
         "always",
@@ -3355,15 +3286,6 @@
         "constantly"
        ],
        "exp": "always/forever/constantly + tiếp diễn quá khứ = phàn nàn.",
-       "hint": "1 từ"
-      },
-      {
-       "t": "fill",
-       "q": "I was reading when the phone ____ (ring).",
-       "a": [
-        "rang"
-       ],
-       "exp": "ring – rang, hành động ngắn xen vào.",
        "hint": "1 từ"
       },
       {

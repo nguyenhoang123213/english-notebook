@@ -1439,18 +1439,6 @@
       },
       {
        "t": "mcq",
-       "q": "Dinner will be ready ____ ten minutes. (sau)",
-       "o": [
-        "within",
-        "for",
-        "in",
-        "by"
-       ],
-       "a": 2,
-       "exp": "in + khoảng thời gian."
-      },
-      {
-       "t": "mcq",
        "q": "The customers will receive a refund ____ three days. (trong vòng)",
        "o": [
         "for",
@@ -2891,24 +2879,6 @@
       {
        "t": "fix",
        "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
-       "s": "She depends of her parents.",
-       "a": [
-        "She depends on her parents."
-       ],
-       "exp": "depend on."
-      },
-      {
-       "t": "fix",
-       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
-       "s": "He is married with a doctor.",
-       "a": [
-        "He is married to a doctor."
-       ],
-       "exp": "married to."
-      },
-      {
-       "t": "fix",
-       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
        "s": "I’ll see you at Sunday.",
        "a": [
         "I’ll see you on Sunday."
@@ -2923,15 +2893,6 @@
         "The meeting starts at 9 a.m."
        ],
        "exp": "Giờ → at."
-      },
-      {
-       "t": "fix",
-       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
-       "s": "They are waiting the bus.",
-       "a": [
-        "They are waiting for the bus."
-       ],
-       "exp": "wait for."
       },
       {
        "t": "fix",
@@ -2979,27 +2940,6 @@
        "t": "order",
        "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
        "a": [
-        "The bank is opposite the supermarket."
-       ],
-       "vi": "Ngân hàng đối diện siêu thị.",
-       "exp": "opposite."
-      },
-      {
-       "t": "order",
-       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
-       "a": [
-        "She has lived here since 2015."
-       ],
-       "vi": "Cô ấy sống ở đây từ năm 2015.",
-       "exp": "since + mốc.",
-       "x": [
-        "for"
-       ]
-      },
-      {
-       "t": "order",
-       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
-       "a": [
         "We are looking forward to meeting you."
        ],
        "vi": "Chúng tôi mong được gặp bạn.",
@@ -3018,28 +2958,10 @@
        "t": "order",
        "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
        "a": [
-        "The picture is hanging on the wall."
-       ],
-       "vi": "Bức tranh đang treo trên tường.",
-       "exp": "on the wall."
-      },
-      {
-       "t": "order",
-       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
-       "a": [
         "Submit your report by Friday."
        ],
        "vi": "Hãy nộp báo cáo trước thứ Sáu.",
        "exp": "by = hạn chót."
-      },
-      {
-       "t": "order",
-       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
-       "a": [
-        "She is afraid of dogs."
-       ],
-       "vi": "Cô ấy sợ chó.",
-       "exp": "afraid of."
       },
       {
        "t": "order",

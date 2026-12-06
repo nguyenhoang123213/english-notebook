@@ -2826,15 +2826,6 @@
       },
       {
        "t": "fill",
-       "q": "I ____ ____ ____ finish the test on time. (was able to, 1 lần cụ thể)",
-       "a": [
-        "was able to"
-       ],
-       "exp": "Thành tựu cụ thể quá khứ: was able to.",
-       "hint": "3 từ"
-      },
-      {
-       "t": "fill",
        "q": "You ____ smoke in the hospital. It is forbidden.",
        "a": [
         "mustn’t",
@@ -2872,33 +2863,6 @@
         "Shall"
        ],
        "exp": "Shall I…? dùng để đề nghị/xin ý kiến.",
-       "hint": "1 từ"
-      },
-      {
-       "t": "fill",
-       "q": "She won’t ____ ____ ____ concentrate in this noise.",
-       "a": [
-        "be able to"
-       ],
-       "exp": "Sau will không dùng can; dùng be able to.",
-       "hint": "3 từ"
-      },
-      {
-       "t": "fill",
-       "q": "We would love ____ hear you sing.",
-       "a": [
-        "to"
-       ],
-       "exp": "would love + to Vinf.",
-       "hint": "1 từ"
-      },
-      {
-       "t": "fill",
-       "q": "I’d rather ____ at home than go out. (stay)",
-       "a": [
-        "stay"
-       ],
-       "exp": "would rather + Vinf không to.",
        "hint": "1 từ"
       },
       {

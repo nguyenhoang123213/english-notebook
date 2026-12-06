@@ -1096,15 +1096,6 @@
       },
       {
        "t": "fill",
-       "q": "Water ____ (boil) at 100 degrees Celsius.",
-       "a": [
-        "boils"
-       ],
-       "exp": "Sự thật hiển nhiên.",
-       "hint": "1 từ"
-      },
-      {
-       "t": "fill",
        "q": "My father ____ (fix) bikes. ",
        "a": [
         "fixes"
@@ -2786,15 +2777,6 @@
         "freezes"
        ],
        "exp": "Sự thật khoa học.",
-       "hint": "1 từ"
-      },
-      {
-       "t": "fill",
-       "q": "I ____ (think) you are right.",
-       "a": [
-        "think"
-       ],
-       "exp": "think = tin rằng (trạng thái): Hiện tại đơn.",
        "hint": "1 từ"
       },
       {

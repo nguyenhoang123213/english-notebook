@@ -2251,33 +2251,6 @@
       {
        "t": "fix",
        "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
-       "s": "This table is long three meters.",
-       "a": [
-        "This table is three meters long."
-       ],
-       "exp": "Số đo đứng trước tính từ."
-      },
-      {
-       "t": "fix",
-       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
-       "s": "The rich is not always happy.",
-       "a": [
-        "The rich are not always happy."
-       ],
-       "exp": "the + adj → số nhiều."
-      },
-      {
-       "t": "fix",
-       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
-       "s": "She trains dogs for blind.",
-       "a": [
-        "She trains dogs for the blind."
-       ],
-       "exp": "the + adj."
-      },
-      {
-       "t": "fix",
-       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
        "s": "It is a illegal act.",
        "a": [
         "It is an illegal act."
@@ -2292,15 +2265,6 @@
         "He is very impatient."
        ],
        "exp": "im- + patient."
-      },
-      {
-       "t": "fix",
-       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
-       "s": "The students found the test easily.",
-       "a": [
-        "The students found the test easy."
-       ],
-       "exp": "find + O + adj."
       },
       {
        "t": "fix",

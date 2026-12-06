@@ -1969,14 +1969,6 @@
       },
       {
        "t": "fill",
-       "q": "The weather is getting hotter and ___ (hot).",
-       "a": [
-        "hotter"
-       ],
-       "exp": "adj-er and adj-er."
-      },
-      {
-       "t": "fill",
        "q": "The ___ (far) you go, the colder it gets.",
        "a": [
         "farther",
@@ -1999,14 +1991,6 @@
         "less"
        ],
        "exp": "less + N không đếm được."
-      },
-      {
-       "t": "fill",
-       "q": "Sam is the same ___ (age) as John.",
-       "a": [
-        "age"
-       ],
-       "exp": "the same age as."
       },
       {
        "t": "fill",

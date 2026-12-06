@@ -1,0 +1,2522 @@
+{
+ "format": "len-trinh-pack",
+ "version": 1,
+ "grammar": [
+  {
+   "id": "gm-pronouns",
+   "title": "Pronouns",
+   "vi": "Đại từ",
+   "band": "A2–C1",
+   "intro": "Đại từ nhân xưng (kể cả it giả), sở hữu, phản thân, bất định (some-/any-/no-/every-, one/ones), chỉ định (that of, those who) và tương hỗ.",
+   "theory": [
+    {
+     "t": "h",
+     "x": "1. Đại từ là gì?"
+    },
+    {
+     "t": "p",
+     "x": "Đại từ (pronoun) là từ <b>thay thế cho danh từ hoặc cụm danh từ</b> để tránh lặp lại và làm câu gọn hơn. Có 6 nhóm: <b>nhân xưng, sở hữu, phản thân, bất định, chỉ định, tương hỗ</b>."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Loại",
+      "Từ tiêu biểu",
+      "Dùng để"
+     ],
+     "rows": [
+      [
+       "Nhân xưng (personal)",
+       "I, you, he, she, it, we, they / me, him, her, us, them",
+       "Thay danh từ chỉ người, vật làm chủ ngữ hoặc tân ngữ"
+      ],
+      [
+       "Sở hữu (possessive)",
+       "mine, yours, his, hers, ours, theirs",
+       "Chỉ vật thuộc về ai, đứng một mình"
+      ],
+      [
+       "Phản thân (reflexive)",
+       "myself, yourself, himself, herself, itself, ourselves, yourselves, themselves",
+       "Hành động quay lại chủ ngữ, hoặc nhấn mạnh"
+      ],
+      [
+       "Bất định (indefinite)",
+       "someone, anything, nobody, everything, none, each, one / ones…",
+       "Chỉ người, vật không xác định"
+      ],
+      [
+       "Chỉ định (demonstrative)",
+       "this, that, these, those",
+       "Chỉ người, vật gần hoặc xa"
+      ],
+      [
+       "Tương hỗ (reciprocal)",
+       "each other, one another",
+       "Chỉ quan hệ qua lại: nhau, lẫn nhau"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2. Đại từ nhân xưng (personal pronouns)"
+    },
+    {
+     "t": "h3",
+     "x": "2.1. Hình thức"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Ngôi",
+      "Số",
+      "Chủ ngữ",
+      "Tân ngữ",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "Thứ nhất",
+       "Số ít",
+       "I",
+       "me",
+       "tôi"
+      ],
+      [
+       "Thứ nhất",
+       "Số nhiều",
+       "we",
+       "us",
+       "chúng tôi / chúng ta"
+      ],
+      [
+       "Thứ hai",
+       "Số ít và nhiều",
+       "you",
+       "you",
+       "bạn / các bạn"
+      ],
+      [
+       "Thứ ba",
+       "Số ít",
+       "he / she / it",
+       "him / her / it",
+       "anh ấy / cô ấy / nó"
+      ],
+      [
+       "Thứ ba",
+       "Số nhiều",
+       "they",
+       "them",
+       "họ / chúng"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "2.2. Cách dùng"
+    },
+    {
+     "t": "rule",
+     "tag": "① Thay danh từ",
+     "x": "Dùng để tránh lặp lại chính xác danh từ, cụm danh từ đã nhắc.",
+     "ex": [
+      [
+       "Peter complained to the chef about the meal. She wasn’t very helpful, so he spoke to the manager.",
+       "Peter phàn nàn với đầu bếp về món ăn. Cô ấy không giải quyết được nên anh ấy nói chuyện với quản lý. (she = the chef, he = Peter)"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Chủ ngữ",
+     "x": "Đứng trước động từ chính, làm chủ ngữ.",
+     "ex": [
+      [
+       "She loves playing basketball.",
+       "Cô ấy thích chơi bóng rổ."
+      ],
+      [
+       "They don’t finish the lesson until 4 o’clock.",
+       "Họ không kết thúc buổi học cho tới 4 giờ."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Tân ngữ",
+     "x": "Đứng sau động từ hoặc giới từ. Tân ngữ trực tiếp nhận hành động; tân ngữ gián tiếp là người được nhận.",
+     "ex": [
+      [
+       "When each passenger arrives, we ask them to fill in a form.",
+       "Khi mỗi hành khách tới, chúng tôi yêu cầu họ điền một phiếu. (tân ngữ trực tiếp)"
+      ],
+      [
+       "Ms Lucy loves this cake. I will buy one for her.",
+       "Tôi sẽ mua cho cô ấy một cái. (tân ngữ gián tiếp, sau giới từ for)"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Sau giới từ và khi có hai người cùng làm tân ngữ, phải dùng dạng tân ngữ: <i>between you and <b>me</b></i>, <i>She gave it to Tom and <b>me</b></i>. Làm chủ ngữ thì nói <i>Tom and <b>I</b> went out</i> (không nói <i>Me and Tom went</i> trong văn viết chuẩn)."
+    },
+    {
+     "t": "h3",
+     "x": "2.3. Đại từ “it”"
+    },
+    {
+     "t": "rule",
+     "tag": "① Thay vật, con vật, em bé",
+     "x": "Thay danh từ chỉ vật, con vật, hoặc em bé khi chưa biết hay không cần nói giới tính.",
+     "ex": [
+      [
+       "My computer isn’t working. It crashed again.",
+       "Máy tính của tôi không chạy. Nó lại hỏng rồi."
+      ],
+      [
+       "The baby next door kept me awake. It cried all night.",
+       "Đứa bé nhà bên làm tôi không ngủ được. Nó khóc cả đêm."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Thay hành động, tình huống, ý",
+     "x": "It thay cho một từ, cụm từ, mệnh đề hoặc cả câu đã nói tới.",
+     "ex": [
+      [
+       "We spent three weeks in Malaysia. It was a wonderful vacation.",
+       "Chúng tôi dành 3 tuần ở Malaysia. Đó là một kỳ nghỉ tuyệt vời. (it = three weeks in Malaysia)"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Chủ ngữ giả (empty subject)",
+     "x": "It không mang nghĩa, chỉ đứng ở vị trí chủ ngữ khi nói về thời tiết, thời gian, nhiệt độ, khoảng cách, hoặc để nhấn mạnh một thành phần (câu chẻ: It is … that/who …).",
+     "ex": [
+      [
+       "It is raining!",
+       "Trời đang mưa!"
+      ],
+      [
+       "It’s 5 p.m.",
+       "Bây giờ là 5 giờ chiều."
+      ],
+      [
+       "It was him who saved her life.",
+       "Chính anh ta là người cứu mạng cô ấy."
+      ],
+      [
+       "It was three weeks later that he heard the news.",
+       "Đến ba tuần sau anh ta mới hay tin."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "④ Tân ngữ giả",
+     "x": "Dùng <b>it</b> làm tân ngữ tạm, sau đó là tính từ hoặc danh từ, rồi mới tới cụm từ hoặc mệnh đề là tân ngữ thật. Mẫu: <b>find / think / make + it + adj + to V / that…</b>.",
+     "ex": [
+      [
+       "I find it hard to understand.",
+       "Tôi thấy khó hiểu."
+      ],
+      [
+       "Mary thinks it funny that James has taken up tennis.",
+       "Mary thấy việc James chơi tennis thật buồn cười."
+      ],
+      [
+       "I would appreciate it if you would keep me informed.",
+       "Tôi sẽ rất cảm kích nếu bạn liên tục cập nhật tin tức cho tôi."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "3. Đại từ sở hữu (possessive pronouns)"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Đại từ nhân xưng",
+      "Tính từ sở hữu (+ N)",
+      "Đại từ sở hữu (không N)"
+     ],
+     "rows": [
+      [
+       "I",
+       "my",
+       "mine"
+      ],
+      [
+       "you",
+       "your",
+       "yours"
+      ],
+      [
+       "he",
+       "his",
+       "his"
+      ],
+      [
+       "she",
+       "her",
+       "hers"
+      ],
+      [
+       "we",
+       "our",
+       "ours"
+      ],
+      [
+       "they",
+       "their",
+       "theirs"
+      ],
+      [
+       "it",
+       "its",
+       "(rất ít dùng)"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "① Không có danh từ theo sau",
+     "x": "Đại từ sở hữu thay cho <b>tính từ sở hữu + danh từ</b>.",
+     "ex": [
+      [
+       "Is that your bike? It’s very similar to mine.",
+       "Đó là xe của bạn à? Nó rất giống xe của tôi. (mine = my bike)"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Không đứng sau mạo từ",
+     "x": "Không dùng the hers, a mine.",
+     "ex": [
+      [
+       "These books are hers. (KHÔNG: the hers)",
+       "Những cuốn sách này là của cô ấy."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ N + of + đại từ sở hữu",
+     "x": "Cấu trúc sở hữu kép, đi với a / some / this / that / these / those…",
+     "ex": [
+      [
+       "A friend of mine told me that all of the tickets have sold out.",
+       "Một người bạn của tôi nói tất cả vé đã bán hết."
+      ],
+      [
+       "Can I borrow some magazines of yours?",
+       "Tôi mượn vài tờ tạp chí của bạn được không?"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "Không có dấu phẩy trên: <i>yours, hers, ours, theirs</i> (KHÔNG viết your’s, her’s, our’s, their’s)."
+    },
+    {
+     "t": "h",
+     "x": "4. Đại từ phản thân (reflexive pronouns)"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Đại từ nhân xưng",
+      "Đại từ phản thân",
+      "Nghĩa"
+     ],
+     "rows": [
+      [
+       "I",
+       "myself",
+       "tự tôi"
+      ],
+      [
+       "you (số ít)",
+       "yourself",
+       "tự bạn"
+      ],
+      [
+       "he",
+       "himself",
+       "tự anh ấy"
+      ],
+      [
+       "she",
+       "herself",
+       "tự cô ấy"
+      ],
+      [
+       "it",
+       "itself",
+       "tự nó"
+      ],
+      [
+       "we",
+       "ourselves",
+       "tự chúng ta"
+      ],
+      [
+       "you (số nhiều)",
+       "yourselves",
+       "tự các bạn"
+      ],
+      [
+       "they",
+       "themselves",
+       "tự họ"
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "Hậu tố <b>-self</b> (số ít) và <b>-selves</b> (số nhiều). Đúng: <i>themselves</i>. Sai: <i>theirselves, themself, hisself</i>."
+    },
+    {
+     "t": "rule",
+     "tag": "① Chủ ngữ và tân ngữ cùng một đối tượng",
+     "x": "Hành động quay lại chính chủ ngữ.",
+     "ex": [
+      [
+       "He made himself a cup of tea.",
+       "Anh ấy tự làm cho mình một tách trà."
+      ],
+      [
+       "Agnes looked at herself in the mirror.",
+       "Agnes tự nhìn mình trong gương."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Nhấn mạnh",
+     "x": "Đứng cuối câu hoặc ngay sau danh từ/đại từ cần nhấn mạnh: chính, tự.",
+     "ex": [
+      [
+       "We decorated the house ourselves.",
+       "Chúng tôi tự trang trí ngôi nhà."
+      ],
+      [
+       "My sister herself designed all these clothes.",
+       "Chính chị tôi đã thiết kế tất cả những bộ quần áo này."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ By + đại từ phản thân",
+     "x": "Nghĩa: một mình, không cần ai giúp.",
+     "ex": [
+      [
+       "He loves living by himself. (= alone)",
+       "Anh ấy thích sống một mình."
+      ],
+      [
+       "The children made the entire meal by themselves.",
+       "Bọn trẻ tự nấu cả bữa ăn."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "Một số cụm cố định: <i>enjoy yourself</i> (chúc vui vẻ), <i>help yourself</i> (cứ tự nhiên lấy), <i>behave yourself</i> (cư xử cho đàng hoàng), <i>blame yourself</i> (tự trách). Với wash, shave, dress thường không cần đại từ phản thân: <i>He shaved and got dressed.</i>"
+    },
+    {
+     "t": "h",
+     "x": "5. Đại từ bất định (indefinite pronouns)"
+    },
+    {
+     "t": "p",
+     "x": "Dùng để chỉ người, vật chung chung, không rõ hoặc không cần nói rõ là ai, cái gì."
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Nhóm",
+      "Người (-one / -body)",
+      "Vật (-thing)",
+      "Nơi chốn (-where)"
+     ],
+     "rows": [
+      [
+       "some-",
+       "someone, somebody",
+       "something",
+       "somewhere"
+      ],
+      [
+       "any-",
+       "anyone, anybody",
+       "anything",
+       "anywhere"
+      ],
+      [
+       "no-",
+       "no one, nobody",
+       "nothing",
+       "nowhere"
+      ],
+      [
+       "every-",
+       "everyone, everybody",
+       "everything",
+       "everywhere"
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "5.1. Các lượng từ dùng như đại từ"
+    },
+    {
+     "t": "p",
+     "x": "Some, any, none, both, each, every, all, most, either, neither… khi đứng một mình, <b>không có danh từ theo sau</b>, là đại từ. Nghĩa và cách chia động từ giống khi chúng là từ hạn định."
+    },
+    {
+     "t": "ex",
+     "en": "There are six flats. Each has its own entrance.",
+     "vi": "Có 6 căn hộ. Mỗi căn có lối vào riêng. (each = each flat)",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "The children are in the park. Some are playing hide-and-seek.",
+     "vi": "Bọn trẻ ở công viên. Một vài đứa đang chơi trốn tìm.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "There were two witnesses, but neither would make a statement.",
+     "vi": "Có hai nhân chứng, nhưng cả hai đều không chịu khai.",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>All, both</b> có thể đứng sau trợ động từ, động từ to be, hoặc ngay sau danh từ/đại từ: <i>These cups are all dirty. We can both swim. She invited us both. These buildings all belong to the government.</i>"
+    },
+    {
+     "t": "rule",
+     "tag": "none",
+     "x": "Không ai, không cái nào. Thay thế danh từ đếm được hoặc không đếm được đã nhắc.",
+     "ex": [
+      [
+       "I wanted some cake, but there was none left.",
+       "Tôi muốn ăn bánh nhưng chẳng còn chút nào."
+      ]
+     ]
+    },
+    {
+     "t": "h3",
+     "x": "5.2. Hợp chất với some-, any-, no-, every-"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Từ",
+      "Dùng trong",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "someone, something, somewhere…",
+       "Câu khẳng định; câu hỏi mong nhận Yes; lời mời, yêu cầu",
+       "I know someone who gives piano lessons. Would you like something to drink?"
+      ],
+      [
+       "anyone, anything, anywhere…",
+       "Câu phủ định, câu hỏi thường, mệnh đề if, nghĩa gần như phủ định (hardly, never, without)",
+       "Has anybody seen my bag? I don’t know anybody who speaks Chinese. I’ve hardly been anywhere since Christmas."
+      ],
+      [
+       "no one, nothing, nobody, nowhere",
+       "Nghĩa phủ định (= not + any-). Động từ ở dạng KHẲNG ĐỊNH, số ít",
+       "She told nobody about her plans. Nobody tells me anything."
+      ],
+      [
+       "everyone, everything, everywhere…",
+       "Nghĩa 'tất cả', động từ số ít",
+       "Everybody has arrived."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Tránh phủ định kép:</b> không nói <i>I don’t know nothing</i>. Phải là <i>I don’t know anything</i> hoặc <i>I know nothing</i>."
+    },
+    {
+     "t": "h3",
+     "x": "5.3. Dùng they, them, it thay thế"
+    },
+    {
+     "t": "p",
+     "x": "<b>someone, anyone, no one, everyone…</b> là số ít (động từ số ít) nhưng thường được thay bằng <b>they / them / their</b> vì không xác định giới tính. <b>something, anything, nothing</b> thay bằng <b>it</b>."
+    },
+    {
+     "t": "ex",
+     "en": "No one remembers the titles of the books they’ve read.",
+     "vi": "Không ai nhớ tên những cuốn sách họ đã đọc.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "If anyone calls, tell them to call later.",
+     "vi": "Nếu ai gọi đến thì bảo họ gọi lại sau.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Something goes wrong, doesn’t it?",
+     "vi": "Có điều gì trục trặc phải không? (thay something bằng it trong câu hỏi đuôi)",
+     "no": null
+    },
+    {
+     "t": "note",
+     "k": "tip",
+     "x": "Có thể thêm tính từ hoặc cụm trạng từ SAU các từ -one, -body, -thing, -where: <i>somewhere nice, something cold, anyone else, nothing special</i>."
+    },
+    {
+     "t": "h3",
+     "x": "5.4. One / ones"
+    },
+    {
+     "t": "rule",
+     "tag": "① Thay danh từ đếm được",
+     "x": "One (số ít) và ones (số nhiều) thay cho danh từ đếm được đã nhắc để tránh lặp.",
+     "ex": [
+      [
+       "See those two guys! The tall one is Joey and the short one is Tom.",
+       "Nhìn hai anh chàng kia! Anh cao là Joey, anh thấp là Tom. (one = guy)"
+      ],
+      [
+       "I like the red shoes, but I prefer the blue ones.",
+       "Tôi thích đôi giày đỏ nhưng thích đôi xanh hơn."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Không dùng với danh từ không đếm được",
+     "x": "Dùng some / any / a little.",
+     "ex": [
+      [
+       "I’m running out of money. Can I borrow some? (KHÔNG: Can I borrow one?)",
+       "Tôi hết tiền rồi. Cho tôi vay một ít được không?"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Cần từ hạn định hoặc tính từ đứng trước",
+     "x": "Không để one trơ trọi sau tính từ nếu không có từ hạn định.",
+     "ex": [
+      [
+       "The hotel we booked turned out to be a luxury one.",
+       "Khách sạn đặt hóa ra là một khách sạn cao cấp."
+      ],
+      [
+       "I liked all your songs, but ‘Yesterday’ was your best one.",
+       "Tôi thích mọi bài hát của bạn nhưng bài ‘Yesterday’ hay nhất."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "6. Đại từ chỉ định (demonstrative pronouns)"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "",
+      "Gần người nói",
+      "Xa người nói"
+     ],
+     "rows": [
+      [
+       "Số ít",
+       "this",
+       "that"
+      ],
+      [
+       "Số nhiều",
+       "these",
+       "those"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "① Chỉ định người, vật",
+     "x": "Đứng một mình làm chủ ngữ hoặc tân ngữ.",
+     "ex": [
+      [
+       "These are my pens. Those are yours.",
+       "Đây là bút của tôi. Kia là bút của bạn."
+      ],
+      [
+       "This is my brother.",
+       "Đây là anh tôi."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "② Thay một danh từ, cụm từ hoặc mệnh đề",
+     "x": "Nhắc lại điều vừa nói.",
+     "ex": [
+      [
+       "The TV is on. Can you turn that off if you’re not watching it?",
+       "TV đang bật. Bạn tắt nó đi nếu không xem nhé?"
+      ],
+      [
+       "We’re going to eat first and then go to the film. Are you happy with that?",
+       "Ta ăn trước rồi đi xem phim. Bạn thấy vậy được không?"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "③ Điện thoại",
+     "x": "This dùng để giới thiệu mình; this hoặc that dùng để hỏi người đầu dây bên kia.",
+     "ex": [
+      [
+       "Hello. This is July. Is this/that Ross?",
+       "Xin chào, July đây. Có phải Ross không?"
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "④ That of / those of (trang trọng)",
+     "x": "Trong văn trang trọng, that và those thay danh từ đã xuất hiện, nghĩa như the one(s). Hay gặp: <b>that of, those of</b>.",
+     "ex": [
+      [
+       "The proton has a similar mass to that of a neutron.",
+       "Proton có khối lượng tương tự neutron. (that = the mass)"
+      ],
+      [
+       "The results align with those of previous research.",
+       "Kết quả này khớp với kết quả của nghiên cứu trước. (those = the results)"
+      ],
+      [
+       "The methods employed are those familiar to researchers.",
+       "Các phương pháp được dùng là những phương pháp quen thuộc với giới nghiên cứu."
+      ]
+     ]
+    },
+    {
+     "t": "rule",
+     "tag": "⑤ Those who / those + V-ing / V3",
+     "x": "Those chỉ người (hoặc con vật) trước mệnh đề quan hệ xác định hoặc phân từ. <b>That</b> thường chỉ vật, không chỉ người.",
+     "ex": [
+      [
+       "Those who couldn’t walk were carried on stretchers.",
+       "Những người không đi được thì được khiêng bằng cáng."
+      ],
+      [
+       "Those injured in the accident were taken to hospital.",
+       "Những người bị thương trong vụ tai nạn được đưa vào viện."
+      ]
+     ]
+    },
+    {
+     "t": "note",
+     "k": "warn",
+     "x": "<b>Đại từ khác từ hạn định:</b> đại từ đứng một mình (<i>Come and look at this. Can I have one of these?</i>), còn từ hạn định luôn có danh từ theo sau (<i>What’s in this box? That water tastes strange.</i>). Tương tự: <i>Both are delicious</i> (đại từ) và <i>Both cakes are delicious</i> (từ hạn định)."
+    },
+    {
+     "t": "h",
+     "x": "7. Đại từ tương hỗ (reciprocal pronouns)"
+    },
+    {
+     "t": "p",
+     "x": "<b>Each other</b> và <b>one another</b> nghĩa là “nhau, lẫn nhau”. Chúng đứng sau động từ hoặc giới từ; có thể thay thế cho nhau (each other phổ biến hơn); có dạng sở hữu <b>each other’s / one another’s</b>."
+    },
+    {
+     "t": "ex",
+     "en": "They write to each other / one another regularly.",
+     "vi": "Họ thường xuyên viết thư cho nhau.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "Rick and Gina never liked each other.",
+     "vi": "Rick và Gina không bao giờ ưa nhau.",
+     "no": null
+    },
+    {
+     "t": "ex",
+     "en": "My friend and I know very little about one another’s work.",
+     "vi": "Bạn tôi và tôi biết rất ít về công việc của nhau.",
+     "no": null
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Phản thân",
+      "Tương hỗ"
+     ],
+     "rows": [
+      [
+       "They hurt themselves. (mỗi người tự làm đau mình)",
+       "They hurt each other. (người này làm đau người kia)"
+      ],
+      [
+       "We blamed ourselves.",
+       "We blamed each other."
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "x": "8. Lỗi người học hay gặp"
+    },
+    {
+     "t": "tbl",
+     "head": [
+      "Sai",
+      "Đúng",
+      "Lý do"
+     ],
+     "rows": [
+      [
+       "Me and Tom went out.",
+       "Tom and I went out.",
+       "Chủ ngữ dùng I"
+      ],
+      [
+       "She gave it to I.",
+       "She gave it to me.",
+       "Sau giới từ dùng tân ngữ"
+      ],
+      [
+       "These books are the hers.",
+       "These books are hers.",
+       "Không có mạo từ trước đại từ sở hữu"
+      ],
+      [
+       "A friend of me",
+       "A friend of mine",
+       "Sau of dùng đại từ sở hữu"
+      ],
+      [
+       "They did it theirselves.",
+       "They did it themselves.",
+       "Dạng đúng: themselves"
+      ],
+      [
+       "Nobody don’t know.",
+       "Nobody knows.",
+       "Không phủ định kép; động từ số ít"
+      ],
+      [
+       "I don’t know nothing.",
+       "I don’t know anything.",
+       "Không phủ định kép"
+      ],
+      [
+       "Everybody have come.",
+       "Everybody has come.",
+       "every- đi với động từ số ít"
+      ],
+      [
+       "Can I borrow one? (tiền)",
+       "Can I borrow some?",
+       "one không thay danh từ không đếm được"
+      ],
+      [
+       "Those which are injured…",
+       "Those who are injured…",
+       "Chỉ người dùng those who"
+      ],
+      [
+       "They love each others.",
+       "They love each other.",
+       "each other không thêm -s"
+      ],
+      [
+       "Its raining.",
+       "It’s raining.",
+       "it’s = it is; its = của nó"
+      ]
+     ]
+    }
+   ],
+   "summary": [
+    [
+     "Nhân xưng",
+     "chủ ngữ: I, you, he, she, it, we, they; tân ngữ: me, you, him, her, it, us, them",
+     "Tom and I; between you and me"
+    ],
+    [
+     "it (thay thế)",
+     "Thay vật, con vật, em bé, hành động, ý",
+     "It crashed again."
+    ],
+    [
+     "it (chủ ngữ giả)",
+     "Thời tiết, giờ, khoảng cách; câu chẻ It is … that/who",
+     "It’s 5 p.m. It was him who…"
+    ],
+    [
+     "it (tân ngữ giả)",
+     "find/think/make + it + adj + to V/that",
+     "I find it hard to understand."
+    ],
+    [
+     "Sở hữu",
+     "mine, yours, his, hers, ours, theirs; không N, không mạo từ",
+     "These books are hers."
+    ],
+    [
+     "N + of + sở hữu",
+     "a/some/this/that + N + of + mine…",
+     "a friend of mine"
+    ],
+    [
+     "Phản thân",
+     "myself … themselves; chủ ngữ = tân ngữ",
+     "He made himself tea."
+    ],
+    [
+     "Nhấn mạnh / by",
+     "N + herself; by + herself = một mình",
+     "by himself"
+    ],
+    [
+     "Lượng từ làm đại từ",
+     "each, some, none, both, all, either, neither đứng một mình",
+     "Each has its own entrance."
+    ],
+    [
+     "All, both (vị trí)",
+     "sau trợ động từ / to be / sau danh từ, đại từ",
+     "We can both swim. These cups are all dirty."
+    ],
+    [
+     "some- / any- / no- / every-",
+     "some (khẳng định, mời), any (phủ định, hỏi, if), no (nghĩa phủ định, động từ khẳng định)",
+     "something to drink; I don’t know anyone"
+    ],
+    [
+     "Số ít",
+     "everyone, nobody… + động từ số ít; thay bằng they/them",
+     "Everybody has arrived."
+    ],
+    [
+     "one / ones",
+     "Thay danh từ đếm được; không thay không đếm được",
+     "the blue ones"
+    ],
+    [
+     "this / that / these / those",
+     "gần / xa; đứng một mình",
+     "Those are yours."
+    ],
+    [
+     "that of / those of",
+     "Trang trọng, thay the one(s) of",
+     "similar to that of a neutron"
+    ],
+    [
+     "those who",
+     "Chỉ người",
+     "Those who study hard will pass."
+    ],
+    [
+     "each other / one another",
+     "Nhau; có ’s",
+     "They love each other."
+    ]
+   ],
+   "sets": [
+    {
+     "title": "Bài 1: Đại từ nhân xưng: chủ ngữ và tân ngữ",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "My brother is tall. ____ plays basketball every day.",
+       "o": [
+        "He",
+        "She",
+        "It",
+        "Him"
+       ],
+       "a": 0,
+       "exp": "Thay my brother làm chủ ngữ → He."
+      },
+      {
+       "t": "mcq",
+       "q": "Mai is my friend. I often help ____.",
+       "o": [
+        "she",
+        "hers",
+        "herself",
+        "her"
+       ],
+       "a": 3,
+       "exp": "Tân ngữ của help → her."
+      },
+      {
+       "t": "mcq",
+       "q": "Tom and I are classmates. ____ sit together.",
+       "o": [
+        "Us",
+        "They",
+        "We",
+        "Our"
+       ],
+       "a": 2,
+       "exp": "Chủ ngữ số nhiều gồm cả người nói → We."
+      },
+      {
+       "t": "mcq",
+       "q": "The teacher gave Tom and ____ some advice.",
+       "o": [
+        "I",
+        "me",
+        "my",
+        "mine"
+       ],
+       "a": 1,
+       "exp": "Tân ngữ gián tiếp → me."
+      },
+      {
+       "t": "mcq",
+       "q": "Where are my keys? I can’t find ____.",
+       "o": [
+        "they",
+        "them",
+        "their",
+        "theirs"
+       ],
+       "a": 1,
+       "exp": "Tân ngữ số nhiều → them."
+      },
+      {
+       "t": "mcq",
+       "q": "Ms Lan is my teacher. I like ____ very much.",
+       "o": [
+        "her",
+        "she",
+        "hers",
+        "herself"
+       ],
+       "a": 0,
+       "exp": "Tân ngữ → her."
+      },
+      {
+       "t": "mcq",
+       "q": "My parents live in Hue. I call ____ every night.",
+       "o": [
+        "they",
+        "their",
+        "theirs",
+        "them"
+       ],
+       "a": 3,
+       "exp": "Tân ngữ số nhiều → them."
+      },
+      {
+       "t": "mcq",
+       "q": "____ are my neighbours, Mr and Mrs Park.",
+       "o": [
+        "Them",
+        "Their",
+        "They",
+        "Theirs"
+       ],
+       "a": 2,
+       "exp": "Chủ ngữ số nhiều → They."
+      },
+      {
+       "t": "mcq",
+       "q": "I bought a gift for my sister. I will give ____ to her tomorrow.",
+       "o": [
+        "she",
+        "her",
+        "it",
+        "hers"
+       ],
+       "a": 2,
+       "exp": "Thay a gift (vật) làm tân ngữ → it."
+      },
+      {
+       "t": "mcq",
+       "q": "Peter complained to the chef. She wasn’t helpful, so he spoke to the manager. Ở đây “she” chỉ ai?",
+       "o": [
+        "Peter",
+        "the chef",
+        "the manager",
+        "the meal"
+       ],
+       "a": 1,
+       "exp": "She chỉ người nữ đã nhắc: the chef."
+      },
+      {
+       "t": "mcq",
+       "q": "It was a long trip, but ____ enjoyed it.",
+       "o": [
+        "we",
+        "us",
+        "our",
+        "ours"
+       ],
+       "a": 0,
+       "exp": "Chủ ngữ → we."
+      },
+      {
+       "t": "mcq",
+       "q": "Between you and ____, I don’t trust him.",
+       "o": [
+        "I",
+        "myself",
+        "mine",
+        "me"
+       ],
+       "a": 3,
+       "exp": "Sau giới từ between → me."
+      }
+     ]
+    },
+    {
+     "title": "Bài 2: Đại từ “it”",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "My laptop is slow. ____ crashed again.",
+       "o": [
+        "They",
+        "It",
+        "He",
+        "There"
+       ],
+       "a": 1,
+       "exp": "It thay a laptop (vật)."
+      },
+      {
+       "t": "mcq",
+       "q": "____ is raining heavily outside.",
+       "o": [
+        "It",
+        "There",
+        "This",
+        "He"
+       ],
+       "a": 0,
+       "exp": "Thời tiết: chủ ngữ giả It."
+      },
+      {
+       "t": "mcq",
+       "q": "____ is 5 p.m. now.",
+       "o": [
+        "This",
+        "They",
+        "There",
+        "It"
+       ],
+       "a": 3,
+       "exp": "Nói giờ: It is…"
+      },
+      {
+       "t": "mcq",
+       "q": "I find ____ hard to understand his accent.",
+       "o": [
+        "that",
+        "this",
+        "it",
+        "him"
+       ],
+       "a": 2,
+       "exp": "find + it + adj + to V (tân ngữ giả)."
+      },
+      {
+       "t": "mcq",
+       "q": "We spent three weeks in Malaysia. ____ was a wonderful vacation.",
+       "o": [
+        "They",
+        "There",
+        "It",
+        "He"
+       ],
+       "a": 2,
+       "exp": "It thay cho cả cụm tình huống nói trước."
+      },
+      {
+       "t": "mcq",
+       "q": "____ was him who saved her life.",
+       "o": [
+        "He",
+        "It",
+        "That",
+        "There"
+       ],
+       "a": 1,
+       "exp": "Câu chẻ: It was … who …"
+      },
+      {
+       "t": "mcq",
+       "q": "I would appreciate ____ if you could reply soon.",
+       "o": [
+        "it",
+        "that",
+        "them",
+        "this"
+       ],
+       "a": 0,
+       "exp": "appreciate it if… (tân ngữ giả)."
+      },
+      {
+       "t": "mcq",
+       "q": "I lost my phone. ____ was a gift from my father.",
+       "o": [
+        "They",
+        "He",
+        "There",
+        "It"
+       ],
+       "a": 3,
+       "exp": "It thay my phone."
+      },
+      {
+       "t": "mcq",
+       "q": "It was in 2019 ____ we first met.",
+       "o": [
+        "what",
+        "where",
+        "who",
+        "that"
+       ],
+       "a": 3,
+       "exp": "Câu chẻ: It was + thời điểm + that…"
+      },
+      {
+       "t": "mcq",
+       "q": "Mary thinks ____ funny that James has taken up tennis.",
+       "o": [
+        "that",
+        "this",
+        "it",
+        "him"
+       ],
+       "a": 2,
+       "exp": "think + it + adj + that…"
+      },
+      {
+       "t": "mcq",
+       "q": "____ is two kilometres from here to the station.",
+       "o": [
+        "There",
+        "It",
+        "This",
+        "They"
+       ],
+       "a": 1,
+       "exp": "Khoảng cách: chủ ngữ giả It."
+      },
+      {
+       "t": "mcq",
+       "q": "She made ____ clear that she didn’t agree.",
+       "o": [
+        "it",
+        "that",
+        "them",
+        "this"
+       ],
+       "a": 0,
+       "exp": "make + it + adj + that…"
+      }
+     ]
+    },
+    {
+     "title": "Bài 3: Đại từ sở hữu và N + of + đại từ sở hữu",
+     "lv": 1,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Is that your bike? It’s very similar to ____.",
+       "o": [
+        "my",
+        "me",
+        "mine",
+        "I"
+       ],
+       "a": 2,
+       "exp": "Không có danh từ → đại từ sở hữu mine."
+      },
+      {
+       "t": "mcq",
+       "q": "These books are ____. (của cô ấy)",
+       "o": [
+        "her",
+        "hers",
+        "she",
+        "the hers"
+       ],
+       "a": 1,
+       "exp": "Đại từ sở hữu của she là hers."
+      },
+      {
+       "t": "mcq",
+       "q": "My phone is old, but ____ is brand new. (của bạn)",
+       "o": [
+        "yours",
+        "your",
+        "you",
+        "you’re"
+       ],
+       "a": 0,
+       "exp": "yours = your phone."
+      },
+      {
+       "t": "mcq",
+       "q": "That house isn’t theirs; ____ is the blue one. (của chúng tôi)",
+       "o": [
+        "our",
+        "us",
+        "we",
+        "ours"
+       ],
+       "a": 3,
+       "exp": "ours = our house."
+      },
+      {
+       "t": "mcq",
+       "q": "A friend of ____ told me the tickets sold out.",
+       "o": [
+        "me",
+        "my",
+        "I",
+        "mine"
+       ],
+       "a": 3,
+       "exp": "a friend of + mine."
+      },
+      {
+       "t": "mcq",
+       "q": "Can I borrow some magazines of ____?",
+       "o": [
+        "you",
+        "your",
+        "yours",
+        "you’re"
+       ],
+       "a": 2,
+       "exp": "some magazines of + yours."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "These books are the hers.",
+        "These books are hers.",
+        "These books are her.",
+        "These books are hers’."
+       ],
+       "a": 1,
+       "exp": "Đại từ sở hữu không có mạo từ, không dấu phẩy trên."
+      },
+      {
+       "t": "mcq",
+       "q": "Their garden is bigger than ____. (của chúng tôi)",
+       "o": [
+        "ours",
+        "our",
+        "us",
+        "our’s"
+       ],
+       "a": 0,
+       "exp": "ours, không có dấu phẩy trên."
+      },
+      {
+       "t": "mcq",
+       "q": "His car is faster than ____. (của cô ấy)",
+       "o": [
+        "hers",
+        "her",
+        "she’s",
+        "her’s"
+       ],
+       "a": 0,
+       "exp": "hers = her car."
+      },
+      {
+       "t": "mcq",
+       "q": "She lost her keys, so I lent her ____.",
+       "o": [
+        "my",
+        "me",
+        "myself",
+        "mine"
+       ],
+       "a": 3,
+       "exp": "mine = my keys."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "That his car is very old.",
+        "That car of him is very old.",
+        "That car of his is very old.",
+        "That car of he’s is very old."
+       ],
+       "a": 2,
+       "exp": "that + N + of + his (sở hữu kép)."
+      },
+      {
+       "t": "mcq",
+       "q": "The cat licked ____ paw.",
+       "o": [
+        "it’s",
+        "its",
+        "hers",
+        "theirs"
+       ],
+       "a": 1,
+       "exp": "its là tính từ sở hữu (có danh từ theo sau)."
+      }
+     ]
+    },
+    {
+     "title": "Bài 4: Đại từ phản thân",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "He made ____ a cup of tea.",
+       "o": [
+        "him",
+        "his",
+        "he",
+        "himself"
+       ],
+       "a": 3,
+       "exp": "Chủ ngữ và tân ngữ cùng một người → himself."
+      },
+      {
+       "t": "mcq",
+       "q": "Agnes looked at ____ in the mirror.",
+       "o": [
+        "her",
+        "she",
+        "herself",
+        "hers"
+       ],
+       "a": 2,
+       "exp": "herself."
+      },
+      {
+       "t": "mcq",
+       "q": "We decorated the house ____.",
+       "o": [
+        "us",
+        "ourselves",
+        "our",
+        "ours"
+       ],
+       "a": 1,
+       "exp": "Nhấn mạnh: ourselves."
+      },
+      {
+       "t": "mcq",
+       "q": "My sister ____ designed all these clothes.",
+       "o": [
+        "herself",
+        "her",
+        "she",
+        "hers"
+       ],
+       "a": 0,
+       "exp": "Nhấn mạnh đứng sau danh từ."
+      },
+      {
+       "t": "mcq",
+       "q": "He loves living by ____.",
+       "o": [
+        "himself",
+        "him",
+        "his",
+        "he"
+       ],
+       "a": 0,
+       "exp": "by himself = một mình."
+      },
+      {
+       "t": "mcq",
+       "q": "The children made the entire meal by ____.",
+       "o": [
+        "them",
+        "theirselves",
+        "theirs",
+        "themselves"
+       ],
+       "a": 3,
+       "exp": "by themselves."
+      },
+      {
+       "t": "mcq",
+       "q": "Be careful! You might hurt ____.",
+       "o": [
+        "you",
+        "your",
+        "yourself",
+        "yours"
+       ],
+       "a": 2,
+       "exp": "You → yourself."
+      },
+      {
+       "t": "mcq",
+       "q": "Help ____ to some cake, everyone!",
+       "o": [
+        "yourself",
+        "yourselves",
+        "you",
+        "yours"
+       ],
+       "a": 1,
+       "exp": "Nói với nhiều người → yourselves."
+      },
+      {
+       "t": "mcq",
+       "q": "The machine switches ____ off after ten minutes.",
+       "o": [
+        "it",
+        "itself",
+        "its",
+        "himself"
+       ],
+       "a": 1,
+       "exp": "itself."
+      },
+      {
+       "t": "mcq",
+       "q": "I taught ____ to play the guitar.",
+       "o": [
+        "myself",
+        "me",
+        "my",
+        "mine"
+       ],
+       "a": 0,
+       "exp": "myself."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "She enjoyed her at the party.",
+        "She enjoyed she at the party.",
+        "She enjoyed hers at the party.",
+        "She enjoyed herself at the party."
+       ],
+       "a": 3,
+       "exp": "enjoy oneself là cụm cố định."
+      },
+      {
+       "t": "mcq",
+       "q": "They blamed ____ for the accident.",
+       "o": [
+        "them",
+        "theirs",
+        "themselves",
+        "themself"
+       ],
+       "a": 2,
+       "exp": "themselves."
+      }
+     ]
+    },
+    {
+     "title": "Bài 5: Đại từ bất định: some-, any-, no-, every-",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "I know ____ who gives piano lessons.",
+       "o": [
+        "someone",
+        "anyone",
+        "no one",
+        "everyone"
+       ],
+       "a": 0,
+       "exp": "Khẳng định → someone."
+      },
+      {
+       "t": "mcq",
+       "q": "Would you like ____ to drink?",
+       "o": [
+        "nothing",
+        "everything",
+        "anywhere",
+        "something"
+       ],
+       "a": 3,
+       "exp": "Lời mời → something."
+      },
+      {
+       "t": "mcq",
+       "q": "Has ____ seen my bag?",
+       "o": [
+        "nobody",
+        "everything",
+        "anybody",
+        "nowhere"
+       ],
+       "a": 2,
+       "exp": "Câu hỏi thường → anybody."
+      },
+      {
+       "t": "mcq",
+       "q": "I don’t know ____ who speaks Chinese.",
+       "o": [
+        "nobody",
+        "anybody",
+        "somebody",
+        "everybody"
+       ],
+       "a": 1,
+       "exp": "Phủ định → anybody."
+      },
+      {
+       "t": "mcq",
+       "q": "She told ____ about her plans. (nghĩa là không nói với ai)",
+       "o": [
+        "anybody",
+        "nobody",
+        "somebody",
+        "everybody"
+       ],
+       "a": 1,
+       "exp": "Nghĩa phủ định, động từ khẳng định → nobody."
+      },
+      {
+       "t": "mcq",
+       "q": "____ tells me anything.",
+       "o": [
+        "Nobody",
+        "Anybody",
+        "Somebody",
+        "Everybody"
+       ],
+       "a": 0,
+       "exp": "Nobody + động từ số ít khẳng định."
+      },
+      {
+       "t": "mcq",
+       "q": "Everybody ____ arrived.",
+       "o": [
+        "have",
+        "are",
+        "were",
+        "has"
+       ],
+       "a": 3,
+       "exp": "every- → động từ số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "I’ve hardly been ____ since Christmas.",
+       "o": [
+        "somewhere",
+        "nowhere",
+        "anywhere",
+        "everywhere"
+       ],
+       "a": 2,
+       "exp": "hardly có nghĩa phủ định → anywhere."
+      },
+      {
+       "t": "mcq",
+       "q": "There is ____ in the fridge. It’s completely empty.",
+       "o": [
+        "anything",
+        "something",
+        "nothing",
+        "everything"
+       ],
+       "a": 2,
+       "exp": "Trống rỗng → nothing."
+      },
+      {
+       "t": "mcq",
+       "q": "Do you want to go ____ nice this weekend?",
+       "o": [
+        "nowhere",
+        "somewhere",
+        "everywhere",
+        "none"
+       ],
+       "a": 1,
+       "exp": "Lời gợi ý → somewhere + tính từ."
+      },
+      {
+       "t": "mcq",
+       "q": "____ in the room was listening carefully. (tất cả mọi người)",
+       "o": [
+        "Everyone",
+        "Anyone",
+        "No one",
+        "Someone"
+       ],
+       "a": 0,
+       "exp": "Everyone."
+      },
+      {
+       "t": "mcq",
+       "q": "If ____ calls, tell them to call later.",
+       "o": [
+        "no one",
+        "everyone",
+        "none",
+        "anyone"
+       ],
+       "a": 3,
+       "exp": "Mệnh đề if → anyone."
+      },
+      {
+       "t": "mcq",
+       "q": "I looked ____ for my keys but couldn’t find them.",
+       "o": [
+        "nowhere",
+        "anything",
+        "somebody",
+        "everywhere"
+       ],
+       "a": 3,
+       "exp": "looked everywhere = tìm khắp nơi."
+      },
+      {
+       "t": "mcq",
+       "q": "He didn’t say ____ about the problem.",
+       "o": [
+        "nothing",
+        "none",
+        "anything",
+        "no one"
+       ],
+       "a": 2,
+       "exp": "Phủ định → anything."
+      }
+     ]
+    },
+    {
+     "title": "Bài 6: Lượng từ làm đại từ, one / ones, they",
+     "lv": 3,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "There are six flats. ____ has its own entrance.",
+       "o": [
+        "Every",
+        "Each",
+        "All",
+        "Both"
+       ],
+       "a": 1,
+       "exp": "Each đứng một mình làm đại từ, động từ số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "The children are in the park. ____ are playing hide-and-seek.",
+       "o": [
+        "Some",
+        "Any",
+        "Every",
+        "Each"
+       ],
+       "a": 0,
+       "exp": "Some = some children."
+      },
+      {
+       "t": "mcq",
+       "q": "There were two witnesses, but ____ would make a statement.",
+       "o": [
+        "none",
+        "either",
+        "both",
+        "neither"
+       ],
+       "a": 3,
+       "exp": "Hai nhân chứng → neither."
+      },
+      {
+       "t": "mcq",
+       "q": "I wanted some cake, but there was ____ left.",
+       "o": [
+        "any",
+        "no",
+        "none",
+        "some"
+       ],
+       "a": 2,
+       "exp": "none thay danh từ đã nhắc."
+      },
+      {
+       "t": "mcq",
+       "q": "These cups are ____ dirty.",
+       "o": [
+        "every",
+        "each other",
+        "all",
+        "whole"
+       ],
+       "a": 2,
+       "exp": "all đứng sau to be."
+      },
+      {
+       "t": "mcq",
+       "q": "We can ____ swim.",
+       "o": [
+        "every",
+        "both",
+        "each other",
+        "whole"
+       ],
+       "a": 1,
+       "exp": "both đứng sau trợ động từ."
+      },
+      {
+       "t": "mcq",
+       "q": "She invited us ____.",
+       "o": [
+        "both",
+        "every",
+        "either",
+        "neither"
+       ],
+       "a": 0,
+       "exp": "both đứng sau đại từ tân ngữ."
+      },
+      {
+       "t": "mcq",
+       "q": "See those two guys! The tall ____ is Joey.",
+       "o": [
+        "ones",
+        "it",
+        "that",
+        "one"
+       ],
+       "a": 3,
+       "exp": "one thay guy."
+      },
+      {
+       "t": "mcq",
+       "q": "I like the red shoes, but I prefer the blue ____.",
+       "o": [
+        "one",
+        "it",
+        "them",
+        "ones"
+       ],
+       "a": 3,
+       "exp": "ones thay shoes (số nhiều)."
+      },
+      {
+       "t": "mcq",
+       "q": "I’m running out of money. Can I borrow ____?",
+       "o": [
+        "one",
+        "ones",
+        "some",
+        "a"
+       ],
+       "a": 2,
+       "exp": "money không đếm được → some."
+      },
+      {
+       "t": "mcq",
+       "q": "The hotel we booked turned out to be a luxury ____.",
+       "o": [
+        "it",
+        "one",
+        "ones",
+        "that"
+       ],
+       "a": 1,
+       "exp": "a luxury one."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu đúng:",
+       "o": [
+        "I liked all your songs, but “Yesterday” was your best one.",
+        "I liked all your songs, but “Yesterday” was your best ones.",
+        "I liked all your songs, but “Yesterday” was your best it.",
+        "I liked all your songs, but “Yesterday” was your best that."
+       ],
+       "a": 0,
+       "exp": "best one (số ít)."
+      },
+      {
+       "t": "mcq",
+       "q": "No one remembers the titles of the books ____ have read.",
+       "o": [
+        "they",
+        "he",
+        "it",
+        "she"
+       ],
+       "a": 0,
+       "exp": "No one được thay bằng they."
+      }
+     ]
+    },
+    {
+     "title": "Bài 7: Đại từ chỉ định và đại từ tương hỗ",
+     "lv": 2,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "These are my pens. ____ are yours.",
+       "o": [
+        "That",
+        "This",
+        "Those",
+        "It"
+       ],
+       "a": 2,
+       "exp": "Số nhiều, ở xa → Those."
+      },
+      {
+       "t": "mcq",
+       "q": "The TV is on. Can you turn ____ off if you’re not watching it?",
+       "o": [
+        "those",
+        "that",
+        "these",
+        "which"
+       ],
+       "a": 1,
+       "exp": "that thay cho cái TV."
+      },
+      {
+       "t": "mcq",
+       "q": "We’ll eat first and then go to the film. Are you happy with ____?",
+       "o": [
+        "that",
+        "those",
+        "them",
+        "these"
+       ],
+       "a": 0,
+       "exp": "that thay cho cả kế hoạch."
+      },
+      {
+       "t": "mcq",
+       "q": "Hello. ____ is July. Is that Ross?",
+       "o": [
+        "That",
+        "It",
+        "These",
+        "This"
+       ],
+       "a": 3,
+       "exp": "Giới thiệu mình trên điện thoại → This is."
+      },
+      {
+       "t": "mcq",
+       "q": "____ who couldn’t walk were carried on stretchers.",
+       "o": [
+        "These",
+        "That",
+        "Them",
+        "Those"
+       ],
+       "a": 3,
+       "exp": "Those who = những người."
+      },
+      {
+       "t": "mcq",
+       "q": "The proton has a similar mass to ____ of a neutron.",
+       "o": [
+        "those",
+        "it",
+        "that",
+        "one"
+       ],
+       "a": 2,
+       "exp": "that of = the mass of (trang trọng)."
+      },
+      {
+       "t": "mcq",
+       "q": "The results align with ____ of previous research.",
+       "o": [
+        "that",
+        "those",
+        "them",
+        "these"
+       ],
+       "a": 1,
+       "exp": "those of = the results of."
+      },
+      {
+       "t": "mcq",
+       "q": "They write to ____ regularly.",
+       "o": [
+        "each other",
+        "themselves",
+        "theirs",
+        "other each"
+       ],
+       "a": 0,
+       "exp": "each other = nhau."
+      },
+      {
+       "t": "mcq",
+       "q": "Rick and Gina never liked ____.",
+       "o": [
+        "each other",
+        "themselves",
+        "one other",
+        "other"
+       ],
+       "a": 0,
+       "exp": "Quan hệ qua lại."
+      },
+      {
+       "t": "mcq",
+       "q": "My friend and I know little about one ____ work.",
+       "o": [
+        "another",
+        "others’",
+        "other",
+        "another’s"
+       ],
+       "a": 3,
+       "exp": "one another’s + N."
+      },
+      {
+       "t": "mcq",
+       "q": "Can I have one of ____?",
+       "o": [
+        "this",
+        "it",
+        "these",
+        "that"
+       ],
+       "a": 2,
+       "exp": "one of + đại từ số nhiều."
+      },
+      {
+       "t": "mcq",
+       "q": "Chọn câu mà That là ĐẠI TỪ:",
+       "o": [
+        "That water tastes strange.",
+        "That’s a very good idea.",
+        "That book is mine.",
+        "I like that car."
+       ],
+       "a": 1,
+       "exp": "Đại từ không có danh từ theo sau ngay."
+      }
+     ]
+    },
+    {
+     "title": "Bài 8: Tổng hợp các loại đại từ",
+     "lv": 3,
+     "items": [
+      {
+       "t": "mcq",
+       "q": "Tom and ____ went to the cinema.",
+       "o": [
+        "me",
+        "myself",
+        "mine",
+        "I"
+       ],
+       "a": 3,
+       "exp": "Chủ ngữ → I."
+      },
+      {
+       "t": "mcq",
+       "q": "The prize was shared by Anna and ____.",
+       "o": [
+        "she",
+        "hers",
+        "her",
+        "herself"
+       ],
+       "a": 2,
+       "exp": "Sau giới từ by → her."
+      },
+      {
+       "t": "mcq",
+       "q": "I didn’t hurt ____; it was an accident.",
+       "o": [
+        "me",
+        "myself",
+        "mine",
+        "my"
+       ],
+       "a": 1,
+       "exp": "myself."
+      },
+      {
+       "t": "mcq",
+       "q": "Is this your pen or ____?",
+       "o": [
+        "mine",
+        "my",
+        "me",
+        "I"
+       ],
+       "a": 0,
+       "exp": "mine."
+      },
+      {
+       "t": "mcq",
+       "q": "Both of ____ are teachers.",
+       "o": [
+        "them",
+        "they",
+        "their",
+        "themselves"
+       ],
+       "a": 0,
+       "exp": "Sau of → them."
+      },
+      {
+       "t": "mcq",
+       "q": "Everything ____ ready now.",
+       "o": [
+        "are",
+        "were",
+        "have",
+        "is"
+       ],
+       "a": 3,
+       "exp": "every- → động từ số ít."
+      },
+      {
+       "t": "mcq",
+       "q": "She baked the cake ____ without any help.",
+       "o": [
+        "her",
+        "hers",
+        "herself",
+        "she"
+       ],
+       "a": 2,
+       "exp": "herself."
+      },
+      {
+       "t": "mcq",
+       "q": "I’d like a coffee. — I’ll have ____ too.",
+       "o": [
+        "it",
+        "one",
+        "ones",
+        "that"
+       ],
+       "a": 1,
+       "exp": "one = a coffee."
+      },
+      {
+       "t": "mcq",
+       "q": "These aren’t my gloves. ____ are on the table.",
+       "o": [
+        "My",
+        "Mine",
+        "Me",
+        "I"
+       ],
+       "a": 1,
+       "exp": "Mine = my gloves."
+      },
+      {
+       "t": "mcq",
+       "q": "____ who want to join must sign up.",
+       "o": [
+        "Those",
+        "These",
+        "That",
+        "Them"
+       ],
+       "a": 0,
+       "exp": "Those who."
+      },
+      {
+       "t": "mcq",
+       "q": "She and her sister never argue; they love ____.",
+       "o": [
+        "themselves",
+        "theirselves",
+        "them each",
+        "each other"
+       ],
+       "a": 3,
+       "exp": "each other."
+      },
+      {
+       "t": "mcq",
+       "q": "____ is a pity that you can’t come.",
+       "o": [
+        "That’s",
+        "There",
+        "It",
+        "This"
+       ],
+       "a": 2,
+       "exp": "Chủ ngữ giả It is a pity that…"
+      }
+     ]
+    },
+    {
+     "title": "Bài 9: Điền từ (tự gõ đáp án)",
+     "lv": 2,
+     "items": [
+      {
+       "t": "fill",
+       "q": "My sister is shy, so ___ doesn’t talk much.",
+       "a": [
+        "she"
+       ],
+       "exp": "Chủ ngữ → she."
+      },
+      {
+       "t": "fill",
+       "q": "I love my cousins. I see ___ every summer.",
+       "a": [
+        "them"
+       ],
+       "exp": "Tân ngữ → them."
+      },
+      {
+       "t": "fill",
+       "q": "Look at that boy! ___ is my brother. (đại từ nhân xưng)",
+       "a": [
+        "He",
+        "he"
+       ],
+       "exp": "He."
+      },
+      {
+       "t": "fill",
+       "q": "Is this pen ___? — No, it’s mine. (của bạn)",
+       "a": [
+        "yours"
+       ],
+       "exp": "yours."
+      },
+      {
+       "t": "fill",
+       "q": "She lives by ___. (một mình)",
+       "a": [
+        "herself"
+       ],
+       "exp": "by herself."
+      },
+      {
+       "t": "fill",
+       "q": "We painted the fence ___.",
+       "a": [
+        "ourselves"
+       ],
+       "exp": "ourselves."
+      },
+      {
+       "t": "fill",
+       "q": "I opened the box. ___ was empty.",
+       "a": [
+        "It",
+        "it"
+       ],
+       "exp": "It thay the box."
+      },
+      {
+       "t": "fill",
+       "q": "I know ___ who can fix your computer. (ai đó)",
+       "a": [
+        "someone",
+        "somebody"
+       ],
+       "exp": "someone / somebody."
+      },
+      {
+       "t": "fill",
+       "q": "I don’t want ___ to eat. (cái gì)",
+       "a": [
+        "anything"
+       ],
+       "exp": "Phủ định → anything."
+      },
+      {
+       "t": "fill",
+       "q": "These are my shoes. Where are ___? (của bạn)",
+       "a": [
+        "yours"
+       ],
+       "exp": "yours."
+      },
+      {
+       "t": "fill",
+       "q": "He cut ___ while cooking.",
+       "a": [
+        "himself"
+       ],
+       "exp": "himself."
+      },
+      {
+       "t": "fill",
+       "q": "I like the red car, but my wife likes the blue ___.",
+       "a": [
+        "one"
+       ],
+       "exp": "one."
+      },
+      {
+       "t": "fill",
+       "q": "The twins never fight. They love ___.",
+       "a": [
+        "each other",
+        "one another"
+       ],
+       "exp": "each other / one another."
+      },
+      {
+       "t": "fill",
+       "q": "___ who study hard will pass.",
+       "a": [
+        "Those",
+        "those"
+       ],
+       "exp": "Those who."
+      }
+     ]
+    },
+    {
+     "title": "Bài 10: Tìm và sửa lỗi sai",
+     "lv": 3,
+     "items": [
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "Me and Tom went to the park.",
+       "a": [
+        "Tom and I went to the park."
+       ],
+       "exp": "Chủ ngữ dùng I."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "She gave the book to I.",
+       "a": [
+        "She gave the book to me."
+       ],
+       "exp": "Sau giới từ → me."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "These books are the hers.",
+       "a": [
+        "These books are hers."
+       ],
+       "exp": "Không có mạo từ trước đại từ sở hữu."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I cut me while chopping onions.",
+       "a": [
+        "I cut myself while chopping onions."
+       ],
+       "exp": "Chủ ngữ = tân ngữ → myself."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "Nobody don’t know the answer.",
+       "a": [
+        "Nobody knows the answer.",
+        "No one knows the answer."
+       ],
+       "exp": "Không phủ định kép; động từ số ít."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I don’t know nothing about it.",
+       "a": [
+        "I don’t know anything about it.",
+        "I know nothing about it."
+       ],
+       "exp": "Không phủ định kép."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "Its raining again.",
+       "a": [
+        "It’s raining again.",
+        "It is raining again."
+       ],
+       "exp": "It’s = it is."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "Those which couldn’t walk were carried out.",
+       "a": [
+        "Those who couldn’t walk were carried out."
+       ],
+       "exp": "Chỉ người dùng those who."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "I need money. Can I borrow one?",
+       "a": [
+        "I need money. Can I borrow some?"
+       ],
+       "exp": "money không đếm được."
+      },
+      {
+       "t": "fix",
+       "q": "Câu sau có MỘT lỗi sai. Hãy viết lại cho đúng:",
+       "s": "They hurt theirselves.",
+       "a": [
+        "They hurt themselves."
+       ],
+       "exp": "themselves."
+      }
+     ]
+    },
+    {
+     "title": "Bài 11: Sắp xếp câu",
+     "lv": 2,
+     "items": [
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "She looked at herself in the mirror."
+       ],
+       "vi": "Cô ấy nhìn mình trong gương.",
+       "exp": "Chủ ngữ = tân ngữ → herself.",
+       "x": [
+        "her"
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "Everybody has arrived."
+       ],
+       "vi": "Mọi người đã đến.",
+       "exp": "everybody + động từ số ít."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "Nobody tells me anything."
+       ],
+       "vi": "Không ai nói gì với tôi.",
+       "exp": "Nobody + động từ khẳng định + anything.",
+       "x": [
+        "Anybody"
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "A friend of mine told me the news."
+       ],
+       "vi": "Một người bạn của tôi báo tin cho tôi.",
+       "exp": "a friend of mine.",
+       "x": [
+        "me"
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "These books are hers."
+       ],
+       "vi": "Những cuốn sách này là của cô ấy.",
+       "exp": "hers, không mạo từ.",
+       "x": [
+        "her"
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "They write to each other regularly."
+       ],
+       "vi": "Họ viết thư cho nhau thường xuyên.",
+       "exp": "each other."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "It is raining heavily outside."
+       ],
+       "vi": "Bên ngoài trời đang mưa to.",
+       "exp": "It giả.",
+       "x": [
+        "There"
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "Those who study hard will succeed."
+       ],
+       "vi": "Những người học chăm sẽ thành công.",
+       "exp": "Those who."
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "I find it hard to understand him."
+       ],
+       "vi": "Tôi thấy khó hiểu anh ấy.",
+       "exp": "find + it + adj + to V.",
+       "x": [
+        "that"
+       ]
+      },
+      {
+       "t": "order",
+       "q": "Sắp xếp các từ thành câu hoàn chỉnh:",
+       "a": [
+        "The tall one is Joey and the short one is Tom."
+       ],
+       "vi": "Anh cao là Joey, anh thấp là Tom.",
+       "exp": "one thay danh từ đếm được."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

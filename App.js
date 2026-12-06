@@ -1462,7 +1462,10 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
   const ansText = q => q.t === 'mcq' ? q.o[q.a] : q.t === 'match' ? q.l.map((l, j) => l + '  →  ' + q.r[j]).join('  |  ') : q.a[0];
   const qHtml = (q, i, same) => {
     const chk = ui.gm.chk, v = ui.gm.ans[i], ok = chk && okOf(q, i); let body = '', pre = '';
-    if (q.ctx && !same) pre += `<div class="gctx">${esc(q.ctx).replace(/\n/g, '<br>')}</div>`;
+    if (q.ctx && !same) pre += q.ls ? (chk ? `<div class="gctx"><div class="small muted">🎧 Bản ghi lời nghe:</div>${esc(q.ctx).replace(/\n/g, '<br>')}</div>` : `<div class="gctx gaud"><b>🎧 Bài nghe</b> <button class="btn sm" data-act="gmSay" data-i="${i}" data-m="ctx">🔊 Nghe</button> <button class="btn sm" data-act="gmSay" data-i="${i}" data-m="ctxs">🐢 Nghe chậm</button><div class="small muted">Nghe nhiều lần tùy ý. Bản ghi chỉ hiện sau khi bạn kiểm tra đáp án.</div></div>`) : `<div class="gctx">${q.rd ? '<div class="small muted">📖 Đọc đoạn văn rồi trả lời:</div>' : ''}${esc(q.ctx).replace(/\n/g, '<br>')}</div>`;
+    if (q.au) pre += `<div class="gctx gaud"><button class="btn sm" data-act="gmSay" data-i="${i}" data-m="au">🔊 Nghe</button> <button class="btn sm" data-act="gmSay" data-i="${i}" data-m="aus">🐢 Nghe chậm</button>${chk ? ` <span class="small">Bản ghi: <b>${esc(q.au)}</b></span>` : ''}</div>`;
+    if (q.src) pre += `<div class="gsrc">${q.src.map(s => '• ' + esc(s)).join('<br>')}${q.kw ? `<div class="small muted" style="margin-top:4px">Từ cần dùng: <b>${esc(q.kw)}</b></div>` : ''}</div>`;
+    if (q.t === 'rew') pre += `<div class="gsrc">➜ ${esc(q.s)}${q.kw ? `<div class="small muted" style="margin-top:4px">Từ cần dùng: <b>${esc(q.kw)}</b></div>` : ''}</div>`;
     if (q.t === 'mcq') body = `<div class="gopts">${q.o.map((o, oi) => `<label class="gopt ${chk ? (oi === q.a ? 'right' : (+v === oi ? 'wrong' : '')) : ''}"><input type="radio" name="gq${i}" data-gq="${i}" value="${oi}" ${v !== undefined && +v === oi ? 'checked' : ''} ${chk ? 'disabled' : ''}> <span>${esc(o)}</span></label>`).join('')}</div>`;
     else if (q.t === 'order') {
       const W = ordWords(q), pk = (ui.gm.pk || {})[i] || [], used = new Set(pk);
@@ -1475,12 +1478,14 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     }
     else {
       if (q.t === 'fix') pre += `<div class="gfixs">✘ ${esc(q.s)}</div>`;
-      body = `<div class="row"><input type="text" class="gfill" data-gf="${i}" value="${esc(v || '')}" placeholder="${q.t === 'fix' ? 'Viết lại câu đúng' : q.t === 'short' ? 'Viết câu trả lời' : 'Gõ đáp án'}" autocomplete="off" autocapitalize="off" spellcheck="false" ${chk ? 'disabled' : ''} style="${q.t === 'fill' ? 'max-width:260px' : 'width:100%;max-width:640px'}"></div>${q.hint && !chk ? `<div class="small muted">Gợi ý: ${esc(q.hint)}</div>` : ''}`;
+      const long = q.t === 'comb' || q.t === 'rew' || q.t === 'dict';
+      body = `<div class="row">${long ? `<textarea class="gfill" data-gf="${i}" rows="3" placeholder="${q.t === 'dict' ? 'Gõ lại câu bạn nghe được' : 'Viết câu của bạn'}" autocomplete="off" autocapitalize="off" spellcheck="false" ${chk ? 'disabled' : ''} style="width:100%;max-width:700px">${esc(v || '')}</textarea>` : `<input type="text" class="gfill" data-gf="${i}" value="${esc(v || '')}" placeholder="${q.t === 'fix' ? 'Viết lại câu đúng' : q.t === 'short' ? 'Viết câu trả lời' : 'Gõ đáp án'}" autocomplete="off" autocapitalize="off" spellcheck="false" ${chk ? 'disabled' : ''} style="${q.t === 'fill' ? 'max-width:260px' : 'width:100%;max-width:640px'}">`}</div>${q.hint && !chk ? ((ui.gm.hn || {})[i] ? `<div class="small muted">💡 ${esc(q.hint)}</div>` : `<button class="btn sm" data-act="gmHint" data-i="${i}">💡 Gợi ý</button>`) : ''}`;
     }
-    const kind = { order: '🧩 Sắp xếp câu', match: '🔗 Nối cột', fix: '🛠 Sửa lỗi sai', short: '✍️ Viết câu ngắn' }[q.t];
-    const status = chk ? (ok ? '✔ Đúng.' : (!answered(q, v) ? '○ Bạn chưa trả lời.' : '✘ Chưa đúng.')) : '';
+    const kind = { order: '🧩 Sắp xếp câu', match: '🔗 Nối cột', fix: '🛠 Sửa lỗi sai', short: '✍️ Viết câu ngắn', comb: '🔀 Gộp câu', rew: '♻️ Viết lại câu', dict: '🎧 Nghe chép' }[q.t];
+    const open = q.t === 'comb' || q.t === 'rew', status = chk ? (ok ? '✔ Đúng.' : (!answered(q, v) ? '○ Bạn chưa trả lời.' : (open ? '✘ Chưa khớp đáp án mẫu (câu của bạn vẫn có thể đúng, hãy bấm nhờ AI chấm).' : '✘ Chưa đúng.'))) : '';
+    const ax = (ui.gm.aiX || {})[i], aib = chk ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="gmAI" data-i="${i}" ${ax && ax.busy ? 'disabled' : ''}>${ax && ax.busy ? '⏳ AI đang giải thích…' : (ax && ax.text ? '🤖 Hỏi AI lại' : '🤖 AI giải thích câu này')}</button></div>${ax && ax.err ? `<div class="gaierr small">⚠ ${esc(ax.err)}</div>` : ''}${ax && ax.text ? `<div class="gai">${esc(ax.text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div>` : ''}` : '';
     const alts = q.t !== 'mcq' && q.t !== 'match' && q.a.length > 1 ? ` <span class="muted small">(cũng chấp nhận: ${esc(q.a.slice(1).join(' / '))})</span>` : '';
-    return `<div class="gq ${chk ? (ok ? 'ok' : 'bad') : ''}"><div class="gqq"><b>${i + 1}.</b> ${kind ? `<span class="gkind">${kind}</span> ` : ''}${esc(q.q)}</div>${pre}${body}${chk ? `<div class="gexp"><b>${status}</b> Đáp án: <b>${esc(ansText(q))}</b>${alts}<br>${safe(q.exp)}</div>` : ''}</div>`;
+    return `<div class="gq ${chk ? (ok ? 'ok' : 'bad') : ''}"><div class="gqq"><b>${i + 1}.</b> ${kind ? `<span class="gkind">${kind}</span> ` : ''}${esc(q.q)}</div>${pre}${body}${chk ? `<div class="gexp"><b>${status}</b> Đáp án: <b>${esc(ansText(q))}</b>${alts}<br>${safe(q.exp)}</div>${aib}` : ''}</div>`;
   };
   VIEWS.gm = () => {
     const all = S.grammar || [], G = ui.gm;
@@ -1497,13 +1502,13 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     }
     if (G.tab === 'sum') return head + `<div class="panel"><div class="gtab"><table><tr><th>Ý nghĩa</th><th>Động từ</th><th>Ví dụ</th></tr>${(g.summary || []).map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])} ${spk(r[2])}</td></tr>`).join('')}</table></div></div>`;
     let qs = itemsOf(g), setTabs = '';
-    if (G.tab === 'ex') { const R = (S.gmRes || {})[g.id] || {}, GS = gSets(g), ord = lvOrder(g); setTabs = [1, 2, 3].map(lv => { const ids = ord.filter(i => lvOf(g, i) === lv); return ids.length ? `<div class="glv"><span class="glvb lv${lv}">${GLV[lv][0]} ${GLV[lv][1]}</span><div class="bt">${ids.map(i => `<button class="${G.set === i ? 'on' : ''}" data-act="gmSet" data-i="${i}" title="${esc(GS[i].title)}">${i + 1}${R[i] != null ? ' · ' + R[i] + '%' : ''}</button>`).join('')}</div></div>` : ''; }).join('') + `<p><b>${esc(GS[G.set].title)}</b> <span class="glvb lv${lvOf(g, G.set)}">${GLV[lvOf(g, G.set)][0]} ${GLV[lvOf(g, G.set)][1]}</span></p>`; }
+    if (G.tab === 'ex') { const R = (S.gmRes || {})[g.id] || {}, GS = gSets(g), ord = lvOrder(g); setTabs = [1, 2, 3].map(lv => { const ids = ord.filter(i => lvOf(g, i) === lv); return ids.length ? `<div class="glv"><span class="glvb lv${lv}">${GLV[lv][0]} ${GLV[lv][1]}</span><div class="bt">${ids.map(i => `<button class="${G.set === i ? 'on' : ''}" data-act="gmSet" data-i="${i}" title="${esc(GS[i].title)}">${(f0 => f0 ? f0.ls ? '🎧' : f0.au ? '🎧' : f0.rd ? '📖' : f0.t === 'comb' ? '🔀' : f0.t === 'rew' ? '♻️' : '' : '')(GS[i].items[0])}${i + 1}${R[i] != null ? ' · ' + R[i] + '%' : ''}</button>`).join('')}</div></div>` : ''; }).join('') + `<p><b>${esc(GS[G.set].title)}</b> <span class="glvb lv${lvOf(g, G.set)}">${GLV[lvOf(g, G.set)][0]} ${GLV[lvOf(g, G.set)][1]}</span></p>${GS[G.set].ins ? `<div class="gins">${safe(GS[G.set].ins)}</div>` : ''}`; }
     else if (!qs.length) return head + `<div class="panel"><p>Ôn tổng hợp: 20 câu ngẫu nhiên trộn từ các bài tập. Chọn mức độ:</p><div class="row"><button class="btn" data-act="gmMix" data-lv="1">🟢 Cơ bản</button><button class="btn" data-act="gmMix" data-lv="2">🟡 Trung bình</button><button class="btn" data-act="gmMix" data-lv="3">🔴 Nâng cao</button><button class="btn pri" data-act="gmMix" data-lv="0">🎲 Tất cả</button></div></div>`;
     else setTabs = `<p><b>Ôn tổng hợp: 20 câu ngẫu nhiên</b></p>`;
     const sc = qs.filter((q, i) => okOf(q, i)).length, pct = qs.length ? Math.round(100 * sc / qs.length) : 0;
     return head + setTabs + qs.map((q, i) => qHtml(q, i, i > 0 && qs[i - 1].ctx === q.ctx)).join('') + `<div class="row" style="margin:14px 0">${G.chk ? `<b style="font-size:18px">Kết quả: ${sc}/${qs.length} (${pct}%)</b><button class="btn" data-act="gmReset">↻ Làm lại</button>${G.tab === 'ex' && lvOrder(g).indexOf(G.set) < gSets(g).length - 1 ? '<button class="btn pri" data-act="gmNext">Bài tiếp theo →</button>' : ''}${G.tab === 'mix' ? `<button class="btn pri" data-act="gmMix" data-lv="${G.mixLv || 0}">🎲 Bộ 20 câu mới</button><button class="btn" data-act="gmTab" data-t="mix">Đổi mức độ</button>` : ''}` : `<button class="btn pri big" data-act="gmCheck">Kiểm tra đáp án</button><button class="btn" data-act="gmShow">👁 Xem đáp án</button><span class="small muted">Đã trả lời ${Object.keys(G.ans).filter(k => G.ans[k] !== '').length}/${qs.length}</span>`}</div>`;
   };
-  const reset = () => { ui.gm.ans = {}; ui.gm.chk = false; ui.gm.pk = {}; };
+  const reset = () => { ui.gm.ans = {}; ui.gm.chk = false; ui.gm.pk = {}; ui.gm.hn = {}; ui.gm.aiX = {}; };
   const keep = fn => { const y = window.scrollY; fn(); render(); window.scrollTo(0, y); };
   const setOrd = i => { const q = itemsOf(curG())[i], W = ordWords(q), pk = ui.gm.pk[i] || []; ui.gm.ans[i] = pk.map(w => W[w].t).join(' '); };
   Object.assign(ACT, {
@@ -1513,8 +1518,18 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     gmSet: el => { ui.gm.set = +el.dataset.i; reset(); render(); },
     gmNext: () => { const o = lvOrder(curG()); ui.gm.set = o[Math.min(o.length - 1, o.indexOf(ui.gm.set) + 1)]; reset(); render(); window.scrollTo(0, 0); },
     gmReset: () => { reset(); if (ui.gm.tab === 'mix') { /* giữ bộ câu hiện tại */ } render(); window.scrollTo(0, 0); },
-    gmMix: el => { const g = curG(), lv = +((el && el.dataset && el.dataset.lv) || 0); ui.gm.mixLv = lv; const pool = gSets(g).flatMap((s, i) => (!lv || lvOf(g, i) === lv) ? s.items : []); ui.gm.mix = shuffle(pool).slice(0, 20); reset(); render(); window.scrollTo(0, 0); },
+    gmMix: el => { const g = curG(), lv = +((el && el.dataset && el.dataset.lv) || 0); ui.gm.mixLv = lv; const pool = gSets(g).flatMap((s, i) => (!lv || lvOf(g, i) === lv) ? s.items.filter(it => !it.ls && !it.au && (!it.ctx || it.ctx.length < 260)) : []); ui.gm.mix = shuffle(pool).slice(0, 20); reset(); render(); window.scrollTo(0, 0); },
     gmShow: () => { ui.gm.chk = true; render(); },
+    gmHint: el => keep(() => { (ui.gm.hn = ui.gm.hn || {})[+el.dataset.i] = 1; }),
+    gmSay: el => { const q = itemsOf(curG())[+el.dataset.i]; if (!q) return; const m = el.dataset.m, t = String(m.slice(0, 2) === 'au' ? q.au : q.ctx).replace(/(^|\n)\s*[A-Z][A-Za-z ]{0,14}:\s*/g, '$1').replace(/\n+/g, '. '); if (tts) speechSynthesis.cancel(); speak(t, /s$/.test(m) ? 0.62 : 0.88); },
+    gmAI: async el => {
+      const i = +el.dataset.i, g = curG(), q = itemsOf(g)[i]; if (!q) return; const X = ui.gm.aiX = ui.gm.aiX || {}; if (X[i] && X[i].busy) return; const v = ui.gm.ans[i];
+      const mine = q.t === 'mcq' ? (v !== undefined && v !== '' ? q.o[+v] : '(chưa trả lời)') : q.t === 'match' ? (Array.isArray(v) ? q.l.map((l, j) => l + ' → ' + (v[j] !== '' && v[j] !== undefined ? q.r[+v[j]] : '?')).join('; ') : '(chưa trả lời)') : (v || '(chưa trả lời)');
+      const text = ['Hãy nhận xét câu trả lời của người học: đúng/sai ở đâu (nếu khác đáp án mẫu nhưng vẫn đúng ngữ pháp thì nói rõ), giải thích chi tiết quy tắc, vì sao các phương án khác sai, và cho 1–2 ví dụ tương tự kèm nghĩa tiếng Việt.', 'Chủ đề: ' + g.title + ' (' + (g.vi || '') + ')', q.ctx ? 'Đoạn: ' + String(q.ctx).slice(0, 380) : '', 'Đề: ' + q.q, q.s ? 'Câu gốc: ' + q.s : '', q.src ? 'Câu cần gộp: ' + q.src.join(' | ') : '', q.t === 'mcq' ? 'Lựa chọn: ' + q.o.join(' / ') : '', 'Người học trả lời: ' + mine, 'Đáp án mẫu: ' + ansText(q)].filter(Boolean).join('\n');
+      X[i] = { busy: true }; keep(() => { });
+      try { if (!window.AI || !AI.api) throw new Error('Trợ lý AI chưa sẵn sàng.'); const j = await AI.api({ task: 'explain', text, quality: 'fast' }); X[i] = { text: j.text || 'AI không trả lời.' }; } catch (e) { X[i] = { err: e.message }; }
+      keep(() => { });
+    },
     gmPick: el => keep(() => { const i = +el.dataset.i; ui.gm.pk = ui.gm.pk || {}; (ui.gm.pk[i] = ui.gm.pk[i] || []).push(+el.dataset.w); setOrd(i); }),
     gmUnpick: el => keep(() => { const i = +el.dataset.i; ui.gm.pk[i].splice(+el.dataset.p, 1); setOrd(i); }),
     gmClear: el => keep(() => { const i = +el.dataset.i; ui.gm.pk[i] = []; setOrd(i); }),
