@@ -2,7 +2,7 @@
 /* Khu học tiếng Trung: thẻ từ vựng (7 mốc nhớ), ngữ pháp và bài tập theo buổi. Dữ liệu lưu riêng ở khóa zh.v1 */
 const KEY = 'zh.v1', INT = [0, 60e3, 300e3, 600e3, 864e5, 3 * 864e5, 7 * 864e5, 30 * 864e5];
 const LVN = ['', 'Khó', 'Khá khó', 'Nhẹ nhớ', 'Nhớ', 'Nhớ dai', 'Nhớ siêu dai', 'Khắc cốt ghi tâm'], LVT = ['', '1 phút', '5 phút', '10 phút', '1 ngày', '3 ngày', '7 ngày', '1 tháng'];
-const SEED = ['zh_pack_hsk2_b1.json', 'zh_pack_hsk2_b2.json'];
+const SEED = ['zh_pack_hsk2_b1.json', 'zh_pack_hsk2_b2.json', 'zh_pack_hsk2_b3.json'];
 const $ = (s, r = document) => r.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };

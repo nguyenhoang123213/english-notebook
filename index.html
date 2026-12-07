@@ -45,6 +45,19 @@ h1{font-family:var(--serif);font-size:clamp(32px,5.4vw,56px);line-height:1.1;mar
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 :focus-visible{outline:2px solid var(--en);outline-offset:2px}
 </style>
+<style>
+/* nâng cấp hub */
+body{background:radial-gradient(900px 520px at 8% -8%,color-mix(in srgb,var(--en) 18%,transparent),transparent 62%),radial-gradient(900px 560px at 100% 0%,color-mix(in srgb,var(--zh) 16%,transparent),transparent 60%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+h1{background:linear-gradient(120deg,var(--ink) 40%,color-mix(in srgb,var(--en) 70%,var(--ink)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.opt{border-radius:26px;padding:34px 30px 30px;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 96%,transparent),var(--card));box-shadow:0 1px 2px rgba(16,24,40,.05),0 14px 40px -18px rgba(16,24,40,.28);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
+@media(hover:hover){.opt:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(16,24,40,.06),0 28px 60px -20px rgba(16,24,40,.38)}}
+.opt:active{transform:scale(.99)}
+#th{border-radius:999px}
+@media(max-width:720px){main{padding-top:24px}.opt{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+</style>
+
 </head>
 <body>
 <header><div class="logo"><img src="icon-192.png" alt=""><span>Hệ sinh thái Hoàng Nguyên</span></div><button id="th" type="button" aria-label="Đổi giao diện sáng/tối">🌓 Giao diện</button></header>
@@ -60,7 +73,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
       <div class="stat" id="enStat"></div><span class="go">Vào học tiếng Anh →</span>
     </a>
     <a class="opt zh" href="chinese.html">
-      <span class="soon">Mới: HSK 2 · Buổi 1</span>
+      <span class="soon">Mới: HSK 2 · Buổi 3</span>
       <div class="big">中文</div>
       <h2>Tiếng Trung</h2><p>Hán ngữ · Từ vựng và ngữ pháp</p>
       <div class="tags"><span>Thẻ từ vựng</span><span>Ngữ pháp</span><span>Bài tập theo buổi</span></div>

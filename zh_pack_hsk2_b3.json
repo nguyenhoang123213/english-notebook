@@ -1,0 +1,1461 @@
+{
+ "format": "zh-pack",
+ "version": 1,
+ "lessons": [
+  {
+   "id": "hsk2-b3",
+   "course": "HSK 2",
+   "no": 3,
+   "title": "左边那个红色的是我的",
+   "viTitle": "Cái màu đỏ bên trái là của tôi",
+   "vocab": [
+    {
+     "h": "手表",
+     "p": "shǒubiǎo",
+     "m": "Đồng hồ đeo tay",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 2,
+     "note": "Lượng từ thường dùng: 块 / 个 / 只",
+     "ex": {
+      "h": "你的手表很漂亮。",
+      "p": "Nǐ de shǒubiǎo hěn piàoliang.",
+      "vi": "Đồng hồ của bạn rất đẹp."
+     }
+    },
+    {
+     "h": "丈夫",
+     "p": "zhàngfu",
+     "m": "Chồng, ông xã",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "Vợ = 妻子 / 太太",
+     "ex": {
+      "h": "我丈夫每天早上七点去上班。",
+      "p": "Wǒ zhàngfu měitiān zǎoshang qī diǎn qù shàngbān.",
+      "vi": "Chồng tôi mỗi sáng 7 giờ đi làm."
+     }
+    },
+    {
+     "h": "红色",
+     "p": "hóngsè",
+     "m": "Màu đỏ",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 2,
+     "note": "Màu + 色; khi bổ nghĩa danh từ thêm 的",
+     "ex": {
+      "h": "我买了一件红色的裙子。",
+      "p": "Wǒ mǎi le yí jiàn hóngsè de qúnzi.",
+      "vi": "Tôi đã mua một chiếc váy màu đỏ."
+     }
+    },
+    {
+     "h": "房间",
+     "p": "fángjiān",
+     "m": "Phòng, căn phòng",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "Lượng từ: 个 / 间",
+     "ex": {
+      "h": "我的房子有三个房间。",
+      "p": "Wǒ de fángzi yǒu sān ge fángjiān.",
+      "vi": "Nhà tôi có ba phòng."
+     }
+    },
+    {
+     "h": "报纸",
+     "p": "bàozhǐ",
+     "m": "Báo (báo giấy)",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 2,
+     "note": "Lượng từ: 份 / 张",
+     "ex": {
+      "h": "我去商店买报纸。",
+      "p": "Wǒ qù shāngdiàn mǎi bàozhǐ.",
+      "vi": "Tôi đến cửa hàng mua báo."
+     }
+    },
+    {
+     "h": "牛奶",
+     "p": "niúnǎi",
+     "m": "Sữa bò",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "Lượng từ: 杯 (ly) / 瓶 (chai)",
+     "ex": {
+      "h": "每天早上，我都喝一杯牛奶。",
+      "p": "Měitiān zǎoshang, wǒ dōu hē yì bēi niúnǎi.",
+      "vi": "Mỗi sáng tôi đều uống một ly sữa."
+     }
+    },
+    {
+     "h": "千",
+     "p": "qiān",
+     "m": "Nghìn",
+     "pos": "số từ",
+     "core": 1,
+     "grp": 2,
+     "note": "Cách đọc: 一千 / 两千 / 三千; 2000 thường đọc 两千",
+     "ex": {
+      "h": "这块手表三千块。",
+      "p": "Zhè kuài shǒubiǎo sān qiān kuài.",
+      "vi": "Chiếc đồng hồ này ba nghìn tệ."
+     }
+    },
+    {
+     "h": "一下",
+     "p": "yíxià",
+     "m": "Một chút, một tí",
+     "pos": "bổ ngữ",
+     "core": 1,
+     "grp": 2,
+     "note": "Đặt sau động từ để làm hành động nhẹ, ngắn",
+     "ex": {
+      "h": "你看一下。",
+      "p": "Nǐ kàn yíxià.",
+      "vi": "Bạn xem một chút."
+     }
+    },
+    {
+     "h": "送",
+     "p": "sòng",
+     "m": "Tặng; đưa, tiễn",
+     "pos": "động từ",
+     "core": 1,
+     "grp": 2,
+     "note": "送 + người + đồ vật; còn nghĩa “đưa đi, tiễn”",
+     "ex": {
+      "h": "这是我送你的手表。",
+      "p": "Zhè shì wǒ sòng nǐ de shǒubiǎo.",
+      "vi": "Đây là chiếc đồng hồ tôi tặng bạn."
+     }
+    },
+    {
+     "h": "旁边",
+     "p": "pángbiān",
+     "m": "Bên cạnh",
+     "pos": "phương vị",
+     "core": 1,
+     "grp": 1,
+     "note": "Cũng nói 旁边儿",
+     "ex": {
+      "h": "我的房间在妈妈的房间旁边。",
+      "p": "Wǒ de fángjiān zài māma de fángjiān pángbiān.",
+      "vi": "Phòng tôi ở bên cạnh phòng mẹ."
+     }
+    },
+    {
+     "h": "真",
+     "p": "zhēn",
+     "m": "Thật là, thật sự",
+     "pos": "phó từ",
+     "core": 1,
+     "grp": 1,
+     "note": "真 + tính từ: cảm thán",
+     "ex": {
+      "h": "你女儿的房间真漂亮！",
+      "p": "Nǐ nǚ'ér de fángjiān zhēn piàoliang!",
+      "vi": "Phòng của con gái bạn thật đẹp!"
+     }
+    },
+    {
+     "h": "粉色",
+     "p": "fěnsè",
+     "m": "Màu hồng",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "Còn nói 粉红色",
+     "ex": {
+      "h": "她的裙子是粉色的。",
+      "p": "Tā de qúnzi shì fěnsè de.",
+      "vi": "Váy của cô ấy màu hồng."
+     }
+    },
+    {
+     "h": "颜色",
+     "p": "yánsè",
+     "m": "Màu, màu sắc",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "Hỏi màu: 什么颜色",
+     "ex": {
+      "h": "你喜欢什么颜色？",
+      "p": "Nǐ xǐhuan shénme yánsè?",
+      "vi": "Bạn thích màu gì?"
+     }
+    },
+    {
+     "h": "左边",
+     "p": "zuǒbiān",
+     "m": "Bên trái",
+     "pos": "phương vị",
+     "core": 1,
+     "grp": 2,
+     "note": "Đối lập: 右边 (bên phải)",
+     "ex": {
+      "h": "左边那个红色的是我的。",
+      "p": "Zuǒbiān nà ge hóngsè de shì wǒ de.",
+      "vi": "Cái màu đỏ bên trái là của tôi."
+     }
+    },
+    {
+     "h": "黑色",
+     "p": "hēisè",
+     "m": "Màu đen",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "我买了一个新手表，是黑色的。",
+      "p": "Wǒ mǎi le yí ge xīn shǒubiǎo, shì hēisè de.",
+      "vi": "Tôi mua một chiếc đồng hồ mới, màu đen."
+     }
+    },
+    {
+     "h": "裙子",
+     "p": "qúnzi",
+     "m": "Váy",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 2,
+     "note": "Lượng từ: 条 / 件",
+     "ex": {
+      "h": "我买了一件红色的裙子。",
+      "p": "Wǒ mǎi le yí jiàn hóngsè de qúnzi.",
+      "vi": "Tôi mua một chiếc váy đỏ."
+     }
+    },
+    {
+     "h": "房子",
+     "p": "fángzi",
+     "m": "Nhà, căn nhà",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "Khác 房间: 房子 là cả căn nhà, 房间 là một phòng",
+     "ex": {
+      "h": "我的房子有三个房间。",
+      "p": "Wǒ de fángzi yǒu sān ge fángjiān.",
+      "vi": "Nhà tôi có ba phòng."
+     }
+    },
+    {
+     "h": "床",
+     "p": "chuáng",
+     "m": "Giường",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 2,
+     "note": "Lượng từ: 张",
+     "ex": {
+      "h": "房间里有一张床。",
+      "p": "Fángjiān lǐ yǒu yì zhāng chuáng.",
+      "vi": "Trong phòng có một chiếc giường."
+     }
+    },
+    {
+     "h": "咖啡",
+     "p": "kāfēi",
+     "m": "Cà phê",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "Lượng từ: 杯",
+     "ex": {
+      "h": "我爸爸喜欢喝咖啡。",
+      "p": "Wǒ bàba xǐhuan hē kāfēi.",
+      "vi": "Bố tôi thích uống cà phê."
+     }
+    },
+    {
+     "h": "冰箱",
+     "p": "bīngxiāng",
+     "m": "Tủ lạnh",
+     "pos": "danh từ",
+     "core": 1,
+     "grp": 1,
+     "note": "Lượng từ: 个 / 台",
+     "ex": {
+      "h": "牛奶在冰箱里。",
+      "p": "Niúnǎi zài bīngxiāng lǐ.",
+      "vi": "Sữa ở trong tủ lạnh."
+     }
+    },
+    {
+     "h": "上班",
+     "p": "shàngbān",
+     "m": "Đi làm",
+     "pos": "động từ",
+     "core": 1,
+     "grp": 2,
+     "note": "Động từ li hợp: 上 + 班; đối lập 下班",
+     "ex": {
+      "h": "我丈夫每天七点去上班。",
+      "p": "Wǒ zhàngfu měitiān qī diǎn qù shàngbān.",
+      "vi": "Chồng tôi mỗi ngày bảy giờ đi làm."
+     }
+    },
+    {
+     "h": "件",
+     "p": "jiàn",
+     "m": "Cái, chiếc (áo, váy, việc)",
+     "pos": "lượng từ",
+     "core": 0,
+     "grp": 2,
+     "note": "Dùng cho quần áo trên người, sự việc",
+     "ex": {
+      "h": "我有一件红色的衣服。",
+      "p": "Wǒ yǒu yí jiàn hóngsè de yīfu.",
+      "vi": "Tôi có một chiếc áo màu đỏ."
+     }
+    },
+    {
+     "h": "张",
+     "p": "zhāng",
+     "m": "Tấm, cái (giường, bàn, giấy)",
+     "pos": "lượng từ",
+     "core": 0,
+     "grp": 2,
+     "note": "Dùng cho vật có mặt phẳng",
+     "ex": {
+      "h": "一张床和一把椅子。",
+      "p": "Yì zhāng chuáng hé yì bǎ yǐzi.",
+      "vi": "Một cái giường và một cái ghế."
+     }
+    },
+    {
+     "h": "把",
+     "p": "bǎ",
+     "m": "Cái (ghế, dao, ô)",
+     "pos": "lượng từ",
+     "core": 0,
+     "grp": 2,
+     "note": "Dùng cho vật có tay cầm",
+     "ex": {
+      "h": "房间里有一把椅子。",
+      "p": "Fángjiān lǐ yǒu yì bǎ yǐzi.",
+      "vi": "Trong phòng có một cái ghế."
+     }
+    },
+    {
+     "h": "椅子",
+     "p": "yǐzi",
+     "m": "Cái ghế",
+     "pos": "danh từ",
+     "core": 0,
+     "grp": 2,
+     "note": "",
+     "ex": {
+      "h": "椅子在床旁边。",
+      "p": "Yǐzi zài chuáng pángbiān.",
+      "vi": "Cái ghế ở bên cạnh giường."
+     }
+    }
+   ],
+   "grammar": [
+    {
+     "id": "g1",
+     "title": "…的: cụm danh từ lược bỏ trung tâm ngữ",
+     "formula": "Đại từ / Tính từ / Động từ + 的 (= … của …, cái …, người …)",
+     "notes": [
+      "Khi người nghe đã biết đang nói về vật gì, ta bỏ danh từ phía sau 的 cho gọn: 我的书 → 我的.",
+      "Công thức: 的 + (danh từ bị lược). Dịch: “cái của …”, “cái … kia”.",
+      "Với tính từ / động từ: 红色的 = cái màu đỏ; 昨天买的 = cái (mua) hôm qua.",
+      "Câu có 是…的: 这个是我的 (cái này là của tôi). Câu hỏi: 这块手表是你的吗？"
+     ],
+     "examples": [
+      {
+       "h": "这本书不是我的。",
+       "p": "Zhè běn shū bú shì wǒ de.",
+       "vi": "Quyển sách này không phải của tôi. (= 我的书)"
+      },
+      {
+       "h": "这个杯子是昨天买的。",
+       "p": "Zhè ge bēizi shì zuótiān mǎi de.",
+       "vi": "Cái cốc này mua hôm qua. (= 昨天买的杯子)"
+      },
+      {
+       "h": "这块手表是你的吗？",
+       "p": "Zhè kuài shǒubiǎo shì nǐ de ma?",
+       "vi": "Chiếc đồng hồ này là của bạn à? (= 你的手表)"
+      },
+      {
+       "h": "左边那个红色的是我的。",
+       "p": "Zuǒbiān nà ge hóngsè de shì wǒ de.",
+       "vi": "Cái màu đỏ bên trái là của tôi."
+      },
+      {
+       "h": "这是我送你的。",
+       "p": "Zhè shì wǒ sòng nǐ de.",
+       "vi": "Đây là cái tôi tặng bạn."
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "title": "V + 一下: làm một chút, làm thử",
+     "formula": "Động từ + 一下 (+ tân ngữ)",
+     "notes": [
+      "一下 đặt SAU động từ, làm hành động nhẹ nhàng, ngắn, nghe lịch sự hơn.",
+      "Hay dùng để nhờ vả, đề nghị: 你看一下 (bạn xem thử).",
+      "Chỉ dùng với hành động có thể làm ngắn (看, 等, 休息, 介绍, 问, 想…); không dùng cho trạng thái như 是, 有.",
+      "Lặp động từ cũng cho nghĩa tương tự: 看一下 ≈ 看看."
+     ],
+     "examples": [
+      {
+       "h": "你看一下。",
+       "p": "Nǐ kàn yíxià.",
+       "vi": "Bạn xem một chút."
+      },
+      {
+       "h": "我休息一下。",
+       "p": "Wǒ xiūxi yíxià.",
+       "vi": "Tôi nghỉ một chút."
+      },
+      {
+       "h": "请等一下。",
+       "p": "Qǐng děng yíxià.",
+       "vi": "Xin đợi một chút."
+      },
+      {
+       "h": "我想问一下，洗手间在哪儿？",
+       "p": "Wǒ xiǎng wèn yíxià, xǐshǒujiān zài nǎr?",
+       "vi": "Tôi muốn hỏi một chút, nhà vệ sinh ở đâu?"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "title": "真 + Tính từ: cảm thán “thật là …”",
+     "formula": "(S) + 真 + Tính từ (+ 啊 / ！)",
+     "notes": [
+      "真 nhấn mạnh cảm xúc của người nói: thật là, quả là.",
+      "Khác 很: 很 là mức độ trung tính, 真 mang cảm xúc ngạc nhiên, khen, than.",
+      "Thường kèm dấu chấm than ở cuối câu.",
+      "Phủ định ít dùng 真 → dùng 不太 / 不 + tính từ."
+     ],
+     "examples": [
+      {
+       "h": "你真好！",
+       "p": "Nǐ zhēn hǎo!",
+       "vi": "Bạn thật tốt!"
+      },
+      {
+       "h": "今天天气真好！",
+       "p": "Jīntiān tiānqì zhēn hǎo!",
+       "vi": "Hôm nay thời tiết thật đẹp!"
+      },
+      {
+       "h": "你女儿的房间真漂亮！",
+       "p": "Nǐ nǚ'ér de fángjiān zhēn piàoliang!",
+       "vi": "Phòng con gái bạn thật đẹp!"
+      },
+      {
+       "h": "这块手表真贵！",
+       "p": "Zhè kuài shǒubiǎo zhēn guì!",
+       "vi": "Chiếc đồng hồ này thật đắt!"
+      }
+     ]
+    },
+    {
+     "id": "g4",
+     "title": "一边……一边……: vừa … vừa …",
+     "formula": "S + 一边 + V1 + 一边 + V2",
+     "notes": [
+      "Hai hành động diễn ra cùng lúc, do cùng một người làm.",
+      "一边 đứng ngay trước mỗi động từ.",
+      "Thường có 都 / 每天 để nói thói quen: 每天早上都一边……一边……",
+      "Chỉ nối động từ, không nối tính từ."
+     ],
+     "examples": [
+      {
+       "h": "我爸爸每天早上都一边喝咖啡一边看报纸。",
+       "p": "Wǒ bàba měitiān zǎoshang dōu yībiān hē kāfēi yībiān kàn bàozhǐ.",
+       "vi": "Bố tôi mỗi sáng đều vừa uống cà phê vừa đọc báo."
+      },
+      {
+       "h": "她一边听音乐一边做饭。",
+       "p": "Tā yībiān tīng yīnyuè yībiān zuò fàn.",
+       "vi": "Cô ấy vừa nghe nhạc vừa nấu cơm."
+      },
+      {
+       "h": "我们一边走一边聊天。",
+       "p": "Wǒmen yībiān zǒu yībiān liáotiān.",
+       "vi": "Chúng tôi vừa đi vừa trò chuyện."
+      }
+     ]
+    },
+    {
+     "id": "g5",
+     "title": "Miêu tả màu sắc và lượng từ: 是……色的 / 一件红色的裙子",
+     "formula": "S + 是 + Màu + 的  |  Số + Lượng từ + Màu + 的 + Danh từ",
+     "notes": [
+      "Nói màu của vật: 是红色的 (là màu đỏ).",
+      "Màu đứng trước danh từ cần 的: 红色的裙子.",
+      "Lượng từ theo vật: 件 (áo, váy), 张 (giường, bàn), 把 (ghế), 杯 (ly), 个 (chung).",
+      "Hỏi màu: 什么颜色？ → 你喜欢什么颜色？"
+     ],
+     "examples": [
+      {
+       "h": "我买了一个新手表，是黑色的。",
+       "p": "Wǒ mǎi le yí ge xīn shǒubiǎo, shì hēisè de.",
+       "vi": "Tôi mua một chiếc đồng hồ mới, màu đen."
+      },
+      {
+       "h": "我买了一件红色的裙子，很漂亮。",
+       "p": "Wǒ mǎi le yí jiàn hóngsè de qúnzi, hěn piàoliang.",
+       "vi": "Tôi mua một chiếc váy đỏ, rất đẹp."
+      },
+      {
+       "h": "房间里有一张床和一把椅子。",
+       "p": "Fángjiān lǐ yǒu yì zhāng chuáng hé yì bǎ yǐzi.",
+       "vi": "Trong phòng có một cái giường và một cái ghế."
+      },
+      {
+       "h": "你喜欢什么颜色？我喜欢粉色。",
+       "p": "Nǐ xǐhuan shénme yánsè? Wǒ xǐhuan fěnsè.",
+       "vi": "Bạn thích màu gì? Tôi thích màu hồng."
+      }
+     ]
+    }
+   ],
+   "sentences": [
+    {
+     "h": "你的手表很漂亮。",
+     "p": "Nǐ de shǒubiǎo hěn piàoliang.",
+     "vi": "Đồng hồ của bạn rất đẹp."
+    },
+    {
+     "h": "我买了一个新手表，是黑色的。",
+     "p": "Wǒ mǎi le yí ge xīn shǒubiǎo, shì hēisè de.",
+     "vi": "Tôi mua một chiếc đồng hồ mới, màu đen."
+    },
+    {
+     "h": "我的丈夫有一个黑色的手表。",
+     "p": "Wǒ de zhàngfu yǒu yí ge hēisè de shǒubiǎo.",
+     "vi": "Chồng tôi có một chiếc đồng hồ màu đen."
+    },
+    {
+     "h": "我丈夫每天早上七点去上班。",
+     "p": "Wǒ zhàngfu měitiān zǎoshang qī diǎn qù shàngbān.",
+     "vi": "Chồng tôi mỗi sáng 7 giờ đi làm."
+    },
+    {
+     "h": "我的衣服是刚买的，是红色的。",
+     "p": "Wǒ de yīfu shì gāng mǎi de, shì hóngsè de.",
+     "vi": "Quần áo của tôi mới mua, màu đỏ."
+    },
+    {
+     "h": "我买了一件红色的裙子，很漂亮。",
+     "p": "Wǒ mǎi le yí jiàn hóngsè de qúnzi, hěn piàoliang.",
+     "vi": "Tôi mua một chiếc váy đỏ, rất đẹp."
+    },
+    {
+     "h": "我的房子有三个房间。",
+     "p": "Wǒ de fángzi yǒu sān ge fángjiān.",
+     "vi": "Nhà tôi có ba phòng."
+    },
+    {
+     "h": "房间里有一张床和一把椅子。",
+     "p": "Fángjiān lǐ yǒu yì zhāng chuáng hé yì bǎ yǐzi.",
+     "vi": "Trong phòng có một cái giường và một cái ghế."
+    },
+    {
+     "h": "我爸爸每天早上都一边喝咖啡一边看报纸。",
+     "p": "Wǒ bàba měitiān zǎoshang dōu yībiān hē kāfēi yībiān kàn bàozhǐ.",
+     "vi": "Bố tôi mỗi sáng đều vừa uống cà phê vừa đọc báo."
+    },
+    {
+     "h": "我去商店买报纸。",
+     "p": "Wǒ qù shāngdiàn mǎi bàozhǐ.",
+     "vi": "Tôi đến cửa hàng mua báo."
+    },
+    {
+     "h": "每天早上，我都喝一杯牛奶。",
+     "p": "Měitiān zǎoshang, wǒ dōu hē yì bēi niúnǎi.",
+     "vi": "Mỗi sáng tôi đều uống một ly sữa."
+    },
+    {
+     "h": "牛奶在冰箱里。",
+     "p": "Niúnǎi zài bīngxiāng lǐ.",
+     "vi": "Sữa ở trong tủ lạnh."
+    },
+    {
+     "h": "这块手表是你的吗？",
+     "p": "Zhè kuài shǒubiǎo shì nǐ de ma?",
+     "vi": "Chiếc đồng hồ này là của bạn à?"
+    },
+    {
+     "h": "左边那个红色的是我的。",
+     "p": "Zuǒbiān nà ge hóngsè de shì wǒ de.",
+     "vi": "Cái màu đỏ bên trái là của tôi."
+    },
+    {
+     "h": "你女儿的房间真漂亮！",
+     "p": "Nǐ nǚ'ér de fángjiān zhēn piàoliang!",
+     "vi": "Phòng con gái bạn thật đẹp!"
+    },
+    {
+     "h": "今天天气真好！",
+     "p": "Jīntiān tiānqì zhēn hǎo!",
+     "vi": "Hôm nay thời tiết thật đẹp!"
+    },
+    {
+     "h": "你看一下。",
+     "p": "Nǐ kàn yíxià.",
+     "vi": "Bạn xem một chút."
+    },
+    {
+     "h": "我休息一下。",
+     "p": "Wǒ xiūxi yíxià.",
+     "vi": "Tôi nghỉ một chút."
+    },
+    {
+     "h": "这是我送你的。",
+     "p": "Zhè shì wǒ sòng nǐ de.",
+     "vi": "Đây là cái tôi tặng bạn."
+    },
+    {
+     "h": "这块手表三千块。",
+     "p": "Zhè kuài shǒubiǎo sān qiān kuài.",
+     "vi": "Chiếc đồng hồ này ba nghìn tệ."
+    }
+   ],
+   "exercises": [
+    {
+     "t": "mcq",
+     "q": "这块手表不是我____，是我丈夫的。",
+     "o": [
+      "的",
+      "了",
+      "吗"
+     ],
+     "a": 0,
+     "exp": "Cụm “不是我的”: 的 thay cho danh từ đã biết (我的手表)."
+    },
+    {
+     "t": "mcq",
+     "q": "左边那个红色____是我的。",
+     "o": [
+      "了",
+      "的",
+      "吗"
+     ],
+     "a": 1,
+     "exp": "红色的 = cái màu đỏ; 的 thay cho danh từ."
+    },
+    {
+     "t": "mcq",
+     "q": "你看____。",
+     "o": [
+      "一下",
+      "一点",
+      "一些"
+     ],
+     "a": 0,
+     "exp": "V + 一下 = làm một chút."
+    },
+    {
+     "t": "mcq",
+     "q": "今天天气____好！",
+     "o": [
+      "真",
+      "很不",
+      "不"
+     ],
+     "a": 0,
+     "exp": "真 + tính từ để cảm thán: 真好."
+    },
+    {
+     "t": "mcq",
+     "q": "我爸爸每天早上____喝咖啡____看报纸。",
+     "o": [
+      "一边……一边……",
+      "先……然后……",
+      "又……又……"
+     ],
+     "a": 0,
+     "exp": "Vừa … vừa … = 一边…一边…."
+    },
+    {
+     "t": "mcq",
+     "q": "我买了____红色的裙子。",
+     "o": [
+      "一件",
+      "一张",
+      "一把"
+     ],
+     "a": 0,
+     "exp": "Lượng từ của váy/áo là 件."
+    },
+    {
+     "t": "mcq",
+     "q": "房间里有一____床。",
+     "o": [
+      "张",
+      "件",
+      "把"
+     ],
+     "a": 0,
+     "exp": "Giường dùng lượng từ 张."
+    },
+    {
+     "t": "mcq",
+     "q": "房间里有一____椅子。",
+     "o": [
+      "把",
+      "张",
+      "件"
+     ],
+     "a": 0,
+     "exp": "Ghế dùng lượng từ 把."
+    },
+    {
+     "t": "mcq",
+     "q": "我每天早上喝一____牛奶。",
+     "o": [
+      "杯",
+      "把",
+      "件"
+     ],
+     "a": 0,
+     "exp": "Đồ uống dùng 杯 (ly)."
+    },
+    {
+     "t": "mcq",
+     "q": "“丈夫”的意思是：",
+     "o": [
+      "chồng",
+      "vợ",
+      "bố"
+     ],
+     "a": 0,
+     "exp": "丈夫 = chồng."
+    },
+    {
+     "t": "mcq",
+     "q": "“左边”的反义词是：",
+     "o": [
+      "右边",
+      "旁边",
+      "前边"
+     ],
+     "a": 0,
+     "exp": "左边 ↔ 右边."
+    },
+    {
+     "t": "mcq",
+     "q": "“上班”的反义词是：",
+     "o": [
+      "下班",
+      "下课",
+      "出院"
+     ],
+     "a": 0,
+     "exp": "上班 ↔ 下班."
+    },
+    {
+     "t": "mcq",
+     "q": "我的房子有三个____。",
+     "o": [
+      "房间",
+      "报纸",
+      "颜色"
+     ],
+     "a": 0,
+     "exp": "Nhà có 3 phòng → 房间."
+    },
+    {
+     "t": "mcq",
+     "q": "牛奶在____里。",
+     "o": [
+      "冰箱",
+      "手表",
+      "颜色"
+     ],
+     "a": 0,
+     "exp": "Sữa ở trong tủ lạnh."
+    },
+    {
+     "t": "mcq",
+     "q": "你喜欢什么____？我喜欢粉色。",
+     "o": [
+      "颜色",
+      "报纸",
+      "房间"
+     ],
+     "a": 0,
+     "exp": "Hỏi màu: 什么颜色."
+    },
+    {
+     "t": "mcq",
+     "q": "这块手表三____块。",
+     "o": [
+      "千",
+      "件",
+      "张"
+     ],
+     "a": 0,
+     "exp": "三千 = ba nghìn."
+    },
+    {
+     "t": "mcq",
+     "q": "你女儿的房间____漂亮！",
+     "o": [
+      "真",
+      "很不",
+      "太不"
+     ],
+     "a": 0,
+     "exp": "真漂亮 = thật đẹp."
+    },
+    {
+     "t": "mcq",
+     "q": "这是我____你的手表。",
+     "o": [
+      "送",
+      "卖",
+      "借"
+     ],
+     "a": 0,
+     "exp": "送 = tặng."
+    },
+    {
+     "t": "mcq",
+     "q": "这个杯子是昨天买____。",
+     "o": [
+      "的",
+      "了",
+      "着"
+     ],
+     "a": 0,
+     "exp": "是昨天买的 = cái (mua) hôm qua."
+    },
+    {
+     "t": "mcq",
+     "q": "我的房间在妈妈的房间____。",
+     "o": [
+      "旁边",
+      "颜色",
+      "报纸"
+     ],
+     "a": 0,
+     "exp": "旁边 = bên cạnh."
+    },
+    {
+     "t": "mcq",
+     "q": "她一边听音乐____做饭。",
+     "o": [
+      "一边",
+      "又",
+      "然后"
+     ],
+     "a": 0,
+     "exp": "一边…一边…."
+    },
+    {
+     "t": "mcq",
+     "q": "请等____。",
+     "o": [
+      "一下",
+      "一点",
+      "很多"
+     ],
+     "a": 0,
+     "exp": "等一下 = đợi một chút."
+    },
+    {
+     "t": "mcq",
+     "q": "他的手表是黑____的。",
+     "o": [
+      "色",
+      "件",
+      "千"
+     ],
+     "a": 0,
+     "exp": "黑色的 = màu đen."
+    },
+    {
+     "t": "mcq",
+     "q": "下面哪句话对？",
+     "o": [
+      "我休息一下。",
+      "我一下休息。",
+      "我一下休息了很。"
+     ],
+     "a": 0,
+     "exp": "一下 đứng SAU động từ: 休息一下."
+    },
+    {
+     "t": "mcq",
+     "q": "下面哪句话对？",
+     "o": [
+      "这个是我的。",
+      "这个是我。的",
+      "这个我是的。"
+     ],
+     "a": 0,
+     "exp": "这个是我的 = cái này là của tôi."
+    },
+    {
+     "t": "mcq",
+     "q": "下面哪句话对？",
+     "o": [
+      "今天天气真好！",
+      "今天天气好真！",
+      "真今天天气好！"
+     ],
+     "a": 0,
+     "exp": "真 đứng trước tính từ."
+    },
+    {
+     "t": "order",
+     "vi": "Đồng hồ của bạn rất đẹp.",
+     "tok": [
+      "你的",
+      "手表",
+      "很",
+      "漂亮"
+     ],
+     "exp": "Chủ ngữ + 很 + tính từ."
+    },
+    {
+     "t": "order",
+     "vi": "Chồng tôi mỗi sáng 7 giờ đi làm.",
+     "tok": [
+      "我",
+      "丈夫",
+      "每天",
+      "早上",
+      "七点",
+      "去",
+      "上班"
+     ],
+     "exp": "Thời gian đứng trước động từ."
+    },
+    {
+     "t": "order",
+     "vi": "Cái màu đỏ bên trái là của tôi.",
+     "tok": [
+      "左边",
+      "那个",
+      "红色的",
+      "是",
+      "我的"
+     ],
+     "exp": "…的 lược bỏ trung tâm ngữ."
+    },
+    {
+     "t": "order",
+     "vi": "Tôi đã mua một chiếc váy màu đỏ.",
+     "tok": [
+      "我",
+      "买了",
+      "一件",
+      "红色的",
+      "裙子"
+     ],
+     "exp": "Số + lượng từ + màu + 的 + danh từ."
+    },
+    {
+     "t": "order",
+     "vi": "Trong phòng có một cái giường và một cái ghế.",
+     "tok": [
+      "房间里",
+      "有",
+      "一张",
+      "床",
+      "和",
+      "一把",
+      "椅子"
+     ],
+     "exp": "Địa điểm + 有 + số lượng + danh từ."
+    },
+    {
+     "t": "order",
+     "vi": "Bố tôi mỗi sáng đều vừa uống cà phê vừa đọc báo.",
+     "tok": [
+      "我",
+      "爸爸",
+      "每天",
+      "早上",
+      "都",
+      "一边",
+      "喝",
+      "咖啡",
+      "一边",
+      "看",
+      "报纸"
+     ],
+     "exp": "一边 + V1 + 一边 + V2."
+    },
+    {
+     "t": "order",
+     "vi": "Tôi đi cửa hàng mua báo.",
+     "tok": [
+      "我",
+      "去",
+      "商店",
+      "买",
+      "报纸"
+     ],
+     "exp": "去 + nơi + V."
+    },
+    {
+     "t": "order",
+     "vi": "Sữa ở trong tủ lạnh.",
+     "tok": [
+      "牛奶",
+      "在",
+      "冰箱",
+      "里"
+     ],
+     "exp": "在 + nơi + 里."
+    },
+    {
+     "t": "order",
+     "vi": "Mỗi sáng tôi đều uống một ly sữa.",
+     "tok": [
+      "每天",
+      "早上",
+      "我",
+      "都",
+      "喝",
+      "一杯",
+      "牛奶"
+     ],
+     "exp": "都 đứng sau chủ ngữ, trước động từ."
+    },
+    {
+     "t": "order",
+     "vi": "Phòng của con gái bạn thật đẹp!",
+     "tok": [
+      "你",
+      "女儿",
+      "的",
+      "房间",
+      "真",
+      "漂亮"
+     ],
+     "exp": "真 + tính từ."
+    },
+    {
+     "t": "order",
+     "vi": "Bạn xem một chút.",
+     "tok": [
+      "你",
+      "看",
+      "一下"
+     ],
+     "exp": "V + 一下."
+    },
+    {
+     "t": "order",
+     "vi": "Chiếc đồng hồ này ba nghìn tệ.",
+     "tok": [
+      "这块",
+      "手表",
+      "三千",
+      "块"
+     ],
+     "exp": "Giá: số + 块."
+    },
+    {
+     "t": "order",
+     "vi": "Cái này là chồng tôi tặng tôi.",
+     "tok": [
+      "这个",
+      "是",
+      "我",
+      "丈夫",
+      "送",
+      "我",
+      "的"
+     ],
+     "exp": "是……的 nhấn mạnh người tặng."
+    },
+    {
+     "t": "order",
+     "vi": "Bạn thích màu gì?",
+     "tok": [
+      "你",
+      "喜欢",
+      "什么",
+      "颜色"
+     ],
+     "exp": "什么 + danh từ."
+    }
+   ],
+   "texts": [
+    {
+     "id": "t1",
+     "title": "第一课文：手表和丈夫",
+     "viTitle": "Bài khóa 1: Chiếc đồng hồ và người chồng",
+     "scene": "Hai người bạn nói chuyện về chiếc đồng hồ mới và công việc của chồng.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你的手表很漂亮。",
+       "p": "Nǐ de shǒubiǎo hěn piàoliang.",
+       "vi": "Đồng hồ của bạn rất đẹp."
+      },
+      {
+       "s": "B",
+       "h": "谢谢！我买了一个新手表，是黑色的。",
+       "p": "Xièxie! Wǒ mǎi le yí ge xīn shǒubiǎo, shì hēisè de.",
+       "vi": "Cảm ơn! Tôi mới mua một chiếc đồng hồ, màu đen."
+      },
+      {
+       "s": "A",
+       "h": "你丈夫也有手表吗？",
+       "p": "Nǐ zhàngfu yě yǒu shǒubiǎo ma?",
+       "vi": "Chồng bạn cũng có đồng hồ à?"
+      },
+      {
+       "s": "B",
+       "h": "有，我的丈夫有一个黑色的手表。",
+       "p": "Yǒu, wǒ de zhàngfu yǒu yí ge hēisè de shǒubiǎo.",
+       "vi": "Có, chồng tôi có một chiếc đồng hồ màu đen."
+      },
+      {
+       "s": "A",
+       "h": "他每天几点上班？",
+       "p": "Tā měitiān jǐ diǎn shàngbān?",
+       "vi": "Anh ấy mỗi ngày mấy giờ đi làm?"
+      },
+      {
+       "s": "B",
+       "h": "我丈夫每天早上七点去上班。",
+       "p": "Wǒ zhàngfu měitiān zǎoshang qī diǎn qù shàngbān.",
+       "vi": "Chồng tôi mỗi sáng 7 giờ đi làm."
+      },
+      {
+       "s": "A",
+       "h": "这块手表多少钱？",
+       "p": "Zhè kuài shǒubiǎo duōshao qián?",
+       "vi": "Chiếc đồng hồ này bao nhiêu tiền?"
+      },
+      {
+       "s": "B",
+       "h": "三千块。你看一下，喜欢吗？",
+       "p": "Sān qiān kuài. Nǐ kàn yíxià, xǐhuan ma?",
+       "vi": "Ba nghìn tệ. Bạn xem thử, có thích không?"
+      }
+     ],
+     "quiz": [
+      {
+       "q": "她的新手表是什么颜色的？",
+       "o": [
+        "黑色",
+        "红色",
+        "粉色"
+       ],
+       "a": 0,
+       "exp": "我买了一个新手表，是黑色的。"
+      },
+      {
+       "q": "她丈夫每天几点去上班？",
+       "o": [
+        "六点",
+        "七点",
+        "八点"
+       ],
+       "a": 1,
+       "exp": "我丈夫每天早上七点去上班。"
+      },
+      {
+       "q": "这块手表多少钱？",
+       "o": [
+        "三百块",
+        "三千块",
+        "三十块"
+       ],
+       "a": 1,
+       "exp": "三千块。"
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "title": "第二课文：早上的习惯",
+     "viTitle": "Bài khóa 2: Thói quen buổi sáng",
+     "scene": "Kể về thói quen buổi sáng của bố và của mình.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你爸爸早上做什么？",
+       "p": "Nǐ bàba zǎoshang zuò shénme?",
+       "vi": "Bố bạn buổi sáng làm gì?"
+      },
+      {
+       "s": "B",
+       "h": "我爸爸每天早上都一边喝咖啡一边看报纸。",
+       "p": "Wǒ bàba měitiān zǎoshang dōu yībiān hē kāfēi yībiān kàn bàozhǐ.",
+       "vi": "Bố tôi mỗi sáng đều vừa uống cà phê vừa đọc báo."
+      },
+      {
+       "s": "A",
+       "h": "报纸在哪儿买？",
+       "p": "Bàozhǐ zài nǎr mǎi?",
+       "vi": "Báo mua ở đâu?"
+      },
+      {
+       "s": "B",
+       "h": "我去商店买报纸。",
+       "p": "Wǒ qù shāngdiàn mǎi bàozhǐ.",
+       "vi": "Tôi đến cửa hàng mua báo."
+      },
+      {
+       "s": "A",
+       "h": "你也喝咖啡吗？",
+       "p": "Nǐ yě hē kāfēi ma?",
+       "vi": "Bạn cũng uống cà phê à?"
+      },
+      {
+       "s": "B",
+       "h": "不，每天早上，我都喝一杯牛奶。",
+       "p": "Bù, měitiān zǎoshang, wǒ dōu hē yì bēi niúnǎi.",
+       "vi": "Không, mỗi sáng tôi uống một ly sữa."
+      },
+      {
+       "s": "A",
+       "h": "牛奶在哪儿？",
+       "p": "Niúnǎi zài nǎr?",
+       "vi": "Sữa ở đâu?"
+      },
+      {
+       "s": "B",
+       "h": "牛奶在冰箱里，你自己拿一下。",
+       "p": "Niúnǎi zài bīngxiāng lǐ, nǐ zìjǐ ná yíxià.",
+       "vi": "Sữa ở trong tủ lạnh, bạn tự lấy nhé."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "爸爸早上一边做什么一边看报纸？",
+       "o": [
+        "喝咖啡",
+        "吃早饭",
+        "听音乐"
+       ],
+       "a": 0,
+       "exp": "一边喝咖啡一边看报纸。"
+      },
+      {
+       "q": "她去哪儿买报纸？",
+       "o": [
+        "商店",
+        "医院",
+        "公园"
+       ],
+       "a": 0,
+       "exp": "我去商店买报纸。"
+      },
+      {
+       "q": "牛奶在哪儿？",
+       "o": [
+        "桌子上",
+        "冰箱里",
+        "床上"
+       ],
+       "a": 1,
+       "exp": "牛奶在冰箱里。"
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "title": "第三课文：我们的房间",
+     "viTitle": "Bài khóa 3: Căn phòng của chúng tôi",
+     "scene": "Tham quan nhà và nói về phòng, màu sắc.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "你家的房子大吗？",
+       "p": "Nǐ jiā de fángzi dà ma?",
+       "vi": "Nhà bạn có lớn không?"
+      },
+      {
+       "s": "B",
+       "h": "我的房子有三个房间。",
+       "p": "Wǒ de fángzi yǒu sān ge fángjiān.",
+       "vi": "Nhà tôi có ba phòng."
+      },
+      {
+       "s": "A",
+       "h": "你女儿的房间在哪儿？",
+       "p": "Nǐ nǚ'ér de fángjiān zài nǎr?",
+       "vi": "Phòng con gái bạn ở đâu?"
+      },
+      {
+       "s": "B",
+       "h": "在我们房间旁边。你看一下！",
+       "p": "Zài wǒmen fángjiān pángbiān. Nǐ kàn yíxià!",
+       "vi": "Ở bên cạnh phòng chúng tôi. Bạn xem thử!"
+      },
+      {
+       "s": "A",
+       "h": "你女儿的房间真漂亮！",
+       "p": "Nǐ nǚ'ér de fángjiān zhēn piàoliang!",
+       "vi": "Phòng con gái bạn thật đẹp!"
+      },
+      {
+       "s": "B",
+       "h": "她喜欢粉色，这个颜色她最喜欢。",
+       "p": "Tā xǐhuan fěnsè, zhè ge yánsè tā zuì xǐhuan.",
+       "vi": "Con bé thích màu hồng, đây là màu nó thích nhất."
+      },
+      {
+       "s": "A",
+       "h": "房间里有什么？",
+       "p": "Fángjiān lǐ yǒu shénme?",
+       "vi": "Trong phòng có gì?"
+      },
+      {
+       "s": "B",
+       "h": "房间里有一张床和一把椅子。",
+       "p": "Fángjiān lǐ yǒu yì zhāng chuáng hé yì bǎ yǐzi.",
+       "vi": "Trong phòng có một cái giường và một cái ghế."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "她的房子有几个房间？",
+       "o": [
+        "两个",
+        "三个",
+        "四个"
+       ],
+       "a": 1,
+       "exp": "我的房子有三个房间。"
+      },
+      {
+       "q": "女儿最喜欢什么颜色？",
+       "o": [
+        "红色",
+        "黑色",
+        "粉色"
+       ],
+       "a": 2,
+       "exp": "她喜欢粉色。"
+      },
+      {
+       "q": "房间里有什么？",
+       "o": [
+        "一张床和一把椅子",
+        "一个冰箱",
+        "一个手表"
+       ],
+       "a": 0,
+       "exp": "房间里有一张床和一把椅子。"
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "title": "第四课文：左边那个红色的是我的",
+     "viTitle": "Bài khóa 4: Cái màu đỏ bên trái là của tôi",
+     "scene": "Hai người cùng tìm đồ của mình trên bàn hoặc trong phòng.",
+     "lines": [
+      {
+       "s": "A",
+       "h": "桌子上有两件衣服，哪件是你的？",
+       "p": "Zhuōzi shàng yǒu liǎng jiàn yīfu, nǎ jiàn shì nǐ de?",
+       "vi": "Trên bàn có hai cái áo, cái nào là của bạn?"
+      },
+      {
+       "s": "B",
+       "h": "左边那个红色的是我的。",
+       "p": "Zuǒbiān nà ge hóngsè de shì wǒ de.",
+       "vi": "Cái màu đỏ bên trái là của tôi."
+      },
+      {
+       "s": "A",
+       "h": "这件红色的裙子真漂亮！",
+       "p": "Zhè jiàn hóngsè de qúnzi zhēn piàoliang!",
+       "vi": "Chiếc váy đỏ này thật đẹp!"
+      },
+      {
+       "s": "B",
+       "h": "是我刚买的。我买了一件红色的裙子。",
+       "p": "Shì wǒ gāng mǎi de. Wǒ mǎi le yí jiàn hóngsè de qúnzi.",
+       "vi": "Tôi vừa mới mua đấy. Tôi mua một chiếc váy đỏ."
+      },
+      {
+       "s": "A",
+       "h": "旁边那件是谁的？",
+       "p": "Pángbiān nà jiàn shì shéi de?",
+       "vi": "Cái bên cạnh là của ai?"
+      },
+      {
+       "s": "B",
+       "h": "是我妈妈的，粉色的。",
+       "p": "Shì wǒ māma de, fěnsè de.",
+       "vi": "Là của mẹ tôi, màu hồng."
+      },
+      {
+       "s": "A",
+       "h": "这个手表是你的吗？",
+       "p": "Zhè ge shǒubiǎo shì nǐ de ma?",
+       "vi": "Chiếc đồng hồ này là của bạn à?"
+      },
+      {
+       "s": "B",
+       "h": "不是我的，是我丈夫送我的。",
+       "p": "Bú shì wǒ de, shì wǒ zhàngfu sòng wǒ de.",
+       "vi": "Không phải của tôi, là chồng tôi tặng tôi."
+      }
+     ],
+     "quiz": [
+      {
+       "q": "哪件衣服是她的？",
+       "o": [
+        "左边红色的",
+        "右边粉色的",
+        "旁边黑色的"
+       ],
+       "a": 0,
+       "exp": "左边那个红色的是我的。"
+      },
+      {
+       "q": "粉色的是谁的？",
+       "o": [
+        "她的",
+        "妈妈的",
+        "丈夫的"
+       ],
+       "a": 1,
+       "exp": "是我妈妈的，粉色的。"
+      },
+      {
+       "q": "手表是谁送的？",
+       "o": [
+        "妈妈",
+        "朋友",
+        "丈夫"
+       ],
+       "a": 2,
+       "exp": "是我丈夫送我的。"
+      }
+     ]
+    }
+   ],
+   "groups": {
+    "1": "Nhóm ôn 1: 丈夫 旁边 真 粉色 颜色 牛奶 房间",
+    "2": "Nhóm ôn 2: 手表 千 报纸 送 一下 左边 红色"
+   },
+   "homework": [
+    "Viết mỗi từ mới ít nhất 3 lần (chụp hình gửi)",
+    "Đọc lại 4 đoạn văn (第一～第四课文), che pinyin và quay video"
+   ]
+  }
+ ]
+}

@@ -36,3 +36,15 @@ h1,h2,h3{text-wrap:balance}
   .gcz,.gfxl{font-size:16px;line-height:2.4}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== v51: nâng cấp thị giác (Trung) ===== */
+body{background:radial-gradient(900px 520px at 8% -10%,rgba(245,165,36,.2),transparent 60%),radial-gradient(800px 500px at 100% 6%,rgba(229,72,77,.13),transparent 60%),var(--bg);background-attachment:fixed}
+header{background:transparent}
+.stat,.card,.panel{border:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 1px 2px rgba(120,40,40,.05),0 12px 30px -16px rgba(190,60,60,.25)}
+main>*{animation:vin .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn.primary,button.primary{background:linear-gradient(135deg,var(--zh),#f0763a);border:0;color:#fff;box-shadow:0 8px 20px -8px rgba(229,72,77,.55)}
+.hero{box-shadow:0 24px 50px -22px rgba(124,42,34,.7)}
+.hero .big{text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.stat b{background:linear-gradient(135deg,var(--zh),var(--zh2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media(prefers-reduced-motion:reduce){main>*{animation:none}}

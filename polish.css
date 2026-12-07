@@ -27,3 +27,17 @@ h1{letter-spacing:-.015em}h1,h2,h3{text-wrap:balance}
   .ginl{max-width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ===== v51: nâng cấp thị giác (Anh) ===== */
+body{background:radial-gradient(1000px 520px at 78% -10%,color-mix(in srgb,var(--pri) 10%,transparent),transparent 62%),radial-gradient(800px 480px at 0% 0%,color-mix(in srgb,var(--brass) 9%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+.panel,.card,.stat{border:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px -16px rgba(16,24,40,.18)}
+#app>*{animation:vin .28s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn.primary,button.primary{background:linear-gradient(135deg,var(--pri2),var(--pri));border:0;color:#fff}
+.btn.primary:hover{filter:brightness(1.06)}
+progress,.bar>i,.pbar>i,.prog>i{border-radius:999px}
+.bar>i,.pbar>i,.prog>i{background:linear-gradient(90deg,var(--pri),var(--pri2))}
+#top .nav a.on,#top .nv.on,#top button.on{box-shadow:inset 3px 0 0 var(--brass)}
+.gopt,.gopts label{border-radius:14px;transition:border-color .15s,background .15s,transform .08s}.gopts label:active{transform:scale(.99)}
+table{border-collapse:separate;border-spacing:0;border-radius:14px;overflow:hidden}
+@media(prefers-reduced-motion:reduce){#app>*{animation:none}}
