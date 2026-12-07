@@ -1,0 +1,29 @@
+/* polish.css – lớp tinh chỉnh giao diện chung (web Anh). Nạp SAU Style.css và theme.css. */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in srgb,var(--pri) 26%,transparent)}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+:where(input:not(.ginl):not([type=checkbox]):not([type=radio]):not([type=range]),select:not(.ginl),textarea){font:inherit;color:inherit;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;min-height:42px;transition:border-color .15s,box-shadow .15s}
+:where(input,select,textarea):focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 18%,transparent)}
+:where(input[type=checkbox],input[type=radio]){accent-color:var(--pri);width:18px;height:18px}
+.card,.panel{border-radius:18px}
+button.card,a.card,.lcard,.tk-sc{transition:transform .18s,box-shadow .18s,border-color .18s}
+@media(hover:hover){button.card:hover,a.card:hover,.lcard:hover,.tk-sc:hover{transform:translateY(-2px);box-shadow:var(--shadow-h);border-color:var(--pri)}}
+.btn{min-height:40px;border-radius:12px;font-weight:600;transition:transform .08s,box-shadow .15s,background .15s}.btn:active{transform:scale(.97)}
+.btn.primary{box-shadow:0 4px 14px color-mix(in srgb,var(--pri) 30%,transparent)}
+h1{letter-spacing:-.015em}h1,h2,h3{text-wrap:balance}
+.gq{border-radius:16px}.gcz{border:1px solid var(--line)}
+@media(max-width:860px){
+  #ecoBack{font-size:0!important;padding:0!important;width:34px;height:34px;display:grid!important;place-items:center;top:8px!important;right:8px!important;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  #ecoBack::before{content:'🏠';font-size:16px}
+  #cbub{width:46px!important;height:46px!important;font-size:21px!important;bottom:84px!important;right:12px!important}
+  #vbub{width:36px!important;height:36px!important;right:18px!important;bottom:138px!important;font-size:15px!important}
+  #app{padding-bottom:150px}
+  h1{font-size:clamp(24px,7vw,30px)}
+  .tk-grid{grid-template-columns:repeat(2,1fr)!important}.tk-log{height:min(46vh,420px)}
+  .tk-m{max-width:94%}.tk-tg{font-size:12.5px}
+  .gcz,.gfxl{font-size:16px;line-height:2.4}
+  .ginl{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

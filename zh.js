@@ -69,6 +69,7 @@ function render() {
   const isHub = GRP[ui.view] === 'cards' && curL(), body = (VIEWS[ui.view] || VIEWS.home)(isHub ? '' : lessonBar);
   $('#app').innerHTML = isHub ? hub(body, lessonBar) : (GRP[ui.view] ? subNav(ui.view) : '') + body;
   document.querySelectorAll('#app .cn').forEach(n => n.setAttribute('lang', 'zh-Hans'));
+  try { const on = document.querySelector('#tabs button.on'); if (on && on.scrollIntoView) on.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e) { }
 }
 const empty = () => '<div class="card"><b>Chưa có dữ liệu.</b><p class="muted">Đặt file <code>zh_pack_hsk2_b1.json</code> cạnh chinese.html rồi tải lại trang (Ctrl+F5), hoặc nhập gói dữ liệu ở trang Tổng quan.</p></div>';
 const VIEWS = {};
