@@ -1464,6 +1464,49 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
   const bl = q => q.t === 'cz' ? q.b.length : 1;
   const sOf = (q, i) => q.t === 'cz' ? q.b.reduce((s, b, j) => s + (czOk(q, i, j) ? 1 : 0), 0) : (okOf(q, i) ? 1 : 0);
   const ansText = q => q.t === 'cz' ? q.b.map((b, j) => '(' + (j + 1) + ') ' + (b.o ? b.o[b.a] : b.a[0])).join('   ') : q.t === 'mcq' ? q.o[q.a] : q.t === 'match' ? q.l.map((l, j) => l + '  →  ' + q.r[j]).join('  |  ') : q.a[0];
+  /* Nội dung gửi AI khi bấm "AI giải thích câu này": đủ đề bài thật của từng dạng câu, câu trả lời của người học, đáp án và lời giải sẵn có. */
+  const aiPrompt = (g, q, i, v) => {
+    const tx = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim(), no = '(chưa trả lời)', has = x => x !== undefined && x !== '';
+    const set = ui.gm.tab === 'ex' ? gSets(g)[ui.gm.set] : null, L = [];
+    let task = tx(q.q), mine = no, full = '';
+    if (q.t === 'cz') {
+      task = (task ? task + '\n' : '') + 'Đoạn văn (mỗi chỗ trống đánh số {n}):\n' + tx(q.tx);
+      q.b.forEach((b, j) => { if (b.o) task += `\nChỗ (${j + 1}) chọn trong: ${b.o.join(' / ')}`; });
+      const V = Array.isArray(v) ? v : [];
+      mine = q.b.map((b, j) => `(${j + 1}) ${has(V[j]) ? (b.o ? b.o[+V[j]] : V[j]) : '?'}`).join('; ');
+      full = tx(q.tx).replace(/\{(\d+)\}/g, (m, n) => { const b = q.b[n - 1]; return b ? '[' + (b.o ? b.o[b.a] : b.a[0]) + ']' : m; });
+    } else if (q.t === 'fx') {
+      task += `\nCâu: ${tx(q.pre)} [${tx(q.bad)}] ${tx(q.post)}\n(Phần trong [ ] là phần gạch chân có lỗi.)`;
+      mine = has(v) ? `${tx(q.pre)} [${v}] ${tx(q.post)}` : no;
+      full = `${tx(q.pre)} ${q.a[0]} ${tx(q.post)}`;
+    } else if (q.t === 'mcq') {
+      task += '\nCác lựa chọn: ' + q.o.map((o, k) => String.fromCharCode(65 + k) + '. ' + o).join('   ');
+      mine = has(v) ? q.o[+v] : no;
+      if (/_{3,}/.test(q.q)) full = tx(q.q).replace(/_{3,}/, q.o[q.a]);
+    } else if (q.t === 'match') {
+      task += '\nCột trái: ' + q.l.join(' | ') + '\nCột phải: ' + q.r.join(' | ');
+      mine = Array.isArray(v) ? q.l.map((l, j) => l + ' → ' + (has(v[j]) ? q.r[+v[j]] : '?')).join('; ') : no;
+    } else {
+      if (q.t === 'order') task += '\nCác từ cần xếp: ' + ordWords(q).map(w => w.t).join(' / ') + (q.vi ? '\nNghĩa: ' + q.vi : '');
+      if (q.t === 'fix') task += '\nCâu sai cần sửa: ' + q.s;
+      if (q.t === 'rew') task += '\nCâu gốc: ' + q.s;
+      if (q.src) task += '\nCâu cần xử lý: ' + (Array.isArray(q.src) ? q.src.join(' | ') : q.src);
+      if (q.kw) task += '\nTừ bắt buộc dùng: ' + q.kw;
+      if (q.au) task += '\nCâu được đọc (bài nghe): ' + q.au;
+      if (q.hint) task += '\nGợi ý: ' + q.hint;
+      mine = has(v) ? String(v) : no;
+      if (q.t === 'fill' && /_{3,}/.test(q.q)) full = tx(q.q).replace(/_{3,}/, q.a[0]);
+    }
+    L.push('Bạn đang chữa MỘT câu bài tập ngữ pháp. Chỉ dựa vào đúng đề bài, đáp án và lời giải dưới đây; không tự đổi đề, không nói về câu khác.');
+    L.push('Chủ đề: ' + g.title + (g.vi ? ' (' + g.vi + ')' : '') + (set ? '\nBài: ' + tx(set.title) + (set.ins ? '\nHướng dẫn của bài: ' + tx(set.ins).slice(0, 300) : '') : ''));
+    if (q.ctx) L.push((q.ls ? 'Bài nghe (bản ghi):\n' : 'Đoạn văn đi kèm:\n') + tx(q.ctx).slice(0, 700));
+    L.push('ĐỀ BÀI:\n' + task.slice(0, 1400));
+    L.push('ĐÁP ÁN ĐÚNG: ' + ansText(q) + (q.a && q.t !== 'mcq' && q.t !== 'cz' && q.t !== 'match' && q.a.length > 1 ? ' (cũng chấp nhận: ' + q.a.slice(1).join(' / ') + ')' : '') + (full ? '\nCâu hoàn chỉnh: ' + full.slice(0, 500) : ''));
+    L.push('NGƯỜI HỌC TRẢ LỜI: ' + mine + (okOf(q, i) ? ' (đúng)' : (mine === no ? '' : ' (chưa khớp đáp án)')));
+    if (q.exp) L.push('Lời giải sẵn có: ' + tx(q.exp).slice(0, 400));
+    L.push('Yêu cầu: 1) Nói ngắn câu trả lời của người học đúng hay sai, sai ở đâu (nếu khác đáp án nhưng vẫn đúng ngữ pháp thì nói rõ). 2) Giải thích quy tắc áp dụng cho CHÍNH câu này, chỉ ra từ/dấu hiệu trong câu quyết định đáp án. 3) Vì sao các phương án khác sai (nếu có lựa chọn). 4) 1–2 ví dụ tương tự kèm nghĩa tiếng Việt. Dùng **đậm** cho ý chính.');
+    return L.join('\n\n');
+  };
   const qHtml = (q, i, same) => {
     const chk = ui.gm.chk, v = ui.gm.ans[i], ok = chk && okOf(q, i); let body = '', pre = '';
     if (q.ctx && !same) pre += q.ls ? (chk ? `<div class="gctx"><div class="small muted">🎧 Bản ghi lời nghe:</div>${esc(q.ctx).replace(/\n/g, '<br>')}</div>` : `<div class="gctx gaud"><b>🎧 Bài nghe</b> <button class="btn sm" data-act="gmSay" data-i="${i}" data-m="ctx">🔊 Nghe</button> <button class="btn sm" data-act="gmSay" data-i="${i}" data-m="ctxs">🐢 Nghe chậm</button><div class="small muted">Nghe nhiều lần tùy ý. Bản ghi chỉ hiện sau khi bạn kiểm tra đáp án.</div></div>`) : `<div class="gctx">${q.rd ? '<div class="small muted">📖 Đọc đoạn văn rồi trả lời:</div>' : ''}${esc(q.ctx).replace(/\n/g, '<br>')}</div>`;
@@ -1545,8 +1588,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     gmSay: el => { const q = itemsOf(curG())[+el.dataset.i]; if (!q) return; const m = el.dataset.m, t = String(m.slice(0, 2) === 'au' ? q.au : q.ctx).replace(/(^|\n)\s*[A-Z][A-Za-z ]{0,14}:\s*/g, '$1').replace(/\n+/g, '. '); if (tts) speechSynthesis.cancel(); speak(t, /s$/.test(m) ? 0.62 : 0.88); },
     gmAI: async el => {
       const i = +el.dataset.i, g = curG(), q = itemsOf(g)[i]; if (!q) return; const X = ui.gm.aiX = ui.gm.aiX || {}; if (X[i] && X[i].busy) return; const v = ui.gm.ans[i];
-      const mine = q.t === 'mcq' ? (v !== undefined && v !== '' ? q.o[+v] : '(chưa trả lời)') : q.t === 'match' ? (Array.isArray(v) ? q.l.map((l, j) => l + ' → ' + (v[j] !== '' && v[j] !== undefined ? q.r[+v[j]] : '?')).join('; ') : '(chưa trả lời)') : (v || '(chưa trả lời)');
-      const text = ['Hãy nhận xét câu trả lời của người học: đúng/sai ở đâu (nếu khác đáp án mẫu nhưng vẫn đúng ngữ pháp thì nói rõ), giải thích chi tiết quy tắc, vì sao các phương án khác sai, và cho 1–2 ví dụ tương tự kèm nghĩa tiếng Việt.', 'Chủ đề: ' + g.title + ' (' + (g.vi || '') + ')', q.ctx ? 'Đoạn: ' + String(q.ctx).slice(0, 380) : '', 'Đề: ' + q.q, q.s ? 'Câu gốc: ' + q.s : '', q.src ? 'Câu cần gộp: ' + q.src.join(' | ') : '', q.t === 'mcq' ? 'Lựa chọn: ' + q.o.join(' / ') : '', 'Người học trả lời: ' + mine, 'Đáp án mẫu: ' + ansText(q)].filter(Boolean).join('\n');
+      const text = aiPrompt(g, q, i, v);
       X[i] = { busy: true }; keep(() => { });
       try { if (!window.AI || !AI.api) throw new Error('Trợ lý AI chưa sẵn sàng.'); const j = await AI.api({ task: 'explain', text, quality: 'fast' }); X[i] = { text: j.text || 'AI không trả lời.' }; } catch (e) { X[i] = { err: e.message }; }
       keep(() => { });
