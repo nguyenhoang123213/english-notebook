@@ -214,7 +214,9 @@ document.addEventListener('click', e => {
   if (d.zv === 'lf') { ui.lf = d.v; render(); }
 });
 document.addEventListener('change', e => { const d = e.target.dataset || {}; if (d.zvo) { ui.vo = ui.vo || { scope: 'cur', size: '20', weak: true }; ui.vo[d.zvo] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; render(); } else if (d.mto) { ui.mo = ui.mo || { mode: 'hm', n: '12', scope: 'cur' }; ui.mo[d.mto] = e.target.value; render(); } });
-document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.zvq != null) { ui.lq = e.target.value; const p = e.target.selectionStart; render(); const q = document.querySelector('[data-zvq]'); if (q) { q.focus(); q.setSelectionRange(p, p); } } });
+/* Tìm từ: chờ người dùng ngừng gõ 150ms mới vẽ lại; không vẽ lại khi bộ gõ (Telex, pinyin) đang ghép chữ */
+document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.zvq != null) { ui.lq = e.target.value; if (e.isComposing) return; clearTimeout(ui.zqT); ui.zqT = setTimeout(() => { const q0 = document.querySelector('[data-zvq]'), p = q0 ? q0.selectionStart : 0; render(); const q = document.querySelector('[data-zvq]'); if (q) { q.focus(); try { q.setSelectionRange(p, p); } catch (err) { } } }, 150); } });
+document.addEventListener('compositionend', e => { if (e.target.dataset && e.target.dataset.zvq != null) e.target.dispatchEvent(new Event('input', { bubbles: true })); });
 
 
 /* ---------- buổi học ---------- */

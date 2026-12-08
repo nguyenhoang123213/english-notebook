@@ -1,0 +1,131 @@
+/* lux.css — lớp giao diện "Đêm & Champagne" cho web tiếng Anh (v57).
+   Nạp SAU Style.css, theme.css, polish.css. Đồng bộ với trang chủ hệ sinh thái.
+   Hiệu năng: bỏ nền gắn cố định (background-attachment:fixed), bỏ làm mờ nền trên điện thoại,
+   hiệu ứng chuyển màn chỉ chạy khi đổi màn (không chạy lại mỗi lần bấm). */
+
+/* ===== Bảng màu ===== */
+:root{
+  --bg:#f6f1e7;--surface:#fffdf8;--surface2:#f2ece0;--text:#1b1712;--muted:#6b6255;--line:#e7ddcc;
+  --pri:#0b7a67;--pri2:#139a82;--pri-soft:#e2f0ea;--go:#0b7a67;--go-soft:#e2f0ea;
+  --warn:#a8823c;--warn-soft:#f4ead6;--bad:#b8432a;--bad-soft:#f9e8e1;--info:#0b7a67;
+  --ink:#0a0e17;--ink2:#131b2b;--brass:#a8823c;--brass-soft:#f4ead6;--gold:#a8823c;--gold2:#c9a35a;
+  --shadow:0 1px 0 rgba(255,255,255,.8) inset,0 1px 2px rgba(60,44,18,.05),0 12px 30px -18px rgba(60,44,18,.28);
+  --shadow-h:0 1px 0 rgba(255,255,255,.8) inset,0 2px 4px rgba(60,44,18,.06),0 22px 44px -20px rgba(60,44,18,.36);
+  --serif:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme=dark]{
+  --bg:#0a0e17;--surface:#121927;--surface2:#182133;--text:#f3efe6;--muted:#a3a9b8;--line:#222c3f;
+  --pri:#3fd6b8;--pri2:#74e6cf;--pri-soft:#10302b;--go:#3fd6b8;--go-soft:#10302b;
+  --warn:#d9b46a;--warn-soft:#30271a;--bad:#ff8a6b;--bad-soft:#38201a;--info:#3fd6b8;
+  --ink:#06090f;--ink2:#0e1420;--brass:#d9b46a;--brass-soft:#30271a;--gold:#d9b46a;--gold2:#f3dca4;
+  --shadow:0 1px 0 rgba(255,255,255,.035) inset,0 1px 2px rgba(0,0,0,.35),0 16px 36px -20px rgba(0,0,0,.75);
+  --shadow-h:0 1px 0 rgba(255,255,255,.05) inset,0 2px 4px rgba(0,0,0,.4),0 26px 52px -22px rgba(0,0,0,.85);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#0a0e17;--surface:#121927;--surface2:#182133;--text:#f3efe6;--muted:#a3a9b8;--line:#222c3f;
+  --pri:#3fd6b8;--pri2:#74e6cf;--pri-soft:#10302b;--go:#3fd6b8;--go-soft:#10302b;
+  --warn:#d9b46a;--warn-soft:#30271a;--bad:#ff8a6b;--bad-soft:#38201a;--info:#3fd6b8;
+  --ink:#06090f;--ink2:#0e1420;--brass:#d9b46a;--brass-soft:#30271a;--gold:#d9b46a;--gold2:#f3dca4}}
+
+/* biến bí danh: các module JS (App.js, chat.js, gen.js, ielts-*.js) dùng tên khác; thiếu thì rơi về màu trắng trong chế độ tối */
+:root{--card:var(--surface);--jade:var(--pri);--accent:var(--pri);--accent-soft:var(--pri-soft);--mut:var(--muted);--border:var(--line);--sh1:var(--shadow)}
+
+/* ===== Hiệu năng ===== */
+html{scroll-behavior:auto}
+body{background:var(--bg)!important;background-attachment:scroll!important;transition:background-color .4s,color .4s}
+/* nền ánh sáng: lớp cố định riêng, trình duyệt chỉ vẽ một lần (không vẽ lại khi cuộn) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 520px at 85% -12%,color-mix(in srgb,var(--pri) 13%,transparent),transparent 62%),
+             radial-gradient(760px 480px at 18% -10%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 60%)}
+#app>*{animation:none!important}
+#app{animation:none}
+#app.lx-in>*{animation:lxin .34s var(--ease) both!important}
+#app.lx-in>*:nth-child(2){animation-delay:.03s!important}
+#app.lx-in>*:nth-child(3){animation-delay:.06s!important}
+#app.lx-in>*:nth-child(n+4){animation-delay:.09s!important}
+@keyframes lxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* chỉ chuyển động thuộc tính rẻ (transform/opacity); bóng đổ đổi tức thì */
+button.card,a.card,.lcard,.tk-sc,.tcard,.ltcard{transition:transform .22s var(--ease),border-color .22s,box-shadow .22s}
+
+/* ===== Chữ ===== */
+body{color:var(--text);letter-spacing:.002em}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.02em;line-height:1.12}
+h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+::selection{background:var(--gold);color:#0a0e17}
+:focus-visible{outline:2px solid var(--gold)!important;outline-offset:2px}
+*{scrollbar-color:color-mix(in srgb,var(--gold) 35%,var(--line)) transparent}
+
+/* ===== Thanh bên ===== */
+#top{background:radial-gradient(120% 40% at 0% 0%,rgba(217,180,106,.13),transparent 60%),linear-gradient(180deg,#0f1625,#070a11);color:#c6ccd8;border-right:1px solid rgba(217,180,106,.12)}
+.brand{border-bottom:1px solid rgba(217,180,106,.14)}
+.brand .logo{background:linear-gradient(145deg,#1d2638,#0b0f19);border:1px solid rgba(217,180,106,.35);box-shadow:0 8px 20px -8px rgba(217,180,106,.5);color:#f3dca4}
+.brand b{color:#f6f1e7;font-weight:500;font-size:19.5px}
+.brand small{color:#d9b46a;letter-spacing:.04em}
+.navgroup{color:#8d7a55;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-top:18px}
+#nav button{color:#b8bfcc;transition:background .18s,color .18s}
+#nav button:hover{background:rgba(217,180,106,.07);color:#fff}
+#nav button.on{background:linear-gradient(90deg,rgba(217,180,106,.16),rgba(217,180,106,.03));color:#f6e7c4;font-weight:600}
+#nav button.on::before{background:linear-gradient(180deg,#f3dca4,#a8823c);box-shadow:0 0 12px rgba(217,180,106,.6)}
+.badge{background:linear-gradient(135deg,#f3dca4,#c9a35a);color:#1b1405}
+.streakcard{background:linear-gradient(135deg,rgba(217,180,106,.12),rgba(255,255,255,.02));border:1px solid rgba(217,180,106,.2)}
+.streakcard b{color:#f3dca4}
+.themebtn{border-color:rgba(217,180,106,.25)!important;border-radius:999px!important}
+.themebtn:hover{background:rgba(217,180,106,.1)!important;color:#f6e7c4!important}
+#ecoBack{border-radius:999px!important;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line))!important}
+
+/* ===== Khối nội dung ===== */
+.panel,.card,.stat{background:var(--surface);border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;border-radius:20px}
+.panel{padding:24px 26px}
+button.card,button.tcard,button.ltcard,button.lcard{color:var(--text)}
+@media(hover:hover){button.card:hover,a.card:hover,.lcard:hover,.tk-sc:hover,.tcard:hover,.ltcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)!important;border-color:color-mix(in srgb,var(--gold) 55%,var(--line))!important}}
+.stat{position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55}
+.stat b{font-weight:500;font-variant-numeric:tabular-nums}
+.stat:nth-child(1) b{color:var(--pri)}.stat:nth-child(2) b{color:var(--text)}.stat:nth-child(3) b{color:var(--gold)}
+
+/* hero */
+.hero{border-radius:26px;color:#f6f1e7;border:1px solid rgba(217,180,106,.22);
+  background:radial-gradient(60% 120% at 100% 0%,rgba(217,180,106,.30),transparent 60%),radial-gradient(50% 120% at 0% 100%,rgba(63,214,184,.20),transparent 60%),linear-gradient(135deg,#111a2b,#0a0e17 60%,#102a27);
+  box-shadow:0 30px 60px -30px rgba(10,14,23,.7)}
+.hero h1{font-weight:500;color:#fbf6ea}
+.hero .btn{background:linear-gradient(135deg,#f3dca4,#c9a35a)!important;color:#1b1405!important;border:0!important;border-radius:999px!important;box-shadow:0 10px 24px -10px rgba(217,180,106,.8)!important}
+.hero .btn:hover{filter:brightness(1.06)}
+.ring{background:conic-gradient(#f3dca4 calc(var(--p)*1%),rgba(255,255,255,.12) 0)}
+
+/* nút */
+.btn{border-radius:12px;transition:background .15s,border-color .15s,color .15s,transform .1s}
+.btn:hover{border-color:color-mix(in srgb,var(--pri) 60%,var(--line))}
+.btn.pri,.btn.primary,button.primary{background:linear-gradient(135deg,var(--pri2),var(--pri))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 8px 20px -10px color-mix(in srgb,var(--pri) 80%,transparent)!important}
+:root[data-theme=dark] .btn.pri,:root[data-theme=dark] .btn.primary{color:#04201b!important}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.go{background:linear-gradient(135deg,var(--gold2),var(--gold))!important;border-color:transparent!important;color:#1b1405!important}
+.btn.big{border-radius:14px}
+.chip{border-radius:999px}
+.chip.y{background:var(--brass-soft)}
+.bar{background:var(--surface2);border-radius:99px}
+.bar>i,.pbar>i,.prog>i{background:linear-gradient(90deg,var(--pri),var(--pri2),var(--gold2))!important;border-radius:99px}
+#toast{background:#0a0e17;color:#f6f1e7;border:1px solid rgba(217,180,106,.3);border-radius:14px}
+
+/* thẻ ghi nhớ */
+.flash{border-radius:26px;background:radial-gradient(80% 60% at 50% 0%,color-mix(in srgb,var(--gold) 9%,transparent),transparent 70%),var(--surface)}
+.word{font-weight:500;font-size:56px;letter-spacing:-.025em}
+.score{border-color:var(--gold);color:var(--gold)}
+.ans{border-radius:16px}
+.res{border-radius:16px}
+table th{color:var(--muted);font-weight:600}
+
+/* ===== Bảng lệnh nhanh (Ctrl+K) & nút lên đầu trang — dùng chung với lux.js ===== */
+.lx-k{display:flex;align-items:center;gap:10px;width:100%;margin:2px 0 6px;padding:9px 12px;border-radius:12px;border:1px solid rgba(217,180,106,.2);background:rgba(255,255,255,.04);color:#a9b0bd;font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s}
+.lx-k:hover{border-color:rgba(217,180,106,.5);background:rgba(217,180,106,.08);color:#fff}
+.lx-k kbd{margin-left:auto}
+
+@media(max-width:860px){
+  #mbar{background:var(--surface)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(0,0,0,.4)}
+  #mbar button.on{color:var(--pri)}
+  #mbar button.on::after{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+  .panel{padding:18px 18px}
+  .word{font-size:42px}
+  .lx-k{display:none}
+}
+@media(prefers-reduced-motion:reduce){#app.lx-in>*{animation:none!important}}
