@@ -1503,7 +1503,10 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     const open = q.t === 'comb' || q.t === 'rew', status = chk ? (ok ? '✔ Đúng.' : (!answered(q, v) ? '○ Bạn chưa trả lời.' : (open ? '✘ Chưa khớp đáp án mẫu (câu của bạn vẫn có thể đúng, hãy bấm nhờ AI chấm).' : '✘ Chưa đúng.'))) : '';
     const ax = (ui.gm.aiX || {})[i], aib = chk ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="gmAI" data-i="${i}" ${ax && ax.busy ? 'disabled' : ''}>${ax && ax.busy ? '⏳ AI đang giải thích…' : (ax && ax.text ? '🤖 Hỏi AI lại' : '🤖 AI giải thích câu này')}</button></div>${ax && ax.err ? `<div class="gaierr small">⚠ ${esc(ax.err)}</div>` : ''}${ax && ax.text ? `<div class="gai">${esc(ax.text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div>` : ''}` : '';
     const alts = q.t !== 'mcq' && q.t !== 'match' && q.t !== 'cz' && q.a.length > 1 ? ` <span class="muted small">(cũng chấp nhận: ${esc(q.a.slice(1).join(' / '))})</span>` : '';
-    return `<div class="gq ${chk ? (ok ? 'ok' : 'bad') : ''}"><div class="gqq"><b>${i + 1}.</b> ${kind ? `<span class="gkind">${kind}</span> ` : ''}${inl ? esc(q.q).replace(/_{3,}/, () => inl) : esc(q.q)}</div>${pre}${body}${chk ? `<div class="gexp"><b>${status}</b> Đáp án: <b>${esc(ansText(q))}</b>${alts}<br>${safe(q.exp)}</div>${aib}` : ''}</div>`;
+    /* gợi ý tiếng Việt trong ngoặc ở cuối câu: ẩn khỏi câu, chạm 💡 mới hiện (gợi ý từ gốc tiếng Anh như "(legal)" vẫn giữ) */
+    const tipM = typeof q.q === 'string' && q.q.match(/\s*\(([^()]*[^\x00-\x7F][^()]*)\)\s*$/), qq = tipM ? q.q.slice(0, tipM.index) : q.q, tipOn = tipM && (chk || (ui.gm.hn || {})[i]);
+    const tipB = !tipM ? '' : tipOn ? ` <span class="gtip-t">💡 ${esc(tipM[1])}</span>` : (q.hint ? '' : ` <button class="gtip" data-act="gmHint" data-i="${i}" title="Xem gợi ý" aria-label="Xem gợi ý">💡</button>`);
+    return `<div class="gq ${chk ? (ok ? 'ok' : 'bad') : ''}"><div class="gqq"><b>${i + 1}.</b> ${kind ? `<span class="gkind">${kind}</span> ` : ''}${inl ? esc(qq).replace(/_{3,}/, () => inl) : esc(qq)}${tipB}</div>${pre}${body}${chk ? `<div class="gexp"><b>${status}</b> Đáp án: <b>${esc(ansText(q))}</b>${alts}<br>${safe(q.exp)}</div>${aib}` : ''}</div>`;
   };
   VIEWS.gm = () => {
     const all = S.grammar || [], G = ui.gm;
