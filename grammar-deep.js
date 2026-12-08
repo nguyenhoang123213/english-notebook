@@ -432,5 +432,49 @@ window.GDEEP = {
       { q: "See you ___ Friday.", o: ["in", "on", "at"], a: 1, why: "Thứ → on." },
       { q: "The price rose ___ 10% (tăng thêm 10%).", o: ["by", "to", "of"], a: 0, why: "Tăng thêm một lượng → by." }
     ]
+  },
+  "gm-phrasal": {
+    core: "Cụm động từ = <b>động từ + tiểu từ</b> (up, out, off…) hoạt động như <b>một động từ mới</b>. Tiểu từ không phải thứ trang trí: nó <b>đổi nghĩa</b> của động từ (give = đưa → <b>give up</b> = từ bỏ). Hai câu hỏi phải trả lời mỗi khi gặp một cụm: <b>nghĩa là gì</b> và <b>tân ngữ đứng ở đâu</b>.",
+    vn: [
+      "Tiếng Việt cũng có “động từ + từ chỉ hướng”: <b>đứng lên, ngồi xuống, đi ra, mang về</b>. Nghĩa đen của up/down/out/back giống hệt vậy, hãy dùng điều này để nhớ.",
+      "Nhưng tiếng Việt <b>không có nghĩa thành ngữ</b> kiểu <i>put up with</i> (chịu đựng) hay <i>take after</i> (giống). Với những cụm này, đừng dịch từng chữ mà học như một từ mới.",
+      "Tiếng Việt không có quy tắc “đại từ phải đứng giữa”. Người Việt hay nói ✘ <i>turn off it</i> vì dịch thẳng “tắt nó đi”. Tiếng Anh bắt buộc <b>turn it off</b>.",
+      "Tiếng Việt dùng một từ cho nhiều tình huống (“hủy”, “hoãn”), tiếng Anh phân biệt rõ: <b>call off</b> = hủy hẳn, <b>put off</b> = lùi lại sau."
+    ],
+    steps: [
+      "Có hướng chuyển động thật không (lên, xuống, ra, vào)? Có → <b>nghĩa đen</b>, đoán ngay.",
+      "Không → xét <b>nghĩa của tiểu từ</b>: up = trọn vẹn/tăng, down = giảm/ghi lại, out = hết/tìm ra, off = tắt/hủy/rời đi, on = tiếp tục, back = trả lại/đáp lại.",
+      "Vẫn không đoán được → <b>nghĩa thành ngữ</b>: tra từ điển, học kèm một câu ví dụ.",
+      "Tân ngữ là <b>đại từ</b> (it, them, him)? Nếu cụm tách được → đặt <b>giữa</b>: turn <b>it</b> off.",
+      "Cụm có giới từ (look after, run into) hoặc 3 thành phần (put up with) → <b>không tách</b>, tân ngữ luôn đứng cuối.",
+      "Viết trang trọng (IELTS Writing, thư công việc)? Cân nhắc đổi sang động từ đơn: call off → cancel, find out → discover."
+    ],
+    pairs: [
+      { a: ["The concert was called off.", "Buổi hòa nhạc bị hủy (không diễn ra nữa)."], b: ["The concert was put off until May.", "Buổi hòa nhạc bị hoãn đến tháng Năm."], why: "<b>call off</b> = hủy hẳn; <b>put off</b> = lùi sang thời điểm khác." },
+      { a: ["She turned up late.", "Cô ấy đến muộn."], b: ["She turned down the job.", "Cô ấy từ chối công việc."], why: "Cùng động từ turn: <b>up</b> = xuất hiện, <b>down</b> = từ chối. Tiểu từ quyết định nghĩa." },
+      { a: ["Turn it off.", "Tắt nó đi."], b: ["✘ Turn off it.", "Sai: đại từ đứng sau tiểu từ."], why: "Đại từ phải đứng <b>giữa</b> động từ và tiểu từ trong cụm tách được." },
+      { a: ["I'm looking for my keys.", "Mình đang tìm chìa khóa."], b: ["Can you look after my keys?", "Bạn giữ hộ mình chìa khóa nhé?"], why: "<b>look for</b> = tìm; <b>look after</b> = trông nom, giữ hộ." }
+    ],
+    errs: [
+      ["Please pick up me at 6.", "Please pick me up at 6.", "Đại từ me đứng giữa pick và up."],
+      ["I can't put up this noise.", "I can't put up with this noise.", "Cụm ba thành phần: thiếu <b>with</b> là sai nghĩa (put up = treo, dựng)."],
+      ["I look forward to see you.", "I look forward to seeing you.", "<b>to</b> ở đây là giới từ → V-ing."],
+      ["My car was broken down.", "My car broke down.", "break down (máy hỏng) là nội động từ, không có bị động."],
+      ["She looks her son after.", "She looks after her son.", "look after không tách được."]
+    ],
+    ielts: {
+      x: "<b>Speaking</b>: dùng cụm động từ tự nhiên giúp tăng điểm Lexical Resource, nhất là khi kể chuyện (<i>grew up, took up, came across, ended up</i>). <b>Writing Task 2</b>: ưu tiên cụm trung tính (<i>carry out, set up, cut down on, bring about</i>) hoặc động từ đơn trang trọng; tránh cụm quá thân mật (<i>rip off, hang out</i>).",
+      ex: [
+        ["I grew up in a small town, so I took up fishing as a kid.", "Tôi lớn lên ở một thị trấn nhỏ nên từ nhỏ đã thích câu cá. (Speaking Part 1)"],
+        ["Governments should set up more programmes to help people cut down on sugar.", "Chính phủ nên lập thêm chương trình giúp người dân giảm đường. (Writing)"],
+        ["Technology has brought about major changes in the workplace.", "Công nghệ đã mang lại những thay đổi lớn ở nơi làm việc. (Writing)"]
+      ]
+    },
+    memo: "Đại từ ngồi giữa: turn IT off, pick ME up, put THEM away. Giới từ thì không cho ngồi giữa: look after HIM.",
+    quiz: [
+      { q: "These shoes are too small. I'll take ___.", o: ["off them", "them off", "them of"], a: 1, why: "Đại từ them đứng giữa: take them off." },
+      { q: "The match was ___ because of the storm (không đá nữa).", o: ["called off", "put off", "turned off"], a: 0, why: "Hủy hẳn → call off. (put off = hoãn)" },
+      { q: "She ___ her grandmother: same eyes, same smile.", o: ["looks after", "takes after", "takes up"], a: 1, why: "take after = giống người lớn trong nhà." }
+    ]
   }
 };

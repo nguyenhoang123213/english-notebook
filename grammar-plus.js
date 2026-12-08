@@ -13,7 +13,7 @@
     ['Thì hiện tại', '⏱', 'Thói quen, sự thật, điều đang diễn ra và kết quả đến nay', ['gm-present-simple', 'gm-present-continuous', 'gm-present-perfect', 'gm-present-perfect-continuous']],
     ['Thì quá khứ', '⏪', 'Kể chuyện và sắp xếp thứ tự các sự việc đã qua', ['gm-past-simple', 'gm-past-continuous', 'gm-past-perfect', 'gm-past-perfect-continuous']],
     ['Tương lai', '⏩', 'Dự định, dự đoán, kế hoạch và lịch trình', ['gm-future']],
-    ['Động từ', '⚙️', 'Động từ khuyết thiếu và dạng của động từ (to V, V-ing)', ['gm-modals', 'gm-verbforms']],
+    ['Động từ', '⚙️', 'Động từ khuyết thiếu, dạng của động từ (to V, V-ing) và cụm động từ', ['gm-modals', 'gm-verbforms', 'gm-phrasal']],
     ['Danh từ & từ đi kèm', '🧱', 'Danh từ đếm được, mạo từ, từ hạn định, đại từ', ['gm-nouns', 'gm-determiners', 'gm-pronouns']],
     ['Mô tả & so sánh', '🎨', 'Tính từ và các cấu trúc so sánh', ['gm-adjectives', 'gm-comparison']],
     ['Liên kết', '🔗', 'Giới từ và liên từ nối ý', ['gm-prepositions', 'gm-conj']]
