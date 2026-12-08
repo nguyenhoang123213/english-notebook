@@ -1,0 +1,1461 @@
+{
+ "format": "lentrinh-pack",
+ "version": 1,
+ "topics": [
+  {
+   "id": "rd-arch",
+   "name": "Khảo cổ, lịch sử & thời đại",
+   "words": [
+    {
+     "w": "ancient",
+     "ipa": "ˈeɪn.ʃənt",
+     "pos": "adj",
+     "vi": "Xưa, cổ",
+     "ex": "People have lived in this valley since ancient times.",
+     "exVi": "Con người đã sinh sống ở thung lũng này từ thời cổ đại.",
+     "coll": [
+      "the ancient kingdoms of Mexico"
+     ]
+    },
+    {
+     "w": "archeologist",
+     "ipa": "ˌɑː.ki.ˈɒl.ə.dʒɪst",
+     "pos": "n",
+     "vi": "nhà khảo cổ học",
+     "ex": "Chinese archaeologists uncovered life-sized terracotta statues.",
+     "exVi": "Các nhà khảo cổ Trung Quốc đã khai quật được những bức tượng đất nung kích thước người thật."
+    },
+    {
+     "w": "artefact",
+     "ipa": "ˈɑː.tɪ.fӕkt",
+     "pos": "n",
+     "vi": "(Khảo cổ học) Đồ tạo tác",
+     "ex": "The museum's collection includes artefacts dating back to prehistoric times.",
+     "exVi": "Bộ sưu tập của bảo tàng có những cổ vật từ thời tiền sử."
+    },
+    {
+     "w": "civilization",
+     "ipa": "ˌsɪv.əl.aɪˈzeɪ.ʃən",
+     "pos": "n",
+     "vi": "Nền văn minh.",
+     "ex": "We spent a week visiting the wonders of Ancient Greek civilization.",
+     "exVi": "Chúng tôi dành một tuần tham quan các kỳ quan của nền văn minh Hy Lạp cổ đại."
+    },
+    {
+     "w": "decade",
+     "ipa": "ˈdek.eɪd",
+     "pos": "n",
+     "vi": "Thập kỷ, thập niên (thời kỳ mười năm).",
+     "ex": "Now entering her fourth decade, the singer is living alone in New York.",
+     "exVi": "Bước vào thập niên thứ tư của cuộc đời, nữ ca sĩ đang sống một mình ở New York."
+    },
+    {
+     "w": "era",
+     "ipa": "ˈɪə.rə",
+     "pos": "n",
+     "vi": "Thời đại, kỷ nguyên.",
+     "ex": "When she left the firm, it was the end of an era (= things were different after that).",
+     "exVi": "Khi cô ấy rời công ty, đó là dấu chấm hết của một thời đại (mọi thứ đã khác sau đó).",
+     "coll": [
+      "the Victorian/modern/post-war era"
+     ]
+    },
+    {
+     "w": "age",
+     "ipa": "eɪdʒ",
+     "pos": "n",
+     "vi": "Thời đại, thời kỳ.",
+     "ex": "the age of the computer.",
+     "exVi": "Chúng ta đang sống trong thời đại máy tính.",
+     "coll": [
+      "the Victorian age",
+      "the modern age"
+     ]
+    },
+    {
+     "w": "excavate",
+     "ipa": "ˈek.skə.veɪt",
+     "pos": "v",
+     "vi": "đào, khai quật",
+     "ex": "The site has been excavated by archaeologists.",
+     "exVi": "Khu vực này đã được các nhà khảo cổ khai quật."
+    },
+    {
+     "w": "excavation",
+     "ipa": "ˌek.skəˈveɪ.ʃən",
+     "pos": "n",
+     "vi": "Sự khai quật.",
+     "ex": "Further archaeological excavations are now being carried out.",
+     "exVi": "Hiện nay đang tiến hành thêm các cuộc khai quật khảo cổ."
+    },
+    {
+     "w": "unearth",
+     "ipa": "ʌnˈɜːθ",
+     "pos": "v",
+     "vi": "Đào lên, khai quật, bới ra.",
+     "ex": "Building at the site was halted after ancient artefacts were unearthed earlier this month.",
+     "exVi": "Việc xây dựng tại khu vực đã dừng lại sau khi các cổ vật được khai quật vào đầu tháng này."
+    },
+    {
+     "w": "historic",
+     "ipa": "hɪˈstɒr.ɪk",
+     "pos": "adj",
+     "vi": "Có ý nghĩa lịch sử trọng đại",
+     "ex": "In a historic vote, the Church of England decided to allow women to become priests.",
+     "exVi": "Trong một cuộc bỏ phiếu mang tính lịch sử, Giáo hội Anh đã quyết định cho phép phụ nữ trở thành linh mục.",
+     "coll": [
+      "historic buildings",
+      "a historic day/moment"
+     ]
+    },
+    {
+     "w": "historical",
+     "ipa": "hɪˈstɒr.ɪ.kəl",
+     "pos": "adj",
+     "vi": "Lịch sử, (thuộc) lịch sử; có liên quan đến lịch sử.",
+     "ex": "Many important historical documents were destroyed when the library was bombed.",
+     "exVi": "Nhiều tài liệu lịch sử quan trọng đã bị phá hủy khi thư viện bị đánh bom."
+    },
+    {
+     "w": "hunter-gatherer",
+     "ipa": "ˌhʌn.təˈɡæð.ər.ər",
+     "pos": "n",
+     "vi": "người sống kiểu săn bắn-hái lượm",
+     "ex": "The hunter-gatherer lifestyle today survives precariously in remote regions.",
+     "exVi": "Lối sống săn bắt hái lượm ngày nay vẫn tồn tại mong manh ở những vùng xa xôi."
+    },
+    {
+     "w": "millennia",
+     "ipa": "mɪˈlen.i.ə",
+     "pos": "n",
+     "vi": "Dạng số nhiều của \"millennium\" (các thiên niên kỷ).",
+     "ex": "For millennia, it was accepted that the earth was at the centre of the universe.",
+     "exVi": "Suốt hàng thiên niên kỷ, người ta vẫn tin rằng Trái Đất là trung tâm của vũ trụ."
+    },
+    {
+     "w": "millennium",
+     "ipa": "mɪˈlen.i.əm",
+     "pos": "n",
+     "vi": "Thiên niên kỷ, nghìn năm, mười thế kỷ.",
+     "ex": "Imagine what the world will be like at the end of the next millennium.",
+     "exVi": "Hãy tưởng tượng thế giới sẽ ra sao vào cuối thiên niên kỷ tới."
+    },
+    {
+     "w": "prehistoric",
+     "ipa": "ˌpriː.hɪˈstɒr.ɪk",
+     "pos": "adj",
+     "vi": "(thuộc) Tiền sử.",
+     "ex": "Iron has been used in the British Isles since the prehistoric Iron Age.",
+     "exVi": "Sắt đã được sử dụng ở quần đảo Anh từ thời kỳ đồ sắt tiền sử.",
+     "coll": [
+      "prehistoric man/humans/animals",
+      "Painting originated in prehistoric times"
+     ]
+    },
+    {
+     "w": "predate",
+     "ipa": "priːˈdeɪt",
+     "pos": "v",
+     "vi": "có trước một thứ gì đó khác",
+     "ex": "Few of the town's fine buildings predate the earthquake of 1755.",
+     "exVi": "Rất ít công trình đẹp của thị trấn có trước trận động đất năm 1755."
+    },
+    {
+     "w": "memorial",
+     "ipa": "məˈmɔː.ri.əl",
+     "pos": "n",
+     "vi": "Đài kỷ niệm, tượng kỷ niệm; vật kỷ niệm.",
+     "ex": "The statue was erected as a memorial to those who died in the war.",
+     "exVi": "Bức tượng được dựng lên để tưởng nhớ những người đã chết trong chiến tranh.",
+     "coll": [
+      "a war memorial"
+     ]
+    },
+    {
+     "w": "erect",
+     "ipa": "ɪˈrekt",
+     "pos": "v",
+     "vi": "Dựng đứng thẳng, đặt đứng thẳng. Dựng nên, xây dựng ((nghĩa đen) & (nghĩa bóng)).",
+     "ex": "The war memorial was erected in 1950.",
+     "exVi": "Đài tưởng niệm chiến tranh được dựng lên vào năm 1950."
+    },
+    {
+     "w": "generation",
+     "ipa": "ˌdʒɛn.əˈreɪ.ʃən",
+     "pos": "n",
+     "vi": "Thế hệ, đời.",
+     "ex": "The younger generation smokes less than their parents did.",
+     "exVi": "Thế hệ trẻ hút thuốc ít hơn cha mẹ họ."
+    },
+    {
+     "w": "formerly",
+     "ipa": "ˈfɔː.mə.li",
+     "pos": "adv",
+     "vi": "Trước đây, thuở xưa.",
+     "ex": "The European Union was formerly called the European Community.",
+     "exVi": "Liên minh châu Âu trước đây được gọi là Cộng đồng châu Âu."
+    },
+    {
+     "w": "previously",
+     "ipa": "ˈpriː.vi.əs.li",
+     "pos": "adv",
+     "vi": "Trước, trước đây.",
+     "ex": "The building had previously been used as a hotel.",
+     "exVi": "Tòa nhà trước đây từng được dùng làm khách sạn."
+    },
+    {
+     "w": "chronologically",
+     "ipa": "ˌkrɒn.əˈlɒdʒ.ɪ.kəl.i",
+     "pos": "adv",
+     "vi": "Theo niên đại, theo thứ tự thời gian.",
+     "ex": "The works are arranged chronologically to reveal artistic development over 35 centuries.",
+     "exVi": "Các tác phẩm được sắp xếp theo trình tự thời gian để cho thấy sự phát triển nghệ thuật suốt 35 thế kỷ.",
+     "coll": [
+      "The story unfolds chronologically"
+     ]
+    },
+    {
+     "w": "telegraph",
+     "ipa": "ˈtel.ɪ.ɡrɑːf",
+     "pos": "n",
+     "vi": "điện báo",
+     "ex": "News came from the outside world by telegraph.",
+     "exVi": "Tin tức từ thế giới bên ngoài được truyền đến bằng điện báo.",
+     "coll": [
+      "The news came by telegraph",
+      "telegraph wires"
+     ]
+    },
+    {
+     "w": "carve",
+     "ipa": "kɑːv",
+     "pos": "v",
+     "vi": "Khắc, tạc, chạm, đục.",
+     "ex": "This totem pole is carved from/out of a single tree trunk.",
+     "exVi": "Cột vật tổ này được đẽo từ một thân cây duy nhất."
+    },
+    {
+     "w": "inn",
+     "ipa": "ɪn",
+     "pos": "n",
+     "vi": "Quán trọ, khách sạn nhỏ (ở nông thôn, thị trấn).",
+     "ex": "The building was a 16th-century inn.",
+     "exVi": "Tòa nhà từng là một quán trọ từ thế kỷ 16."
+    },
+    {
+     "w": "innkeeper",
+     "ipa": "ˈɪnˌkiː.pər",
+     "pos": "n",
+     "vi": "Chủ quán trọ, chủ khách sạn nhỏ (ở nông thôn, thị trấn).",
+     "ex": "A man was sitting there speaking to the innkeeper, other patrons carried on at their tables.",
+     "exVi": "Một người đàn ông ngồi đó nói chuyện với chủ quán trọ, còn những khách quen khác vẫn tiếp tục ở bàn của họ."
+    },
+    {
+     "w": "nostalgia",
+     "ipa": "nɒˈstæl.dʒə",
+     "pos": "n",
+     "vi": "cảm giác bồi hồi, xúc động khi nhớ về những kỷ niệm đẹp trong quá khứ",
+     "ex": "She is filled with nostalgia for her own college days.",
+     "exVi": "Cô ấy tràn ngập nỗi nhớ về những ngày đại học.",
+     "coll": [
+      "a sense/wave/pang of nostalgia"
+     ]
+    },
+    {
+     "w": "nostalgic",
+     "ipa": "nɒˈstæl.dʒɪk",
+     "pos": "adj",
+     "vi": "cảm thấy/khiến ai đó cảm thấy bồi hồi, xúc động khi nhớ về những kỷ niệm đẹp trong quá khứ",
+     "ex": "Talking about our old family holidays has made me feel all nostalgic.",
+     "exVi": "Nhắc lại những kỳ nghỉ gia đình ngày xưa làm tôi thấy bồi hồi nhớ nhung."
+    },
+    {
+     "w": "demolish",
+     "ipa": "dɪˈmɒl.ɪʃ",
+     "pos": "v",
+     "vi": "Phá hủy; đánh đổ, phá dỡ (nhà cửa...).",
+     "ex": "A number of houses were demolished so that the supermarket could be built.",
+     "exVi": "Nhiều ngôi nhà bị phá dỡ để xây siêu thị."
+    },
+    {
+     "w": "precede",
+     "ipa": "prɪˈsiːd",
+     "pos": "v",
+     "vi": "Đi trước; đứng trước; đặt trước; ở trước; có trước, đến trước.",
+     "ex": "Kofi Annan preceded Ban Ki-moon as the Secretary-General of the UN.",
+     "exVi": "Kofi Annan tiền nhiệm Ban Ki-moon ở vị trí Tổng thư ký Liên Hợp Quốc."
+    },
+    {
+     "w": "subsequently",
+     "ipa": "ˈsʌb.sɪ.kwənt.li",
+     "pos": "adv",
+     "vi": "Rồi thì, rồi sau đó.",
+     "ex": "The original interview notes were subsequently lost.",
+     "exVi": "Các ghi chép phỏng vấn gốc sau đó đã bị thất lạc."
+    },
+    {
+     "w": "totem pole",
+     "ipa": "ˈtoʊ.təm ˌpoʊl",
+     "pos": "collocation",
+     "vi": "Cột gỗ cao, khắc hoặc vẽ một loạt các biểu tượng vật tổ.",
+     "ex": "There is always one totem pole that must be saved.",
+     "exVi": "Luôn có một cột vật tổ phải được bảo vệ."
+    }
+   ]
+  },
+  {
+   "id": "rd-med",
+   "name": "Y học, sức khỏe & răng miệng",
+   "words": [
+    {
+     "w": "acupuncture",
+     "ipa": "ˈæk.jə.pʌŋk.tʃər",
+     "pos": "n",
+     "vi": "(Y học) Thuật châm cứu.",
+     "ex": "Acupuncture has been practised in China for thousands of years.",
+     "exVi": "Châm cứu đã được thực hành ở Trung Quốc hàng nghìn năm."
+    },
+    {
+     "w": "anatomy",
+     "ipa": "əˈnæt.ə.mi",
+     "pos": "n",
+     "vi": "cấu trúc giải phẫu cơ thể",
+     "ex": "An understanding of human anatomy is important to a dancer.",
+     "exVi": "Hiểu biết về giải phẫu cơ thể người rất quan trọng đối với một vũ công.",
+     "coll": [
+      "the anatomy of the horse",
+      "human anatomy"
+     ]
+    },
+    {
+     "w": "antibiotic",
+     "ipa": "ˌæn.ti.baɪˈɒt.ɪk",
+     "pos": "n",
+     "vi": "Thuốc kháng sinh",
+     "ex": "I'm taking antibiotics for a throat infection.",
+     "exVi": "Tôi đang uống thuốc kháng sinh vì bị nhiễm trùng cổ họng."
+    },
+    {
+     "w": "capsule",
+     "ipa": "ˈkæp.sjuːl",
+     "pos": "n",
+     "vi": "(Dược học) Bao con nhộng.",
+     "ex": "The medicine can be taken in tablet or capsule form.",
+     "exVi": "Thuốc có thể uống ở dạng viên nén hoặc viên nhộng."
+    },
+    {
+     "w": "cure",
+     "ipa": "kjʊər",
+     "pos": "v",
+     "vi": "Chữa bệnh, điều trị.",
+     "ex": "Will you be able to cure him, Doctor?",
+     "exVi": "Bác sĩ có thể chữa khỏi cho anh ấy không?"
+    },
+    {
+     "w": "dental",
+     "ipa": "ˈden.təl",
+     "pos": "adj",
+     "vi": "(Thuộc) răng. (Thuộc) nha khoa.",
+     "ex": "Have you made an appointment for your next dental check-up?",
+     "exVi": "Bạn đã đặt lịch cho lần khám răng tiếp theo chưa?",
+     "coll": [
+      "a dental appointment",
+      "dental records"
+     ]
+    },
+    {
+     "w": "dentistry",
+     "ipa": "ˈden.tɪ.stri",
+     "pos": "n",
+     "vi": "Nghề chữa răng, khoa răng.",
+     "ex": "Where did Dr. Yee study dentistry?",
+     "exVi": "Bác sĩ Yee đã học nha khoa ở đâu vậy?"
+    },
+    {
+     "w": "herb",
+     "ipa": "hɜːb",
+     "pos": "n",
+     "vi": "cỏ làm thuốc, dược thảo",
+     "ex": "Basil, oregano, thyme, and rosemary are all herbs.",
+     "exVi": "Húng quế, oregano, cỏ xạ hương và hương thảo đều là các loại thảo mộc."
+    },
+    {
+     "w": "herbal",
+     "ipa": "ˈhɜː.bəl",
+     "pos": "adj",
+     "vi": "(Thuộc) Cỏ, (thuộc) cây thảo.",
+     "ex": "Do no take this herb or other herbal remedies without first speaking to your health provider.",
+     "exVi": "Đừng dùng loại thảo mộc này hay các bài thuốc thảo dược khác khi chưa hỏi ý kiến bác sĩ.",
+     "coll": [
+      "herbal tea",
+      "herbal cigarettes/remedies"
+     ]
+    },
+    {
+     "w": "hygiene",
+     "ipa": "ˈhaɪ.dʒiːn",
+     "pos": "n",
+     "vi": "Vệ sinh.",
+     "ex": "Poor standards of hygiene mean that the disease spreads fast.",
+     "exVi": "Tiêu chuẩn vệ sinh kém khiến dịch bệnh lây lan nhanh."
+    },
+    {
+     "w": "injured",
+     "ipa": "ˈɪn.dʒəd",
+     "pos": "adj",
+     "vi": "Bị tổn thương, bị làm hại, bị thương.",
+     "ex": "He's still conscious but he's fairly badly injured.",
+     "exVi": "Anh ấy vẫn còn tỉnh nhưng bị thương khá nặng.",
+     "coll": [
+      "Luckily, she isn't injured"
+     ]
+    },
+    {
+     "w": "medication",
+     "ipa": "ˌmed.ɪˈkeɪ.ʃən",
+     "pos": "n",
+     "vi": "thuốc, dược phẩm.",
+     "ex": "Are you currently taking any medication?",
+     "exVi": "Hiện giờ bạn có đang dùng thuốc gì không?",
+     "coll": [
+      "to be on medication"
+     ]
+    },
+    {
+     "w": "oral",
+     "ipa": "ˈɔː.rəl",
+     "pos": "adj",
+     "vi": "(Giải phẫu) (thuộc) miệng.",
+     "ex": "We particularly concentrate on oral fluency.",
+     "exVi": "Chúng tôi đặc biệt tập trung vào khả năng nói trôi chảy.",
+     "coll": [
+      "oral hygiene",
+      "oral surgery"
+     ]
+    },
+    {
+     "w": "painkiller",
+     "ipa": "ˈpeɪnˌkɪl.ər",
+     "pos": "n",
+     "vi": "thuốc giảm đau",
+     "ex": "The body produces chemicals that are natural painkillers.",
+     "exVi": "Cơ thể tự sản sinh các chất giảm đau tự nhiên.",
+     "coll": [
+      "She's on (= taking) painkillers"
+     ]
+    },
+    {
+     "w": "physician",
+     "ipa": "fɪˈzɪʃ.ən",
+     "pos": "n",
+     "vi": "Thầy thuốc.",
+     "ex": "Women placed great faith in their physicians and the medical care system.",
+     "exVi": "Phụ nữ đặt niềm tin lớn vào các bác sĩ và hệ thống chăm sóc y tế."
+    },
+    {
+     "w": "prescribe",
+     "ipa": "prɪˈskraɪb",
+     "pos": "v",
+     "vi": "(Y học) Cho, kê (đơn ).",
+     "ex": "He wouldn't prescribe anything - just recommended rest.",
+     "exVi": "Ông ấy không kê thuốc gì, chỉ khuyên nghỉ ngơi.",
+     "coll": [
+      "I've been prescribed painkillers",
+      "The doctor prescribed some pills"
+     ]
+    },
+    {
+     "w": "prescription",
+     "ipa": "prɪˈskrɪp.ʃən",
+     "pos": "n",
+     "vi": "(Y học) Sự cho đơn; đơn thuốc.",
+     "ex": "The doctor gave me a prescription for antibiotics.",
+     "exVi": "Bác sĩ đã cho tôi đơn thuốc kháng sinh."
+    },
+    {
+     "w": "remedy",
+     "ipa": "ˈrem.ə.di",
+     "pos": "n",
+     "vi": "Thuốc, phương thuốc; cách điều trị",
+     "ex": "The best remedy for grief is hard work.",
+     "exVi": "Phương thuốc tốt nhất cho nỗi đau buồn là làm việc chăm chỉ."
+    },
+    {
+     "w": "skull",
+     "ipa": "skʌl",
+     "pos": "n",
+     "vi": "Sọ, đầu lâu.",
+     "ex": "She fractured her skull in the accident.",
+     "exVi": "Cô ấy bị nứt sọ trong vụ tai nạn."
+    },
+    {
+     "w": "sore",
+     "ipa": "sɔːr",
+     "pos": "adj",
+     "vi": "Đau, đau đớn.",
+     "ex": "All the dust has made my eyes sore.",
+     "exVi": "Bụi làm mắt tôi bị đau rát.",
+     "coll": [
+      "I've got a sore back"
+     ]
+    },
+    {
+     "w": "therapeutic",
+     "ipa": "ˌθer.əˈpjuː.tɪk",
+     "pos": "adj",
+     "vi": "(Y học) (thuộc) phép chữa bệnh.",
+     "ex": "Scientific studies of the therapeutic effects of the drug are scarce.",
+     "exVi": "Các nghiên cứu khoa học về tác dụng điều trị của loại thuốc này còn hiếm.",
+     "coll": [
+      "the therapeutic properties of herbs"
+     ]
+    },
+    {
+     "w": "toothache",
+     "ipa": "ˈtuːθ.eɪk",
+     "pos": "n",
+     "vi": "Đau răng.",
+     "ex": "On the evening of December 21, I was in great pain from toothache.",
+     "exVi": "Vào tối ngày 21 tháng 12, tôi bị đau răng dữ dội.",
+     "coll": [
+      "I have terrible toothache"
+     ]
+    },
+    {
+     "w": "treatment",
+     "ipa": "ˈtriːt.mənt",
+     "pos": "n",
+     "vi": "(Y học) Sự điều trị; phép trị bệnh.",
+     "ex": "There are various treatments available for this condition.",
+     "exVi": "Có nhiều phương pháp điều trị cho tình trạng này."
+    },
+    {
+     "w": "plague",
+     "ipa": "pleɪɡ",
+     "pos": "v",
+     "vi": "Gây bệnh dịch; gây tai họa, quấy rầy liên tục.",
+     "ex": "Financial problems have been plaguing their new business partners.",
+     "exVi": "Các vấn đề tài chính đã làm khổ những đối tác kinh doanh mới của họ."
+    },
+    {
+     "w": "fracture",
+     "ipa": "ˈfræk.tʃər",
+     "pos": "v",
+     "vi": "Bẻ gãy, làm gãy, làm đứt đoạn.",
+     "ex": "A fractured pipe at a steelworks has leaked 20 tons of oil into the Severn estuary.",
+     "exVi": "Một đường ống bị nứt ở nhà máy thép đã làm rò rỉ 20 tấn dầu ra cửa sông Severn."
+    },
+    {
+     "w": "puncture",
+     "ipa": "ˈpʌŋk.tʃər",
+     "pos": "v",
+     "vi": "Đâm thủng, châm thủng, chích thủng.",
+     "ex": "She had used a screwdriver to puncture two holes in the lid.",
+     "exVi": "Cô ấy dùng tua vít để đục hai lỗ trên nắp.",
+     "coll": [
+      "to puncture a tyre"
+     ]
+    },
+    {
+     "w": "anxious",
+     "ipa": "ˈæŋk.ʃəs",
+     "pos": "adj",
+     "vi": "Áy náy, lo âu, lo lắng, băn khoăn.",
+     "ex": "He seemed anxious about the meeting.",
+     "exVi": "Anh ấy có vẻ lo lắng về cuộc họp."
+    },
+    {
+     "w": "tooth decay",
+     "ipa": "tuːθ dɪˈkeɪ",
+     "pos": "collocation",
+     "vi": "Sâu răng",
+     "ex": "Eating too many sweets causes tooth decay.",
+     "exVi": "Ăn quá nhiều đồ ngọt gây sâu răng."
+    }
+   ]
+  },
+  {
+   "id": "rd-nat",
+   "name": "Thiên nhiên, địa hình & vật dụng",
+   "words": [
+    {
+     "w": "acre",
+     "ipa": "ˈeɪ.kər",
+     "pos": "n",
+     "vi": "Mẫu Anh (khoảng 0,4 hecta).",
+     "ex": "He's got 400 acres of land in Russia.",
+     "exVi": "Ông ấy có 400 mẫu Anh đất ở Nga.",
+     "coll": [
+      "3 000 acres of parkland",
+      "a three-acre wood"
+     ]
+    },
+    {
+     "w": "barren",
+     "ipa": "ˈbær.ən",
+     "pos": "adj",
+     "vi": "(đất) cằn cỗi, khô cằn",
+     "ex": "We drove through a barren, rocky landscape.",
+     "exVi": "Chúng tôi lái xe qua một vùng đất cằn cỗi toàn đá.",
+     "coll": [
+      "a barren desert"
+     ]
+    },
+    {
+     "w": "branch",
+     "ipa": "brɑːntʃ",
+     "pos": "n",
+     "vi": "Cành cây.",
+     "ex": "She climbed the tree and hid in the branches.",
+     "exVi": "Cô ấy trèo lên cây và trốn trong những tán cành.",
+     "coll": [
+      "Watch out for overhanging branches"
+     ]
+    },
+    {
+     "w": "canal",
+     "ipa": "kəˈnæl",
+     "pos": "n",
+     "vi": "Kênh, sông đào.",
+     "ex": "The Panama Canal provides a crucial shipping link between the Atlantic and Pacific oceans.",
+     "exVi": "Kênh đào Panama là tuyến vận tải biển quan trọng nối Đại Tây Dương và Thái Bình Dương."
+    },
+    {
+     "w": "chalk",
+     "ipa": "tʃɔːk",
+     "pos": "n",
+     "vi": "Đá phấn.",
+     "ex": "Calcium carbonate exists as whole mountain ranges of chalk, limestone, and marble.",
+     "exVi": "Canxi cacbonat tồn tại thành cả dãy núi đá phấn, đá vôi và đá cẩm thạch."
+    },
+    {
+     "w": "cliff",
+     "ipa": "klɪf",
+     "pos": "n",
+     "vi": "Vách đá (nhô ra biển).",
+     "ex": "We built a house at the foot of a cliff.",
+     "exVi": "Chúng tôi xây một ngôi nhà dưới chân vách đá."
+    },
+    {
+     "w": "ditch",
+     "ipa": "dɪtʃ",
+     "pos": "n",
+     "vi": "Hào, rãnh, mương.",
+     "ex": "The car left the road and ended up in a ditch.",
+     "exVi": "Chiếc xe lao khỏi đường và rơi xuống mương."
+    },
+    {
+     "w": "dusk",
+     "ipa": "dʌsk",
+     "pos": "n",
+     "vi": "Lúc chạng vạng, lúc tối nhá nhem.",
+     "ex": "The street lights go on at dusk.",
+     "exVi": "Đèn đường bật sáng lúc chạng vạng."
+    },
+    {
+     "w": "erode",
+     "ipa": "ɪˈrəʊd",
+     "pos": "v",
+     "vi": "Xói mòn, ăn mòn.",
+     "ex": "The cliff face has been steadily eroded by the sea.",
+     "exVi": "Mặt vách đá bị biển bào mòn đều đặn."
+    },
+    {
+     "w": "erosion",
+     "ipa": "ɪˈrəʊ.ʒən",
+     "pos": "n",
+     "vi": "Sự xói mòn, sự ăn mòn",
+     "ex": "They also made carvings deep, knowing well that erosion by wind and water can erase them.",
+     "exVi": "Họ cũng khắc sâu các hình chạm, vì biết rõ rằng gió và nước gây xói mòn có thể xóa mờ chúng.",
+     "coll": [
+      "soil erosion"
+     ]
+    },
+    {
+     "w": "fertile",
+     "ipa": "ˈfɜː.taɪl",
+     "pos": "adj",
+     "vi": "Tốt, màu mỡ (đất).",
+     "ex": "In order to turn the deserts into fertile and productive land, engineers built an 800-mile canal.",
+     "exVi": "Để biến sa mạc thành đất màu mỡ và năng suất, các kỹ sư đã xây một con kênh dài 800 dặm."
+    },
+    {
+     "w": "foliage",
+     "ipa": "ˈfəʊ.li.ɪdʒ",
+     "pos": "n",
+     "vi": "(Thực vật học) Tán lá, vòm lá.",
+     "ex": "The dense foliage overhead almost blocked out the sun.",
+     "exVi": "Tán lá rậm phía trên đầu gần như che hết ánh mặt trời.",
+     "coll": [
+      "Dense foliage blocked the path"
+     ]
+    },
+    {
+     "w": "herbicide",
+     "ipa": "ˈhɜː.bɪ.saɪd",
+     "pos": "n",
+     "vi": "Thuốc diệt cỏ.",
+     "ex": "Farmers sprayed a protected wildflower meadow with herbicide.",
+     "exVi": "Nông dân phun thuốc diệt cỏ lên một đồng cỏ hoa dại được bảo vệ."
+    },
+    {
+     "w": "hollow",
+     "ipa": "ˈhɒl.əʊ",
+     "pos": "adj",
+     "vi": "Rỗng, trống rỗng.",
+     "ex": "The tree trunk was hollow inside.",
+     "exVi": "Thân cây rỗng ruột bên trong."
+    },
+    {
+     "w": "pastureland",
+     "ipa": "ˈpɑːs.tʃəˌlænd",
+     "pos": "n",
+     "vi": "đất để trồng cỏ chăn thả gia súc",
+     "ex": "To raise one cow requires an acre of rich pastureland.",
+     "exVi": "Nuôi một con bò cần một mẫu Anh đồng cỏ tốt."
+    },
+    {
+     "w": "pine",
+     "ipa": "paɪn",
+     "pos": "n",
+     "vi": "(Thực vật học) Cây thông.",
+     "ex": "The campsite is set in the middle of a pine forest.",
+     "exVi": "Khu cắm trại nằm giữa một khu rừng thông.",
+     "coll": [
+      "pine forests",
+      "pine needles"
+     ]
+    },
+    {
+     "w": "root",
+     "ipa": "ruːt",
+     "pos": "n",
+     "vi": "Rễ (cây).",
+     "ex": "He took hold of the plant's root and pulled.",
+     "exVi": "Anh ấy nắm lấy rễ cây và kéo lên."
+    },
+    {
+     "w": "trunk",
+     "ipa": "trʌŋk",
+     "pos": "n",
+     "vi": "Thân cây",
+     "ex": "The biggest obstacle in our way was a tree trunk in the road.",
+     "exVi": "Thân cây này nghe có vẻ rỗng.",
+     "coll": [
+      "This tree trunk sounds hollow"
+     ]
+    },
+    {
+     "w": "twig",
+     "ipa": "twɪɡ",
+     "pos": "n",
+     "vi": "Cành cây con, nhành cây.",
+     "ex": "We collected dry twigs to start the fire.",
+     "exVi": "Chúng tôi nhặt cành khô để nhóm lửa."
+    },
+    {
+     "w": "wood",
+     "ipa": "wʊd",
+     "pos": "n",
+     "vi": "Khu rừng nhỏ.",
+     "ex": "We went for a walk in the woods after lunch.",
+     "exVi": "Sau bữa trưa chúng tôi đi dạo trong rừng.",
+     "coll": [
+      "an oak wood"
+     ]
+    },
+    {
+     "w": "wooden",
+     "ipa": "ˈwʊd.ən",
+     "pos": "adj",
+     "vi": "Bằng gỗ.",
+     "ex": "The house was surrounded by a tall, wooden fence.",
+     "exVi": "Ngôi nhà được bao quanh bởi một hàng rào gỗ cao.",
+     "coll": [
+      "a wooden box"
+     ]
+    },
+    {
+     "w": "remote",
+     "ipa": "rɪˈməʊt",
+     "pos": "adj",
+     "vi": "Xa xôi,hẻo lánh.",
+     "ex": "They live in a remote corner of Scotland, miles from the nearest shop.",
+     "exVi": "Họ sống ở một góc hẻo lánh của Scotland, cách cửa hàng gần nhất hàng dặm.",
+     "coll": [
+      "a remote mountain village"
+     ]
+    },
+    {
+     "w": "inhabit",
+     "ipa": "ɪnˈhæb.ɪt",
+     "pos": "v",
+     "vi": "Ở, sống ở (nơi nào) ((nghĩa đen) & (nghĩa bóng)).",
+     "ex": "These remote islands are inhabited only by birds.",
+     "exVi": "Những hòn đảo hẻo lánh này chỉ có chim sinh sống."
+    },
+    {
+     "w": "astronomical",
+     "ipa": "ˌæs.trəˈnɒm.ɪ.kəl",
+     "pos": "adj",
+     "vi": "(thuộc) Thiên văn, (thuộc) thiên văn học.",
+     "ex": "Eclipses result from the astronomical relationship between Earth, Moon and Sun.",
+     "exVi": "Nhật thực và nguyệt thực là kết quả của mối quan hệ thiên văn giữa Trái Đất, Mặt Trăng và Mặt Trời.",
+     "coll": [
+      "the Royal Astronomical Society",
+      "astronomical observations/instruments"
+     ]
+    },
+    {
+     "w": "brilliant",
+     "ipa": "ˈbrɪl.i.ənt",
+     "pos": "adj",
+     "vi": "Sáng chói, chói loà; rực rỡ.",
+     "ex": "The sky was a brilliant, cloudless blue.",
+     "exVi": "Bầu trời xanh rực rỡ, không một gợn mây.",
+     "coll": [
+      "brilliant sunshine",
+      "brilliant blue eyes"
+     ]
+    },
+    {
+     "w": "pole",
+     "ipa": "pəʊl",
+     "pos": "n",
+     "vi": "Cột, sào, cọc chống.",
+     "ex": "A flag fluttered from a 40-foot pole.",
+     "exVi": "Một lá cờ bay phấp phới trên cột cao 40 feet.",
+     "coll": [
+      "a telegraph/electricity pole"
+     ]
+    },
+    {
+     "w": "post",
+     "ipa": "pəʊst",
+     "pos": "n",
+     "vi": "Cột trụ.",
+     "ex": "The team's 'net' was a piece of string tied to two posts.",
+     "exVi": "“Lưới” của đội chỉ là một sợi dây buộc vào hai cột."
+    },
+    {
+     "w": "screw",
+     "ipa": "skruː",
+     "pos": "n",
+     "vi": "Đinh vít, đinh ốc.",
+     "ex": "Surgeons rebuilt his shattered legs using metal plates held together by 27 screws.",
+     "exVi": "Các bác sĩ phẫu thuật dựng lại đôi chân bị nát của anh ấy bằng các tấm kim loại được giữ chặt bởi 27 chiếc vít."
+    },
+    {
+     "w": "screwdriver",
+     "ipa": "ˈskruːˌdraɪ.vər",
+     "pos": "n",
+     "vi": "cái tua vít",
+     "ex": "Use an old screwdriver or similar tool to scrape out any failed caulk from joints and cracks.",
+     "exVi": "Hãy dùng một chiếc tua vít cũ hoặc dụng cụ tương tự để cạo sạch lớp keo hỏng khỏi các khe và vết nứt."
+    },
+    {
+     "w": "tyre",
+     "ipa": "taɪər",
+     "pos": "n",
+     "vi": "lốp xe",
+     "ex": "I've got a flat tyre (= the air has gone out of it).",
+     "exVi": "Tôi bị xẹp lốp (hết hơi trong lốp).",
+     "coll": [
+      "a front tyre"
+     ]
+    },
+    {
+     "w": "collapse",
+     "ipa": "kəˈlæps",
+     "pos": "v",
+     "vi": "Đổ, sập, sụp, sụp đổ",
+     "ex": "The roof collapsed under the weight of snow.",
+     "exVi": "Mái nhà sập xuống vì sức nặng của tuyết."
+    },
+    {
+     "w": "wear and tear",
+     "ipa": "weər ənd teər",
+     "pos": "collocation",
+     "vi": "Sự hao mòn và hư hỏng.",
+     "ex": "The insurance policy does not cover damage caused by normal wear and tear.",
+     "exVi": "Hợp đồng bảo hiểm không chi trả những hư hỏng do hao mòn thông thường."
+    },
+    {
+     "w": "wear away",
+     "ipa": "weər əˈweɪ",
+     "pos": "phr v",
+     "vi": "Bào mòn đi, xóa mờ đi.",
+     "ex": "The inscription on the coin had worn away.",
+     "exVi": "Dòng chữ khắc trên đồng xu đã mờ đi."
+    },
+    {
+     "w": "rush hour",
+     "ipa": "ˈrʌʃ ˌaʊər",
+     "pos": "collocation",
+     "vi": "(Giao thông) Giờ cao điểm.",
+     "ex": "Don't travel at rush hour/in the rush hour.",
+     "exVi": "Đừng đi lại vào giờ cao điểm.",
+     "coll": [
+      "the morning/evening rush hour",
+      "rush-hour traffic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rd-verb",
+   "name": "Động từ học thuật thường gặp",
+   "words": [
+    {
+     "w": "braid",
+     "ipa": "breɪd",
+     "pos": "v",
+     "vi": "Bện, tết (tóc ).",
+     "ex": "When I was a kid, I loved braiding my hair.",
+     "exVi": "Hồi nhỏ tôi rất thích tết tóc.",
+     "coll": [
+      "She braided the horse's tail",
+      "a braided leather bracelet/belt"
+     ]
+    },
+    {
+     "w": "credit",
+     "ipa": "ˈkred.ɪt",
+     "pos": "v",
+     "vi": "Công nhận, cho là (ai đó có công gì đó)",
+     "ex": "She is credited with making the business a success.",
+     "exVi": "Cô ấy được ghi nhận là người đã đưa việc kinh doanh đến thành công."
+    },
+    {
+     "w": "decline",
+     "ipa": "dɪˈklaɪn",
+     "pos": "v",
+     "vi": "Từ chối, khước từ, không nhận, không chịu.",
+     "ex": "I invited him to the meeting but he declined.",
+     "exVi": "Tôi mời anh ấy dự cuộc họp nhưng anh ấy từ chối."
+    },
+    {
+     "w": "extract",
+     "ipa": "ɪkˈstrækt",
+     "pos": "v",
+     "vi": "lấy ra, rút ra",
+     "ex": "a machine that extracts excess moisture from the air.",
+     "exVi": "Một chiếc máy hút bớt hơi ẩm thừa ra khỏi không khí.",
+     "coll": [
+      "The tooth was eventually extracted"
+     ]
+    },
+    {
+     "w": "flaunt",
+     "ipa": "flɔːnt",
+     "pos": "v",
+     "vi": "Khoe khoang, phô trương, chưng diện.",
+     "ex": "He's got a lot of money but he doesn't flaunt it.",
+     "exVi": "Ông ấy có rất nhiều tiền nhưng không khoe khoang."
+    },
+    {
+     "w": "gaze",
+     "ipa": "ɡeɪz",
+     "pos": "v",
+     "vi": "nhìn chăm chú",
+     "ex": "Annette gazed admiringly at Warren as he spoke.",
+     "exVi": "Annette ngước nhìn Warren đầy ngưỡng mộ khi anh nói."
+    },
+    {
+     "w": "halt",
+     "ipa": "hɔːlt",
+     "pos": "v",
+     "vi": "Cho dừng lại; bắt dừng lại. Dừng lại.",
+     "ex": "Halt! called the guard. \"You can't go any further without a permit.\".",
+     "exVi": "Việc sản xuất đã ngừng ở tất cả các nhà máy của công ty vì tranh chấp lương."
+    },
+    {
+     "w": "infer",
+     "ipa": "ɪnˈfɜr",
+     "pos": "v",
+     "vi": "Suy ra, luận ra; kết luận, đưa đến kết luận.",
+     "ex": "I inferred from her expression that she wanted to leave.",
+     "exVi": "Tôi suy ra từ nét mặt của cô ấy rằng cô ấy muốn rời đi."
+    },
+    {
+     "w": "observe",
+     "ipa": "əbˈzɜːv",
+     "pos": "v",
+     "vi": "Quan sát, nhận xét, theo dõi.",
+     "ex": "Have you observed any changes lately?",
+     "exVi": "Gần đây bạn có nhận thấy thay đổi nào không?",
+     "coll": [
+      "Children learn by observing adults"
+     ]
+    },
+    {
+     "w": "persevere",
+     "ipa": "ˌpɜː.sɪˈvɪər",
+     "pos": "v",
+     "vi": "Kiên nhẫn, kiên trì; bền gan, bền chí.",
+     "ex": "She persevered with her violin lessons.",
+     "exVi": "Cô ấy kiên trì theo học các bài học violin."
+    },
+    {
+     "w": "plait",
+     "ipa": "plæt",
+     "pos": "v",
+     "vi": "Tết, bện",
+     "ex": "He had long coarse grey hair that was plaited in a braid down his back.",
+     "exVi": "Ông ấy có mái tóc dài, xám và thô, được tết thành một bím dài xuống lưng.",
+     "coll": [
+      "She plaited the horse's tail",
+      "a plaited leather bracelet/belt"
+     ]
+    },
+    {
+     "w": "preserve",
+     "ipa": "prɪˈzɜːv",
+     "pos": "v",
+     "vi": "Giữ, giữ gìn, bảo quản, bảo tồn, duy trì.",
+     "ex": "Carefully follow instructions to preserve foods safely.",
+     "exVi": "Hãy làm theo hướng dẫn cẩn thận để bảo quản thực phẩm an toàn."
+    },
+    {
+     "w": "protest",
+     "ipa": "prəˈtest",
+     "pos": "v",
+     "vi": "biểu tình",
+     "ex": "A big crowd of demonstrators were protesting against cuts in health spending.",
+     "exVi": "Một đám đông người biểu tình phản đối việc cắt giảm chi tiêu cho y tế."
+    },
+    {
+     "w": "refer",
+     "ipa": "rɪˈfɜːr",
+     "pos": "v",
+     "vi": "Ám chỉ, nói đến, kể đến, nhắc đến.",
+     "ex": "You know who I'm referring to.",
+     "exVi": "Bạn biết tôi đang nói đến ai mà."
+    },
+    {
+     "w": "rush",
+     "ipa": "rʌʃ",
+     "pos": "v",
+     "vi": "Vội vã đi gấp.",
+     "ex": "Don't rush - take as long as you like.",
+     "exVi": "Đừng vội, cứ thong thả bao lâu tùy bạn."
+    },
+    {
+     "w": "sketch",
+     "ipa": "sketʃ",
+     "pos": "v",
+     "vi": "Vẽ phác, phác hoạ/ phác thảo sơ bộ",
+     "ex": "He quickly sketched the view from the window.",
+     "exVi": "Anh ấy nhanh tay phác họa quang cảnh ngoài cửa sổ."
+    },
+    {
+     "w": "span",
+     "ipa": "spæn",
+     "pos": "v",
+     "vi": "Kéo dài suốt (một khoảng thời gian).",
+     "ex": "His acting career spanned 55 years.",
+     "exVi": "Sự nghiệp diễn xuất của ông kéo dài 55 năm."
+    },
+    {
+     "w": "tackle",
+     "ipa": "ˈtæk.əl",
+     "pos": "v",
+     "vi": "Xử trí, tìm cách giải quyết (một vấn đề, một công việc).",
+     "ex": "There are many ways of tackling this problem.",
+     "exVi": "Có nhiều cách để giải quyết vấn đề này."
+    },
+    {
+     "w": "undertake",
+     "ipa": "ˌʌn.dəˈteɪk",
+     "pos": "v",
+     "vi": "Đảm nhiệm, nhận làm, cam kết, kiêm nhiệm",
+     "ex": "Students are required to undertake simple experiments.",
+     "exVi": "Sinh viên được yêu cầu thực hiện các thí nghiệm đơn giản."
+    }
+   ]
+  },
+  {
+   "id": "rd-adj",
+   "name": "Tính từ, trạng từ & danh từ mở rộng",
+   "words": [
+    {
+     "w": "analogue",
+     "ipa": "ˈæn.ə.lɒɡ",
+     "pos": "adj",
+     "vi": "Dùng cơ chế cơ học, không phải điện tử (VD: đồng hồ kim).",
+     "ex": "I already have a nice analogue watch for dressy occasions.",
+     "exVi": "Tôi đã có một chiếc đồng hồ kim rất đẹp để đeo vào những dịp trang trọng.",
+     "coll": [
+      "analogue watch"
+     ]
+    },
+    {
+     "w": "awe",
+     "ipa": "ɔː",
+     "pos": "n",
+     "vi": "sự kính trọng, sự ngưỡng mộ, sự choáng ngợp (xen lẫn chút sợ hãi)",
+     "ex": "I've always held musicians in awe.",
+     "exVi": "Tôi luôn ngưỡng mộ các nhạc sĩ."
+    },
+    {
+     "w": "barricade",
+     "ipa": "ˈbær.ɪ.keɪd",
+     "pos": "n",
+     "vi": "Vật chướng ngại (để chặn, phòng thủ).",
+     "ex": "Students built a barricade against the police.",
+     "exVi": "Sinh viên đã dựng chướng ngại vật để chống lại cảnh sát."
+    },
+    {
+     "w": "circular",
+     "ipa": "ˈsɜː.kjə.lər",
+     "pos": "adj",
+     "vi": "Tròn, vòng, vòng quanh.",
+     "ex": "He had round unblinking eyes and a perfectly circular head.",
+     "exVi": "Anh ta có đôi mắt tròn không chớp và cái đầu tròn hoàn hảo.",
+     "coll": [
+      "a circular building"
+     ]
+    },
+    {
+     "w": "determined",
+     "ipa": "dɪˈtɜː.mɪnd",
+     "pos": "adj",
+     "vi": "Nhất định, nhất quyết, quả quyết; kiên quyết.",
+     "ex": "I'm determined to get this piece of work done today.",
+     "exVi": "Tôi quyết tâm hoàn thành công việc này ngay hôm nay.",
+     "coll": [
+      "I'm determined to succeed"
+     ]
+    },
+    {
+     "w": "digital",
+     "ipa": "ˈdɪdʒ.ɪ.təl",
+     "pos": "adj",
+     "vi": "sử dụng công nghệ điện tử",
+     "ex": "Social media is an essential tool in a digital world.",
+     "exVi": "Mạng xã hội là công cụ thiết yếu trong thế giới số.",
+     "coll": [
+      "a digital camera",
+      "a digital watch"
+     ]
+    },
+    {
+     "w": "engrossed",
+     "ipa": "ɪnˈɡrəʊst",
+     "pos": "adj",
+     "vi": "mê mải đến mức quên cả những thứ xung quanh",
+     "ex": "She was so engrossed by/in the book that she forgot the cookies in the oven.",
+     "exVi": "Cô ấy mải mê đọc sách đến nỗi quên cả mẻ bánh quy trong lò.",
+     "coll": [
+      "We were engrossed in conversation"
+     ]
+    },
+    {
+     "w": "enormous",
+     "ipa": "ɪˈnɔː.məs",
+     "pos": "adj",
+     "vi": "To lớn, khổng lồ.",
+     "ex": "You've been an enormous help.",
+     "exVi": "Bạn đã giúp tôi rất nhiều.",
+     "coll": [
+      "an enormous car/house",
+      "He earns an enormous salary"
+     ]
+    },
+    {
+     "w": "excess",
+     "ipa": "ɪkˈses",
+     "pos": "n",
+     "vi": "Sự vượt quá giới hạn, sự quá mức; sự vượt, sự hơn. Số lượng vượt quá, số lượng hơn, thừa ra, số dôi; độ dôi.",
+     "ex": "An excess of enthusiasm is not always a good thing.",
+     "exVi": "Quá nhiều nhiệt huyết không phải lúc nào cũng tốt."
+    },
+    {
+     "w": "firm",
+     "ipa": "fɜːm",
+     "pos": "n",
+     "vi": "Hãng, công ty.",
+     "ex": "She hired a firm of private detectives to follow him.",
+     "exVi": "Cô ấy thuê một công ty thám tử tư để theo dõi anh ta."
+    },
+    {
+     "w": "following",
+     "ipa": "ˈfɒləʊɪŋ",
+     "pos": "adj",
+     "vi": "Tiếp theo, sau đó, sau đây.",
+     "ex": "They arrived on Monday evening and we got there the following day.",
+     "exVi": "Họ đến vào tối thứ Hai và chúng tôi đến đó vào ngày hôm sau.",
+     "coll": [
+      "Answer the following questions"
+     ]
+    },
+    {
+     "w": "forefront",
+     "ipa": "ˈfɔː.frʌnt",
+     "pos": "n",
+     "vi": "ở vị trí hàng đầu",
+     "ex": "His team is at the forefront of scientific research into vaccines.",
+     "exVi": "Đội của ông ấy đang đi đầu trong nghiên cứu khoa học về vắc-xin."
+    },
+    {
+     "w": "frenzy",
+     "ipa": "ˈfren.zi",
+     "pos": "n",
+     "vi": "sự điên cuồng, sự hỗn loạn",
+     "ex": "The speaker worked the crowd up into a frenzy.",
+     "exVi": "Diễn giả khuấy động đám đông đến mức cuồng nhiệt.",
+     "coll": [
+      "in a frenzy of activity/excitement/violence"
+     ]
+    },
+    {
+     "w": "give way to",
+     "ipa": "ɡɪv weɪ tuː",
+     "pos": "collocation",
+     "vi": "Nhường chỗ cho, bị thay thế bởi.",
+     "ex": "In some areas, modern intensive farming is giving way to the re-introduction of traditional methods.",
+     "exVi": "Ở một số vùng, nông nghiệp thâm canh hiện đại đang nhường chỗ cho việc áp dụng lại các phương pháp truyền thống."
+    },
+    {
+     "w": "imminent",
+     "ipa": "ˈɪm.ɪ.nənt",
+     "pos": "adj",
+     "vi": "Sắp xảy ra, (xảy ra) đến nơi.",
+     "ex": "He gave a dire warning that an earthquake was imminent.",
+     "exVi": "Ông ấy đưa ra lời cảnh báo nghiêm trọng rằng động đất sắp xảy ra.",
+     "coll": [
+      "A rain storm was imminent"
+     ]
+    },
+    {
+     "w": "in advance",
+     "ipa": "ɪn ədˈvɑːns",
+     "pos": "idiom",
+     "vi": "Trước, sớm.",
+     "ex": "The rent is due one month in advance.",
+     "exVi": "Tiền thuê nhà phải trả trước một tháng.",
+     "coll": [
+      "a week/month/year in advance"
+     ]
+    },
+    {
+     "w": "initial",
+     "ipa": "ɪˈnɪʃ.əl",
+     "pos": "adj",
+     "vi": "Ban đầu, vào lúc đầu, ở đầu",
+     "ex": "My initial reaction was to decline the offer.",
+     "exVi": "Phản ứng ban đầu của tôi là từ chối lời đề nghị."
+    },
+    {
+     "w": "lecture",
+     "ipa": "ˈlek.tʃər",
+     "pos": "n",
+     "vi": "Bài diễn thuyết; bài lên lớp; bài thuyết trình; bài nói chuyện.",
+     "ex": "We went to a lecture on Italian art.",
+     "exVi": "Chúng tôi đã đi nghe một bài giảng về nghệ thuật Ý."
+    },
+    {
+     "w": "measurement",
+     "ipa": "ˈmeʒ.ə.mənt",
+     "pos": "n",
+     "vi": "việc đo đạc, phép đo đạc",
+     "ex": "Accurate measurement is very important in science.",
+     "exVi": "Việc đo lường chính xác rất quan trọng trong khoa học.",
+     "coll": [
+      "the metric system of measurement"
+     ]
+    },
+    {
+     "w": "minute",
+     "ipa": "maɪˈnjuːt",
+     "pos": "adj",
+     "vi": "Nhỏ, vụn vặt. Kỹ lưỡng, chi ly, cặn kẽ, tỉ mỉ.",
+     "ex": "I've never seen a man with such tiny hands - they're minute!",
+     "exVi": "Tôi chưa từng thấy ai có đôi bàn tay nhỏ xíu như vậy, chúng bé tí!",
+     "coll": [
+      "a minute amount/quantity"
+     ]
+    },
+    {
+     "w": "missile",
+     "ipa": "ˈmɪs.aɪl",
+     "pos": "n",
+     "vi": "Tên lửa.",
+     "ex": "Missile attacks on the capital resumed at dawn.",
+     "exVi": "Các cuộc tấn công bằng tên lửa vào thủ đô lại tiếp tục vào lúc bình minh.",
+     "coll": [
+      "nuclear missiles"
+     ]
+    },
+    {
+     "w": "observation",
+     "ipa": "ˌɒb.zəˈveɪ.ʃən",
+     "pos": "n",
+     "vi": "Sự quan sát, sự để ý, sự chú ý, sự theo dõi Lời nhận xét, điều quan sát được, điều nhận thấy.",
+     "ex": "The suspect is being kept under observation (= watched closely by the police).",
+     "exVi": "Nghi phạm đang bị theo dõi chặt chẽ (cảnh sát canh chừng sát sao).",
+     "coll": [
+      "results based on scientific observations"
+     ]
+    },
+    {
+     "w": "obsessed",
+     "ipa": "əbˈsest",
+     "pos": "adj",
+     "vi": "bị ám ảnh bởi cái gì đấy",
+     "ex": "Why are people so obsessed with money?",
+     "exVi": "Tại sao người ta lại bị ám ảnh bởi tiền đến vậy?"
+    },
+    {
+     "w": "obsession",
+     "ipa": "əbˈseʃ.ən",
+     "pos": "n",
+     "vi": "Sự ám ảnh; tình trạng bị ám ảnh; điều ám ảnh.",
+     "ex": "He has an obsession with cleanliness.",
+     "exVi": "Anh ấy bị ám ảnh bởi chuyện sạch sẽ."
+    },
+    {
+     "w": "obstacle",
+     "ipa": "ˈɒb.stə.kəl",
+     "pos": "n",
+     "vi": "Vật chướng ngại, trở lực. Sự cản trở, sự trở ngại.",
+     "ex": "The biggest obstacle in our way was a tree trunk in the road.",
+     "exVi": "Trở ngại lớn nhất trên đường của chúng tôi là một thân cây nằm chắn đường."
+    },
+    {
+     "w": "particular",
+     "ipa": "pəˈtɪk.jə.lər",
+     "pos": "adj",
+     "vi": "cụ thể, đặc biệt, đặc thù",
+     "ex": "There is one particular patient I'd like you to see.",
+     "exVi": "Có một bệnh nhân cụ thể mà tôi muốn anh khám."
+    },
+    {
+     "w": "pattern",
+     "ipa": "ˈpæt.ən",
+     "pos": "n",
+     "vi": "Mẫu vẽ, họa tiết lặp đi lặp lại (trên vải, giấy dán tường, rèm cửa...).",
+     "ex": "Look, the frost has made a beautiful pattern on the window.",
+     "exVi": "Nhìn kìa, sương giá đã tạo nên một họa tiết tuyệt đẹp trên cửa sổ."
+    },
+    {
+     "w": "phase",
+     "ipa": "feɪz",
+     "pos": "n",
+     "vi": "Giai đoạn, thời kỳ (phát triển, biến đổi).",
+     "ex": "The project is only in its initial phase as yet, but it's looking quite promising.",
+     "exVi": "Dự án mới chỉ ở giai đoạn đầu nhưng trông khá hứa hẹn."
+    },
+    {
+     "w": "prior",
+     "ipa": "ˈpraɪər",
+     "pos": "adj",
+     "vi": "Trước (một thời điểm hay sự việc nào đó).",
+     "ex": "The course required no prior knowledge of Spanish.",
+     "exVi": "Khóa học không yêu cầu kiến thức tiếng Tây Ban Nha có trước."
+    },
+    {
+     "w": "productive",
+     "ipa": "prəˈdʌk.tɪv",
+     "pos": "adj",
+     "vi": "làm được nhiều, sản xuất được nhiều, năng suất cao",
+     "ex": "In order to turn the deserts into fertile and productive land, engineers built an 800-mile canal.",
+     "exVi": "Ông ấy đã có năm năm làm việc hiệu quả đến kinh ngạc, trong đó viết được bốn cuốn tiểu thuyết."
+    },
+    {
+     "w": "property",
+     "ipa": "ˈprɒp.ə.ti",
+     "pos": "n",
+     "vi": "Đặc tính, thuộc tính, tính chất.",
+     "ex": "One of the properties of copper is that it conducts heat and electricity very well.",
+     "exVi": "Một đặc tính của đồng là dẫn nhiệt và dẫn điện rất tốt.",
+     "coll": [
+      "a plant with medicinal properties"
+     ]
+    },
+    {
+     "w": "proportion",
+     "ipa": "prəˈpɔː.ʃən",
+     "pos": "n",
+     "vi": "Tỷ lệ.",
+     "ex": "The proportion of women to men at my college was about five to one.",
+     "exVi": "Tỷ lệ nữ so với nam ở trường đại học của tôi khoảng năm trên một."
+    },
+    {
+     "w": "punctual",
+     "ipa": "ˈpʌŋk.tʃu.əl",
+     "pos": "adj",
+     "vi": "Đúng giờ (không chậm trễ).",
+     "ex": "He's fairly punctual (= he usually arrives on time).",
+     "exVi": "Anh ấy khá đúng giờ (thường đến đúng giờ)."
+    },
+    {
+     "w": "punctuality",
+     "ipa": "ˌpʌŋk.tʃuˈæl.ə.ti",
+     "pos": "n",
+     "vi": "sự đúng giờ, tính đúng giờ",
+     "ex": "There is a bonus scheme for employees who show good performance and punctuality.",
+     "exVi": "Có chế độ thưởng cho nhân viên làm việc tốt và đúng giờ."
+    },
+    {
+     "w": "reference",
+     "ipa": "ˈref.ər.əns",
+     "pos": "n",
+     "vi": "Sự ám chỉ, sự nói đến, sự nhắc đến.",
+     "ex": "Knowing what had happened, I avoided making any reference to (= mentioning) weddings.",
+     "exVi": "Biết chuyện đã xảy ra, tôi tránh nhắc gì đến đám cưới."
+    },
+    {
+     "w": "reputation",
+     "ipa": "ˌrep.jʊˈteɪ.ʃən",
+     "pos": "n",
+     "vi": "Tiếng (xấu, tốt); thanh danh, danh tiếng.",
+     "ex": "The company has a worldwide reputation for quality.",
+     "exVi": "Công ty có danh tiếng toàn cầu về chất lượng."
+    },
+    {
+     "w": "spare",
+     "ipa": "speər",
+     "pos": "adj",
+     "vi": "Thừa, dư, có để dành. Để thay thế (đồ phụ tùng).",
+     "ex": "We have a spare room if you want to stay overnight with us.",
+     "exVi": "Chúng tôi có một phòng dư nếu bạn muốn ở lại qua đêm.",
+     "coll": [
+      "a spare key/tyre"
+     ]
+    },
+    {
+     "w": "succession",
+     "ipa": "səkˈseʃ.ən",
+     "pos": "n",
+     "vi": "Sự kế tiếp, sự liên tiếp.",
+     "ex": "She had her first three children in rapid succession.",
+     "exVi": "Cô ấy sinh ba đứa con đầu liên tiếp nhau trong thời gian ngắn."
+    },
+    {
+     "w": "superb",
+     "ipa": "suːˈpɜːb",
+     "pos": "adj",
+     "vi": "tuyệt vời, tuyệt hảo, hoàn mỹ",
+     "ex": "Taylor scored a superb goal at the end of the first half.",
+     "exVi": "Taylor đã ghi một bàn thắng tuyệt vời vào cuối hiệp một.",
+     "coll": [
+      "The car's in superb condition",
+      "His performance was absolutely superb"
+     ]
+    },
+    {
+     "w": "time-consuming",
+     "ipa": "ˈtaɪm.kənˌsjuː.mɪŋ",
+     "pos": "adj",
+     "vi": "Tốn nhiều thời gian, đòi hỏi nhiều thời gian, cần nhiều thời gian.",
+     "ex": "It's quite time-consuming having to check all the labels individually.",
+     "exVi": "Việc kiểm tra từng nhãn một khá tốn thời gian.",
+     "coll": [
+      "a difficult and time-consuming process"
+     ]
+    }
+   ]
+  }
+ ]
+}
