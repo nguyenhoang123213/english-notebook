@@ -213,7 +213,7 @@ function nav() {
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
 const VIEW_ALIAS = { skills: 'iw', write: 'iw' };
-function render() { if (VIEW_ALIAS[ui.view]) ui.view = VIEW_ALIAS[ui.view]; if (!VIEWS[ui.view]) ui.view = VIEWS.dash ? 'dash' : 'home'; try { $('#app').innerHTML = VIEWS[ui.view](); } catch (e) { console.error(e.stack); $('#app').innerHTML = '<div class="panel"><h2>⚠️ Màn hình này bị lỗi</h2><p>' + esc(e.message) + '</p><p class="small muted">Chụp màn hình dòng này gửi Claude. Có thể do thiếu file hoặc file cũ: thử Ctrl+F5.</p><button class="btn pri" data-act="go" data-v="home">Về trang Chủ đề</button></div>'; } nav(); const f = $('#ans') || $('#sans') || $('#dans') || $('#jtx'); if (f && !ui.noFocus) f.focus(); if (ui.view === 'journal') jRender(); }
+function render() { if (VIEW_ALIAS[ui.view]) ui.view = VIEW_ALIAS[ui.view]; if (!VIEWS[ui.view]) ui.view = VIEWS.dash ? 'dash' : 'home'; try { $('#app').innerHTML = VIEWS[ui.view](); } catch (e) { console.error(e.stack); $('#app').innerHTML = '<div class="panel"><h2>⚠️ Màn hình này bị lỗi</h2><p>' + esc(e.message) + '</p><p class="small muted">Chụp màn hình dòng này gửi Claude. Có thể do thiếu file hoặc file cũ: thử Ctrl+F5.</p><button class="btn pri" data-act="go" data-v="home">Về trang Chủ đề</button></div>'; } nav(); const f = $('#ans') || $('#sans') || $('#dans') || $('#jtx'); if (f && !ui.noFocus) f.focus(); if (ui.view === 'journal') jRender(); try { saveResume(); } catch (e) { } }
 function topicSelect(only) {
   const list = only ? S.topics.filter(only) : S.topics.filter(t => t.words.length);
   return `<label class="small muted" for="tsel">Chủ đề</label> <select id="tsel" data-chg="tsel">${only ? '' : '<option value="all">Tất cả chủ đề</option>'}${list.map(t => `<option value="${t.id}" ${ui.tid === t.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`;
@@ -1577,7 +1577,47 @@ const SEED_PACKS = ['pack_vocab_ielts_reading_lentrinh.json', 'pack_grammar_moda
   if (changed) { save(); render(); }
 })();
 
+/* ---------- Khôi phục phiên học khi trang bị tải lại (trình duyệt tự thu hồi tab, mở lại PWA…) ----------
+   Mỗi lần vẽ lại màn hình, ghi nhanh: đang ở màn nào + phần thẻ/câu còn lại của phiên. Cùng ngày thì mở lại sẽ học tiếp đúng chỗ. */
+let RBOOT = false; const RKEY = 'hocdi.resume.v1', RVIEWS = ['cards', 'sent', 'gm', 'vx', 'tp', 'dc', 'shadow', 'noted', 'ipa'];
+function saveResume() {
+  if (!RBOOT) return;
+  if (!ui.view || ui.view === 'home') { localStorage.removeItem(RKEY); return; }
+  const r = { day: today(), at: Date.now(), view: ui.view, tid: ui.tid, stid: ui.stid };
+  if (ui.view === 'cards' && ui.cs) { const c = ui.cs; if (c.done || c.empty) { localStorage.removeItem(RKEY); return; } r.cs = { keys: c.queue.slice(c.i).map(k => [k.tp.id, k.w.w, k.ty]), lrn: (c.lrn || []).map(l => ({ k: [l.k.tp.id, l.k.w.w, l.k.ty], due: l.due })), n: c.n, again: c.again, fresh: c.fresh }; }
+  else if (ui.view === 'cards') return;
+  if (ui.view === 'sent' && ui.ss) { const c = ui.ss; if (c.done || c.empty) { localStorage.removeItem(RKEY); return; } r.ss = { keys: c.queue.slice(c.i).map(k => [k.tp.id, (k.base || k.q).vi]), n: c.n, again: c.again, fresh: c.fresh }; }
+  else if (ui.view === 'sent') return;
+  if (ui.view === 'gm' && ui.gm) r.gm = { id: ui.gm.id, tab: ui.gm.tab, set: ui.gm.set };
+  try { localStorage.setItem(RKEY, JSON.stringify(r)); } catch (e) { }
+}
+function restoreResume() {
+  let r = null; try { r = JSON.parse(localStorage.getItem(RKEY) || 'null'); } catch (e) { }
+  if (!r || r.day !== today() || RVIEWS.indexOf(r.view) < 0 || !VIEWS[r.view]) return false;
+  try {
+    if (r.tid) ui.tid = r.tid; if (r.stid) ui.stid = r.stid;
+    if (r.view === 'cards') {
+      if (!r.cs) return false; const queue = [], find = key => { const tp = S.topics.find(t => t.id === key[0]); return tp && cardsOf(tp).find(c => c.w.w === key[1] && c.ty === key[2]); };
+      r.cs.keys.forEach(k => { const c = find(k); if (c) queue.push(c); });
+      const lrn = (r.cs.lrn || []).map(l => { const c = find(l.k); return c && { k: c, due: l.due }; }).filter(Boolean);
+      if (!queue.length && !lrn.length) return false;
+      ui.cs = { queue, i: 0, flipped: false, res: null, val: '', n: r.cs.n || 0, again: r.cs.again || 0, fresh: r.cs.fresh || 0, done: !queue.length && !lrn.length, empty: false, q: { due: [], fresh: [], totalNew: 0 }, lrn };
+      pull(ui.cs); if (!queue.length) ui.cs.done = !ui.cs.wait && !lrn.length;
+    } else if (r.view === 'sent') {
+      if (!r.ss) return false; const queue = [];
+      r.ss.keys.forEach(k => { const tp = S.topics.find(t => t.id === k[0]); const c = tp && sentsOf(tp).find(x => x.q.vi === k[1]); if (c) queue.push(vary(c)); });
+      if (!queue.length) return false;
+      ui.ss = { queue, i: 0, res: null, n: r.ss.n || 0, again: r.ss.again || 0, fresh: r.ss.fresh || 0, done: false, empty: false };
+    } else if (r.view === 'gm' && r.gm && r.gm.id) {
+      ui.gm = { id: r.gm.id, tab: r.gm.tab || 'theory', set: r.gm.set || 0, ans: {}, chk: false, mix: null };
+    }
+    ui.view = r.view; setTimeout(() => toast('Đã khôi phục phiên học đang dở hôm nay. Tiếp tục nhé!'), 600);
+    return true;
+  } catch (e) { console.error(e.stack); return false; }
+}
+restoreResume();
 render();
+RBOOT = true; try { saveResume(); } catch (e) { }
 /* ---------- Bài tập từ vựng tự sinh (vx.js) ---------- */
 if (window.VX) {
   VX.init({ lang: 'en', say: t => speak(t), rerender: () => { if (ui.view === 'vx' || ui.view === 'tp') render(); }, items: () => S.topics.flatMap(tp => tp.words.map(w => ({ id: tp.id + '|' + w.w, grp: tp.id, grpName: tp.name, t: w.w, r: w.ipa || '', m: w.vi, pos: w.pos || '', ex: w.ex || '', exR: '', exM: w.exVi || '', note: '' }))) });

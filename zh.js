@@ -63,7 +63,7 @@ const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['c
 const subNav = v => { const A = GRP[v] === 'cards' ? [['cards', '🃏 Thẻ ghi nhớ'], ['vx', '✏️ Bài tập từ vựng']] : [['grammar', '📘 Bài giảng'], ['ex', '✏️ Bài tập ngữ pháp']]; return `<div class="seg" role="tablist">${A.map(x => `<button role="tab" aria-selected="${x[0] === v}" class="${x[0] === v ? 'on' : ''}" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`; };
 function go(v, lid) { stopSay(); ui.playing = false; if (lid) ui.lid = lid; ui.view = v; if (v === 'cards') ui.cs = null; if (v === 'list') { /* chỉ xem */ } if (v === 'ex') ui.ex = null; render(); window.scrollTo(0, 0); }
 function render() {
-  clearTimeout(ui.wt);
+  clearTimeout(ui.wt); try { if (RZ) localStorage.setItem('zh.resume', JSON.stringify({ day: today(), view: ui.view, lid: ui.lid })); } catch (e) { }
   $('#tabs').innerHTML = TABS.map(t => `<button class="${(GRP[ui.view] || ui.view) === t[0] ? 'on' : ''}" data-go="${t[0]}">${t[1]}</button>`).join('');
   const lessonBar = ui.view !== 'home' && S.lessons.length ? `<div class="row" style="margin-bottom:12px"><span class="muted small">Buổi học:</span><select data-act="pick">${L().map(l => `<option value="${esc(l.id)}" ${l.id === curL().id ? 'selected' : ''}>${esc(l.course)} · Buổi ${l.no} · ${esc(l.title)}</option>`).join('')}</select></div>` : '';
   const isHub = GRP[ui.view] === 'cards' && curL(), body = (VIEWS[ui.view] || VIEWS.home)(isHub ? '' : lessonBar);
@@ -388,7 +388,9 @@ try { const t = localStorage.getItem('eco.theme'); if (t) document.documentEleme
 try { speechSynthesis.addEventListener('voiceschanged', () => { if (ui.view === 'home') { const y = scrollY; render(); scrollTo(0, y); } }); } catch (e) { }
 try { speechSynthesis.getVoices(); } catch (e) { }
 ui.lid = L()[0] ? L()[0].id : null;
-render(); seed();
+/* Khôi phục màn hình đang học nếu trang bị tải lại trong cùng ngày */
+try { const r = JSON.parse(localStorage.getItem('zh.resume') || 'null'); if (r && r.day === today() && VIEWS[r.view] && ['home', 'talk'].indexOf(r.view) < 0) { ui.view = r.view; if (r.lid) ui.lid = r.lid; } } catch (e) { }
+let RZ = true; render(); seed();
 
 
 /* ---------- Bài tập từ vựng tự sinh (vx.js) ---------- */
