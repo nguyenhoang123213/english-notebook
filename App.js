@@ -156,7 +156,7 @@ function importPack(j) {
     (t.writings || []).forEach(w => { const ss = (w.sentences || []).map(x => ({ vi: String(x.vi || '').trim(), en: String(x.en || '').trim(), alt: Array.isArray(x.alt) ? x.alt : [] })).filter(x => x.vi && x.en); if (!w.title || !ss.length) return; const i = tp.writings.findIndex(x => x.title === w.title); if (i >= 0) tp.writings[i] = { title: w.title, sentences: ss }; else tp.writings.push({ title: w.title, sentences: ss }); rep.wr++; });
     t.words.forEach(w => {
       const word = String(w.w || w.word || '').trim(); if (!word) return;
-      const o = { w: word, ipa: String(w.ipa || '').replace(/^\/|\/$/g, '').trim(), pos: w.pos || '', vi: w.vi || w.meaning || '', ex: w.ex || '', exVi: w.exVi || '', coll: Array.isArray(w.coll) ? w.coll : [] };
+      const o = { w: word, ipa: String(w.ipa || '').replace(/^\/|\/$/g, '').trim(), pos: w.pos || '', vi: w.vi || w.meaning || '', ex: w.ex || '', exVi: w.exVi || '', coll: Array.isArray(w.coll) ? w.coll : [] }; if (w.def) o.def = String(w.def);
       const old = tp.words.find(x => x.w.toLowerCase() === word.toLowerCase());
       if (old) { Object.assign(old, o); rep.wUp++; } else { o.srs = { r: ns(), p: ns() }; tp.words.push(o); rep.wNew++; }
       if (!o.vi) rep.warn.push(`Từ "${word}" chưa có nghĩa tiếng Việt.`);
@@ -274,7 +274,7 @@ VIEWS.cards = () => {
   let body = '', typed = k.ty !== 'r';
   if (k.ty === 'r') {
     body = `<div class="ctype">Nhận biết · nhớ nghĩa</div><div class="word">${esc(w.w)}</div>${w.ipa ? `<div class="ipa" style="font-size:20px">/${esc(w.ipa)}/</div>` : ''}<div class="muted">${esc(w.pos)}</div><div style="margin-top:10px">${spk(w.w)}</div>`;
-    if (c.flipped) body += `<div class="ans"><div class="vi-big">${esc(w.vi)}</div>${w.ex ? `<div class="ex">${esc(w.ex)} ${spk(w.ex)}<br><span class="muted">${esc(w.exVi)}</span></div>` : ''}${w.coll && w.coll.length ? `<p class="small" style="margin:8px 0 0"><b>Cụm hay gặp:</b> ${w.coll.map(esc).join(' · ')}</p>` : ''}</div>`;
+    if (c.flipped) body += `<div class="ans"><div class="vi-big">${esc(w.vi)}</div>${w.def ? `<div class="small muted" style="margin:4px 0 8px;font-style:italic">${esc(w.def)}</div>` : ''}${w.ex ? `<div class="ex">${esc(w.ex)} ${spk(w.ex)}<br><span class="muted">${esc(w.exVi)}</span></div>` : ''}${w.coll && w.coll.length ? `<p class="small" style="margin:8px 0 0"><b>Cụm hay gặp:</b> ${w.coll.map(esc).join(' · ')}</p>` : ''}</div>`;
   } else if (k.ty === 'p') {
     body = `<div class="ctype">Gõ từ tiếng Anh</div><div class="vi-big">${esc(w.vi)}</div><p class="muted">${esc(w.pos)} · ${w.w.length} ký tự, bắt đầu bằng “${esc(w.w[0])}”</p>${typedForm(c)}`;
     if (c.res) body += resultHtml(c, w.w, w);
@@ -1608,7 +1608,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
   document.addEventListener('input', e => { const d = e.target.dataset || {}; if (d.gf != null) ui.gm.ans[d.gf] = e.target.value; if (d.cz != null) { const [i, j] = d.cz.split(':').map(Number), q = itemsOf(curG())[i]; const arr = Array.isArray(ui.gm.ans[i]) ? ui.gm.ans[i].slice() : q.b.map(() => ''); arr[j] = e.target.value; ui.gm.ans[i] = arr; } });
 })();
 
-const SEED_PACKS = ['pack_vocab_ielts_reading_lentrinh.json', 'pack_grammar_modals_lentrinh.json', 'pack_grammar_verbforms_lentrinh.json', 'pack_grammar_conj_lentrinh.json', 'pack_grammar_present_lentrinh.json', 'pack_grammar_past_lentrinh.json', 'pack_grammar_perfect_lentrinh.json', 'pack_grammar_future_lentrinh.json', 'pack_grammar_nouns_lentrinh.json', 'pack_grammar_determiners_lentrinh.json', 'pack_grammar_pronouns_lentrinh.json', 'pack_grammar_adjectives_lentrinh.json', 'pack_grammar_comparison_lentrinh.json', 'pack_grammar_prepositions_lentrinh.json', 'pack_grammar_phrasal_lentrinh.json', 'pack_vocab_phrasal_lentrinh.json', 'pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
+const SEED_PACKS = ['pack_vocab_ielts_reading_lentrinh.json', 'pack_vocab_ielts_bio_lentrinh.json', 'pack_grammar_modals_lentrinh.json', 'pack_grammar_verbforms_lentrinh.json', 'pack_grammar_conj_lentrinh.json', 'pack_grammar_present_lentrinh.json', 'pack_grammar_past_lentrinh.json', 'pack_grammar_perfect_lentrinh.json', 'pack_grammar_future_lentrinh.json', 'pack_grammar_nouns_lentrinh.json', 'pack_grammar_determiners_lentrinh.json', 'pack_grammar_pronouns_lentrinh.json', 'pack_grammar_adjectives_lentrinh.json', 'pack_grammar_comparison_lentrinh.json', 'pack_grammar_prepositions_lentrinh.json', 'pack_grammar_phrasal_lentrinh.json', 'pack_vocab_phrasal_lentrinh.json', 'pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
 (async function seedPacks() {
   if (!/^https?:/.test(location.protocol)) return;
   S.seeded = S.seeded || {}; let changed = false;
