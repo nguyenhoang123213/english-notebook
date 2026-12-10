@@ -31,7 +31,7 @@
   function card(g) {
     var r = res(g), tot = setsOf(g), pct = tot ? Math.round(100 * r.done / tot) : 0, lr = lvRange(g.band), deep = !!DEEP[g.id];
     return '<button class="gpc" data-act="gmOpen" data-id="' + H(g.id) + '" data-lv="' + lr[0] + '-' + lr[1] + '" data-q="' + H((g.title + ' ' + (g.vi || '') + ' ' + (g.intro || '')).toLowerCase()) + '">' +
-      '<div class="gpc-t"><span class="gpc-band">' + H(g.band || '') + '</span>' + (deep ? '<span class="gpc-deep">🧠 Hiểu sâu</span>' : '') + '</div>' +
+      '<div class="gpc-t"><span class="gpc-band">' + H(g.band || '') + '</span>' + '</div>' +
       '<b class="gpc-n">' + H(g.title) + '</b><div class="gpc-vi">' + H(g.vi || '') + '</div>' +
       '<div class="gpc-in">' + H(g.intro || '') + '</div>' +
       '<div class="gpc-p"><div class="gpc-bar"><i style="width:' + pct + '%"></i></div><span>' + r.done + '/' + tot + ' bài' + (r.done ? ' · TB ' + r.avg + '%' : '') + '</span></div></button>';
@@ -59,7 +59,7 @@
     var last = null; try { last = by[localStorage.getItem(LKEY)]; } catch (e) { }
     var cont = last ? '<button class="gp-cont" data-act="gmOpen" data-id="' + H(last.id) + '"><span class="gp-cont-k">Tiếp tục học</span><b>' + H(last.title) + '</b><span class="gp-cont-vi">' + H(last.vi || '') + '</span><span class="gp-cont-go">→</span></button>' : '';
     return '<div class="gpx gpx-list">' +
-      '<div class="gp-hero"><div><div class="gp-k">Ngữ pháp tiếng Anh</div><h1>Hiểu bản chất, dùng tự nhiên</h1><p>Mỗi chủ điểm có <b>lý thuyết</b> đầy đủ, tab <b>🧠 Hiểu sâu</b> (so sánh với tiếng Việt, lỗi hay gặp, cách chọn nhanh) và <b>bài tập</b> có giải thích.</p></div>' +
+      '<div class="gp-hero"><div><div class="gp-k">Ngữ pháp tiếng Anh</div><h1>Hiểu bản chất, dùng tự nhiên</h1><p>Mỗi chủ điểm có <b>lý thuyết</b> chi tiết, <b>bảng tóm tắt</b> để ôn nhanh và <b>bài tập</b> đủ dạng, có giải thích.</p></div>' +
       '<div class="gp-stats"><div><b>' + all.length + '</b><span>chủ điểm</span></div><div><b>' + started + '</b><span>đã bắt đầu</span></div><div><b>' + (totSets ? Math.round(100 * doneSets / totSets) : 0) + '%</b><span>bài tập đã làm</span></div></div></div>' +
       cont +
       '<div class="gp-tools"><div class="gp-search"><span>⌕</span><input id="gpq" type="search" placeholder="Tìm chủ điểm: thì, mạo từ, so sánh…" autocomplete="off"></div>' +
@@ -180,8 +180,8 @@
   });
 
   /* ---------- bọc VIEWS.gm ---------- */
-  var TABS = [['deep', '🧠 Hiểu sâu'], ['theory', '📖 Lý thuyết'], ['sum', '🗂 Tóm tắt'], ['ex', '✏️ Bài tập'], ['mix', '🎲 Ôn tổng hợp']];
-  function tabBar(g, cur) { return '<div class="bt gp-tabs">' + TABS.filter(function (t) { return t[0] !== 'deep' || DEEP[g.id]; }).map(function (t) { return '<button class="' + (cur === t[0] ? 'on' : '') + '" data-act="gmTab" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
+  var TABS = [['theory', '📖 Lý thuyết'], ['sum', '🗂 Tóm tắt'], ['ex', '✏️ Bài tập']];
+  function tabBar(g, cur) { return '<div class="bt gp-tabs">' + TABS.map(function (t) { return '<button class="' + (cur === t[0] ? 'on' : '') + '" data-act="gmTab" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
   function topHead(g) {
     var r = res(g), tot = setsOf(g);
     return '<div class="gp-top"><button class="btn sm" data-act="gmBack">← Tất cả chủ điểm</button><span class="gp-top-p">' + r.done + '/' + tot + ' bài tập' + (r.done ? ' · TB ' + r.avg + '%' : '') + '</span></div>' +
@@ -192,7 +192,7 @@
     if (!(S.grammar || []).length) return prev();
     if (!g) return listView();
     try { localStorage.setItem(LKEY, g.id); } catch (e) { }
-    if (G.tab === 'deep') return '<div class="gpx gpx-deep">' + topHead(g) + tabBar(g, 'deep') + deepView(g) + '</div>';
+    if (G.tab !== 'sum' && G.tab !== 'ex') G.tab = 'theory';
     var h = prev();
     /* thay phần đầu cũ (nút quay lại + h1 + mô tả + thanh tab) bằng phần đầu mới */
     h = h.replace(/<div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="gmBack">[\s\S]*?<\/button><\/div><h1[^>]*>[\s\S]*?<\/h1><p class="muted"[^>]*>[\s\S]*?<\/p>/, topHead(g));
@@ -201,7 +201,7 @@
   };
   /* mở chủ điểm có phần Hiểu sâu thì vào thẳng tab đó lần đầu */
   var openPrev = ACT.gmOpen;
-  if (openPrev) ACT.gmOpen = function (el) { openPrev(el); var id = el && el.dataset && el.dataset.id, seen = {}; try { seen = JSON.parse(localStorage.getItem('gp.seen') || '{}'); } catch (e) { } if (id && DEEP[id] && !seen[id]) { seen[id] = 1; try { localStorage.setItem('gp.seen', JSON.stringify(seen)); } catch (e) { } ui.gm.tab = 'deep'; render(); scrollTo(0, 0); } };
+  if (false && openPrev) ACT.gmOpen = function (el) { openPrev(el); var id = el && el.dataset && el.dataset.id, seen = {}; try { seen = JSON.parse(localStorage.getItem('gp.seen') || '{}'); } catch (e) { } if (id && DEEP[id] && !seen[id]) { seen[id] = 1; try { localStorage.setItem('gp.seen', JSON.stringify(seen)); } catch (e) { } ui.gm.tab = 'deep'; render(); scrollTo(0, 0); } };
 
   /* tô sáng mục đang đọc trong mục lục (Lý thuyết và Hiểu sâu) */
   var io = null;
@@ -267,6 +267,7 @@
     '.gth .gtab{border-radius:14px;border:1px solid var(--line);overflow:auto}.gth .gtab table{border-collapse:separate;border-spacing:0;min-width:520px}',
     '.gth .gtab th{position:sticky;top:0;background:var(--surface2);font-size:13.5px;color:var(--muted);font-weight:600}.gth .gtab th,.gth .gtab td{border:0;border-bottom:1px solid var(--line);padding:10px 12px}',
     '.gth .gtab tr:nth-child(even) td{background:color-mix(in srgb,var(--surface2) 45%,transparent)}.gth .gtab tr:last-child td{border-bottom:0}',
+'.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:12px 0 16px}.gcard{min-width:0;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.gcard-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:8px}.gcard-h b{font-size:16px;color:var(--text)}.gcard-k{font-size:13px;font-weight:600;padding:3px 10px;border-radius:10px;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.4;background:var(--pri-soft);color:var(--pri)}.gcard-b+.gcard-b{margin-top:8px}.gcard .gp{color:var(--muted);font-size:14.5px}.gcard .gex{margin:6px 0 0}',
     '.gth .ggroup{color:var(--gold);letter-spacing:.14em}',
     '@media(max-width:860px){.gth .grule{grid-template-columns:1fr}.gp-hero{grid-template-columns:1fr;padding:22px 20px}.gp-stats div{flex:1;min-width:0}.gp-cont-k{display:none}.gp-cont{grid-template-columns:1fr auto}.gp-cont-vi{grid-column:1}.gp-cont-go{grid-column:2}}',
     /* hiểu sâu */

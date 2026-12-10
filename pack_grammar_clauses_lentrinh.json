@@ -87,4 +87,23 @@
 {"t": "form", "lines": ["What + a/an + adj + N số ít + S + V!", "What + adj + N số nhiều / không đếm được + S + V!", "How + adj / adv + S + V!", "Trợ động từ / động từ khuyết thiếu (phủ định) + S + V!"], "ex": [["What a lovely friend you are!", "Bạn quả là một người bạn đáng yêu!"], ["What awful weather we’re having!", "Thời tiết mới tệ làm sao!"], ["How beautiful that house was!", "Ngôi nhà kia mới đẹp làm sao!"], ["How fast he runs!", "Anh ấy chạy nhanh quá!"], ["Wasn’t she great!", "Cô ấy tuyệt quá phải không!"]]},
 {"t": "note", "k": "warn", "x": "<b>What</b> đi với cụm danh từ, <b>How</b> đi với tính từ hoặc trạng từ: ✔ <i>How kind you are!</i> ✘ <i>What kind you are!</i> · ✔ <i>What a kind man!</i> Không dùng a/an với danh từ không đếm được hoặc số nhiều: ✔ <i>What awful weather!</i> ✘ <i>What an awful weather!</i>"}
 ],
+"summary": [
+["Mệnh đề (clause)", "S + V đã chia (+ O / C / A). Mỗi động từ chia = một mệnh đề", "The baby is sleeping."],
+["Tân ngữ (O) / Bổ ngữ (C)", "O: đối tượng của ngoại động từ · C: bắt buộc, bổ nghĩa cho S (sau be, seem) hoặc O (sau make, put)", "He made me sad."],
+["Sung ngữ (A)", "Thời gian, nơi chốn, cách thức… bỏ đi câu vẫn đủ nghĩa", "They waited outside for ages."],
+["Mệnh đề độc lập", "Tự đứng thành câu, trọn nghĩa", "I enjoy reading books."],
+["Mệnh đề phụ thuộc", "Mở đầu bằng because, if, although, who, which, that…; không đứng một mình", "…because I was tired."],
+["Mệnh đề quan hệ (tính ngữ)", "who / which / that… bổ nghĩa cho danh từ đứng trước", "The book that I borrowed is interesting."],
+["Mệnh đề trạng ngữ", "when / because / if / although…; đứng đầu câu thì thêm dấu phẩy", "If it stops raining, I will go."],
+["Mệnh đề danh ngữ", "that / what / where / if… làm S, O hoặc C; trật tự S + V", "I know where they went."],
+["Câu đơn", "1 mệnh đề độc lập", "We are going on holiday tomorrow."],
+["Câu ghép", "2 mệnh đề độc lập + , FANBOYS (hoặc ;)", "It started to rain, so we went inside."],
+["Câu phức", "1 mệnh đề chính + ≥1 mệnh đề phụ", "Although she was smart, she failed."],
+["Câu ghép phức", "≥2 mệnh đề độc lập + ≥1 mệnh đề phụ", "When the bell rang, the students left, but the teacher stayed."],
+["Câu trần thuật", "S + V · phủ định: S + trợ động từ + not + V", "I didn’t see them last week."],
+["Câu nghi vấn", "(Wh-) + trợ động từ + S + V? · Wh- là chủ ngữ thì không dùng trợ động từ", "Why didn’t he tell me?"],
+["Câu mệnh lệnh", "V! · Don’t + V! · Let’s + V · Let + me/him… + V", "Don’t be late!"],
+["Câu cảm thán", "What + a/an + adj + N + S + V! · How + adj/adv + S + V!", "What a lovely friend you are! / How beautiful it is!"],
+["Lỗi cần tránh", "Câu cụt · nối 2 mệnh đề chỉ bằng dấu phẩy · although…but · because…so", "✘ Because I was tired. → ✔ I slept because I was tired."]
+],
 "sets": []}]}
