@@ -20,17 +20,7 @@ window.IDATA = {
       ]
     }
   ],
-  listening: [
-    {
-      title: '(MẪU) Listening – Library card', band: '5.0', section: 1,
-      script: 'A: Good morning, library. How can I help you?\nB: Hello, I would like to get a library card.\nA: Of course. Can I have your family name, please?\nB: It is Nguyen, N-G-U-Y-E-N.\nA: And your phone number?\nB: 0912 345 678.',
-      items: [
-        { kind: 'Form Completion', t: 'fill', q: 'Family name: ___', a: ['Nguyen'], exp: 'Người nói đánh vần N-G-U-Y-E-N.' },
-        { kind: 'Form Completion', t: 'fill', q: 'Phone number: ___', a: ['0912345678', '0912 345 678'], exp: 'Số điện thoại 0912 345 678.' },
-        { kind: 'Multiple Choice', t: 'mcq', q: 'What does the man want?', o: ['A library card', 'A book', 'A job'], a: 0, exp: 'Anh ta nói "I would like to get a library card".' }
-      ]
-    }
-  ],
+  listening: [],
   writing: [
     { title: '(MẪU) Task 2 – Technology', band: '6.0', kind: 'w2', prompt: 'Some people think that children should start learning to use computers at a very young age. Others believe it is better to wait until they are older.\n\nDiscuss both views and give your own opinion.\n\nWrite at least 250 words.' }
   ],
