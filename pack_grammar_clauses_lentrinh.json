@@ -1,0 +1,90 @@
+{"format": "len-trinh-pack", "version": 1, "grammar": [{"id": "gm-clauses", "title": "Clauses & Sentences", "vi": "Mệnh đề và câu", "band": "A2–B2",
+"intro": "Thành phần của mệnh đề (S, V, O, C, A), mệnh đề độc lập và phụ thuộc (tính ngữ, trạng ngữ, danh ngữ), câu đơn, ghép, phức, ghép phức và bốn loại câu theo mục đích: trần thuật, nghi vấn, mệnh lệnh, cảm thán. Kèm lỗi câu cụt, nối câu bằng dấu phẩy và cặp liên từ thừa.",
+"theory": [
+{"t": "h", "x": "1. Mệnh đề (Clause) là gì?"},
+{"t": "p", "x": "<b>Mệnh đề</b> là một đơn vị ngữ pháp có cấu trúc cơ bản là <b>chủ ngữ (S) + động từ (V)</b>. Ngoài ra mệnh đề có thể có thêm <b>tân ngữ (O)</b>, <b>bổ ngữ (C)</b> và <b>sung ngữ (A)</b>. Một mệnh đề có thể tự làm thành một câu đơn hoàn chỉnh, hoặc là một phần để ghép thành câu dài hơn."},
+{"t": "form", "lines": ["Mệnh đề = Chủ ngữ (S) + Động từ đã chia (V)", "Có thể thêm: Tân ngữ (O) · Bổ ngữ (C) · Sung ngữ (A)"], "ex": [["The baby is sleeping.", "Em bé đang ngủ. (S + V)"], ["She bought me a gift.", "Cô ấy mua cho tôi một món quà. (S + V + O1 + O2)"]]},
+{"t": "cmp", "head": ["Thành phần", "Vai trò", "Ví dụ"], "rows": [
+["Chủ ngữ (S)", ["Chủ thể của hành động hoặc trạng thái. Có thể là danh từ, cụm danh từ, đại từ, danh động từ (V-ing) hoặc cả một mệnh đề.", "Swimming is good for you.", "Bơi lội tốt cho bạn. (chủ ngữ là V-ing)"]],
+["Động từ (V)", ["Diễn tả hành động, trạng thái của chủ ngữ. Mệnh đề nào cũng bắt buộc có một động từ đã chia thì.", "The baby is sleeping.", "Em bé đang ngủ."]],
+["Tân ngữ (O)", ["Đứng sau động từ, là đối tượng (trực tiếp hoặc gián tiếp) của hành động. Ngoại động từ luôn cần tân ngữ; nội động từ thì không.", "I can’t find my key.", "Tôi không tìm thấy chìa khoá."]],
+["Bổ ngữ (C)", ["Bổ sung thông tin bắt buộc cho chủ ngữ (sau be, seem, appear, look, become…) hoặc cho tân ngữ (sau make, call, put…). Bỏ đi thì câu mất nghĩa.", "Jack is a doctor.", "Jack là bác sĩ. (bổ nghĩa cho chủ ngữ Jack)"]],
+["Sung ngữ (A)", ["Thông tin thêm về thời gian, nơi chốn, cách thức, tần suất… Không bắt buộc: bỏ đi mệnh đề vẫn trọn nghĩa.", "They waited outside for ages.", "Họ đợi bên ngoài rất lâu."]]
+]},
+{"t": "h3", "x": "1.1. Phân tích câu theo thành phần"},
+{"t": "tbl", "head": ["Câu", "Phân tích", "Nghĩa"], "rows": [
+["The baby is sleeping.", "S + V", "Em bé đang ngủ."],
+["I can’t find my key.", "S + V + O", "Tôi không tìm thấy chìa khoá."],
+["She bought me a gift.", "S + V + O1 (gián tiếp) + O2 (trực tiếp)", "Cô ấy mua cho tôi một món quà."],
+["Jack is a doctor.", "S + V + C (bổ nghĩa cho S)", "Jack là bác sĩ."],
+["All of them seemed surprised.", "S + V + C (bổ nghĩa cho S)", "Tất cả bọn họ có vẻ ngạc nhiên."],
+["He made me sad.", "S + V + O + C (bổ nghĩa cho O)", "Anh ấy làm tôi buồn."],
+["Sam put an apple on the table.", "S + V + O + C (bổ nghĩa cho O)", "Sam đặt một quả táo lên bàn."],
+["Suddenly, it started to rain.", "A + S + V + O", "Đột nhiên trời đổ mưa."],
+["She quickly realised her mistakes.", "S + A + V + O", "Cô ấy nhanh chóng nhận ra lỗi của mình."]
+]},
+{"t": "note", "k": "tip", "x": "<b>Phân biệt bổ ngữ và sung ngữ:</b> thử bỏ phần đó đi. <i>Sam put an apple.</i> ✘ (thiếu nghĩa) → <i>on the table</i> là <b>bổ ngữ</b>. <i>They waited.</i> ✔ (vẫn đủ nghĩa) → <i>outside, for ages</i> là <b>sung ngữ</b>."},
+{"t": "note", "k": "warn", "x": "<b>Nội động từ</b> (sleep, arrive, happen, die, laugh…) không có tân ngữ: ✘ <i>The accident happened me.</i> → ✔ <i>The accident happened to me.</i> <b>Ngoại động từ</b> (find, buy, need, make…) bắt buộc có tân ngữ: ✘ <i>I can’t find.</i> → ✔ <i>I can’t find it.</i>"},
+{"t": "h", "x": "2. Phân loại mệnh đề"},
+{"t": "p", "x": "Xét về vai trò ngữ pháp, mệnh đề chia thành hai loại chính: <b>mệnh đề độc lập</b> (mệnh đề chính) và <b>mệnh đề phụ thuộc</b>."},
+{"t": "cmp", "head": ["Loại", "Đặc điểm", "Ví dụ"], "rows": [
+["Mệnh đề độc lập (main / independent clause)", ["Tự đứng một mình làm câu hoàn chỉnh vì đã diễn đạt trọn ý, không phụ thuộc mệnh đề khác.", "I enjoy reading books.", "Tôi thích đọc sách."]],
+["Mệnh đề phụ thuộc (subordinate / dependent clause)", ["Bắt đầu bằng liên từ phụ thuộc (because, if, although…) hoặc đại từ quan hệ (who, which, that…). Chưa trọn ý nên luôn phải đi kèm một mệnh đề độc lập.", "…because I wasn’t feeling very well.", "…vì tôi thấy không khoẻ lắm."]]
+]},
+{"t": "ex", "en": "I didn’t go to work because I wasn’t feeling very well.", "vi": "Tôi không đi làm vì thấy không khoẻ lắm. → “I didn’t go to work” là mệnh đề độc lập, “because I wasn’t feeling very well” là mệnh đề phụ thuộc.", "no": null},
+{"t": "ex", "en": "If I tell him, will he be angry?", "vi": "Nếu tôi nói với anh ấy, anh ấy có giận không? → “If I tell him” là mệnh đề phụ thuộc, “will he be angry” là mệnh đề độc lập.", "no": null},
+{"t": "note", "k": "warn", "x": "Một mệnh đề phụ thuộc đứng một mình là <b>câu cụt (sentence fragment)</b>, lỗi rất hay gặp trong bài viết: ✘ <i>Because I was tired.</i> → ✔ <i>I went to bed early because I was tired.</i>"},
+{"t": "h3", "x": "2.1. Ba loại mệnh đề phụ thuộc"},
+{"t": "p", "x": "Mệnh đề phụ thuộc làm nhiệm vụ của một từ loại trong câu: <b>tính từ</b>, <b>trạng từ</b> hoặc <b>danh từ</b>."},
+{"t": "cmp", "head": ["Loại", "Chức năng và từ mở đầu", "Ví dụ"], "rows": [
+["Mệnh đề tính ngữ / quan hệ (adjective / relative clause)", ["Bổ nghĩa cho danh từ hoặc đại từ đứng ngay trước nó. Mở đầu bằng who, whom, which, that, whose, where, when.", "The book that I borrowed is interesting.", "Cuốn sách mà tôi mượn rất thú vị."]],
+["Mệnh đề trạng ngữ (adverb clause)", ["Bổ nghĩa cho động từ hoặc cả mệnh đề chính: thời gian, nguyên nhân, điều kiện, tương phản, mục đích… Mở đầu bằng when, because, if, although, since, so that…", "Although it was rainy, we put on our jackets and went for a walk.", "Dù trời mưa, chúng tôi vẫn mặc áo khoác và ra ngoài đi bộ."]],
+["Mệnh đề danh ngữ (noun clause)", ["Làm chủ ngữ, tân ngữ hoặc bổ ngữ như một danh từ. Mở đầu bằng that, if, whether, what, who, where, how…", "I know where they went.", "Tôi biết họ đã đi đâu."]]
+]},
+{"t": "group", "x": "Mệnh đề danh ngữ ở các vị trí trong câu"},
+{"t": "tbl", "head": ["Vị trí", "Ví dụ", "Nghĩa"], "rows": [
+["Chủ ngữ", "What you said is my command.", "Những điều ông nói là mệnh lệnh của tôi."],
+["Tân ngữ", "I know where they went.", "Tôi biết họ đã đi đâu."],
+["Bổ ngữ (cho chủ ngữ)", "Our duty is that we must find the problem.", "Nhiệm vụ của chúng ta là phải tìm ra vấn đề."],
+["Bổ ngữ (cho tân ngữ)", "She made me who I am.", "Cô ấy khiến tôi trở thành con người như hiện tại."]
+]},
+{"t": "note", "k": "tip", "x": "Mệnh đề danh ngữ dùng <b>trật tự câu khẳng định</b> (S + V), không đảo trợ động từ: ✔ <i>I know where they <b>went</b>.</i> ✘ <i>I know where did they go.</i>"},
+{"t": "rule", "tag": "Mệnh đề trạng ngữ đứng đầu câu → thêm dấu phẩy", "x": "Khi mệnh đề phụ thuộc chỉ trạng ngữ đứng <b>trước</b> mệnh đề chính, đặt dấu phẩy sau nó. Khi nó đứng <b>sau</b> mệnh đề chính thì thường không cần dấu phẩy.", "ex": [["Although it was rainy, we went for a walk.", "Dù trời mưa, chúng tôi vẫn đi dạo."], ["I will go if it stops raining.", "Tôi sẽ đi nếu trời tạnh mưa."]]},
+{"t": "h", "x": "3. Câu (Sentence)"},
+{"t": "p", "x": "<b>Câu</b> được tạo nên từ một hoặc nhiều mệnh đề, trong đó có <b>ít nhất một mệnh đề độc lập</b>. Về hình thức, câu bắt đầu bằng chữ cái viết hoa và kết thúc bằng dấu hết câu (. ? !)."},
+{"t": "h3", "x": "3.1. Phân loại theo cấu trúc"},
+{"t": "cmp", "head": ["Loại câu", "Cấu tạo", "Ví dụ"], "rows": [
+["Câu đơn (simple sentence)", ["Chỉ có MỘT mệnh đề độc lập (chủ ngữ hoặc động từ có thể là dạng ghép).", "We’re going on holiday tomorrow.", "Ngày mai chúng ta đi nghỉ."]],
+["Câu ghép (compound sentence)", ["Hai (hoặc hơn) mệnh đề độc lập ngang hàng, nối bằng liên từ kết hợp FANBOYS (for, and, nor, but, or, yet, so) hoặc dấu chấm phẩy (;).", "I phoned her but she wasn’t there.", "Tôi gọi cô ấy nhưng cô ấy không có ở đó."]],
+["Câu phức (complex sentence)", ["Một mệnh đề chính và ít nhất một mệnh đề phụ thuộc (because, if, although, who, which, that…).", "The blue jacket, which I gave him for Christmas, cost over $100.", "Cái áo khoác xanh, cái tôi tặng anh ấy dịp Giáng sinh, giá hơn 100 đô."]],
+["Câu ghép phức (compound-complex sentence)", ["Ít nhất hai mệnh đề độc lập và ít nhất một mệnh đề phụ thuộc.", "When the bell rang, the students left, but the teacher stayed.", "Khi chuông reo, học sinh ra về nhưng thầy giáo ở lại."]]
+]},
+{"t": "note", "k": "tip", "x": "Câu đơn vẫn có thể dài: <i>My brother and I <b>cooked and ate</b> dinner at home last night.</i> chỉ là MỘT mệnh đề (chủ ngữ ghép, động từ ghép), nên vẫn là câu đơn. Đếm mệnh đề, không đếm số chữ."},
+{"t": "rule", "tag": "Ba cách nối hai mệnh đề độc lập", "x": "Mệnh đề 1<b>, and / but / so…</b> mệnh đề 2 · Mệnh đề 1<b>;</b> mệnh đề 2 · Mệnh đề 1<b>; however,</b> mệnh đề 2", "ex": [["It started to rain, so we went inside.", "Trời bắt đầu mưa nên chúng tôi đi vào trong."], ["I phoned her; she wasn’t there.", "Tôi gọi cô ấy; cô ấy không có ở đó."], ["I phoned her; however, she wasn’t there.", "Tôi đã gọi cô ấy; tuy nhiên cô ấy không có ở đó."]]},
+{"t": "note", "k": "warn", "x": "Lỗi <b>comma splice</b>: nối hai mệnh đề độc lập chỉ bằng dấu phẩy. ✘ <i>It was late, we went home.</i> → ✔ <i>It was late, so we went home.</i> / <i>It was late; we went home.</i>"},
+{"t": "note", "k": "not", "x": "Không dùng hai liên từ cho một chỗ nối: ✘ <i>Although she was smart, but she failed.</i> ✘ <i>Because it rained, so we stayed in.</i> Chỉ giữ một liên từ."},
+{"t": "h3", "x": "3.2. Phân loại theo mục đích"},
+{"t": "tbl", "head": ["Loại câu", "Dùng để", "Ví dụ"], "rows": [
+["Trần thuật (declarative)", "Nêu ý kiến, miêu tả, kể lại", "I saw them last week."],
+["Nghi vấn (interrogative)", "Hỏi", "Does she play tennis well?"],
+["Mệnh lệnh (imperative)", "Ra lệnh, yêu cầu, hướng dẫn, mời", "Put it in the microwave for 2 minutes."],
+["Cảm thán (exclamatory)", "Bày tỏ cảm xúc mạnh (bất ngờ, xúc động)", "What a lovely friend you are!"]
+]},
+{"t": "group", "x": "Câu trần thuật (declarative)"},
+{"t": "p", "x": "Loại câu phổ biến nhất, dùng để nêu ý kiến, miêu tả, kể lại về người, sự vật, sự việc. Có dạng khẳng định và phủ định."},
+{"t": "form", "lines": ["Khẳng định: S + V (+ O / C / A)", "Phủ định: S + trợ động từ + not + V"], "ex": [["I saw them last week.", "Tôi trông thấy họ tuần trước."], ["I didn’t see them last week.", "Tuần trước tôi không trông thấy họ."], ["Some courses begin in January.", "Vài khoá học bắt đầu vào tháng Một."], ["Some courses don’t begin until March.", "Vài khoá học phải đến tháng Ba mới bắt đầu."]]},
+{"t": "note", "k": "tip", "x": "Trong văn nói, câu trần thuật đôi khi dùng để <b>hỏi</b> (lên giọng cuối câu): <i>Those are the only tickets left?</i> (Đó là những vé duy nhất còn lại á?) hoặc để <b>đề nghị</b>: <i>You could lend me the book. That would be helpful.</i>"},
+{"t": "group", "x": "Câu nghi vấn (interrogative)"},
+{"t": "p", "x": "Có hai dạng: câu hỏi <b>Yes/No</b> và câu hỏi có <b>từ để hỏi</b> (What, Who, Where, When, Why, How). Câu nghi vấn cũng có dạng khẳng định và phủ định."},
+{"t": "form", "lines": ["Yes/No: Trợ động từ / động từ khuyết thiếu + S + V?", "Wh-: Từ để hỏi + trợ động từ + S + V?", "Phủ định: Why didn’t + S + V? · Aren’t you…?"], "ex": [["What are you doing?", "Bạn đang làm gì vậy?"], ["Does she play tennis well?", "Cô ấy chơi tennis có giỏi không?"], ["Why didn’t he tell me?", "Tại sao anh ta không nói với tôi?"], ["Aren’t you hungry?", "Bạn không đói à?"]]},
+{"t": "note", "k": "warn", "x": "Khi từ để hỏi <b>chính là chủ ngữ</b>, không dùng trợ động từ: ✔ <i>Who called you?</i> ✘ <i>Who did call you?</i> · ✔ <i>What happened?</i> ✘ <i>What did happen?</i>"},
+{"t": "group", "x": "Câu mệnh lệnh (imperative)"},
+{"t": "p", "x": "Dùng để ra lệnh, yêu cầu, hướng dẫn hoặc mời. Thường không có chủ ngữ (ngầm hiểu là <i>you</i>) và bắt đầu bằng động từ nguyên mẫu."},
+{"t": "form", "lines": ["Khẳng định: V nguyên mẫu (+ O)!", "Phủ định: Don’t + V!", "Rủ rê, gợi ý: Let’s + V · Let’s not + V", "Let + tân ngữ (me / him / it / them…) + V"], "ex": [["Come on. Hurry up!", "Nào. Nhanh lên!"], ["Put it in the microwave for 2 minutes.", "Cho nó vào lò vi sóng 2 phút."], ["Be happy! · Don’t be sad!", "Hãy vui lên! · Đừng buồn nữa!"], ["Let’s go!", "Đi thôi!"], ["Let him go. · Let me show you.", "Cứ để anh ấy đi. · Để tôi chỉ cho bạn xem."]]},
+{"t": "note", "k": "tip", "x": "Với tính từ, câu mệnh lệnh phải có <b>be</b>: ✔ <i>Be careful! Don’t be late!</i> ✘ <i>Don’t late!</i> · <b>Let’s</b> (= let us) là rủ cả người nói cùng làm; <b>Let me</b> là xin để mình làm."},
+{"t": "group", "x": "Câu cảm thán (exclamatory)"},
+{"t": "p", "x": "Bày tỏ cảm xúc mạnh, thường là bất ngờ, ngưỡng mộ hoặc xúc động."},
+{"t": "form", "lines": ["What + a/an + adj + N số ít + S + V!", "What + adj + N số nhiều / không đếm được + S + V!", "How + adj / adv + S + V!", "Trợ động từ / động từ khuyết thiếu (phủ định) + S + V!"], "ex": [["What a lovely friend you are!", "Bạn quả là một người bạn đáng yêu!"], ["What awful weather we’re having!", "Thời tiết mới tệ làm sao!"], ["How beautiful that house was!", "Ngôi nhà kia mới đẹp làm sao!"], ["How fast he runs!", "Anh ấy chạy nhanh quá!"], ["Wasn’t she great!", "Cô ấy tuyệt quá phải không!"]]},
+{"t": "note", "k": "warn", "x": "<b>What</b> đi với cụm danh từ, <b>How</b> đi với tính từ hoặc trạng từ: ✔ <i>How kind you are!</i> ✘ <i>What kind you are!</i> · ✔ <i>What a kind man!</i> Không dùng a/an với danh từ không đếm được hoặc số nhiều: ✔ <i>What awful weather!</i> ✘ <i>What an awful weather!</i>"}
+],
+"sets": []}]}

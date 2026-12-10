@@ -10,13 +10,14 @@
   var LKEY = 'gp.last';
 
   var CATS = [
-    ['Thì hiện tại', '⏱', 'Thói quen, sự thật, điều đang diễn ra và kết quả đến nay', ['gm-present-simple', 'gm-present-continuous', 'gm-present-perfect', 'gm-present-perfect-continuous']],
-    ['Thì quá khứ', '⏪', 'Kể chuyện và sắp xếp thứ tự các sự việc đã qua', ['gm-past-simple', 'gm-past-continuous', 'gm-past-perfect', 'gm-past-perfect-continuous']],
-    ['Tương lai', '⏩', 'Dự định, dự đoán, kế hoạch và lịch trình', ['gm-future']],
-    ['Động từ', '⚙️', 'Động từ khuyết thiếu, dạng của động từ (to V, V-ing) và cụm động từ', ['gm-modals', 'gm-verbforms', 'gm-phrasal']],
-    ['Danh từ & từ đi kèm', '🧱', 'Danh từ đếm được, mạo từ, từ hạn định, đại từ', ['gm-nouns', 'gm-determiners', 'gm-pronouns']],
-    ['Mô tả & so sánh', '🎨', 'Tính từ và các cấu trúc so sánh', ['gm-adjectives', 'gm-comparison']],
-    ['Liên kết', '🔗', 'Giới từ và liên từ nối ý', ['gm-prepositions', 'gm-conj']]
+    ['Thì hiện tại', '⏱', 'Thói quen, sự thật, điều đang diễn ra và kết quả đến nay', ['gm-present-simple', 'gm-present-continuous', 'gm-present-perfect', 'gm-present-perfect-continuous'], 'tense'],
+    ['Thì quá khứ', '⏪', 'Kể chuyện và sắp xếp thứ tự các sự việc đã qua', ['gm-past-simple', 'gm-past-continuous', 'gm-past-perfect', 'gm-past-perfect-continuous'], 'tense'],
+    ['Tương lai', '⏩', 'Dự định, dự đoán, kế hoạch và lịch trình', ['gm-future'], 'tense'],
+    ['Động từ', '⚙️', 'Động từ khuyết thiếu, dạng của động từ (to V, V-ing) và cụm động từ', ['gm-modals', 'gm-verbforms', 'gm-phrasal'], 'pos'],
+    ['Danh từ & từ đi kèm', '🧱', 'Danh từ đếm được, mạo từ, từ hạn định, đại từ', ['gm-nouns', 'gm-determiners', 'gm-pronouns'], 'pos'],
+    ['Mô tả & so sánh', '🎨', 'Tính từ và các cấu trúc so sánh', ['gm-adjectives', 'gm-comparison'], 'pos'],
+    ['Giới từ & liên từ', '🔗', 'Giới từ chỉ thời gian, nơi chốn và liên từ nối ý', ['gm-prepositions', 'gm-conj'], 'pos'],
+    ['Mệnh đề & câu', '🧬', 'Thành phần câu, mệnh đề độc lập và phụ thuộc, câu đơn, ghép, phức và 4 loại câu theo mục đích', ['gm-clauses'], 'clause']
   ];
   var LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -37,12 +38,23 @@
   }
   function listView() {
     var all = S.grammar || [], by = {}; all.forEach(function (g) { by[g.id] = g; });
-    var used = {}, groups = CATS.map(function (c) {
-      var items = c[3].map(function (id) { used[id] = 1; return by[id]; }).filter(Boolean); if (!items.length) return '';
-      return '<section class="gpg" data-g><div class="gpg-h"><span class="gpg-ic">' + c[1] + '</span><div><h2>' + H(c[0]) + '</h2><p>' + H(c[2]) + '</p></div></div><div class="gpg-grid">' + items.map(card).join('') + '</div></section>';
-    }).join('');
+    var used = {}, html = {}, cnt = {}, cur = curCat();
+    PANES.forEach(function (p) { html[p[0]] = ''; cnt[p[0]] = 0; });
+    CATS.forEach(function (c) {
+      var items = c[3].map(function (id) { used[id] = 1; return by[id]; }).filter(Boolean); if (!items.length) return;
+      cnt[c[4]] += items.length;
+      html[c[4]] += sec(c[1], c[0], c[2], items.map(card).join(''));
+    });
     var rest = all.filter(function (g) { return !used[g.id]; });
-    if (rest.length) groups += '<section class="gpg" data-g><div class="gpg-h"><span class="gpg-ic">📚</span><div><h2>Chủ điểm khác</h2><p>Các bài bạn đã nhập thêm</p></div></div><div class="gpg-grid">' + rest.map(card).join('') + '</div></section>';
+    if (rest.length) { cnt.pos += rest.length; html.pos += sec('📚', 'Chủ điểm khác', 'Các bài bạn đã nhập thêm', rest.map(card).join('')); }
+    var vt = vocabGroups(); html.vocab = vt.html; cnt.vocab = vt.n;
+    var nav = '<nav class="gp-cats" aria-label="Danh mục">' + PANES.map(function (p) {
+      return '<button class="gp-cat' + (p[0] === cur ? ' on' : '') + '" data-gpcat="' + p[0] + '"><span class="gp-cat-ic">' + p[3] + '</span><span class="gp-cat-t"><i>[' + p[1] + ']</i> ' + H(p[2]) + '</span><span class="gp-cat-n">' + cnt[p[0]] + '</span></button>';
+    }).join('') + '</nav>';
+    var groups = '<div class="gp-body">' + nav + '<div class="gp-main">' + PANES.map(function (p) {
+      return '<div class="gp-pane" data-pane="' + p[0] + '"' + (p[0] === cur ? '' : ' hidden') + '><div class="gp-pane-h"><span>[' + p[1] + ']</span><h2>' + H(p[2]) + '</h2><p>' + H(p[4]) + '</p></div>' +
+        (html[p[0]] || '<p class="muted">Chưa có chủ điểm nào trong mục này.</p>') + '</div>';
+    }).join('');
     var started = all.filter(function (g) { return res(g).done; }).length, totSets = all.reduce(function (s, g) { return s + setsOf(g); }, 0), doneSets = all.reduce(function (s, g) { return s + res(g).done; }, 0);
     var last = null; try { last = by[localStorage.getItem(LKEY)]; } catch (e) { }
     var cont = last ? '<button class="gp-cont" data-act="gmOpen" data-id="' + H(last.id) + '"><span class="gp-cont-k">Tiếp tục học</span><b>' + H(last.title) + '</b><span class="gp-cont-vi">' + H(last.vi || '') + '</span><span class="gp-cont-go">→</span></button>' : '';
@@ -52,11 +64,41 @@
       cont +
       '<div class="gp-tools"><div class="gp-search"><span>⌕</span><input id="gpq" type="search" placeholder="Tìm chủ điểm: thì, mạo từ, so sánh…" autocomplete="off"></div>' +
       '<div class="gp-lv" role="group" aria-label="Lọc theo cấp độ"><button class="on" data-gplv="">Tất cả</button>' + LV.slice(0, 5).map(function (l, i) { return '<button data-gplv="' + i + '">' + l + '</button>'; }).join('') + '</div></div>' +
-      groups + '<div class="gp-empty" hidden>Không tìm thấy chủ điểm phù hợp.</div></div>';
+      groups + '<div class="gp-empty" hidden>Không tìm thấy chủ điểm phù hợp.</div></div></div></div>';
+  }
+  /* ---------- danh mục lớn: Từ vựng · Từ loại · Thì · Mệnh đề ---------- */
+  var PANES = [
+    ['vocab', 'Vocabulary', 'Từ vựng theo chủ đề', '📖', 'Thẻ từ vựng chia theo từng chủ đề: IELTS Reading, sinh học & môi trường, cụm động từ… Bấm “Thẻ” để ôn ngay.'],
+    ['pos', 'Grammar', 'Parts of speech - Từ loại', '🧩', 'Động từ, danh từ và từ hạn định, đại từ, tính từ, so sánh, giới từ, liên từ.'],
+    ['tense', 'Grammar', 'Tenses - Thì', '⏳', 'Các thì hiện tại, quá khứ và tương lai: cách dùng, dấu hiệu và cách chọn thì.'],
+    ['clause', 'Grammar', 'Clauses - Mệnh đề', '🔗', 'Thành phần câu, mệnh đề độc lập và phụ thuộc, các loại câu và cách nối câu.']
+  ];
+  var CKEY = 'gp.cat';
+  function curCat() { var c = ''; try { c = localStorage.getItem(CKEY) || ''; } catch (e) { } return PANES.some(function (p) { return p[0] === c; }) ? c : 'tense'; }
+  function sec(ic, t, sub, body) { return '<section class="gpg" data-g><div class="gpg-h"><span class="gpg-ic">' + ic + '</span><div><h2>' + H(t) + '</h2><p>' + H(sub) + '</p></div></div><div class="gpg-grid">' + body + '</div></section>'; }
+  function vocabGroups() {
+    var VG = [
+      [function (id) { return /^rd-bio/.test(id); }, '🌿', 'IELTS · Sinh học & môi trường', 'Động vật, thực vật, nông nghiệp, bảo tồn và từ học thuật'],
+      [function (id) { return /^rd-/.test(id); }, '📰', 'IELTS Reading', 'Từ vựng hay gặp trong bài đọc IELTS'],
+      [function (id) { return /^pv-/.test(id); }, '🔀', 'Cụm động từ', 'Phrasal verbs chia theo tiểu từ'],
+      [function () { return true; }, '📚', 'Chủ đề của bạn', 'Các chủ đề bạn tự nhập']
+    ], buck = VG.map(function () { return []; }), n = 0;
+    (S.topics || []).forEach(function (t) { for (var i = 0; i < VG.length; i++) if (VG[i][0](String(t.id || ''))) { buck[i].push(t); n++; break; } });
+    var html = VG.map(function (g, i) {
+      if (!buck[i].length) return '';
+      return sec(g[1], g[2], g[3], buck[i].map(function (t) {
+        var w = (t.words || []).length, p = (t.passages || []).length;
+        return '<div class="gpc gpv" data-lv="0-5" data-q="' + H(String(t.name || '').toLowerCase() + ' ' + (t.words || []).map(function (x) { return x.w; }).join(' ').toLowerCase()) + '">' +
+          '<div class="gpc-t"><span class="gpc-band">' + w + ' từ</span>' + (p ? '<span class="gpc-deep">' + p + ' đoạn văn</span>' : '') + '</div>' +
+          '<b class="gpc-n">' + H(t.name) + '</b><div class="gpc-in">' + H((t.words || []).slice(0, 6).map(function (x) { return x.w; }).join(' · ')) + (w > 6 ? ' …' : '') + '</div>' +
+          '<div class="gpv-b"><button class="btn sm pri" data-act="startCards" data-tid="' + H(t.id) + '">🃏 Thẻ</button><button class="btn sm" data-act="openTp" data-tid="' + H(t.id) + '">📚 Học chủ đề</button></div></div>';
+      }).join(''));
+    }).join('');
+    return { html: html, n: n };
   }
   var flt = { q: '', lv: '' };
   function applyFilter() {
-    var q = flt.q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'), any = false;
+    var q = flt.q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'), any = false, cur = curCat();
     D.querySelectorAll('.gpx-list .gpg').forEach(function (sec) {
       var vis = 0;
       sec.querySelectorAll('.gpc').forEach(function (c) {
@@ -64,12 +106,25 @@
         var ok = (!q || hay.indexOf(q) >= 0) && (flt.lv === '' || (+flt.lv >= r[0] && +flt.lv <= r[1]));
         c.hidden = !ok; if (ok) vis++;
       });
-      sec.hidden = !vis; if (vis) any = true;
+      sec.hidden = !vis;
+    });
+    /* có từ khoá → tìm trong mọi danh mục; không có → chỉ hiện danh mục đang chọn */
+    D.querySelectorAll('.gpx-list .gp-pane').forEach(function (p) {
+      var has = !!p.querySelector('.gpg:not([hidden])'), show = q ? has : p.dataset.pane === cur;
+      p.hidden = !show; p.classList.toggle('srch', !!q); if (show && has) any = true;
     });
     var e = D.querySelector('.gpx-list .gp-empty'); if (e) e.hidden = any;
   }
   D.addEventListener('input', function (e) { if (e.target.id === 'gpq') { flt.q = e.target.value; applyFilter(); } });
   D.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-gpcat]');
+    if (c) {
+      try { localStorage.setItem(CKEY, c.dataset.gpcat); } catch (x) { }
+      D.querySelectorAll('.gp-cat').forEach(function (x) { x.classList.toggle('on', x === c); });
+      flt.q = ''; var i = D.getElementById('gpq'); if (i) i.value = '';
+      applyFilter(); var m = D.querySelector('.gp-main'); if (m && m.getBoundingClientRect().top < 0) m.scrollIntoView({ block: 'start' });
+      return;
+    }
     var b = e.target.closest('[data-gplv]'); if (!b) return;
     flt.lv = b.dataset.gplv; b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); applyFilter();
   });
@@ -179,6 +234,7 @@
     '.gpg{margin:22px 0 8px}.gpg-h{display:flex;gap:12px;align-items:center;margin-bottom:12px}.gpg-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 25%,var(--line))}',
     '.gpg-h h2{margin:0;font-size:20px}.gpg-h p{margin:0;color:var(--muted);font-size:13.5px}',
     '.gpg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}',
+'.gp-body{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;align-items:start;margin-top:6px}',    '.gp-cats{position:sticky;top:72px;display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--shadow)}',    '.gp-cat{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--text);background:transparent;border:0;border-radius:12px;padding:12px 12px;cursor:pointer;transition:background .15s}',    '.gp-cat:hover{background:color-mix(in srgb,var(--pri) 7%,transparent)}.gp-cat.on{background:color-mix(in srgb,#4a8cff 16%,var(--surface));color:var(--text);font-weight:600}',    '.gp-cat-ic{font-size:18px;text-align:center}.gp-cat-t{line-height:1.35}.gp-cat-t i{font-style:normal;color:var(--muted);font-weight:500}.gp-cat.on .gp-cat-t i{color:#4a8cff}',    '.gp-cat-n{font-size:12px;font-weight:700;min-width:26px;text-align:center;padding:2px 7px;border-radius:999px;background:var(--bg);color:var(--muted)}.gp-cat.on .gp-cat-n{background:#4a8cff;color:#fff}',    '.gp-pane-h{padding:4px 2px 2px}.gp-pane-h span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#4a8cff}.gp-pane-h h2{margin:2px 0 4px;font-size:clamp(22px,2.6vw,28px)}.gp-pane-h p{margin:0;color:var(--muted);font-size:14px}',    '.gp-pane + .gp-pane.srch{margin-top:26px;padding-top:18px;border-top:1px dashed var(--line)}.gp-pane .gpg:first-of-type{margin-top:14px}',    '.gpv{cursor:default}.gpv-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}',    '@media(max-width:860px){.gp-body{grid-template-columns:1fr;gap:12px}.gp-cats{position:static;display:grid;grid-template-columns:1fr 1fr;padding:6px}.gp-cat{grid-template-columns:22px 1fr auto;gap:6px;font-size:13px;padding:10px 8px}.gp-cat-ic{font-size:16px}}',
     '.gpc{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}',
     '@media(hover:hover){.gpc:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}}',
     '.gpc-t{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.gpc-band{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--pri-soft);color:var(--pri)}.gpc-deep{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--brass-soft);color:var(--gold)}',

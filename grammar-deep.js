@@ -2,7 +2,7 @@
    Mỗi chủ điểm: bản chất (core), trục thời gian (tl), khác tiếng Việt (vn), cách chọn nhanh (steps),
    cặp câu đối chiếu (pairs), lỗi người Việt hay mắc (errs: [sai, đúng, vì sao]), áp dụng IELTS (ielts),
    mẹo nhớ (memo), tự kiểm tra (quiz). Trục thời gian: 0 = xa trong quá khứ, NOW = 0.62, 1 = tương lai. */
-window.GDEEP = {
+window.GDEEP = Object.assign(window.GDEEP || {}, {
   "gm-present-simple": {
     core: "Hiện tại đơn nói về điều <b>luôn đúng</b> hoặc <b>lặp đi lặp lại</b>, không gắn với một khoảnh khắc cụ thể. Nó vẽ <b>bức tranh chung</b> (thói quen, sự thật, lịch trình, cảm xúc/trạng thái) chứ không phải điều đang xảy ra trước mắt.",
     tl: [{ k: "dots", a: .06, b: .96, l: "lặp lại đều đặn: every day, usually, always" }],
@@ -477,4 +477,4 @@ window.GDEEP = {
       { q: "She ___ her grandmother: same eyes, same smile.", o: ["looks after", "takes after", "takes up"], a: 1, why: "take after = giống người lớn trong nhà." }
     ]
   }
-};
+});
