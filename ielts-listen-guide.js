@@ -90,11 +90,31 @@
 
   var base = VIEWS.il;
   /* Trang Listening chỉ gồm bài giảng và đề do người dùng gửi (không còn đề mẫu, không còn ô AI soạn đề). */
+  /* Danh mục của trang Listening. Mỗi mục: [id, biểu tượng, tên, mô tả, hàm trả về nội dung (rỗng = chưa có bài)]. */
+  function bankHtml() { var arr = ((window.IDATA || {}).listening) || []; if (!arr.length) return ''; var h = base(), i = h.indexOf('📚 Kho đề'); return i >= 0 ? h.slice(h.lastIndexOf('<div class="panel">', i)) : ''; }
+  var LCATS = window.ILCATS = [
+    ['guide', '🧭', 'Hướng dẫn làm các dạng câu hỏi trong IELTS Listening', 'Tổng quan bài thi và cách làm từng dạng câu hỏi', lesson],
+    ['dict-word', '🔤', 'Luyện nghe chính tả từ vựng', 'Nghe và viết đúng từng từ', null],
+    ['dict-topic', '🗂', 'Luyện nghe chính tả theo chủ đề (cơ bản - nâng cao)', 'Chép chính tả đoạn ngắn theo chủ đề', null],
+    ['dict-ielts', '📝', 'Luyện nghe chính tả đề IELTS', 'Chép chính tả từ audio đề thi thật', null],
+    ['practice', '🎯', 'PRACTICE ZONE', 'Luyện theo dạng bài, theo part và full test', bankHtml],
+    ['review', '🔎', 'Chữa đề IELTS chi tiết', 'Phân tích đáp án, bẫy và paraphrase', null],
+    ['vocab', '📚', 'Tổng hợp từ vựng theo chủ đề', 'Từ vựng hay gặp trong Listening', null],
+    ['flash', '🃏', 'Ôn tập Flashcards', 'Ôn lại từ vựng Listening bằng thẻ', null]
+  ];
+  function curCat() { var c = 'guide'; try { c = localStorage.getItem('il.cat') || 'guide'; } catch (e) { } return LCATS.some(function (x) { return x[0] === c; }) ? c : 'guide'; }
+  function empty(c) { return '<div class="ilc-empty"><div>' + c[1] + '</div><b>Chưa có bài trong mục này</b><p>Gửi nội dung bài học hoặc đề cho Claude, bài sẽ được soạn vào đây.</p></div>'; }
   VIEWS.il = function () {
-    var arr = ((window.IDATA || {}).listening) || [], bank = '';
-    if (arr.length) { var h = base(), i = h.indexOf('📚 Kho đề'); if (i >= 0) bank = h.slice(h.lastIndexOf('<div class="panel">', i)); }
-    return '<h1>Listening</h1><p class="muted" style="margin-top:0">Bài giảng và đề luyện IELTS Listening.</p>' + lesson() + bank;
+    var cur = curCat(), c = LCATS.filter(function (x) { return x[0] === cur; })[0], body = c[4] ? c[4]() : '';
+    return '<h1>Listening</h1><p class="muted" style="margin-top:0">Bài giảng và đề luyện IELTS Listening.</p>' +
+      '<div class="ilc"><nav class="ilc-nav">' + LCATS.map(function (x, i) { var has = x[4] && x[4](); return '<button class="ilc-it' + (x[0] === cur ? ' on' : '') + '" data-ilcat="' + x[0] + '"><span class="ilc-ic">' + x[1] + '</span><span class="ilc-nm">' + E(x[2]) + '</span>' + (has ? '' : '<span class="ilc-soon">trống</span>') + '</button>'; }).join('') + '</nav>' +
+      '<div class="ilc-pane"><div class="ilc-h"><span>' + c[1] + '</span><div><b>' + E(c[2]) + '</b><small>' + E(c[3]) + '</small></div></div>' + (body || empty(c)) + '</div></div>';
   };
+  D.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ilcat]'); if (!b) return;
+    try { localStorage.setItem('il.cat', b.dataset.ilcat); } catch (x) { }
+    render(); var p = D.querySelector('.ilc-pane'); if (p && innerWidth < 900) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   D.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('ilg')) { try { localStorage.setItem(KEY, e.target.open ? '1' : '0'); } catch (x) { } } }, true);
   D.addEventListener('input', function (e) {
     if (!e.target.dataset || e.target.dataset.ilg !== 'calc') return;
@@ -123,6 +143,13 @@
     '.ilg-flow{list-style:none;counter-reset:f;margin:0;padding:0;display:grid;gap:0}.ilg-flow li{counter-increment:f;position:relative;padding:4px 0 14px 46px}.ilg-flow li:before{content:counter(f);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:color-mix(in srgb,#4a8cff 16%,var(--surface));color:#4a8cff;border:1px solid color-mix(in srgb,#4a8cff 40%,var(--line))}.ilg-flow li:not(:last-child):after{content:"";position:absolute;left:15px;top:34px;bottom:0;width:2px;background:var(--line)}.ilg-flow b{font-size:15px}.ilg-flow p{margin:2px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}',
     '.ilg-note{margin:12px 0 0;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.55;background:color-mix(in srgb,#e2a33b 12%,var(--surface2));border-left:3px solid #e2a33b}',
     '.ilg-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}.ilg-tip{display:flex;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2)}.ilg-tip>span{font-size:20px;line-height:1.2}.ilg-tip b{font-size:15px}.ilg-tip p{margin:3px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}.ilg-tip p b,.ilg-type p b,.ilg-sec p b,.ilg-flow p b{color:var(--text);font-size:inherit}',
+    '.ilc{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}',
+    '.ilc-nav{position:sticky;top:12px;display:flex;flex-direction:column;padding:6px;border-radius:18px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow)}',
+    '.ilc-it{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 12px;border-radius:12px;font-size:14.5px;line-height:1.4;color:var(--text)}.ilc-it+.ilc-it{margin-top:2px}.ilc-it:hover{background:var(--surface2)}',
+    '.ilc-it.on{background:color-mix(in srgb,#4a8cff 16%,var(--surface));box-shadow:inset 3px 0 0 #4a8cff;font-weight:600}.ilc-ic{font-size:17px;flex:none}.ilc-nm{flex:1;min-width:0}.ilc-soon{flex:none;font-size:10.5px;padding:1px 7px;border-radius:999px;background:var(--surface2);color:var(--muted)}',
+    '.ilc-pane{min-width:0}.ilc-h{display:flex;align-items:center;gap:12px;margin:0 0 12px}.ilc-h>span{font-size:26px}.ilc-h b{display:block;font-size:19px;line-height:1.3}.ilc-h small{color:var(--muted);font-size:13.5px}',
+    '.ilc-empty{text-align:center;padding:44px 20px;border-radius:20px;border:1px dashed var(--line);background:var(--surface)}.ilc-empty div{font-size:38px}.ilc-empty b{display:block;margin:6px 0 4px;font-size:16px}.ilc-empty p{margin:0;color:var(--muted);font-size:14px}',
+    '@media(max-width:900px){.ilc{grid-template-columns:1fr}.ilc-nav{position:static;display:grid;grid-template-columns:1fr 1fr;gap:4px}.ilc-it+.ilc-it{margin-top:0}.ilc-it{padding:10px;font-size:13px;align-items:flex-start}.ilc-soon{display:none}.ilc-it.on{box-shadow:inset 0 0 0 1.5px #4a8cff}}',
     '@media(max-width:600px){.ilg>summary{padding:16px}.ilg-in{padding:4px 14px 16px}.ilg-stats{grid-template-columns:repeat(3,1fr)}.ilg-stats div{padding:10px 4px}.ilg-stats b{font-size:18px}}'
   ].join('\n');
   D.head.appendChild(css);
