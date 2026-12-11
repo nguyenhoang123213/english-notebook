@@ -89,6 +89,7 @@
   T.zh.clozeType = it => { const c = clozeZh(it); if (!c) return null; return { it, kind: 'Điền chữ Hán (gõ)', type: 'type', p: 'Gõ chữ Hán còn thiếu trong câu:', big: c.text, sub: (it.exR ? it.exR + ' · ' : '') + (it.exM || '') + ' · gợi ý nghĩa: ' + it.m, acc: [it.t] }; };
   T.en.exListen = (it, pool) => { if (!it.ex || !it.exM) return null; const ds = shuffle(pool.filter(x => x.id !== it.id && x.exM && x.exM !== it.exM)).slice(0, 3).map(x => x.exM); if (ds.length < 2) return null; const o = shuffle([it.exM, ...ds]); return { it, kind: 'Nghe câu – chọn nghĩa', type: 'mcq', p: 'Nghe câu và chọn nghĩa đúng:', big: '🔊', audio: it.ex, auto: 1, o, a: o.indexOf(it.exM) }; };
 
+  const SENTK = new Set(['clozeMcq', 'clozeType', 'trans', 'exListen', 'dictCloze', 'dictOrder', 'tfCtx', 'order']);
   function genFor(it, pool, kinds, lang) { const out = []; const G = T[lang]; (kinds || Object.keys(G)).forEach(k => { let q = null; try { q = G[k](it, pool); } catch (e) { q = null; } if (q) { q.gk = k; out.push(q); } }); return out; }
   const pri = id => { const w = ST.w[id]; if (!w || !w.n) return 2; return (w.ok / w.n < .7 ? 1.5 : 0) + (w.n < 3 ? .5 : 0); };
 
@@ -97,12 +98,14 @@
   V.items = () => V.cfg.items();
   V.open = (opt) => {
     const lang = V.cfg.lang, pool = V.items(), qs = [];
-    if (opt.mode === 'word') { const it = pool.find(x => x.id === opt.id); if (!it) return; genFor(it, pool, null, lang).forEach(q => qs.push(q)); shuffle(qs); }
+    /* Mỗi câu ví dụ chỉ xuất hiện MỘT lần trong một lượt; ở chế độ bộ đề, mỗi từ chỉ có MỘT câu hỏi. */
+    const usedS = new Set();
+    if (opt.mode === 'word') { const it = pool.find(x => x.id === opt.id); if (!it) return; shuffle(genFor(it, pool, null, lang)).forEach(q => { const s = SENTK.has(q.gk) ? q.it.ex : ''; if (s) { if (usedS.has(s)) return; usedS.add(s); } qs.push(q); }); }
     else {
       let items = pool.filter(x => opt.grp === 'all' || x.grp === opt.grp);
       items = items.map(x => ({ x, s: (opt.weak ? pri(x.id) : 0) + Math.random() })).sort((a, b) => b.s - a.s).map(o => o.x);
       if (opt.size !== 'all') items = items.slice(0, +opt.size);
-      items.forEach(it => { const all = shuffle(genFor(it, pool, opt.kinds || null, lang)); all.slice(0, +opt.per || 3).forEach(q => qs.push(q)); });
+      items.forEach(it => { const q = shuffle(genFor(it, pool, opt.kinds || null, lang)).find(q => { const s = SENTK.has(q.gk) ? q.it.ex : ''; return !s || !usedS.has(s); }); if (!q) return; if (SENTK.has(q.gk) && q.it.ex) usedS.add(q.it.ex); qs.push(q); });
       shuffle(qs);
     }
     if (!qs.length) { alert('Chưa có từ để luyện.'); return; }
@@ -180,7 +183,6 @@
     <div class="vx-grid"><div class="vx-stat"><b>${items.length}</b><span>từ</span></div><div class="vx-stat"><b>${prac}</b><span>đã luyện</span></div><div class="vx-stat"><b>${weak}</b><span>từ hay sai</span></div></div>
     <div class="vx-row" style="margin:12px 0"><label>${z ? 'Buổi' : 'Chủ đề'}: <select data-vxsel="grp"><option value="all">Tất cả (${items.length} từ)</option>${grps.map(g => `<option value="${esc(g.id)}" ${sel.grp === g.id ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></label>
     <label>Số từ: <select data-vxsel="size">${['10', '20', '40', 'all'].map(v => `<option value="${v}" ${sel.size === v ? 'selected' : ''}>${v === 'all' ? 'Tất cả' : v + ' từ'}</option>`).join('')}</select></label>
-    <label>Bài/từ: <select data-vxsel="per">${['1', '2', '3', '4', '5'].map(v => `<option value="${v}" ${sel.per === v ? 'selected' : ''}>${v} dạng</option>`).join('')}</select></label>
     <label><input type="checkbox" data-vxsel="weak" ${sel.weak ? 'checked' : ''}> Ưu tiên từ chưa luyện / hay sai</label></div>
     <button class="vx-btn pri big" data-vx="start">▶ Bắt đầu luyện</button>
     <p class="vx-mut vx-sm">Mẹo: trên mỗi thẻ từ vựng có nút <b>✏️ Bài tập</b> để luyện riêng từ đang xem với đủ các dạng.</p>
