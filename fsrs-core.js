@@ -45,7 +45,13 @@
   /* Tính trước cả 4 lịch (Again, Hard, Good, Easy) từ MỘT bản sao của thẻ; không động vào dữ liệu đã lưu. */
   SRS.preview = (s, now) => {
     now = now || new Date(); const L = SRS.lib, rec = SRS.f.repeat(SRS.cardOf(s, now), now), R = L.Rating, out = {};
-    [R.Again, R.Hard, R.Good, R.Easy].forEach(r => { const x = rec[r]; out[r] = { card: x.card, log: x.log, label: SRS.label(x.card, now) }; });
+    [R.Again, R.Hard, R.Good, R.Easy].forEach(r => { const x = rec[r]; out[r] = { card: x.card, log: x.log }; });
+    /* Giống Anki: với các lịch tính theo ngày, luôn có Hard < Good < Easy (FSRS có thể làm tròn Good và Easy ra cùng 1d khi thẻ còn mới). */
+    const rv = c => c.state === L.State.Review, dOf = c => Math.max(1, Math.round((ms(c.due) - now.getTime()) / DAY)), bump = (c, d) => { c.due = new Date(now.getTime() + d * DAY); c.scheduled_days = d; };
+    const H = out[R.Hard].card, G = out[R.Good].card, E = out[R.Easy].card;
+    if (rv(H) && rv(G) && dOf(G) <= dOf(H)) bump(G, dOf(H) + 1);
+    if (rv(G) && rv(E) && dOf(E) <= dOf(G)) bump(E, dOf(G) + 1);
+    [R.Again, R.Hard, R.Good, R.Easy].forEach(r => { out[r].label = SRS.label(out[r].card, now); });
     return { now: now.getTime(), rec: out };
   };
   SRS.legacy = c => { const S = SRS.lib.State; return c.state === S.New ? 0 : c.state === S.Relearning ? 1 : c.state === S.Learning ? (c.learning_steps >= 1 ? 3 : 2) : (c.scheduled_days < 3 ? 4 : c.scheduled_days < 7 ? 5 : c.scheduled_days < 30 ? 6 : 7); };
