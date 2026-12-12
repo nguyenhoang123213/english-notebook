@@ -1,0 +1,210 @@
+{"format": "zh-pack", "version": 1, "lessons": [{
+"id": "hsk2-b4", "course": "HSK 2", "no": 4,
+"title": "这个工作是他帮我介绍的",
+"viTitle": "Công việc này là anh ấy giúp tôi giới thiệu",
+"vocab": [
+{"h": "生日", "p": "shēngrì", "m": "Sinh nhật", "pos": "danh từ", "core": 1, "grp": 1, "ex": {"h": "你的生日是几月几号？", "p": "Nǐ de shēngrì shì jǐ yuè jǐ hào?", "vi": "Sinh nhật bạn là ngày mấy tháng mấy?"}, "xs": [{"h": "明天是妈妈的生日。", "p": "Míngtiān shì māma de shēngrì.", "vi": "Ngày mai là sinh nhật mẹ."}]},
+{"h": "快乐", "p": "kuàilè", "m": "Vui vẻ, hạnh phúc", "pos": "tính từ", "core": 1, "grp": 1, "note": "生日快乐 = Chúc mừng sinh nhật", "ex": {"h": "祝你新年快乐！", "p": "Zhù nǐ xīnnián kuàilè!", "vi": "Chúc bạn năm mới vui vẻ!"}, "xs": [{"h": "和朋友在一起，我很快乐。", "p": "Hé péngyou zài yìqǐ, wǒ hěn kuàilè.", "vi": "Ở bên bạn bè, tôi rất vui."}]},
+{"h": "给", "p": "gěi", "m": "Cho, đưa cho; (làm gì) cho ai", "pos": "động từ", "core": 1, "grp": 1, "note": "给 + người + V: 给妈妈打电话", "ex": {"h": "请给我一杯水。", "p": "Qǐng gěi wǒ yì bēi shuǐ.", "vi": "Làm ơn cho tôi một cốc nước."}, "xs": [{"h": "晚上我给你打电话。", "p": "Wǎnshang wǒ gěi nǐ dǎ diànhuà.", "vi": "Tối tôi gọi điện cho bạn."}]},
+{"h": "接", "p": "jiē", "m": "Nhận, nghe (điện thoại); đón (người)", "pos": "động từ", "core": 1, "grp": 1, "note": "接电话 = nghe máy; 接人 = đón người", "ex": {"h": "下午我去机场接朋友。", "p": "Xiàwǔ wǒ qù jīchǎng jiē péngyou.", "vi": "Chiều tôi ra sân bay đón bạn."}, "xs": [{"h": "他在开会，不能接电话。", "p": "Tā zài kāihuì, bù néng jiē diànhuà.", "vi": "Anh ấy đang họp, không nghe điện thoại được."}]},
+{"h": "问", "p": "wèn", "m": "Hỏi", "pos": "động từ", "core": 1, "grp": 1, "ex": {"h": "我可以问你一个问题吗？", "p": "Wǒ kěyǐ wèn nǐ yí ge wèntí ma?", "vi": "Tôi hỏi bạn một câu được không?"}, "xs": [{"h": "不知道的时候，你可以问老师。", "p": "Bù zhīdào de shíhou, nǐ kěyǐ wèn lǎoshī.", "vi": "Khi không biết, bạn có thể hỏi thầy cô."}]},
+{"h": "晚上", "p": "wǎnshang", "m": "Buổi tối", "pos": "danh từ", "core": 1, "grp": 1, "ex": {"h": "晚上我们去看电影吧。", "p": "Wǎnshang wǒmen qù kàn diànyǐng ba.", "vi": "Tối nay chúng ta đi xem phim nhé."}, "xs": [{"h": "昨天晚上你几点睡觉的？", "p": "Zuótiān wǎnshang nǐ jǐ diǎn shuìjiào de?", "vi": "Tối qua mấy giờ bạn đi ngủ?"}]},
+{"h": "电话", "p": "diànhuà", "m": "Điện thoại; cuộc gọi", "pos": "danh từ", "core": 1, "grp": 1, "note": "打电话 = gọi điện", "ex": {"h": "我的电话没电了。", "p": "Wǒ de diànhuà méi diàn le.", "vi": "Điện thoại của tôi hết pin rồi."}, "xs": [{"h": "他每个星期都给妈妈打电话。", "p": "Tā měi ge xīngqī dōu gěi māma dǎ diànhuà.", "vi": "Tuần nào anh ấy cũng gọi điện cho mẹ."}]},
+{"h": "打", "p": "dǎ", "m": "Gọi (điện thoại); đánh, chơi (bóng)", "pos": "động từ", "core": 1, "grp": 1, "note": "打电话, 打篮球", "ex": {"h": "你打错电话了。", "p": "Nǐ dǎ cuò diànhuà le.", "vi": "Bạn gọi nhầm số rồi."}, "xs": [{"h": "下午我们去打篮球吧。", "p": "Xiàwǔ wǒmen qù dǎ lánqiú ba.", "vi": "Chiều nay chúng ta đi chơi bóng rổ nhé."}]},
+{"h": "儿子", "p": "érzi", "m": "Con trai", "pos": "danh từ", "core": 1, "grp": 1, "ex": {"h": "他儿子今年五岁。", "p": "Tā érzi jīnnián wǔ suì.", "vi": "Con trai anh ấy năm nay năm tuổi."}, "xs": [{"h": "王老师的儿子在北京上大学。", "p": "Wáng lǎoshī de érzi zài Běijīng shàng dàxué.", "vi": "Con trai thầy Vương học đại học ở Bắc Kinh."}]},
+{"h": "礼物", "p": "lǐwù", "m": "Quà, món quà", "pos": "danh từ", "core": 1, "grp": 1, "ex": {"h": "你想要什么生日礼物？", "p": "Nǐ xiǎng yào shénme shēngrì lǐwù?", "vi": "Bạn muốn quà sinh nhật gì?"}, "xs": [{"h": "我给爸爸买了一个礼物。", "p": "Wǒ gěi bàba mǎile yí ge lǐwù.", "vi": "Tôi đã mua cho bố một món quà."}]},
+{"h": "写", "p": "xiě", "m": "Viết", "pos": "động từ", "core": 1, "grp": 1, "ex": {"h": "这个字怎么写？", "p": "Zhège zì zěnme xiě?", "vi": "Chữ này viết thế nào?"}, "xs": [{"h": "我每天写一个小时汉字。", "p": "Wǒ měitiān xiě yí ge xiǎoshí Hànzì.", "vi": "Mỗi ngày tôi viết chữ Hán một tiếng."}]},
+{"h": "看书", "p": "kàn shū", "m": "Đọc sách", "pos": "động từ", "core": 1, "grp": 1, "ex": {"h": "周末我喜欢在家看书。", "p": "Zhōumò wǒ xǐhuan zài jiā kàn shū.", "vi": "Cuối tuần tôi thích ở nhà đọc sách."}, "xs": [{"h": "图书馆里很多人在看书。", "p": "Túshūguǎn lǐ hěn duō rén zài kàn shū.", "vi": "Trong thư viện nhiều người đang đọc sách."}]},
+{"h": "电视", "p": "diànshì", "m": "Tivi", "pos": "danh từ", "core": 1, "grp": 1, "note": "看电视 = xem tivi", "ex": {"h": "爷爷每天晚上看电视。", "p": "Yéye měitiān wǎnshang kàn diànshì.", "vi": "Tối nào ông cũng xem tivi."}, "xs": [{"h": "这个电视太小了。", "p": "Zhège diànshì tài xiǎo le.", "vi": "Cái tivi này nhỏ quá."}]},
+{"h": "号码", "p": "hàomǎ", "m": "Số (điện thoại, phòng…)", "pos": "danh từ", "core": 1, "grp": 1, "note": "电话号码 = số điện thoại", "ex": {"h": "你的房间号码是多少？", "p": "Nǐ de fángjiān hàomǎ shì duōshao?", "vi": "Số phòng của bạn là bao nhiêu?"}, "xs": [{"h": "请告诉我你的手机号码。", "p": "Qǐng gàosu wǒ nǐ de shǒujī hàomǎ.", "vi": "Làm ơn cho tôi biết số di động của bạn."}]},
+{"h": "工作", "p": "gōngzuò", "m": "Công việc; làm việc", "pos": "danh từ", "core": 1, "grp": 2, "ex": {"h": "你在哪儿工作？", "p": "Nǐ zài nǎr gōngzuò?", "vi": "Bạn làm việc ở đâu?"}, "xs": [{"h": "她的工作很有意思。", "p": "Tā de gōngzuò hěn yǒu yìsi.", "vi": "Công việc của cô ấy rất thú vị."}]},
+{"h": "非常", "p": "fēicháng", "m": "Rất, vô cùng", "pos": "phó từ", "core": 1, "grp": 2, "ex": {"h": "今天非常热。", "p": "Jīntiān fēicháng rè.", "vi": "Hôm nay vô cùng nóng."}, "xs": [{"h": "这个电影非常好看。", "p": "Zhège diànyǐng fēicháng hǎokàn.", "vi": "Bộ phim này rất hay."}]},
+{"h": "开始", "p": "kāishǐ", "m": "Bắt đầu", "pos": "động từ", "core": 1, "grp": 2, "ex": {"h": "电影七点开始。", "p": "Diànyǐng qī diǎn kāishǐ.", "vi": "Phim bắt đầu lúc bảy giờ."}, "xs": [{"h": "我们明天开始上课。", "p": "Wǒmen míngtiān kāishǐ shàngkè.", "vi": "Ngày mai chúng ta bắt đầu học."}]},
+{"h": "已经", "p": "yǐjīng", "m": "Đã", "pos": "phó từ", "core": 1, "grp": 2, "note": "已经 + V + 了", "ex": {"h": "他已经吃饭了。", "p": "Tā yǐjīng chīfàn le.", "vi": "Anh ấy ăn cơm rồi."}, "xs": [{"h": "我已经学了两年汉语了。", "p": "Wǒ yǐjīng xuéle liǎng nián Hànyǔ le.", "vi": "Tôi đã học tiếng Hán được hai năm rồi."}]},
+{"h": "长", "p": "cháng", "m": "Dài", "pos": "tính từ", "core": 1, "grp": 2, "note": "Còn đọc zhǎng = lớn lên (长大)", "ex": {"h": "这条路很长。", "p": "Zhè tiáo lù hěn cháng.", "vi": "Con đường này rất dài."}, "xs": [{"h": "她的头发又黑又长。", "p": "Tā de tóufa yòu hēi yòu cháng.", "vi": "Tóc cô ấy vừa đen vừa dài."}]},
+{"h": "多长时间", "p": "duō cháng shíjiān", "m": "Bao lâu", "pos": "đại từ", "core": 1, "grp": 2, "ex": {"h": "从你家到学校要多长时间？", "p": "Cóng nǐ jiā dào xuéxiào yào duō cháng shíjiān?", "vi": "Từ nhà bạn đến trường mất bao lâu?"}, "xs": [{"h": "你学汉语学了多长时间？", "p": "Nǐ xué Hànyǔ xuéle duō cháng shíjiān?", "vi": "Bạn học tiếng Hán bao lâu rồi?"}]},
+{"h": "两", "p": "liǎng", "m": "Hai (dùng trước lượng từ)", "pos": "số từ", "core": 1, "grp": 2, "note": "两个人, 两年; đếm số và số thứ tự dùng 二", "ex": {"h": "我有两个姐姐。", "p": "Wǒ yǒu liǎng ge jiějie.", "vi": "Tôi có hai chị gái."}, "xs": [{"h": "我们等了两个小时。", "p": "Wǒmen děngle liǎng ge xiǎoshí.", "vi": "Chúng tôi đã đợi hai tiếng."}]},
+{"h": "帮", "p": "bāng", "m": "Giúp, giúp đỡ", "pos": "động từ", "core": 1, "grp": 2, "note": "帮 + người + V", "ex": {"h": "你能帮我一下吗？", "p": "Nǐ néng bāng wǒ yíxià ma?", "vi": "Bạn giúp tôi một chút được không?"}, "xs": [{"h": "哥哥常常帮我做作业。", "p": "Gēge chángcháng bāng wǒ zuò zuòyè.", "vi": "Anh trai thường giúp tôi làm bài tập."}]},
+{"h": "介绍", "p": "jièshào", "m": "Giới thiệu", "pos": "động từ", "core": 1, "grp": 2, "ex": {"h": "我来介绍一下，这是我朋友小李。", "p": "Wǒ lái jièshào yíxià, zhè shì wǒ péngyou Xiǎo Lǐ.", "vi": "Để tôi giới thiệu, đây là bạn tôi Tiểu Lý."}, "xs": [{"h": "你能给我介绍一个好饭店吗？", "p": "Nǐ néng gěi wǒ jièshào yí ge hǎo fàndiàn ma?", "vi": "Bạn giới thiệu cho tôi một nhà hàng ngon được không?"}]},
+{"h": "认识", "p": "rènshi", "m": "Quen, quen biết (người)", "pos": "động từ", "core": 1, "grp": 2, "ex": {"h": "认识你很高兴。", "p": "Rènshi nǐ hěn gāoxìng.", "vi": "Rất vui được làm quen với bạn."}, "xs": [{"h": "我们是在大学认识的。", "p": "Wǒmen shì zài dàxué rènshi de.", "vi": "Chúng tôi quen nhau ở đại học."}]},
+{"h": "同学", "p": "tóngxué", "m": "Bạn học", "pos": "danh từ", "core": 1, "grp": 2, "ex": {"h": "他是我的高中同学。", "p": "Tā shì wǒ de gāozhōng tóngxué.", "vi": "Anh ấy là bạn cấp ba của tôi."}, "xs": [{"h": "我们班有二十个同学。", "p": "Wǒmen bān yǒu èrshí ge tóngxué.", "vi": "Lớp chúng tôi có hai mươi bạn."}]},
+{"h": "大学", "p": "dàxué", "m": "Đại học", "pos": "danh từ", "core": 1, "grp": 2, "ex": {"h": "我姐姐在上海上大学。", "p": "Wǒ jiějie zài Shànghǎi shàng dàxué.", "vi": "Chị tôi học đại học ở Thượng Hải."}, "xs": [{"h": "这所大学很有名。", "p": "Zhè suǒ dàxué hěn yǒumíng.", "vi": "Trường đại học này rất nổi tiếng."}]},
+{"h": "帅", "p": "shuài", "m": "Đẹp trai", "pos": "tính từ", "core": 1, "grp": 2, "ex": {"h": "你今天真帅！", "p": "Nǐ jīntiān zhēn shuài!", "vi": "Hôm nay bạn đẹp trai thật!"}, "xs": [{"h": "她男朋友又高又帅。", "p": "Tā nánpéngyou yòu gāo yòu shuài.", "vi": "Bạn trai cô ấy vừa cao vừa đẹp trai."}]},
+{"h": "照片", "p": "zhàopiàn", "m": "Ảnh, tấm ảnh", "pos": "danh từ", "core": 1, "grp": 2, "ex": {"h": "这是我小时候的照片。", "p": "Zhè shì wǒ xiǎo shíhou de zhàopiàn.", "vi": "Đây là ảnh hồi nhỏ của tôi."}, "xs": [{"h": "我们一起照一张照片吧。", "p": "Wǒmen yìqǐ zhào yì zhāng zhàopiàn ba.", "vi": "Chúng ta cùng chụp một tấm ảnh nhé."}]},
+{"h": "抱", "p": "bào", "m": "Bế, ôm", "pos": "động từ", "core": 1, "grp": 2, "ex": {"h": "妈妈抱着孩子。", "p": "Māma bàozhe háizi.", "vi": "Mẹ đang bế con."}, "xs": [{"h": "奶奶抱了抱我。", "p": "Nǎinai bàole bào wǒ.", "vi": "Bà ôm tôi một cái."}]},
+{"h": "电影", "p": "diànyǐng", "m": "Phim, điện ảnh", "pos": "danh từ", "core": 1, "grp": 2, "ex": {"h": "你喜欢看什么电影？", "p": "Nǐ xǐhuan kàn shénme diànyǐng?", "vi": "Bạn thích xem phim gì?"}, "xs": [{"h": "昨天的电影很有意思。", "p": "Zuótiān de diànyǐng hěn yǒu yìsi.", "vi": "Bộ phim hôm qua rất hay."}]},
+{"h": "城市", "p": "chéngshì", "m": "Thành phố", "pos": "danh từ", "core": 1, "grp": 2, "ex": {"h": "河内是一个很美的城市。", "p": "Hénèi shì yí ge hěn měi de chéngshì.", "vi": "Hà Nội là một thành phố rất đẹp."}, "xs": [{"h": "我喜欢小城市。", "p": "Wǒ xǐhuan xiǎo chéngshì.", "vi": "Tôi thích thành phố nhỏ."}]},
+{"h": "好玩", "p": "hǎowán", "m": "Vui, thú vị (để chơi)", "pos": "tính từ", "core": 1, "grp": 2, "ex": {"h": "这个游戏很好玩。", "p": "Zhège yóuxì hěn hǎowán.", "vi": "Trò chơi này rất vui."}, "xs": [{"h": "上海有很多好玩的地方。", "p": "Shànghǎi yǒu hěn duō hǎowán de dìfang.", "vi": "Thượng Hải có nhiều nơi vui chơi."}]},
+{"h": "时候", "p": "shíhou", "m": "Lúc, khi", "pos": "danh từ", "core": 1, "grp": 2, "note": "…的时候 = lúc …; 什么时候 = khi nào", "ex": {"h": "你什么时候回家？", "p": "Nǐ shénme shíhou huí jiā?", "vi": "Khi nào bạn về nhà?"}, "xs": [{"h": "吃饭的时候不要看手机。", "p": "Chīfàn de shíhou búyào kàn shǒujī.", "vi": "Lúc ăn cơm đừng xem điện thoại."}]},
+{"h": "上午", "p": "shàngwǔ", "m": "Buổi sáng (trước trưa)", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "我上午有两节课。", "p": "Wǒ shàngwǔ yǒu liǎng jié kè.", "vi": "Buổi sáng tôi có hai tiết học."}, "xs": [{"h": "明天上午你有空吗？", "p": "Míngtiān shàngwǔ nǐ yǒu kòng ma?", "vi": "Sáng mai bạn rảnh không?"}]},
+{"h": "下午", "p": "xiàwǔ", "m": "Buổi chiều", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "下午三点我们开会。", "p": "Xiàwǔ sān diǎn wǒmen kāihuì.", "vi": "Ba giờ chiều chúng ta họp."}, "xs": [{"h": "星期天下午我常常去游泳。", "p": "Xīngqītiān xiàwǔ wǒ chángcháng qù yóuyǒng.", "vi": "Chiều chủ nhật tôi thường đi bơi."}]},
+{"h": "白天", "p": "báitiān", "m": "Ban ngày", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "白天他工作，晚上学习。", "p": "Báitiān tā gōngzuò, wǎnshang xuéxí.", "vi": "Ban ngày anh ấy làm việc, buổi tối đi học."}, "xs": [{"h": "夏天白天很长。", "p": "Xiàtiān báitiān hěn cháng.", "vi": "Mùa hè ban ngày rất dài."}]},
+{"h": "夜晚", "p": "yèwǎn", "m": "Ban đêm", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "这里的夜晚很安静。", "p": "Zhèlǐ de yèwǎn hěn ānjìng.", "vi": "Ban đêm ở đây rất yên tĩnh."}, "xs": [{"h": "夜晚的城市很漂亮。", "p": "Yèwǎn de chéngshì hěn piàoliang.", "vi": "Thành phố về đêm rất đẹp."}]},
+{"h": "凌晨", "p": "língchén", "m": "Rạng sáng (khoảng 0–5 giờ)", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "他凌晨两点才睡觉。", "p": "Tā língchén liǎng diǎn cái shuìjiào.", "vi": "Hai giờ sáng anh ấy mới đi ngủ."}, "xs": [{"h": "飞机凌晨五点到。", "p": "Fēijī língchén wǔ diǎn dào.", "vi": "Máy bay đến lúc năm giờ sáng."}]},
+{"h": "半夜", "p": "bànyè", "m": "Nửa đêm", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "半夜有人给我打电话。", "p": "Bànyè yǒu rén gěi wǒ dǎ diànhuà.", "vi": "Nửa đêm có người gọi điện cho tôi."}, "xs": [{"h": "孩子半夜醒了。", "p": "Háizi bànyè xǐng le.", "vi": "Đứa trẻ thức giấc lúc nửa đêm."}]},
+{"h": "护士", "p": "hùshi", "m": "Y tá", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "护士让我在这里等一下。", "p": "Hùshi ràng wǒ zài zhèlǐ děng yíxià.", "vi": "Y tá bảo tôi đợi ở đây một chút."}, "xs": [{"h": "我妈妈当了二十年护士。", "p": "Wǒ māma dāngle èrshí nián hùshi.", "vi": "Mẹ tôi làm y tá hai mươi năm."}]},
+{"h": "农民", "p": "nóngmín", "m": "Nông dân", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "他爸爸是农民。", "p": "Tā bàba shì nóngmín.", "vi": "Bố anh ấy là nông dân."}, "xs": [{"h": "农民每天很早起床。", "p": "Nóngmín měitiān hěn zǎo qǐchuáng.", "vi": "Nông dân ngày nào cũng dậy rất sớm."}]},
+{"h": "法官", "p": "fǎguān", "m": "Thẩm phán", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "她想当法官。", "p": "Tā xiǎng dāng fǎguān.", "vi": "Cô ấy muốn làm thẩm phán."}, "xs": [{"h": "法官问了他很多问题。", "p": "Fǎguān wènle tā hěn duō wèntí.", "vi": "Thẩm phán hỏi anh ta rất nhiều câu."}]},
+{"h": "消防员", "p": "xiāofángyuán", "m": "Lính cứu hỏa", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "消防员非常勇敢。", "p": "Xiāofángyuán fēicháng yǒnggǎn.", "vi": "Lính cứu hỏa vô cùng dũng cảm."}, "xs": [{"h": "我弟弟长大以后想当消防员。", "p": "Wǒ dìdi zhǎngdà yǐhòu xiǎng dāng xiāofángyuán.", "vi": "Em trai tôi lớn lên muốn làm lính cứu hỏa."}]},
+{"h": "运动员", "p": "yùndòngyuán", "m": "Vận động viên", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "他是一名足球运动员。", "p": "Tā shì yì míng zúqiú yùndòngyuán.", "vi": "Anh ấy là một cầu thủ bóng đá."}, "xs": [{"h": "运动员每天都要训练。", "p": "Yùndòngyuán měitiān dōu yào xùnliàn.", "vi": "Vận động viên ngày nào cũng phải tập luyện."}]},
+{"h": "厨师", "p": "chúshī", "m": "Đầu bếp", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "这个饭店的厨师做菜很好吃。", "p": "Zhège fàndiàn de chúshī zuò cài hěn hǎochī.", "vi": "Đầu bếp nhà hàng này nấu ăn rất ngon."}, "xs": [{"h": "我叔叔是一个厨师。", "p": "Wǒ shūshu shì yí ge chúshī.", "vi": "Chú tôi là đầu bếp."}]},
+{"h": "司机", "p": "sījī", "m": "Tài xế, lái xe", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "司机，请在这儿停车。", "p": "Sījī, qǐng zài zhèr tíngchē.", "vi": "Bác tài, làm ơn dừng xe ở đây."}, "xs": [{"h": "出租车司机认识这条路。", "p": "Chūzūchē sījī rènshi zhè tiáo lù.", "vi": "Tài xế taxi biết con đường này."}]},
+{"h": "工程师", "p": "gōngchéngshī", "m": "Kỹ sư", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "我哥哥是电脑工程师。", "p": "Wǒ gēge shì diànnǎo gōngchéngshī.", "vi": "Anh tôi là kỹ sư máy tính."}, "xs": [{"h": "这座桥是两个工程师设计的。", "p": "Zhè zuò qiáo shì liǎng ge gōngchéngshī shèjì de.", "vi": "Cây cầu này do hai kỹ sư thiết kế."}]},
+{"h": "作家", "p": "zuòjiā", "m": "Nhà văn", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "我最喜欢的作家是鲁迅。", "p": "Wǒ zuì xǐhuan de zuòjiā shì Lǔ Xùn.", "vi": "Nhà văn tôi thích nhất là Lỗ Tấn."}, "xs": [{"h": "这个作家写了很多书。", "p": "Zhège zuòjiā xiěle hěn duō shū.", "vi": "Nhà văn này đã viết rất nhiều sách."}]},
+{"h": "科学家", "p": "kēxuéjiā", "m": "Nhà khoa học", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "小时候我想当科学家。", "p": "Xiǎo shíhou wǒ xiǎng dāng kēxuéjiā.", "vi": "Hồi nhỏ tôi muốn làm nhà khoa học."}, "xs": [{"h": "科学家们在研究这种病。", "p": "Kēxuéjiāmen zài yánjiū zhè zhǒng bìng.", "vi": "Các nhà khoa học đang nghiên cứu căn bệnh này."}]},
+{"h": "设计师", "p": "shèjìshī", "m": "Nhà thiết kế", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "她是一名服装设计师。", "p": "Tā shì yì míng fúzhuāng shèjìshī.", "vi": "Cô ấy là nhà thiết kế thời trang."}, "xs": [{"h": "设计师给我们看了新房子的图。", "p": "Shèjìshī gěi wǒmen kànle xīn fángzi de tú.", "vi": "Nhà thiết kế cho chúng tôi xem bản vẽ ngôi nhà mới."}]}
+],
+"grammar": [
+{"id": "g1", "title": "是……的: nhấn mạnh người làm / thời gian / cách thức / nơi chốn", "formula": "S + 是 + (người · thời gian · cách thức · nơi chốn) + V + 的",
+ "notes": ["Dùng cho việc ĐÃ xảy ra, khi người nói muốn nhấn mạnh AI làm, KHI NÀO, BẰNG CÁCH NÀO hoặc Ở ĐÂU.", "是 đứng ngay trước phần được nhấn mạnh; 的 đặt ở cuối câu.", "Câu khẳng định có thể lược 是 (我昨天来的), câu phủ định thì không lược được.", "Câu hỏi: 是谁……的？ 是什么时候……的？ 是怎么……的？ 是在哪儿……的？"],
+ "examples": [
+  {"h": "这个蛋糕是妈妈做的。", "p": "Zhège dàngāo shì māma zuò de.", "vi": "Cái bánh kem này là mẹ làm. (nhấn mạnh người làm)"},
+  {"h": "我是坐飞机来的。", "p": "Wǒ shì zuò fēijī lái de.", "vi": "Tôi đến bằng máy bay. (nhấn mạnh cách thức)"},
+  {"h": "他是去年来中国的。", "p": "Tā shì qùnián lái Zhōngguó de.", "vi": "Anh ấy sang Trung Quốc từ năm ngoái. (nhấn mạnh thời gian)"},
+  {"h": "你们是在哪儿认识的？", "p": "Nǐmen shì zài nǎr rènshi de?", "vi": "Các bạn quen nhau ở đâu? (hỏi nơi chốn)"}
+ ]},
+{"id": "g2", "title": "不是……的: phủ định câu nhấn mạnh", "formula": "S + 不是 + (người · thời gian · cách thức) + V + 的",
+ "notes": ["Chỉ phủ định phần được nhấn mạnh, không phủ định cả hành động (việc vẫn đã xảy ra).", "Thường nói tiếp ý đúng: 不是……的，是……的.", "Không dùng 没是……的."],
+ "examples": [
+  {"h": "这本书不是我买的，是朋友送的。", "p": "Zhè běn shū bú shì wǒ mǎi de, shì péngyou sòng de.", "vi": "Cuốn sách này không phải tôi mua, là bạn tặng."},
+  {"h": "我们不是坐出租车来的。", "p": "Wǒmen bú shì zuò chūzūchē lái de.", "vi": "Chúng tôi không đến bằng taxi."},
+  {"h": "她不是昨天到的，是前天到的。", "p": "Tā bú shì zuótiān dào de, shì qiántiān dào de.", "vi": "Cô ấy không phải đến hôm qua, mà là hôm kia."}
+ ]},
+{"id": "g3", "title": "……的时候: lúc …, khi …", "formula": "Thời điểm / Động từ / Chủ ngữ + vị ngữ + 的时候，+ mệnh đề chính",
+ "notes": ["Diễn tả thời gian xảy ra sự việc: lúc …, khi ….", "Đứng đầu câu hoặc sau chủ ngữ; ghép được với giờ, tuổi: 八点的时候, 十八岁的时候.", "Hai việc diễn ra cùng lúc: vế sau hay dùng 在 + V (我睡觉的时候，妈妈在做饭)."],
+ "examples": [
+  {"h": "今天早上八点的时候，我没在家。", "p": "Jīntiān zǎoshang bā diǎn de shíhou, wǒ méi zài jiā.", "vi": "Lúc tám giờ sáng nay, tôi không ở nhà."},
+  {"h": "我十八岁的时候，一个人来到北京。", "p": "Wǒ shíbā suì de shíhou, yí ge rén láidào Běijīng.", "vi": "Năm mười tám tuổi, tôi một mình đến Bắc Kinh."},
+  {"h": "我睡觉的时候，我妈妈在做饭。", "p": "Wǒ shuìjiào de shíhou, wǒ māma zài zuòfàn.", "vi": "Lúc tôi ngủ, mẹ tôi đang nấu cơm."},
+  {"h": "玛丽到学校的时候，下雨了。", "p": "Mǎlì dào xuéxiào de shíhou, xià yǔ le.", "vi": "Lúc Mary đến trường thì trời đổ mưa."},
+  {"h": "王老师工作的时候，她丈夫开车去医院了。", "p": "Wáng lǎoshī gōngzuò de shíhou, tā zhàngfu kāichē qù yīyuàn le.", "vi": "Lúc cô Vương đang làm việc, chồng cô lái xe đi bệnh viện."}
+ ]},
+{"id": "g4", "title": "已经……了: đã … rồi", "formula": "S + 已经 + V / Tính từ + (tân ngữ) + 了  ·  S + 已经 + V + 了 + thời lượng + 了",
+ "notes": ["Báo việc đã hoàn thành hoặc đã đạt tới một trạng thái; cuối câu thường có 了.", "Có thời lượng: 已经学了两年了 = đã học được hai năm (và vẫn đang học).", "Phủ định không dùng 已经, mà dùng 还没(有) + V: 我还没吃饭."],
+ "examples": [
+  {"h": "王老师已经回家了。", "p": "Wáng lǎoshī yǐjīng huí jiā le.", "vi": "Cô Vương đã về nhà rồi."},
+  {"h": "我的身体已经好了。", "p": "Wǒ de shēntǐ yǐjīng hǎo le.", "vi": "Tôi đã khỏe lại rồi."},
+  {"h": "天已经黑了。", "p": "Tiān yǐjīng hēi le.", "vi": "Trời đã tối rồi."},
+  {"h": "他已经在这儿住了三年了。", "p": "Tā yǐjīng zài zhèr zhùle sān nián le.", "vi": "Anh ấy đã sống ở đây ba năm rồi."}
+ ]},
+{"id": "g5", "title": "多长时间 và 两 / 二: hỏi bao lâu, số hai", "formula": "S + V + 了 + 多长时间(了)？ → S + V + 了 + thời lượng (了)",
+ "notes": ["多长时间 hỏi khoảng thời gian; trả lời bằng 两年, 三个月, 一个小时….", "两 dùng trước lượng từ: 两个, 两年, 两张.", "二 dùng khi đếm số, số thứ tự và số nhiều chữ số: 十二, 第二, 二月."],
+ "examples": [
+  {"h": "你等了多长时间？", "p": "Nǐ děngle duō cháng shíjiān?", "vi": "Bạn đã đợi bao lâu?"},
+  {"h": "我坐了两个小时的火车。", "p": "Wǒ zuòle liǎng ge xiǎoshí de huǒchē.", "vi": "Tôi đi tàu hỏa hai tiếng."},
+  {"h": "今天是十二号。", "p": "Jīntiān shì shí'èr hào.", "vi": "Hôm nay là ngày mười hai."}
+ ]},
+{"id": "g6", "title": "一边……一边…… (ôn lại): vừa … vừa …", "formula": "S + 一边 + V1 + 一边 + V2",
+ "notes": ["Hai hành động diễn ra cùng lúc, do cùng một người làm.", "一边 đứng trước mỗi động từ."],
+ "examples": [
+  {"h": "他一边走路一边唱歌。", "p": "Tā yìbiān zǒulù yìbiān chàng gē.", "vi": "Anh ấy vừa đi vừa hát."},
+  {"h": "我们一边喝茶一边聊天。", "p": "Wǒmen yìbiān hē chá yìbiān liáotiān.", "vi": "Chúng tôi vừa uống trà vừa trò chuyện."}
+ ]}
+],
+"sentences": [
+{"h": "我有两个儿子，他们都很帅。", "p": "Wǒ yǒu liǎng ge érzi, tāmen dōu hěn shuài.", "vi": "Tôi có hai con trai, đứa nào cũng đẹp trai."},
+{"h": "在照片上，爸爸在抱两个儿子。", "p": "Zài zhàopiàn shàng, bàba zài bào liǎng ge érzi.", "vi": "Trong ảnh, bố đang bế hai con trai."},
+{"h": "我下个星期才开始工作。", "p": "Wǒ xià ge xīngqī cái kāishǐ gōngzuò.", "vi": "Tuần sau tôi mới bắt đầu đi làm."},
+{"h": "我每天工作都很忙。", "p": "Wǒ měitiān gōngzuò dōu hěn máng.", "vi": "Ngày nào công việc của tôi cũng rất bận."},
+{"h": "今天是我的生日。", "p": "Jīntiān shì wǒ de shēngrì.", "vi": "Hôm nay là sinh nhật tôi."},
+{"h": "我朋友送给我很多生日礼物。", "p": "Wǒ péngyou sòng gěi wǒ hěn duō shēngrì lǐwù.", "vi": "Bạn tôi tặng tôi rất nhiều quà sinh nhật."},
+{"h": "你可以给我你的电话号码吗？", "p": "Nǐ kěyǐ gěi wǒ nǐ de diànhuà hàomǎ ma?", "vi": "Bạn có thể cho tôi số điện thoại của bạn không?"},
+{"h": "你的电话号码是多少？", "p": "Nǐ de diànhuà hàomǎ shì duōshao?", "vi": "Số điện thoại của bạn là bao nhiêu?"},
+{"h": "我晚上九点经常看电影。", "p": "Wǒ wǎnshang jiǔ diǎn jīngcháng kàn diànyǐng.", "vi": "Tôi thường xem phim lúc chín giờ tối."},
+{"h": "这个城市晚上很漂亮，也很好玩。", "p": "Zhège chéngshì wǎnshang hěn piàoliang, yě hěn hǎowán.", "vi": "Thành phố này buổi tối rất đẹp, cũng rất vui."},
+{"h": "她每天晚上常常一边看书一边听音乐。", "p": "Tā měitiān wǎnshang chángcháng yìbiān kàn shū yìbiān tīng yīnyuè.", "vi": "Tối nào cô ấy cũng thường vừa đọc sách vừa nghe nhạc."},
+{"h": "他不想看书，他想看电视。", "p": "Tā bù xiǎng kàn shū, tā xiǎng kàn diànshì.", "vi": "Anh ấy không muốn đọc sách, anh ấy muốn xem tivi."}
+],
+"exercises": [
+{"t": "mcq", "q": "这件衣服是妈妈____我买的。", "o": ["给", "跟", "对"], "a": 0, "exp": "给 + người + V = làm gì cho ai: 妈妈给我买的."},
+{"t": "mcq", "q": "这个菜是谁做____？", "o": ["的", "了", "吗"], "a": 0, "exp": "是谁 + V + 的: hỏi ai là người làm."},
+{"t": "mcq", "q": "我们是____来的。(bằng tàu hỏa)", "o": ["坐火车", "火车坐", "坐火车了"], "a": 0, "exp": "是 + cách thức + V + 的."},
+{"t": "mcq", "q": "Câu nào đúng?", "o": ["他是上个月来的。", "他上个月是来的。", "他是来的上个月。"], "a": 0, "exp": "是 đứng ngay trước phần nhấn mạnh (thời gian), 的 ở cuối."},
+{"t": "mcq", "q": "这封信____我写的，是我姐姐写的。", "o": ["不是", "没是", "没有"], "a": 0, "exp": "Phủ định của 是……的 là 不是……的."},
+{"t": "mcq", "q": "我到家____，爸爸在看报纸。", "o": ["的时候", "时候的", "以前的"], "a": 0, "exp": "Động từ + 的时候 = lúc …."},
+{"t": "mcq", "q": "他二十岁的____去了美国。", "o": ["时候", "时间", "以后的"], "a": 0, "exp": "Số tuổi + 的时候 = năm … tuổi."},
+{"t": "mcq", "q": "我们____吃饭了，你呢？", "o": ["已经", "还", "非常"], "a": 0, "exp": "已经 + V + 了 = đã … rồi."},
+{"t": "mcq", "q": "Câu nào đúng?", "o": ["电影已经开始了。", "电影已经开始。了", "已经电影开始了。"], "a": 0, "exp": "S + 已经 + V + 了."},
+{"t": "mcq", "q": "“Tôi chưa ăn cơm” nói thế nào?", "o": ["我还没吃饭。", "我已经不吃饭。", "我没已经吃饭。"], "a": 0, "exp": "Phủ định của 已经……了 là 还没 + V."},
+{"t": "mcq", "q": "你学游泳学了____？—— 三个月。", "o": ["多长时间", "几点", "什么时候"], "a": 0, "exp": "Hỏi khoảng thời gian dùng 多长时间."},
+{"t": "mcq", "q": "我买了____张电影票。(hai vé)", "o": ["两", "二", "第二"], "a": 0, "exp": "Trước lượng từ dùng 两: 两张."},
+{"t": "mcq", "q": "今天是十____号。(ngày 12)", "o": ["二", "两", "俩"], "a": 0, "exp": "Số nhiều chữ số dùng 二: 十二."},
+{"t": "mcq", "q": "弟弟一边吃饭____看手机。", "o": ["一边", "又", "先"], "a": 0, "exp": "一边 V1 一边 V2."},
+{"t": "mcq", "q": "我的电脑坏了，你能____我看一下吗？", "o": ["帮", "给", "问"], "a": 0, "exp": "帮 + người + V = giúp ai làm gì."},
+{"t": "mcq", "q": "老师，我能____您一个问题吗？", "o": ["问", "接", "送"], "a": 0, "exp": "问 + người + câu hỏi."},
+{"t": "mcq", "q": "妈妈去火车站____奶奶了。(đón)", "o": ["接", "给", "问"], "a": 0, "exp": "接 = đón (người)."},
+{"t": "mcq", "q": "这个公园____好玩，我们下次再来吧。(vô cùng)", "o": ["非常", "已经", "一边"], "a": 0, "exp": "非常 + tính từ = vô cùng …."},
+{"t": "mcq", "q": "你的手机____是多少？", "o": ["号码", "照片", "礼物"], "a": 0, "exp": "Số điện thoại: 手机号码."},
+{"t": "mcq", "q": "学校九月一号____上课。", "o": ["开始", "已经", "介绍"], "a": 0, "exp": "开始 + V = bắt đầu làm gì."},
+{"t": "mcq", "q": "我想____一下我的朋友，他叫大卫。", "o": ["介绍", "认识", "帮"], "a": 0, "exp": "介绍 = giới thiệu."},
+{"t": "mcq", "q": "祝你生日____！", "o": ["快乐", "好玩", "非常"], "a": 0, "exp": "生日快乐 = chúc mừng sinh nhật."},
+{"t": "order", "p": "Zhè zhāng zhàopiàn shì wǒ bàba zhào de.", "vi": "Tấm ảnh này là bố tôi chụp.", "tok": ["这张照片", "是", "我爸爸", "照", "的"], "exp": "是 + người + V + 的."},
+{"t": "order", "p": "Tāmen shì qùnián jiéhūn de.", "vi": "Họ kết hôn vào năm ngoái.", "tok": ["他们", "是", "去年", "结婚", "的"], "exp": "是 + thời gian + V + 的."},
+{"t": "order", "p": "Wǒ bú shì zuò dìtiě lái de.", "vi": "Tôi không đến bằng tàu điện ngầm.", "tok": ["我", "不是", "坐地铁", "来", "的"], "exp": "不是 + cách thức + V + 的."},
+{"t": "order", "p": "Wǒ shàng dàxué de shíhou chángcháng qù túshūguǎn.", "vi": "Hồi học đại học, tôi thường đến thư viện.", "tok": ["我", "上大学", "的时候", "常常", "去图书馆"], "exp": "… 的时候 đứng trước mệnh đề chính."},
+{"t": "order", "p": "Tā wǔ suì de shíhou kāishǐ xué gāngqín.", "vi": "Năm năm tuổi cô ấy bắt đầu học đàn piano.", "tok": ["她", "五岁", "的时候", "开始", "学钢琴"], "exp": "Số tuổi + 的时候 + 开始 + V."},
+{"t": "order", "p": "Huǒchē yǐjīng zǒu le.", "vi": "Tàu hỏa đã đi rồi.", "tok": ["火车", "已经", "走", "了"], "exp": "已经 + V + 了."},
+{"t": "order", "p": "Wǒ yǐjīng děngle bàn ge xiǎoshí le.", "vi": "Tôi đã đợi nửa tiếng rồi.", "tok": ["我", "已经", "等了", "半个小时", "了"], "exp": "已经 + V + 了 + thời lượng + 了."},
+{"t": "order", "p": "Nǐ zài Zhōngguó zhùle duō cháng shíjiān?", "vi": "Bạn đã sống ở Trung Quốc bao lâu?", "tok": ["你", "在中国", "住了", "多长时间"], "exp": "V + 了 + 多长时间."},
+{"t": "order", "p": "Wǒ jiějie yìbiān zuòfàn yìbiān dǎ diànhuà.", "vi": "Chị tôi vừa nấu cơm vừa gọi điện thoại.", "tok": ["我姐姐", "一边", "做饭", "一边", "打电话"], "exp": "一边 V1 一边 V2."},
+{"t": "order", "p": "Qǐng nǐ bāng wǒ ná yíxià bāo.", "vi": "Bạn cầm giúp tôi cái túi một chút nhé.", "tok": ["请你", "帮我", "拿", "一下", "包"], "exp": "帮 + người + V + 一下."},
+{"t": "order", "p": "Wǒ gěi péngyou mǎile yí ge shēngrì dàngāo.", "vi": "Tôi đã mua cho bạn một chiếc bánh sinh nhật.", "tok": ["我", "给朋友", "买了", "一个", "生日蛋糕"], "exp": "给 + người + V."}
+],
+"texts": [
+{"id": "t1", "title": "第一课文：生日礼物", "viTitle": "Bài khóa 1: Quà sinh nhật", "scene": "Một người tặng bạn quà sinh nhật: cuốn sách do chính mình viết.",
+ "lines": [
+  {"s": "A", "h": "生日快乐！这是送给你的！", "p": "Shēngrì kuàilè! Zhè shì sòng gěi nǐ de!", "vi": "Chúc mừng sinh nhật! Cái này tặng bạn!"},
+  {"s": "B", "h": "是什么？是一本书吗？", "p": "Shì shénme? Shì yì běn shū ma?", "vi": "Là gì vậy? Là một quyển sách à?"},
+  {"s": "A", "h": "对，这本书是我写的。", "p": "Duì, zhè běn shū shì wǒ xiě de.", "vi": "Đúng, quyển sách này là tôi viết."},
+  {"s": "B", "h": "太谢谢你了！", "p": "Tài xièxie nǐ le!", "vi": "Cảm ơn bạn nhiều lắm!"}
+ ],
+ "quiz": [
+  {"q": "今天是谁的生日？", "o": ["A", "B", "A 的妈妈"], "a": 1, "exp": "A nói 生日快乐 với B → hôm nay là sinh nhật B."},
+  {"q": "这本书是谁写的？", "o": ["B", "A", "老师"], "a": 1, "exp": "A nói: 这本书是我写的。"}
+ ]},
+{"id": "t2", "title": "第二课文：早上的电话", "viTitle": "Bài khóa 2: Cuộc điện thoại buổi sáng", "scene": "Sáng có người gọi điện đến, con trai đã nghe máy.",
+ "lines": [
+  {"s": "A", "h": "早上有你一个电话。", "p": "Zǎoshang yǒu nǐ yí ge diànhuà.", "vi": "Sáng nay có một cuộc điện thoại của bạn."},
+  {"s": "B", "h": "电话是谁打的？", "p": "Diànhuà shì shéi dǎ de?", "vi": "Điện thoại là ai gọi vậy?"},
+  {"s": "A", "h": "不知道，是儿子接的。", "p": "Bù zhīdào, shì érzi jiē de.", "vi": "Không biết, là con trai nghe máy."},
+  {"s": "B", "h": "好，晚上我问一下儿子。", "p": "Hǎo, wǎnshang wǒ wèn yíxià érzi.", "vi": "Được, tối tôi hỏi con trai một chút."}
+ ],
+ "quiz": [
+  {"q": "电话是谁接的？", "o": ["儿子", "A", "B"], "a": 0, "exp": "A nói: 是儿子接的。"},
+  {"q": "B 什么时候问儿子？", "o": ["早上", "晚上", "中午"], "a": 1, "exp": "B nói: 晚上我问一下儿子。"}
+ ]},
+{"id": "t3", "title": "第三课文：踢足球", "viTitle": "Bài khóa 3: Đá bóng", "scene": "Hai người nói chuyện về sở thích đá bóng.",
+ "lines": [
+  {"s": "A", "h": "你喜欢踢足球吗？", "p": "Nǐ xǐhuan tī zúqiú ma?", "vi": "Bạn có thích đá bóng không?"},
+  {"s": "B", "h": "非常喜欢。", "p": "Fēicháng xǐhuan.", "vi": "Rất thích."},
+  {"s": "A", "h": "你是什么时候开始踢足球的？", "p": "Nǐ shì shénme shíhou kāishǐ tī zúqiú de?", "vi": "Bạn bắt đầu đá bóng từ khi nào?"},
+  {"s": "B", "h": "我十一岁的时候开始踢足球，已经踢了十年了。", "p": "Wǒ shíyī suì de shíhou kāishǐ tī zúqiú, yǐjīng tīle shí nián le.", "vi": "Tôi bắt đầu đá bóng từ năm mười một tuổi, đã đá được mười năm rồi."}
+ ],
+ "quiz": [
+  {"q": "B 几岁开始踢足球？", "o": ["十岁", "十一岁", "二十一岁"], "a": 1, "exp": "B nói: 我十一岁的时候开始踢足球。"},
+  {"q": "B 踢足球踢了多长时间了？", "o": ["十年", "十一年", "一年"], "a": 0, "exp": "B nói: 已经踢了十年了。"}
+ ]},
+{"id": "t4", "title": "第四课文：这个工作是他帮我介绍的", "viTitle": "Bài khóa 4: Công việc này là anh ấy giúp tôi giới thiệu", "scene": "Hai đồng nghiệp nói về thời gian làm việc và người đã giới thiệu công việc.",
+ "lines": [
+  {"s": "A", "h": "你在这儿工作多长时间了？", "p": "Nǐ zài zhèr gōngzuò duō cháng shíjiān le?", "vi": "Bạn làm việc ở đây bao lâu rồi?"},
+  {"s": "B", "h": "已经两年多了，我是2011年来的。", "p": "Yǐjīng liǎng nián duō le, wǒ shì èr líng yī yī nián lái de.", "vi": "Đã hơn hai năm rồi, tôi đến từ năm 2011."},
+  {"s": "A", "h": "你认识谢先生吗？", "p": "Nǐ rènshi Xiè xiānsheng ma?", "vi": "Bạn có quen anh Tạ không?"},
+  {"s": "B", "h": "认识，我们是大学同学，这个工作是他帮我介绍的。", "p": "Rènshi, wǒmen shì dàxué tóngxué, zhège gōngzuò shì tā bāng wǒ jièshào de.", "vi": "Quen chứ, chúng tôi là bạn đại học, công việc này là anh ấy giúp tôi giới thiệu."}
+ ],
+ "quiz": [
+  {"q": "B 在这儿工作多长时间了？", "o": ["一年", "两年多", "十年"], "a": 1, "exp": "B nói: 已经两年多了。"},
+  {"q": "这个工作是谁帮 B 介绍的？", "o": ["谢先生", "B 的老师", "B 的爸爸"], "a": 0, "exp": "这个工作是他（谢先生）帮我介绍的。"},
+  {"q": "B 和谢先生是什么关系？", "o": ["同事", "大学同学", "兄弟"], "a": 1, "exp": "B nói: 我们是大学同学。"}
+ ]}
+],
+"groups": {
+ "1": "Nhóm 1 (bài khóa 1–2): 生日 快乐 给 接 问 晚上 电话 …",
+ "2": "Nhóm 2 (bài khóa 3–4): 已经 长 两 帮 介绍 非常 开始 …",
+ "3": "Mở rộng: các buổi trong ngày",
+ "4": "Mở rộng: nghề nghiệp"
+},
+"homework": [
+ "Viết mỗi từ mới ít nhất 3 lần (chụp hình gửi)",
+ "Đọc lại 4 đoạn văn (第一～第四课文), che pinyin và quay video"
+]
+}]}

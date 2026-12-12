@@ -1445,7 +1445,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
   /* So khớp câu gõ tay: không phân biệt hoa/thường, dấu câu; hiểu dạng viết tắt (isn't = is not, I'm = I am…) */
   const normT = t => { let s = String(t || '').toLowerCase().replace(/[’‘`]/g, "'"); s = s.replace(/\bcan't\b/g, 'can not').replace(/\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/\bshan't\b/g, 'shall not').replace(/n't\b/g, ' not').replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will'); return s.replace(/[.,!?;:"“”]/g, ' ').replace(/\s+/g, ' ').trim(); };
   const GLV = [null, ['🟢', 'Cấp 1 · Cơ bản'], ['🟡', 'Cấp 2 · Trung bình'], ['🔴', 'Cấp 3 · Nâng cao']];
-  const gSets = g => (g.sets || []).concat((window.GMX && window.GMX[g.id]) || []);
+  const gSets = g => { const s = (g.sets || []).concat((window.GMX && window.GMX[g.id]) || []); return window.gmFixSets ? window.gmFixSets(g, s) : s; };
   const lvOf = (g, i) => { const s = gSets(g)[i] || {}; if (s.lv) return s.lv; const t = s.title || ''; if (/lỗi sai|viết lại|phân biệt|xác định|tổng hợp|nâng cao|thử thách/i.test(t)) return 3; if (/điền/i.test(t)) return 2; return i < (g.sets || []).length / 3 ? 1 : 2; };
   const lvOrder = g => gSets(g).map((s, i) => i).sort((x, y) => lvOf(g, x) - lvOf(g, y) || x - y);
   const itemsOf = g => ui.gm.tab === 'mix' ? (ui.gm.mix || []) : (gSets(g)[ui.gm.set] || { items: [] }).items;
@@ -1666,7 +1666,7 @@ RBOOT = true; try { saveResume(); } catch (e) { }
 /* ---------- Bài tập từ vựng tự sinh (vx.js) ---------- */
 if (window.VX) {
   /* Bài tập dùng câu RIÊNG (w.xs hoặc câu đầy đủ trong "Cụm hay gặp"), không lặp câu ví dụ trên thẻ. */
-  const xsEn = w => { if (w.xs && w.xs[0]) return w.xs[0]; const c = (w.coll || []).find(c => c.trim().split(/\s+/).length >= 5 && /[.?!]$/.test(c.trim()) && c.trim() !== String(w.ex || '').trim()); return c ? { en: c.trim(), vi: '' } : null; };
+  const xsEn = w => { const X = window.XSEN && window.XSEN[String(w.w).toLowerCase()]; if (X) return { en: X[0], vi: X[1] }; if (w.xs && w.xs[0]) return w.xs[0]; const c = (w.coll || []).find(c => c.trim().split(/\s+/).length >= 5 && /[.?!]$/.test(c.trim()) && c.trim() !== String(w.ex || '').trim()); return c ? { en: c.trim(), vi: '' } : null; };
   VX.init({ lang: 'en', say: t => speak(t), rerender: () => { if (ui.view === 'vx' || ui.view === 'tp') render(); }, items: () => S.topics.flatMap(tp => tp.words.map(w => ({ id: tp.id + '|' + w.w, grp: tp.id, grpName: tp.name, t: w.w, r: w.ipa || '', m: w.vi, pos: w.pos || '', ex: (xsEn(w) || {}).en || '', exR: '', exM: (xsEn(w) || {}).vi || '', note: '' }))) });
   VIEWS.vx = () => VX.launcher();
 }
