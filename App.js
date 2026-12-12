@@ -64,10 +64,12 @@ const shortTense = t => { const [a, b] = String(t).split(' · '); return b && /^
 const dueTxt = ms => ms < 36e5 ? Math.round(ms / MIN) + ' phút' : ms < 30 * DAY ? Math.round(ms / DAY) + ' ngày' : '1 tháng';
 function streak() { let n = 0, d = today(); if (!S.log[d]) d = addDays(d, -1); while (S.log[d] > 0) { n++; d = addDays(d, -1); } return n; }
 
-function cardsOf(tp) { const out = []; tp.words.forEach(w => { w.srs = w.srs || {}; const ty = ['r', 'p']; if (clozeOf(w)) ty.push('c'); ty.forEach(t => out.push({ tp, w, ty: t, s: w.srs[t] || (w.srs[t] = ns()) })); }); return out; }
+/* Mỗi từ chỉ có MỘT lịch ôn (w.srs.r). Mỗi lần hiện, chọn ngẫu nhiên 1 kiểu: nhận biết, gõ từ, hoặc điền từ vào câu (nếu có câu). Từ mới luôn bắt đầu bằng nhận biết. */
+const pickTy = (w, s) => { if (!s || s.b === 0) return 'r'; const ty = ['r', 'p']; if (clozeOf(w)) ty.push('c'); return ty[Math.floor(Math.random() * ty.length)]; };
+function cardsOf(tp) { return tp.words.map(w => { w.srs = w.srs || {}; const s = w.srs.r || (w.srs.r = ns()); return { tp, w, ty: pickTy(w, s), s }; }); }
 /* Ô đếm từ (giống web tiếng Trung): mỗi từ một trạng thái, gộp từ các thẻ của từ đó. */
 const ST_EN = { n: 'Mới', l: 'Đang học', d: 'Cần ôn', k: 'Đã nhớ' };
-const wSt = w => { const ss = Object.values(w.srs || {}).filter(s => s && s.b > 0); if (!ss.length) return 'n'; if (ss.some(s => SRS.isLearning && SRS.isLearning(s))) return 'l'; if (ss.some(isDue)) return 'd'; return 'k'; }; /* Thẻ đang ở bước học lại luôn tính là Đang học (kể cả khi đã tới giờ), chỉ thẻ ôn dài hạn tới hạn mới là Cần ôn. */
+const wSt = w => { const s = (w.srs || {}).r; if (!s || !(s.b > 0)) return 'n'; if (SRS.isLearning && SRS.isLearning(s)) return 'l'; if (isDue(s)) return 'd'; return 'k'; }; /* Thẻ đang ở bước học lại luôn tính là Đang học (kể cả khi đã tới giờ), chỉ thẻ ôn dài hạn tới hạn mới là Cần ôn. */
 function enStats(tid) {
   const ws = selTopics(tid || 'all').flatMap(t => t.words); if (!ws.length) return ''; const st = ws.map(w => ({ w, s: wSt(w) })), n = k => st.filter(x => x.s === k).length;
   return `<div class="zst"><div><b>${ws.length}</b><span>Tổng số từ</span></div><div><b>${ws.length - n('n')}</b><span>Đã học</span></div><div><b class="g">${n('k')}</b><span>Đã nhớ</span></div><div><b class="r">${n('d')}</b><span>Cần ôn tập</span></div><div class="zbar${ws.length > 150 ? ' sm' : ''}" aria-label="Tiến độ từng từ">${st.map(x => `<i class="${x.s}" title="${esc(x.w.w)} · ${ST_EN[x.s]}"></i>`).join('')}</div><div class="zleg"><span><i class="n"></i>Mới ${n('n')}</span><span><i class="l"></i>Đang học ${n('l')}</span><span><i class="d"></i>Cần ôn ${n('d')}</span><span><i class="k"></i>Đã nhớ ${n('k')}</span></div>${(() => { const ids = new Set(selTopics(tid || 'all').map(t => t.id)), wm = new Map(selTopics(tid || 'all').flatMap(t => t.words.map(w => [t.id + '|' + w.w, w]))), m = (dayRec().memW || []).filter(x => ids.has(x.split('|')[0]) && wm.get(x) && wSt(wm.get(x)) === 'k').length; return `<div class="zday">🧠 Hôm nay đã nhớ <b>${m}</b> từ${m ? '' : ' · bấm Good/Easy khi đã thuộc để tính vào đây'}</div>`; })()}</div>`;
@@ -312,7 +314,7 @@ const defOf = (res, sent) => { const v = sent ? res.v : res; return v === 'yes' 
 const ctr = c => { const rem = Math.max(0, c.queue.length - c.i) + (c.lrn || []).length; if (c.total == null || c.total < rem) c.total = rem + (c.gone || 0); return { rem, total: c.total, done: c.total - rem }; };
 function pull(c, force) {
   c.wait = null; const L = c.lrn || []; if (!L.length) return; L.sort((a, b) => a.due - b.due);
-  if (L[0].due <= Date.now() || force || c.i >= c.queue.length) { c.queue.splice(c.i, 0, L.shift().k); c.done = false; }
+  if (L[0].due <= Date.now() || force || c.i >= c.queue.length) { const k = L.shift().k; if (k.ty && k.w) k.ty = pickTy(k.w, k.s); c.queue.splice(c.i, 0, k); c.done = false; }
 }
 const waitHtml = c => `<div class="prog"><div class="row"><span class="small muted">${c.n} lượt đã chấm</span><span class="sp"></span><button class="btn sm" data-act="endSess">Dừng</button></div></div><div class="panel flash"><div class="ctype">Đang chờ thẻ học lại</div><div class="word" style="font-size:44px" id="wt">${Math.max(0, Math.ceil((c.wait.due - Date.now()) / 1000))}s</div><p class="muted">${c.lrn.length} thẻ sẽ quay lại khi đến giờ (theo Learning steps 1m 10m).</p><button class="btn big" data-act="early">Học sớm</button></div>`;
 setInterval(() => { const c = ui.view === 'cards' ? ui.cs : ui.view === 'sent' ? ui.ss : null; if (!c || !c.wait) return; if (Date.now() >= c.wait.due) { pull(c); render(); } else { const e = $('#wt'); if (e) e.textContent = Math.max(0, Math.ceil((c.wait.due - Date.now()) / 1000)) + 's'; } }, 1000);
@@ -1656,7 +1658,7 @@ function restoreResume() {
   try {
     if (r.tid) ui.tid = r.tid; if (r.stid) ui.stid = r.stid;
     if (r.view === 'cards') {
-      if (!r.cs) return false; const queue = [], find = key => { const tp = S.topics.find(t => t.id === key[0]); return tp && cardsOf(tp).find(c => c.w.w === key[1] && c.ty === key[2]); };
+      if (!r.cs) return false; const queue = [], find = key => { const tp = S.topics.find(t => t.id === key[0]); const c = tp && cardsOf(tp).find(c => c.w.w === key[1]); if (c && c.s.b > 0 && key[2] && (key[2] !== 'c' || clozeOf(c.w))) c.ty = key[2]; return c; };
       r.cs.keys.forEach(k => { const c = find(k); if (c) queue.push(c); });
       const lrn = (r.cs.lrn || []).map(l => { const c = find(l.k); return c && { k: c, due: l.due }; }).filter(Boolean);
       if (!queue.length && !lrn.length) return false;
