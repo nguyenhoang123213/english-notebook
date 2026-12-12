@@ -24,7 +24,7 @@ let S = load();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Không lưu được: bộ nhớ trình duyệt bị chặn hoặc đầy. Hãy xuất sao lưu.'); } }
 const dayRec = () => (S.day[today()] = S.day[today()] || { new: 0, reviews: 0, sent: 0, shadow: 0, ok: 0, hard: 0, miss: 0, dict: 0, journal: 0 });
 const ui = { view: 'home', tid: 'all', cs: null, ss: null, pv: { pi: 0, ipa: true, vi: true, hide: false }, sh: { pi: 0, li: 0, res: null, rec: false, hide: false }, tok: 0, msg: null, open: {}, pick: new Set(), sfilter: '', ipa: { text: '', acc: 'uk', res: null }, nfilter: '', lk: {}, dc: { src: 'p', pi: 0, aid: '', i: 0, res: null, val: '', hint: 0, done: false }, hlTok: 0, hidePlaced: false, onlyNew: false, jr: { mood: '', text: '', open: null }, rp: { off: 0 }, nw: { id: null, mode: 'all', open: {}, paste: false } };
-const selTopics = tid => tid === 'all' ? S.topics : S.topics.filter(t => t.id === tid);
+const selTopics = tid => tid === 'all' ? S.topics : /^mix:/.test(tid || '') ? (ids => S.topics.filter(t => ids.indexOf(t.id) >= 0))(tid.slice(4).split(',')) : S.topics.filter(t => t.id === tid);
 
 /* ---------- Tiện ích: so khớp, khoảng cách, diff ---------- */
 const nz = s => String(s).toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -219,7 +219,7 @@ async function fillIpa() {
 /* ---------- Giao diện chung ---------- */
 const VIEWS = {};
 function nav() {
-  const c = counts(), G = [['IELTS Master', [['dash', '🏠', 'Dashboard', 0], ['path', '🧭', 'Lộ trình', 0], ['mt', '🧪', 'Luyện đề tổng hợp', 0], ['enb', '📒', 'Sổ lỗi', Object.values(S.enb || {}).filter(e => !e.mastered).length]]], ['4 kỹ năng IELTS', [['il', '🎧', 'Listening', 0], ['ir', '📖', 'Reading', 0], ['iw', '✍️', 'Writing', 0], ['is', '🎤', 'Speaking', 0]]], ['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Thẻ', c.cards], ['gm', '📐', 'Ngữ pháp', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['talk', '💬', 'Nói với AI', 0], ['shadow', '🗣️', 'Shadowing', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
+  const c = counts(), G = [['IELTS Master', [['dash', '🏠', 'Dashboard', 0], ['path', '🧭', 'Lộ trình', 0], ['mt', '🧪', 'Luyện đề tổng hợp', 0], ['enb', '📒', 'Sổ lỗi', Object.values(S.enb || {}).filter(e => !e.mastered).length]]], ['4 kỹ năng IELTS', [['il', '🎧', 'Listening', 0], ['ir', '📖', 'Reading', 0], ['iw', '✍️', 'Writing', 0], ['is', '🎤', 'Speaking', 0]]], ['Học', [['home', '🏠', 'Chủ đề', 0], ['cards', '🃏', 'Ôn tập Flashcards', c.cards], ['gm', '📐', 'Ngữ pháp', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện kỹ năng', [['lt', '🎧', 'Nghe chép', 0], ['talk', '💬', 'Nói với AI', 0], ['shadow', '🗣️', 'Shadowing', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '📒', 'Đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
   $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
@@ -271,8 +271,9 @@ function startCards(tid, extra) {
 }
 VIEWS.cards = () => {
   if (!S.topics.length) return empty('Hãy nhập từ vựng trước khi học thẻ.');
-  const c = ui.cs; if (ui.tid !== 'all' && !S.topics.some(t => t.id === ui.tid && t.words.length)) ui.tid = 'all';
+  const c = ui.cs; if (ui.tid !== 'all' && !/^mix:/.test(ui.tid || '') && !S.topics.some(t => t.id === ui.tid && t.words.length)) ui.tid = 'all';
   if (!c || c.empty && !c.show) {
+    if (window.fcHome) return fcHome();
     const q = cardQueue(ui.tid), nd = q.due.length, nf = q.fresh.length;
     return `<h1>Thẻ từ vựng</h1><p class="muted" style="margin-top:0">Học ngắt quãng: thẻ nhớ tốt sẽ xuất hiện thưa dần do thuật toán FSRS (ts-fsrs) tính riêng cho từng thẻ. Thẻ mới đi qua các bước 1m, 10m; mỗi thẻ có 4 nút Again, Hard, Good, Easy kèm thời gian gặp lại dự kiến. Mỗi từ có thẻ nhận biết (Anh sang Việt), thẻ gõ từ (Việt sang Anh) và thẻ điền từ vào câu.</p>
     ${enStats(ui.tid)}<div class="panel"><div class="row">${topicSelect()}</div><div class="grid g4" style="margin:14px 0"><div class="stat"><b>${nd}</b><span>thẻ đến hạn ôn</span></div><div class="stat"><b>${nf}</b><span>thẻ mới hôm nay</span></div><div class="stat"><b>${q.totalNew - nf}</b><span>thẻ mới còn lại</span></div></div>

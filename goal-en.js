@@ -44,7 +44,7 @@
   const wrap = (v, fn) => { const b = VIEWS[v]; if (b) VIEWS[v] = function () { return fn(b.apply(this, arguments)); }; };
   wrap('home', h => { const i = h.indexOf('<div class="grid g4"'); return i < 0 ? msnBoxEn() + h : h.slice(0, i) + msnBoxEn() + h.slice(i); });
   wrap('dash', h => after(h, '</p>', msnBoxEn()));
-  wrap('cards', h => { const c = ui.cs; if (!c || c.empty && !c.show) return after(h, '<h1>Thẻ từ vựng</h1>', msnBoxEn(ui.tid)); if (c.done && c.msn) return h + msnBoxEn(ui.tid); return h; });
+  wrap('cards', h => { const c = ui.cs; if (!c || c.empty && !c.show) return after(h, h.indexOf('<h1>Ôn tập Flashcards</h1>') >= 0 ? '<h1>Ôn tập Flashcards</h1>' : '<h1>Thẻ từ vựng</h1>', msnBoxEn(ui.tid)); if (c.done && c.msn) return h + msnBoxEn(ui.tid); return h; });
 
   const css = document.createElement('style');
   css.textContent = [
