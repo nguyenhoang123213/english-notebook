@@ -65,7 +65,9 @@ const dueTxt = ms => ms < 36e5 ? Math.round(ms / MIN) + ' phút' : ms < 30 * DAY
 function streak() { let n = 0, d = today(); if (!S.log[d]) d = addDays(d, -1); while (S.log[d] > 0) { n++; d = addDays(d, -1); } return n; }
 
 /* Mỗi từ chỉ có MỘT lịch ôn (w.srs.r). Mỗi lần hiện, chọn ngẫu nhiên 1 kiểu: nhận biết, gõ từ, hoặc điền từ vào câu (nếu có câu). Từ mới luôn bắt đầu bằng nhận biết. */
-const pickTy = (w, s) => { if (!s || s.b === 0) return 'r'; const ty = ['r', 'p']; if (clozeOf(w)) ty.push('c'); return ty[Math.floor(Math.random() * ty.length)]; };
+/* Kiểu thẻ: phải lật đúng thẻ nhận biết (Hard/Good/Easy) đủ OKR lần thì mới xáo sang gõ từ / điền câu, để không phải điền một từ mới chỉ nhớ mang máng. */
+const OKR = 5, okR = s => (s && s.okR) || 0;
+const pickTy = (w, s) => { if (!s || s.b === 0 || okR(s) < OKR) return 'r'; const ty = ['r', 'p']; if (clozeOf(w)) ty.push('c'); return ty[Math.floor(Math.random() * ty.length)]; };
 function cardsOf(tp) { return tp.words.map(w => { w.srs = w.srs || {}; const s = w.srs.r || (w.srs.r = ns()); return { tp, w, ty: pickTy(w, s), s }; }); }
 /* Ô đếm từ (giống web tiếng Trung): mỗi từ một trạng thái, gộp từ các thẻ của từ đó. */
 const ST_EN = { n: 'Mới', l: 'Đang học', d: 'Cần ôn', k: 'Đã nhớ' };
@@ -615,7 +617,7 @@ function advance(c, g, kind) {
   const k = c.queue[c.i]; let p = c.pv && c.pv.k === k ? c.pv.p : null;
   if (!p || Date.now() - p.now > 60000) p = SRS.preview(k.s, new Date()); /* ôn muộn/để lâu: tính lại theo giờ thật lúc bấm */
   applyGrade(k.s, g, kind, p); if (kind === 'sent' && g >= 2) { S.placed = S.placed || {}; (k.q.uses || []).forEach(u => { S.placed[k.tp.id + '|' + u.toLowerCase()] = today(); }); save(); }
-  if (kind === 'card') { const d = dayRec(), wk = k.tp.id + '|' + k.w.w; d.memW = d.memW || []; d.ansW = d.ansW || []; if (d.ansW.indexOf(wk) < 0) d.ansW.push(wk); { let rm = 0; for (let j = c.queue.length - 1; j > c.i; j--) { const x = c.queue[j]; if (x !== k && x.w === k.w && !SRS.isLearning(x.s)) { c.queue.splice(j, 1); rm++; } } if (rm && c.total != null) c.total -= rm; } { const j = d.memW.indexOf(wk), ms = c.memS = c.memS || [], q = ms.indexOf(wk); if (wSt(k.w) === 'k' && g >= 2) { if (j < 0) d.memW.push(wk); if (q < 0) ms.push(wk); } else { if (j >= 0) d.memW.splice(j, 1); if (q >= 0) ms.splice(q, 1); } } save(); }
+  if (kind === 'card') { if (k.ty === 'r' && g >= 2) k.s.okR = okR(k.s) + 1; const d = dayRec(), wk = k.tp.id + '|' + k.w.w; d.memW = d.memW || []; d.ansW = d.ansW || []; if (d.ansW.indexOf(wk) < 0) d.ansW.push(wk); { let rm = 0; for (let j = c.queue.length - 1; j > c.i; j--) { const x = c.queue[j]; if (x !== k && x.w === k.w && !SRS.isLearning(x.s)) { c.queue.splice(j, 1); rm++; } } if (rm && c.total != null) c.total -= rm; } { const j = d.memW.indexOf(wk), ms = c.memS = c.memS || [], q = ms.indexOf(wk); if (wSt(k.w) === 'k' && g >= 2) { if (j < 0) d.memW.push(wk); if (q < 0) ms.push(wk); } else { if (j >= 0) d.memW.splice(j, 1); if (q >= 0) ms.splice(q, 1); } } save(); }
   c.n++; if (g === 1) c.again++; c.lrn = c.lrn || []; if (SRS.isLearning(k.s)) c.lrn.push({ k, due: k.s.due });
   c.i++; c.res = null; c.val = ''; c.flipped = false; c.pv = null; pull(c); if (c.i >= c.queue.length && !c.wait) c.done = true; render();
 }
@@ -1658,7 +1660,7 @@ function restoreResume() {
   try {
     if (r.tid) ui.tid = r.tid; if (r.stid) ui.stid = r.stid;
     if (r.view === 'cards') {
-      if (!r.cs) return false; const queue = [], find = key => { const tp = S.topics.find(t => t.id === key[0]); const c = tp && cardsOf(tp).find(c => c.w.w === key[1]); if (c && c.s.b > 0 && key[2] && (key[2] !== 'c' || clozeOf(c.w))) c.ty = key[2]; return c; };
+      if (!r.cs) return false; const queue = [], find = key => { const tp = S.topics.find(t => t.id === key[0]); const c = tp && cardsOf(tp).find(c => c.w.w === key[1]); if (c && c.s.b > 0 && okR(c.s) >= OKR && key[2] && (key[2] !== 'c' || clozeOf(c.w))) c.ty = key[2]; return c; };
       r.cs.keys.forEach(k => { const c = find(k); if (c) queue.push(c); });
       const lrn = (r.cs.lrn || []).map(l => { const c = find(l.k); return c && { k: c, due: l.due }; }).filter(Boolean);
       if (!queue.length && !lrn.length) return false;
