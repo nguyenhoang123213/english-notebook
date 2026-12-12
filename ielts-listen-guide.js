@@ -115,7 +115,7 @@
     try { localStorage.setItem('il.cat', b.dataset.ilcat); } catch (x) { }
     render(); var p = D.querySelector('.ilc-pane'); if (p && innerWidth < 900) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  D.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('ilg')) { try { localStorage.setItem(KEY, e.target.open ? '1' : '0'); } catch (x) { } } }, true);
+  D.addEventListener('toggle', function (e) { if (e.target.classList && e.target.classList.contains('ilg')) { try { localStorage.setItem(e.target.dataset.k || KEY, e.target.open ? '1' : '0'); } catch (x) { } } }, true);
   D.addEventListener('input', function (e) {
     if (!e.target.dataset || e.target.dataset.ilg !== 'calc') return;
     var v = e.target.value.trim(), o = D.getElementById('ilgOut'), n = Math.round(+v); if (!o) return;
