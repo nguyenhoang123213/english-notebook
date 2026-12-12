@@ -73,10 +73,14 @@ function enStats(tid) {
   return `<div class="zst"><div><b>${ws.length}</b><span>Tổng số từ</span></div><div><b>${ws.length - n('n')}</b><span>Đã học</span></div><div><b class="g">${n('k')}</b><span>Đã nhớ</span></div><div><b class="r">${n('d')}</b><span>Cần ôn tập</span></div><div class="zbar${ws.length > 150 ? ' sm' : ''}" aria-label="Tiến độ từng từ">${st.map(x => `<i class="${x.s}" title="${esc(x.w.w)} · ${ST_EN[x.s]}"></i>`).join('')}</div><div class="zleg"><span><i class="n"></i>Mới ${n('n')}</span><span><i class="l"></i>Đang học ${n('l')}</span><span><i class="d"></i>Cần ôn ${n('d')}</span><span><i class="k"></i>Đã nhớ ${n('k')}</span></div>${(() => { const ids = new Set(selTopics(tid || 'all').map(t => t.id)), m = (dayRec().memW || []).filter(x => ids.has(x.split('|')[0])).length; return `<div class="zday">🧠 Hôm nay đã nhớ <b>${m}</b> từ${m ? '' : ' · bấm Good/Easy khi đã thuộc để tính vào đây'}</div>`; })()}</div>`;
 }
 function cardQueue(tid, extra = 0) {
-  const due = [], newR = [], newO = [];
-  selTopics(tid).forEach(tp => cardsOf(tp).forEach(c => { if (c.s.b > 0) { if (isDue(c.s)) due.push(c); } else if (c.ty === 'r') newR.push(c); else if (c.w.srs.r.b > 0) newO.push(c); }));
-  const budget = Math.max(0, S.settings.newPerDay - (dayRec().new || 0)) + extra;
-  return { due: shuffle(due), fresh: [...newO, ...newR].slice(0, budget), totalNew: newO.length + newR.length };
+  /* Mỗi từ có nhiều thẻ (nhận biết, gõ từ, điền câu). Giống Anki "bury siblings": mỗi phiên chỉ lấy MỘT thẻ cho mỗi từ,
+     và từ nào đã chấm hôm nay thì các thẻ còn lại của nó để sang hôm sau (trừ thẻ đang ở bước học lại). */
+  const due = [], newR = [], newO = [], ans = new Set(dayRec().ansW || []), lrn = s => !!(SRS.isLearning && SRS.isLearning(s)), wk = c => c.tp.id + '|' + c.w.w;
+  selTopics(tid).forEach(tp => cardsOf(tp).forEach(c => { const busy = ans.has(wk(c)) && !lrn(c.s); if (busy) return; if (c.s.b > 0) { if (isDue(c.s)) due.push(c); } else if (c.ty === 'r') newR.push(c); else if (c.w.srs.r.b > 0) newO.push(c); }));
+  const budget = Math.max(0, S.settings.newPerDay - (dayRec().new || 0)) + extra, seen = new Set();
+  const one = c => { const k = wk(c), L = lrn(c.s); if (!L && seen.has(k)) return false; seen.add(k); return true; };
+  const d = shuffle(due).sort((a, b) => lrn(b.s) - lrn(a.s)).filter(one), f = [...newO, ...newR].filter(one);
+  return { due: d, fresh: f.slice(0, budget), totalNew: f.length };
 }
 const sentsOf = tp => tp.sentences.map(s => (s.srs = s.srs || ns(), { tp, q: s, s: s.srs }));
 function sentQueue(tid, extra = 0) {
@@ -608,7 +612,7 @@ function advance(c, g, kind) {
   const k = c.queue[c.i]; let p = c.pv && c.pv.k === k ? c.pv.p : null;
   if (!p || Date.now() - p.now > 60000) p = SRS.preview(k.s, new Date()); /* ôn muộn/để lâu: tính lại theo giờ thật lúc bấm */
   applyGrade(k.s, g, kind, p); if (kind === 'sent' && g >= 2) { S.placed = S.placed || {}; (k.q.uses || []).forEach(u => { S.placed[k.tp.id + '|' + u.toLowerCase()] = today(); }); save(); }
-  if (kind === 'card') { const d = dayRec(), wk = k.tp.id + '|' + k.w.w; d.memW = d.memW || []; if (g >= 3 && !SRS.isLearning(k.s)) { if (d.memW.indexOf(wk) < 0) { d.memW.push(wk); c.memNew = (c.memNew || 0) + 1; } } else if (g === 1) { const j = d.memW.indexOf(wk); if (j >= 0) d.memW.splice(j, 1); } save(); }
+  if (kind === 'card') { const d = dayRec(), wk = k.tp.id + '|' + k.w.w; d.memW = d.memW || []; d.ansW = d.ansW || []; if (d.ansW.indexOf(wk) < 0) d.ansW.push(wk); { let rm = 0; for (let j = c.queue.length - 1; j > c.i; j--) { const x = c.queue[j]; if (x !== k && x.w === k.w && !SRS.isLearning(x.s)) { c.queue.splice(j, 1); rm++; } } if (rm && c.total != null) c.total -= rm; } if (g >= 3 && !SRS.isLearning(k.s)) { if (d.memW.indexOf(wk) < 0) { d.memW.push(wk); c.memNew = (c.memNew || 0) + 1; } } else if (g === 1) { const j = d.memW.indexOf(wk); if (j >= 0) d.memW.splice(j, 1); } save(); }
   c.n++; if (g === 1) c.again++; c.lrn = c.lrn || []; if (SRS.isLearning(k.s)) c.lrn.push({ k, due: k.s.due });
   c.i++; c.res = null; c.val = ''; c.flipped = false; c.pv = null; pull(c); if (c.i >= c.queue.length && !c.wait) c.done = true; render();
 }
