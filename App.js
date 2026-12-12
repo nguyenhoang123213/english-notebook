@@ -65,6 +65,13 @@ const dueTxt = ms => ms < 36e5 ? Math.round(ms / MIN) + ' phút' : ms < 30 * DAY
 function streak() { let n = 0, d = today(); if (!S.log[d]) d = addDays(d, -1); while (S.log[d] > 0) { n++; d = addDays(d, -1); } return n; }
 
 function cardsOf(tp) { const out = []; tp.words.forEach(w => { w.srs = w.srs || {}; const ty = ['r', 'p']; if (clozeOf(w)) ty.push('c'); ty.forEach(t => out.push({ tp, w, ty: t, s: w.srs[t] || (w.srs[t] = ns()) })); }); return out; }
+/* Ô đếm từ (giống web tiếng Trung): mỗi từ một trạng thái, gộp từ các thẻ của từ đó. */
+const ST_EN = { n: 'Mới', l: 'Đang học', d: 'Cần ôn', k: 'Đã nhớ' };
+const wSt = w => { const ss = Object.values(w.srs || {}).filter(s => s && s.b > 0); if (!ss.length) return 'n'; if (ss.some(isDue)) return 'd'; if (ss.some(s => SRS.isLearning && SRS.isLearning(s))) return 'l'; return 'k'; };
+function enStats(tid) {
+  const ws = selTopics(tid || 'all').flatMap(t => t.words); if (!ws.length) return ''; const st = ws.map(w => ({ w, s: wSt(w) })), n = k => st.filter(x => x.s === k).length;
+  return `<div class="zst"><div><b>${ws.length}</b><span>Tổng số từ</span></div><div><b>${ws.length - n('n')}</b><span>Đã học</span></div><div><b class="g">${n('k')}</b><span>Đã nhớ</span></div><div><b class="r">${n('d')}</b><span>Cần ôn tập</span></div><div class="zbar${ws.length > 150 ? ' sm' : ''}" aria-label="Tiến độ từng từ">${st.map(x => `<i class="${x.s}" title="${esc(x.w.w)} · ${ST_EN[x.s]}"></i>`).join('')}</div><div class="zleg"><span><i class="n"></i>Mới ${n('n')}</span><span><i class="l"></i>Đang học ${n('l')}</span><span><i class="d"></i>Cần ôn ${n('d')}</span><span><i class="k"></i>Đã nhớ ${n('k')}</span></div></div>`;
+}
 function cardQueue(tid, extra = 0) {
   const due = [], newR = [], newO = [];
   selTopics(tid).forEach(tp => cardsOf(tp).forEach(c => { if (c.s.b > 0) { if (isDue(c.s)) due.push(c); } else if (c.ty === 'r') newR.push(c); else if (c.w.srs.r.b > 0) newO.push(c); }));
@@ -264,7 +271,7 @@ VIEWS.cards = () => {
   if (!c || c.empty && !c.show) {
     const q = cardQueue(ui.tid), nd = q.due.length, nf = q.fresh.length;
     return `<h1>Thẻ từ vựng</h1><p class="muted" style="margin-top:0">Học ngắt quãng: thẻ nhớ tốt sẽ xuất hiện thưa dần do thuật toán FSRS (ts-fsrs) tính riêng cho từng thẻ. Thẻ mới đi qua các bước 1m, 10m; mỗi thẻ có 4 nút Again, Hard, Good, Easy kèm thời gian gặp lại dự kiến. Mỗi từ có thẻ nhận biết (Anh sang Việt), thẻ gõ từ (Việt sang Anh) và thẻ điền từ vào câu.</p>
-    <div class="panel"><div class="row">${topicSelect()}</div><div class="grid g4" style="margin:14px 0"><div class="stat"><b>${nd}</b><span>thẻ đến hạn ôn</span></div><div class="stat"><b>${nf}</b><span>thẻ mới hôm nay</span></div><div class="stat"><b>${q.totalNew - nf}</b><span>thẻ mới còn lại</span></div></div>
+    ${enStats(ui.tid)}<div class="panel"><div class="row">${topicSelect()}</div><div class="grid g4" style="margin:14px 0"><div class="stat"><b>${nd}</b><span>thẻ đến hạn ôn</span></div><div class="stat"><b>${nf}</b><span>thẻ mới hôm nay</span></div><div class="stat"><b>${q.totalNew - nf}</b><span>thẻ mới còn lại</span></div></div>
     ${nd + nf ? `<button class="btn pri big" data-act="startCards" data-tid="${ui.tid}">▶ Bắt đầu (${nd + nf} thẻ)</button>` : `<p>🎉 Hôm nay bạn đã xong phần ôn của chủ đề này.</p>`}${q.totalNew > nf ? ` <button class="btn big" data-act="more">+10 thẻ mới</button>` : ''}</div>`;
   }
   if (c.wait) return waitHtml(c);
@@ -285,7 +292,7 @@ VIEWS.cards = () => {
   let btns = '';
   if (!typed) btns = c.flipped ? gradeBtns(c, k, optsOf(), true) : `<div style="margin-top:18px"><button class="btn pri big" data-act="flip">Hiện đáp án (Space)</button></div>`;
   else if (c.res) btns = gradeBtns(c, k, optsOf(), true);
-  return `${head}<div class="panel flash">${body}${btns}</div><p class="small muted" style="text-align:center">Phím tắt: Space hoặc Enter để lật hoặc kiểm tra, 1 đến 4 để chấm.</p>`;
+  return `${head}${enStats(k.tp.id && ui.tid !== 'all' ? ui.tid : 'all')}<div class="panel flash">${body}${btns}</div><p class="small muted" style="text-align:center">Phím tắt: Space hoặc Enter để lật hoặc kiểm tra, 1 đến 4 để chấm.</p>`;
 };
 const typedForm = c => c.res ? `<input type="text" id="ans" value="${esc(c.val)}" disabled aria-label="Câu trả lời">` : `<div class="row" style="justify-content:center"><input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:360px" aria-label="Gõ đáp án"><button class="btn pri" data-act="check">Kiểm tra (Enter)</button></div>`;
 const resultHtml = (c, ans, w) => `<div class="res ${c.res}"><b>${c.res === 'yes' ? '✔ Chính xác' : c.res === 'near' ? '≈ Gần đúng, sai chính tả' : '✘ Chưa đúng'}</b><br>Đáp án: <b>${esc(ans)}</b> ${w.ipa ? `<span class="ipa">/${esc(w.ipa)}/</span>` : ''} ${spk(w.w)}<br><span class="muted">${esc(w.vi)}</span>${w.ex ? `<br><span class="small">${esc(w.ex)}</span>` : ''}</div>`;
