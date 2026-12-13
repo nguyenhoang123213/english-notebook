@@ -1,0 +1,101 @@
+{"format": "len-trinh-pack", "version": 1, "grammar": [{"id": "gm-relative", "title": "Relative Clauses", "vi": "Mệnh đề quan hệ", "band": "B1–C1",
+"intro": "Mệnh đề quan hệ (mệnh đề tính ngữ): định nghĩa, mệnh đề xác định và không xác định, các đại từ quan hệ who, whom, whose, which, that, where, when, why, giới từ trong mệnh đề quan hệ, lượng từ + whom/which, và ba cách rút gọn: phân từ (V-ing / V3), to V, cụm danh từ hoặc tính từ.",
+"theory": [
+{"t": "h", "x": "1. Định nghĩa"},
+{"t": "p", "x": "<b>Mệnh đề quan hệ</b> (relative clause), còn gọi là <b>mệnh đề tính ngữ</b> (adjective clause), là một mệnh đề phụ thuộc bắt đầu bằng <b>đại từ quan hệ</b> (who, which, that, where…), dùng để bổ nghĩa cho danh từ hoặc cả mệnh đề đứng trước nó."},
+{"t": "p", "x": "Đại từ quan hệ làm <b>hai việc cùng lúc</b>: vừa là <b>đại từ</b> (thay cho danh từ phía trước để khỏi lặp), vừa là <b>liên từ</b> (nối mệnh đề chính với mệnh đề quan hệ)."},
+{"t": "form", "lines": ["Danh từ + đại từ quan hệ (who / which / that…) + phần còn lại của mệnh đề", "Mệnh đề quan hệ đứng NGAY SAU danh từ mà nó bổ nghĩa"], "ex": [["The woman is a doctor. She lives next door.", "Người phụ nữ đó là bác sĩ. Bà ấy sống ở nhà bên."], ["The woman who lives next door is a doctor.", "Người phụ nữ sống ở nhà bên là bác sĩ. (who thay cho She và nối hai câu)"]]},
+{"t": "h", "x": "2. Phân loại: xác định và không xác định"},
+{"t": "p", "x": "Xét theo vai trò thêm thông tin, mệnh đề quan hệ chia thành hai loại: <b>xác định</b> (defining) và <b>không xác định</b> (non-defining)."},
+{"t": "cmp", "head": ["Loại", "Đặc điểm", "Ví dụ"], "rows": [
+["Xác định (defining)", "Thông tin cần thiết", ["Cho biết cụ thể danh từ phía trước là <b>đối tượng nào</b>. Bỏ mệnh đề đi thì câu không đủ nghĩa.", "They're the people who want to buy our house.", "Họ là những người muốn mua nhà chúng tôi."]],
+["Không xác định (non-defining)", "Thông tin phụ", ["Danh từ phía trước <b>đã cụ thể</b> (tên riêng, “my mother”…); mệnh đề chỉ thêm thông tin. Bỏ đi câu vẫn đủ nghĩa.", "Clare, who I work with, is doing the London marathon this year.", "Clare, người tôi làm việc cùng, sẽ chạy marathon London năm nay."]]
+]},
+{"t": "tbl", "head": ["Tiêu chí", "Xác định", "Không xác định"], "rows": [
+["Dấu phẩy", "Không ngăn cách với mệnh đề chính", "Ngăn cách bằng dấu phẩy (hai bên)"],
+["Lược bỏ đại từ quan hệ", "Được bỏ khi đại từ làm <b>tân ngữ</b> (nhất là văn nói): They’re the people she met at Jon’s party.", "<b>Không</b> được bỏ: ✘ Clare, I work with, is…"],
+["Dùng that", "Được: that thay cho who / whom / which (hay dùng trong văn nói)", "<b>Không</b> dùng that: ✘ Allen, that scored three goals…"]
+]},
+{"t": "ex", "en": "These are the flights which/that have been cancelled.", "vi": "Đó là những chuyến bay đã bị huỷ. (xác định → which hoặc that đều được)", "no": null},
+{"t": "ex", "en": "Allen, who scored three goals in the first game, was the only player to perform well.", "vi": "Allen, người ghi ba bàn ở trận đầu, là cầu thủ duy nhất chơi tốt. (không xác định → chỉ who)", "no": "Allen, that scored three goals in the first game, …"},
+{"t": "note", "k": "tip", "x": "<b>Cùng một mệnh đề có thể là xác định hoặc không xác định, tuỳ ngữ cảnh.</b> <i>His brother who works at the supermarket is a friend of mine.</i> (không phẩy: anh ấy có <b>nhiều</b> anh trai, cần nói rõ là người làm ở siêu thị) · <i>His brother, who works at the supermarket, is a friend of mine.</i> (có phẩy: anh ấy chỉ có <b>một</b> anh trai, thông tin siêu thị chỉ là thêm vào)."},
+{"t": "h", "x": "3. Các đại từ quan hệ"},
+{"t": "h3", "x": "3.1. Làm chủ ngữ hay tân ngữ của mệnh đề quan hệ"},
+{"t": "p", "x": "Đại từ quan hệ có thể là <b>chủ ngữ</b> hoặc <b>tân ngữ</b> của mệnh đề quan hệ. Mẹo: tách lại thành câu đơn để xem danh từ đứng ở vị trí nào."},
+{"t": "ex", "en": "They’re the people who/that bought our house.", "vi": "Họ là những người đã mua nhà chúng tôi. → The people bought the house: the people là chủ ngữ.", "no": null},
+{"t": "ex", "en": "Here are some cells which/that the researcher has identified.", "vi": "Đây là một số tế bào mà nhà nghiên cứu đã xác định. → The researcher has identified some cells: some cells là tân ngữ.", "no": null},
+{"t": "note", "k": "warn", "x": "Đại từ quan hệ đã thay cho danh từ rồi, nên <b>không lặp lại</b> danh từ hay đại từ nhân xưng trong mệnh đề quan hệ nữa. Làm chủ ngữ: ✔ <i>She’s the lady who lent me her phone.</i> ✘ <i>…the lady who she lent me…</i> · Làm tân ngữ: ✔ <i>…the place which Phil recommended.</i> ✘ <i>…the place which Phil recommended it.</i>"},
+{"t": "ex", "en": "There are now only two schools that actually teach Latin.", "vi": "Hiện chỉ còn hai trường thực sự dạy tiếng Latin. (that là chủ ngữ của teach)", "no": null},
+{"t": "h3", "x": "3.2. Bảng các đại từ quan hệ"},
+{"t": "cmp", "head": ["Đại từ", "Cách dùng", "Ví dụ"], "rows": [
+["Who", "Người (đôi khi con vật)", ["Làm <b>chủ ngữ</b> hoặc <b>tân ngữ</b>, thay cho danh từ chỉ người, nhóm người.", "The couple sent a present to their daughter, who lives in South Africa.", "Cặp đôi gửi quà cho con gái họ, người đang sống ở Nam Phi.", "George is a person who I admire very much.", "George là người tôi rất ngưỡng mộ."]],
+["Whom", "Người, làm tân ngữ (trang trọng)", ["Thay cho who khi làm <b>tân ngữ</b>, dùng trong văn trang trọng. <b>Sau giới từ chỉ dùng whom</b>, không dùng who.", "He took out a photo of his son, whom he adores.", "Anh ta lấy ra bức ảnh con trai, người anh ta rất yêu quý.", "The boy about whom I was telling you no longer attends my school.", "Cậu bé mà tôi đã kể với bạn không học ở trường tôi nữa. (= The boy who I was telling you about…)"]],
+["Whose", "Sở hữu", ["Đứng sau danh từ, thay cho tính từ sở hữu (his, her, its, their). <b>Whose + danh từ</b> làm chủ ngữ hoặc tân ngữ. Thường dùng cho người hơn là vật.", "Tim, whose short film won awards, was chosen to direct the movie.", "Tim, người có phim ngắn đoạt giải, được chọn làm đạo diễn bộ phim.", "The Kingfisher group, whose name was changed from Woolworths earlier this year, includes about 720 high street shops.", "Tập đoàn Kingfisher, có tên đổi từ Woolworths hồi đầu năm, gồm khoảng 720 cửa hàng trên phố."]],
+["Which", "Vật, sự việc, cả mệnh đề", ["Làm chủ ngữ hoặc tân ngữ, thay cho danh từ chỉ vật hoặc sự việc. Sau dấu phẩy, <b>which</b> còn thay cho <b>cả mệnh đề</b> phía trước.", "You know that Italian restaurant which I mentioned in my letter?", "Bạn có biết cái nhà hàng Ý mà tôi nhắc trong thư không?", "Joe got the job, which surprised everybody.", "Joe được nhận việc, điều này khiến mọi người ngạc nhiên. (which = việc Joe được nhận)"]],
+["That", "Người và vật (chỉ mệnh đề xác định)", ["Thay cho who, whom, which trong <b>mệnh đề xác định</b>. Không dùng trong mệnh đề không xác định và không đứng sau giới từ.", "George is a person that I admire very much.", "George là người tôi rất ngưỡng mộ. (that = who)", "Here are some cells that show abnormality.", "Đây là vài tế bào có dấu hiệu bất thường. (that = which)"]]
+]},
+{"t": "h3", "x": "3.3. Khi nào thường dùng that"},
+{"t": "p", "x": "Ngoài việc thay cho who / which, <b>that</b> rất hay gặp trong hai trường hợp sau (và thường được lược bỏ)."},
+{"t": "tbl", "head": ["Trường hợp", "Ví dụ", "Nghĩa"], "rows": [
+["Sau cụm từ chỉ thời gian (the last time, the year, the day…)", "The last time (that) I saw Anna, she looked great.", "Lần cuối tôi gặp Anna, cô ấy trông rất tuyệt."],
+["", "I haven't seen Jack and Helen since the year (that) they got married.", "Tôi chưa gặp Jack và Helen kể từ năm họ cưới."],
+["Sau đại từ bất định: everything, anything, nothing, all, little, much, none", "There's nothing that you can do to help.", "Bạn chẳng làm được gì để giúp cả."],
+["", "It was all that I had.", "Đó là tất cả những gì tôi có."]
+]},
+{"t": "h3", "x": "3.4. When, where, why"},
+{"t": "p", "x": "<b>when / where / why = giới từ + which</b>. Chúng đóng vai trò sung ngữ, nên mệnh đề theo sau là một mệnh đề <b>hoàn chỉnh</b>, đủ chủ ngữ và động từ (không thiếu tân ngữ)."},
+{"t": "cmp", "head": ["Đại từ", "Ý nghĩa", "Ví dụ"], "rows": [
+["Where", "= in / at which · nơi chốn", ["Thêm thông tin về <b>địa điểm</b>. Còn dùng sau situation, stage, point, case.", "The hall where you’re giving your talk has a really good sound system.", "Hội trường nơi anh sẽ diễn thuyết có hệ thống âm thanh rất tốt. (where = at which)", "We were in a situation where there were no possible solutions.", "Chúng ta ở trong tình huống không có giải pháp nào khả thi."]],
+["When", "= in / on / at which · thời gian", ["Thêm thông tin về <b>thời gian</b>.", "There isn't a day when I don't feel rushed off my feet.", "Không có ngày nào tôi không bận tối mắt tối mũi. (when = on which)"]],
+["Why", "= for which · lý do", ["Thêm thông tin về <b>lý do</b>, thường đi sau the reason.", "Do you know the reason why the shop is closed today?", "Anh có biết lý do cửa hàng đóng cửa hôm nay không? (why = for which)"]]
+]},
+{"t": "note", "k": "warn", "x": "Sau danh từ chỉ nơi chốn, chọn <b>where</b> hay <b>which</b> tuỳ mệnh đề sau có thiếu tân ngữ không: <i>the town <b>where</b> I grew up</i> (grow up không cần tân ngữ) · <i>the town <b>which</b> we visited</i> (visit thiếu tân ngữ → which)."},
+{"t": "h3", "x": "3.5. Giới từ trong mệnh đề quan hệ"},
+{"t": "p", "x": "Giới từ có hai vị trí: <b>trước whom / which</b> (trang trọng) hoặc <b>cuối mệnh đề, sau động từ</b> (ít trang trọng hơn)."},
+{"t": "tbl", "head": ["Trang trọng: giới từ + whom / which", "Ít trang trọng: giới từ đứng sau động từ", "Nghĩa"], "rows": [
+["I do not know with whom I will go to the concert.", "I do not know who(m) I will go to the concert with.", "Tôi không biết sẽ đi xem hoà nhạc với ai."],
+["That's the school to which I applied.", "That's the school which I applied to.", "Đó là ngôi trường tôi đã nộp đơn."],
+["The house in which I grew up was small.", "The house which I grew up in was small.", "Ngôi nhà tôi lớn lên khá nhỏ."]
+]},
+{"t": "note", "k": "warn", "x": "Giới từ <b>không</b> đứng trước <b>that</b> hoặc <b>who</b>: ✔ <i>He is the artist who/that they are talking about.</i> ✘ <i>…the artist about who/that they are talking.</i>"},
+{"t": "note", "k": "tip", "x": "Trong mệnh đề <b>không xác định</b>, có thể dùng <b>lượng từ + of + whom / which / whose</b> (all of, most of, some of, many of, neither of, none of, both of…): <i>I spoke to the witnesses, all of whom agreed.</i> (tất cả bọn họ đều đồng ý) · <i>There are two flashlights, neither of which works.</i> (cả hai đều không chạy)."},
+{"t": "h", "x": "4. Rút gọn mệnh đề quan hệ"},
+{"t": "p", "x": "Rút gọn giúp câu ngắn gọn, rõ ý hơn. Có ba cách: dùng <b>phân từ</b> (V-ing / V3), dùng <b>to V</b>, và dùng <b>cụm danh từ / tính từ</b>."},
+{"t": "h3", "x": "4.1. Dùng phân từ: V-ing (chủ động) và V3 (bị động)"},
+{"t": "form", "lines": ["Chủ động: bỏ đại từ quan hệ (và be nếu có), động từ → V-ing", "Bị động: bỏ đại từ quan hệ và be, giữ V3 (quá khứ phân từ)"], "ex": [["Do you know the woman talking to Tom?", "Bạn có biết người phụ nữ đang nói chuyện với Tom không? (= who is talking)"], ["The boy injured in the accident was taken to hospital.", "Cậu bé bị thương trong vụ tai nạn đã được đưa vào viện. (= who was injured)"]]},
+{"t": "tbl", "head": ["Câu đầy đủ", "Câu rút gọn", "Nghĩa"], "rows": [
+["Police who investigated the crime finally found the criminal.", "Police investigating the crime finally found the criminal.", "Cảnh sát điều tra vụ án cuối cùng đã tìm ra thủ phạm. (chủ động → V-ing)"],
+["I have a large room which overlooks the garden.", "I have a large room overlooking the garden.", "Tôi có một căn phòng lớn nhìn ra vườn. (chủ động → V-ing)"],
+["Most of the goods that are made in this factory are exported.", "Most of the goods made in this factory are exported.", "Phần lớn hàng làm ra ở nhà máy này được xuất khẩu. (bị động → V3)"],
+["Jim showed me some pictures which were painted by his father.", "Jim showed me some pictures painted by his father.", "Jim cho tôi xem vài bức tranh bố cậu ấy vẽ. (bị động → V3)"]
+]},
+{"t": "h3", "x": "4.2. Dùng to V (hoặc for + sb + to V)"},
+{"t": "tbl", "head": ["Trường hợp", "Ví dụ", "Nghĩa"], "rows": [
+["Sau the first, the second, the last, the next, the only…", "She was the first person to have finished the test.", "Cô ấy là người đầu tiên làm xong bài kiểm tra. (= who had finished)"],
+["Sau so sánh nhất", "He is the youngest student to win this scholarship.", "Cậu ấy là sinh viên trẻ nhất giành học bổng này. (= who won)"],
+["Diễn tả mục đích hoặc khả năng", "I have some homework to finish.", "Tôi có ít bài tập phải làm xong."]
+]},
+{"t": "h3", "x": "4.3. Dùng cụm danh từ hoặc tính từ"},
+{"t": "p", "x": "Áp dụng cho mệnh đề <b>không xác định</b> có dạng <b>who / which + be + (cụm) danh từ / tính từ</b>: bỏ đại từ quan hệ và be, giữ nguyên dấu phẩy."},
+{"t": "tbl", "head": ["Câu đầy đủ", "Câu rút gọn", "Nghĩa"], "rows": [
+["The woman, who is the CEO of the company, is speaking.", "The woman, the CEO of the company, is speaking.", "Người phụ nữ đó, CEO của công ty, đang phát biểu."],
+["The man, who was very tall and handsome, helped me.", "The man, very tall and handsome, helped me.", "Người đàn ông đó, rất cao và đẹp trai, đã giúp tôi."]
+]},
+{"t": "note", "k": "warn", "x": "Chỉ rút gọn bằng V-ing / V3 khi đại từ quan hệ là <b>chủ ngữ</b> của mệnh đề. Đại từ làm tân ngữ thì chỉ được bỏ đại từ, không đổi động từ: <i>the book (which) I bought</i>, ✘ <i>the book buying</i>."}
+],
+"summary": [
+["Mệnh đề quan hệ", "Danh từ + who / which / that… + mệnh đề; đứng ngay sau danh từ nó bổ nghĩa", "The woman who lives next door is a doctor."],
+["Xác định", "Không phẩy · bỏ được đại từ làm tân ngữ · dùng được that", "The man (that) I met was kind."],
+["Không xác định", "Có phẩy · không bỏ đại từ · không dùng that", "My mother, who is 60, still works."],
+["Who / Whom", "Người · whom làm tân ngữ, trang trọng, bắt buộc sau giới từ", "the boy about whom I was telling you"],
+["Whose", "Thay his / her / its / their: whose + danh từ", "Tim, whose film won awards, …"],
+["Which", "Vật, sự việc · “, which” thay cho cả mệnh đề trước", "Joe got the job, which surprised everybody."],
+["That", "Chỉ mệnh đề xác định · hay dùng sau the last time, all, nothing, everything…", "It was all that I had."],
+["Where / When / Why", "= in/at which · on/in which · for which · theo sau là mệnh đề đầy đủ", "the reason why the shop is closed"],
+["Giới từ", "giới từ + whom / which (trang trọng) hoặc giới từ cuối mệnh đề · không có giới từ + that / who", "the house in which I grew up"],
+["Lượng từ", "all / most / neither… of + whom / which (mệnh đề không xác định)", "two flashlights, neither of which works"],
+["Rút gọn V-ing / V3", "Chủ động → V-ing · bị động → V3 (bỏ đại từ và be)", "the woman talking to Tom · the boy injured in the accident"],
+["Rút gọn to V", "Sau the first / last / only, so sánh nhất, chỉ mục đích", "the first person to finish the test"],
+["Rút gọn cụm danh từ / tính từ", "Mệnh đề không xác định who/which + be + N/adj → bỏ who/which + be", "The woman, the CEO of the company, is speaking."]
+],
+"sets": []}]}

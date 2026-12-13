@@ -17,7 +17,7 @@
     ['Danh từ & từ đi kèm', '🧱', 'Danh từ đếm được, mạo từ, từ hạn định, đại từ', ['gm-nouns', 'gm-determiners', 'gm-pronouns'], 'pos'],
     ['Mô tả & so sánh', '🎨', 'Tính từ và các cấu trúc so sánh', ['gm-adjectives', 'gm-comparison'], 'pos'],
     ['Giới từ & liên từ', '🔗', 'Giới từ chỉ thời gian, nơi chốn và liên từ nối ý', ['gm-prepositions', 'gm-conj'], 'pos'],
-    ['Mệnh đề & câu', '🧬', 'Thành phần câu, mệnh đề độc lập và phụ thuộc, câu đơn, ghép, phức và 4 loại câu theo mục đích', ['gm-clauses'], 'clause']
+    ['Mệnh đề & câu', '🧬', 'Thành phần câu, mệnh đề độc lập và phụ thuộc, câu đơn, ghép, phức, 4 loại câu theo mục đích và mệnh đề quan hệ', ['gm-clauses', 'gm-relative'], 'clause']
   ];
   var LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 

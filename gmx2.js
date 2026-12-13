@@ -9,7 +9,8 @@ window.GX = (function () {
     var p = h % o.length, right = o[a], rest = o.filter(function (x, k) { return k !== a; });
     rest.splice(p, 0, right); return { o: rest, a: p };
   }
-  function blank(x) { if (!Array.isArray(x[0])) return { a: x[0], x: x[1] }; var m = mix(x[0], x[1]); return { o: m.o, a: m.a, x: x[2] }; }
+  /* Chỗ trống gõ tay: [[đáp án…], 'giải thích'] (không có số thứ tự đáp án). Chỗ trống chọn: [[phương án…], số, 'giải thích']. */
+  function blank(x) { if (!Array.isArray(x[0]) || typeof x[1] !== 'number') return { a: [].concat(x[0]), x: x[1] }; var m = mix(x[0], x[1]); return { o: m.o, a: m.a, x: x[2] }; }
   return {
     add: function (id, sets) { X[id] = (X[id] || []).concat(sets); },
     mcq: function (q, o, a, exp) { var m = mix(o, a); return { t: 'mcq', q: q, o: m.o, a: m.a, exp: exp }; },
