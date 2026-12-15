@@ -20,7 +20,7 @@
   /* Lưu thẻ FSRS thành JSON thuần (Date thành mili giây) và đọc lại thành Card đúng kiểu. */
   SRS.ser = card => { const o = {}; Object.keys(card).forEach(k => { o[k] = ms(card[k]); }); return o; };
   SRS.des = o => { const c = Object.assign({}, o); c.due = new Date(o.due); if (o.last_review != null) c.last_review = new Date(o.last_review); else delete c.last_review; return c; };
-  const BDAYS = [0, 0, 0, 0, 1, 3, 7, 30];
+  const BDAYS = [0, 0, 0, 0, 1, 3, 7, 30], LADDER = [1, 2, 3, 5, 7, 13, 15, 30, 90];
   /* Chuyển thẻ cũ (hệ 7 mốc) sang FSRS: thẻ đã tốt nghiệp thành Review với stability bằng khoảng cách ôn cũ; thẻ đang học cũ thành thẻ mới. */
   SRS.migrate = (s, days) => {
     if (!SRS.ok || s.f || !s.b) return false; const L = SRS.lib; days = days || BDAYS[s.b] || 0;
@@ -46,11 +46,15 @@
   SRS.preview = (s, now) => {
     now = now || new Date(); const L = SRS.lib, rec = SRS.f.repeat(SRS.cardOf(s, now), now), R = L.Rating, out = {};
     [R.Again, R.Hard, R.Good, R.Easy].forEach(r => { const x = rec[r]; out[r] = { card: x.card, log: x.log }; });
-    /* Giống Anki: với các lịch tính theo ngày, luôn có Hard < Good < Easy (FSRS có thể làm tròn Good và Easy ra cùng 1d khi thẻ còn mới). */
-    const rv = c => c.state === L.State.Review, dOf = c => Math.max(1, Math.round((ms(c.due) - now.getTime()) / DAY)), bump = (c, d) => { c.due = new Date(now.getTime() + d * DAY); c.scheduled_days = d; };
-    const H = out[R.Hard].card, G = out[R.Good].card, E = out[R.Easy].card;
-    if (rv(H) && rv(G) && dOf(G) <= dOf(H)) bump(G, dOf(H) + 1);
-    if (rv(G) && rv(E) && dOf(E) <= dOf(G)) bump(E, dOf(G) + 1);
+    /* Khoảng ôn theo bậc thang cố định (thay cho khoảng FSRS tăng quá nhanh): 1 → 2 → 3 → 5 → 7 → 13 → 15 ngày → 1 tháng → 3 tháng.
+       Good lên 1 bậc, Easy lên 2 bậc, Hard giữ nguyên bậc hiện tại. Thẻ đang học (1m, 10m) vẫn theo các bước học. */
+    const rv = c => c.state === L.State.Review, bump = (c, d) => { c.due = new Date(now.getTime() + d * DAY); c.scheduled_days = d; };
+    const src = SRS.cardOf(s, now), prev = src.state === L.State.Review ? (src.scheduled_days || 0) : 0;
+    let cur = -1; LADDER.forEach((d, i) => { if (prev >= d) cur = i; });
+    const step = k => LADDER[Math.min(LADDER.length - 1, Math.max(0, k))];
+    if (rv(out[R.Hard].card)) bump(out[R.Hard].card, step(cur));
+    if (rv(out[R.Good].card)) bump(out[R.Good].card, step(cur + 1));
+    if (rv(out[R.Easy].card)) bump(out[R.Easy].card, step(cur + 2));
     [R.Again, R.Hard, R.Good, R.Easy].forEach(r => { out[r].label = SRS.label(out[r].card, now); });
     return { now: now.getTime(), rec: out };
   };

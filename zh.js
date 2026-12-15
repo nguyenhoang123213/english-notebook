@@ -102,14 +102,37 @@ function startNew(lid) {
   ui.cs = { pool: ids, ids, done: 0, flip: false, started: true, info: { rev: 0, fresh: ids.length, lrn: 0, total: ids.length, soon: 0 }, cur: null, force: null };
   render(); window.scrollTo(0, 0);
 }
+/* Ôn một buổi: chỉ các từ đến hạn của buổi đó (buổi đã học hết từ mới). */
+function startRev(lid) {
+  ui.lid = lid; ui.grp = 0; const b = buildSession(), lr = lrnCards();
+  if (!b.pool.length && !lr.length) { toastZ('Buổi này chưa có từ nào đến hạn ôn. Các từ sẽ quay lại đúng ngày cần ôn.'); return; }
+  stopSay(); ui.view = 'cards'; ui.cs = { pool: b.pool, done: 0, flip: false, started: true, info: b.info, cur: null, force: null }; render(); window.scrollTo(0, 0);
+}
+/* Ôn trộn: mọi từ đến hạn của TẤT CẢ các buổi, xáo ngẫu nhiên; ôn xong tự sang từ mới cho đủ nhiệm vụ ngày.
+   mode 'rand': từ mới lấy ngẫu nhiên từ mọi buổi · mode 'lesson': từ mới lấy theo buổi đang chọn trước, thiếu thì lấy buổi sau. */
+function startMix(mode) {
+  const all = words('all'), now = Date.now(), m = msnState(), need = Math.max(0, m.g - m.n);
+  const rev = shuffle(all.filter(x => { const c = card(x.id); return c.b > 0 && c.st !== 'L' && c.due <= now; }));
+  const nw = all.filter(x => card(x.id).b === 0), lid = (curL() || {}).id;
+  const fresh = (mode === 'rand' ? shuffle(nw) : nw.filter(x => x.l.id === lid).concat(nw.filter(x => x.l.id !== lid))).slice(0, need);
+  const ids = all.map(x => x.id), pool = rev.concat(fresh).map(x => x.id);
+  if (!pool.length && !all.some(x => { const c = card(x.id); return c.b > 0 && c.st === 'L'; })) { toastZ('Không còn từ nào đến hạn ôn và đã đủ từ mới hôm nay. 🎉'); return; }
+  stopSay(); ui.view = 'cards'; ui.grp = 0;
+  ui.cs = { pool, ids, mix: 1, done: 0, flip: false, started: true, info: { rev: rev.length, fresh: fresh.length, lrn: 0, total: all.length, soon: 0 }, cur: null, force: null };
+  render(); window.scrollTo(0, 0);
+}
+function mixBox() {
+  const all = words('all'), now = Date.now(), due = all.filter(x => { const c = card(x.id); return c.b > 0 && c.st !== 'L' && c.due <= now; }).length, m = msnState(), need = Math.min(Math.max(0, m.g - m.n), m.left);
+  return `<div class="card mixbox"><b>🔀 Ôn trộn tất cả các buổi</b><p class="small muted" style="margin:4px 0 10px">Ôn <b>${due}</b> từ đến hạn của mọi buổi (xáo ngẫu nhiên), ôn xong tự chuyển sang <b>${need}</b> từ mới để hoàn thành nhiệm vụ ${m.g} từ hôm nay.</p><div class="row"><button class="btn pri" data-act="mixR">🔀 Từ mới ngẫu nhiên các buổi</button><button class="btn" data-act="mixL">📘 Từ mới theo buổi đang chọn</button></div></div>`;
+}
 /* ---------- tổng quan ---------- */
 VIEWS.home = () => {
   const ws = words('all'), learned = ws.filter(x => card(x.id).b > 0).length, due = ws.filter(x => isDue(x.id)).length, mastered = ws.filter(x => card(x.id).st === 'R' && card(x.id).iv >= 3).length, left = Math.max(0, S.settings.newPerDay - dayRec().nw);
-  const lessons = L().map(l => { const w = words(l.id), n = w.length, k = w.filter(x => card(x.id).b > 0).length, r = S.res[l.id]; return `<div class="card lcard" role="button" tabindex="0" data-go="lesson" data-lid="${esc(l.id)}"><span class="lc-cnt" title="Số từ đã học / tổng số từ của buổi">${k}/${n}</span><div class="row"><span class="tag">${esc(l.course)} · Buổi ${l.no}</span>${r ? `<span class="small muted">Bài tập tốt nhất ${r.best}%</span>` : ''}</div><div class="hz cn" style="margin-top:8px">${esc(l.title)}</div><div class="muted">${esc(l.viTitle || '')}</div><div class="bar"><i style="width:${n ? Math.round(100 * k / n) : 0}%"></i></div><div class="row lc-foot"><span class="small muted">${(l.grammar || []).length} điểm ngữ pháp · ${(l.exercises || []).length} câu bài tập</span><span class="sp"></span><button class="btn sm pri" data-act="newL" data-lid="${esc(l.id)}" ${n - k ? '' : 'disabled'}>${n - k ? '➕ Học từ mới (' + (n - k) + ')' : 'Đã học hết từ mới'}</button></div></div>`; }).join('');
+  const lessons = L().map(l => { const w = words(l.id), n = w.length, k = w.filter(x => card(x.id).b > 0).length, r = S.res[l.id]; return `<div class="card lcard" role="button" tabindex="0" data-go="lesson" data-lid="${esc(l.id)}"><span class="lc-cnt" title="Số từ đã học / tổng số từ của buổi">${k}/${n}</span><div class="row"><span class="tag">${esc(l.course)} · Buổi ${l.no}</span>${r ? `<span class="small muted">Bài tập tốt nhất ${r.best}%</span>` : ''}</div><div class="hz cn" style="margin-top:8px">${esc(l.title)}</div><div class="muted">${esc(l.viTitle || '')}</div><div class="bar"><i style="width:${n ? Math.round(100 * k / n) : 0}%"></i></div><div class="row lc-foot"><span class="small muted">${(l.grammar || []).length} điểm ngữ pháp · ${(l.exercises || []).length} câu bài tập</span><span class="sp"></span>${n - k ? `<button class="btn sm pri" data-act="newL" data-lid="${esc(l.id)}">➕ Học từ mới (${n - k})</button>` : (mem => `<button class="btn sm pri"${mem === n ? ' style="background:#15803d !important;border-color:#15803d !important;color:#fff !important;box-shadow:none !important"' : ''} data-act="revL" data-lid="${esc(l.id)}" title="Số từ đã nhớ (chưa đến hạn ôn) / tổng số từ của buổi. Bấm để ôn các từ đến hạn.">${mem === n ? '✓ Đã ôn tập' : '🔁 Đã ôn tập ' + mem + '/' + n}</button>`)(w.filter(x => stOf(card(x.id)) === 'k').length)}</div></div>`; }).join('');
   return `<div class="hero"><div class="big cn">你好</div><div><h1>Chào mừng bạn quay lại!</h1><p>Hôm nay còn <b>${due}</b> từ cần ôn và <b>${left}</b> từ mới có thể học.</p></div></div>
   ${msnBox()}
   <h2>Tiến độ</h2><div class="grid"><div class="stat"><b>${learned}</b><small>Từ đã học / ${ws.length}</small></div><div class="stat"><b>${due}</b><small>Từ đến hạn ôn</small></div><div class="stat"><b>${mastered}</b><small>Từ nhớ dai (cách ôn từ 3 ngày)</small></div><div class="stat"><b>${S.lessons.length}</b><small>Buổi học</small></div></div>
-  <div class="row" style="margin-top:14px"><button class="btn pri" data-go="cards" data-lid="${esc(curL() ? curL().id : '')}">🃏 Học thẻ ngay</button></div>
+  <div class="row" style="margin-top:14px"><button class="btn pri" data-go="cards" data-lid="${esc(curL() ? curL().id : '')}">🃏 Học thẻ ngay</button></div>${mixBox()}
   <h2>Các buổi học</h2>${lessons || empty()}
   <details class="fold"><summary>⚙️ Cài đặt và giọng đọc</summary><div class="card"><div class="row"><label>Số từ mới mỗi ngày <select data-act="npd">${[5, 10, 15, 20, 30].map(n => `<option ${n === S.settings.newPerDay ? 'selected' : ''}>${n}</option>`).join('')}</select></label><span class="sp"></span><label class="btn">📥 Nhập gói dữ liệu (.json)<input type="file" accept=".json" data-act="imp" hidden></label></div></div><h3 style="margin:16px 0 6px">Giọng đọc</h3>${voiceBox()}</div></details>`;
 };
@@ -282,7 +305,7 @@ VIEWS.cards = bar => {
   const l = curL(); if (!l) return empty();
   if (!ui.cs) { const b = buildSession(); ui.cs = { pool: b.pool, done: 0, flip: false, started: false, info: b.info, cur: null, force: null }; }
   const C = ui.cs, b = C.info, total = b.rev + b.fresh + b.lrn;
-  if (!C.started) return bar + `<h1>Thẻ từ vựng</h1>${msnBox(l.id)}<div class="card"><p>Buổi <b>${l.no}</b>: <b>${b.rev}</b> từ đến hạn ôn, <b>${b.fresh}</b> từ mới hôm nay, <b>${b.lrn}</b> từ đang học lại, <b>${b.soon}</b> từ chưa đến hạn (${b.total} từ tổng).</p><div class="row"><button class="btn pri" data-act="start" ${total ? '' : 'disabled'}>${total ? '▶ Bắt đầu (' + total + ' thẻ)' : 'Hôm nay đã xong'}</button><label class="small"><input type="checkbox" data-act="py" ${S.settings.py ? 'checked' : ''}> Hiện pinyin ở mặt trước</label><button class="btn" data-go="vx">✏️ Bài tập từ vựng</button></div></div>
+  if (!C.started) return bar + `<h1>Thẻ từ vựng</h1>${msnBox(l.id)}${mixBox()}<div class="card"><p>Buổi <b>${l.no}</b>: <b>${b.rev}</b> từ đến hạn ôn, <b>${b.fresh}</b> từ mới hôm nay, <b>${b.lrn}</b> từ đang học lại, <b>${b.soon}</b> từ chưa đến hạn (${b.total} từ tổng).</p><div class="row"><button class="btn pri" data-act="start" ${total ? '' : 'disabled'}>${total ? '▶ Bắt đầu (' + total + ' thẻ)' : 'Hôm nay đã xong'}</button><label class="small"><input type="checkbox" data-act="py" ${S.settings.py ? 'checked' : ''}> Hiện pinyin ở mặt trước</label><button class="btn" data-go="vx">✏️ Bài tập từ vựng</button></div></div>
   <div class="card"><b>Cách lặp lại (giống Anki)</b><ul class="muted small" style="margin:6px 0 0;padding-left:18px"><li><b>4 nút</b> Again, Hard, Good, Easy, phía trên mỗi nút là thời gian thẻ sẽ gặp lại.</li><li><b>Thẻ mới</b>: Learning steps <b>1m, 10m</b>. Again về bước đầu, Hard ở mức trung gian, Good sang bước kế, Easy tốt nghiệp ngay.</li><li><b>Review</b>: thuật toán <b>FSRS</b> (thư viện ts-fsrs) tính riêng cho từng thẻ. Bấm Again ở Review thì thẻ vào <b>Relearning 10m</b> rồi quay lại Review.</li><li>Thẻ chỉ hiện lại đúng giờ, không lặp theo số thẻ; ôn muộn thì tính theo thời điểm thực tế.</li></ul></div>`;
   const now = Date.now(), lr = lrnCards(), dueL = lr.filter(x => card(x.id).due <= now);
   C.pool = C.pool.filter((x, i, a) => a.indexOf(x) === i && findW(x) && (card(x).b === 0 || card(x).st !== 'L'));
@@ -385,6 +408,8 @@ document.addEventListener('click', e => {
   if (d.un != null) { const E = ui.ex; if (E.done) return; E.ord = E.ord.filter(i => i !== +d.un); render(); return; }
   const a = d.act, C = ui.cs, E = ui.ex;
   if (a === 'newL') { startNew(d.lid); return; }
+  if (a === 'revL') { startRev(d.lid); return; }
+  if (a === 'mixR' || a === 'mixL') { startMix(a === 'mixR' ? 'rand' : 'lesson'); return; }
   if (a === 'start') { C.started = true; C.cur = null; render(); }
   else if (a === 'flip') { if (C && C.cur) { C.flip = true; render(); const f = findW(C.cur); if (f) say(f.w.h); } }
   else if (a === 'early') { const x = lrnCards()[0]; if (x) { C.force = x.id; render(); } }

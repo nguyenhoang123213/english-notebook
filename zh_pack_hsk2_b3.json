@@ -206,6 +206,118 @@
      }
     },
     {
+     "h": "右边",
+     "p": "yòubian",
+     "m": "Bên phải",
+     "pos": "phương vị",
+     "core": 1,
+     "grp": 3,
+     "note": "Đối lập: 左边 (bên trái). Cấu trúc: N + 的 + 右边",
+     "ex": {
+      "h": "银行在超市的右边。",
+      "p": "Yínháng zài chāoshì de yòubian.",
+      "vi": "Ngân hàng ở bên phải siêu thị."
+     }
+    },
+    {
+     "h": "上边",
+     "p": "shàngbian",
+     "m": "Bên trên, phía trên",
+     "pos": "phương vị",
+     "core": 1,
+     "grp": 3,
+     "note": "Đối lập: 下边. Nói ngắn: 桌子上 = trên bàn",
+     "ex": {
+      "h": "你的手机在桌子上边。",
+      "p": "Nǐ de shǒujī zài zhuōzi shàngbian.",
+      "vi": "Điện thoại của bạn ở trên bàn."
+     }
+    },
+    {
+     "h": "下边",
+     "p": "xiàbian",
+     "m": "Bên dưới, phía dưới",
+     "pos": "phương vị",
+     "core": 1,
+     "grp": 3,
+     "note": "Đối lập: 上边",
+     "ex": {
+      "h": "小猫在床下边睡觉。",
+      "p": "Xiǎo māo zài chuáng xiàbian shuìjiào.",
+      "vi": "Con mèo nhỏ đang ngủ dưới gầm giường."
+     }
+    },
+    {
+     "h": "前边",
+     "p": "qiánbian",
+     "m": "Phía trước",
+     "pos": "phương vị",
+     "core": 1,
+     "grp": 3,
+     "note": "Đối lập: 后边",
+     "ex": {
+      "h": "学校前边有一个公园。",
+      "p": "Xuéxiào qiánbian yǒu yí ge gōngyuán.",
+      "vi": "Phía trước trường có một công viên."
+     }
+    },
+    {
+     "h": "后边",
+     "p": "hòubian",
+     "m": "Phía sau",
+     "pos": "phương vị",
+     "core": 1,
+     "grp": 3,
+     "note": "Đối lập: 前边",
+     "ex": {
+      "h": "我家后边有很多树。",
+      "p": "Wǒ jiā hòubian yǒu hěn duō shù.",
+      "vi": "Phía sau nhà tôi có rất nhiều cây."
+     }
+    },
+    {
+     "h": "里边",
+     "p": "lǐbian",
+     "m": "Bên trong",
+     "pos": "phương vị",
+     "core": 1,
+     "grp": 3,
+     "note": "Đối lập: 外边. Nói ngắn: 冰箱里 = trong tủ lạnh",
+     "ex": {
+      "h": "冰箱里边还有牛奶吗？",
+      "p": "Bīngxiāng lǐbian hái yǒu niúnǎi ma?",
+      "vi": "Trong tủ lạnh còn sữa không?"
+     }
+    },
+    {
+     "h": "外边",
+     "p": "wàibian",
+     "m": "Bên ngoài",
+     "pos": "phương vị",
+     "core": 1,
+     "grp": 3,
+     "note": "Đối lập: 里边",
+     "ex": {
+      "h": "外边下雨了，你带伞吧。",
+      "p": "Wàibian xià yǔ le, nǐ dài sǎn ba.",
+      "vi": "Bên ngoài mưa rồi, bạn mang ô đi."
+     }
+    },
+    {
+     "h": "中间",
+     "p": "zhōngjiān",
+     "m": "Ở giữa",
+     "pos": "phương vị",
+     "core": 1,
+     "grp": 3,
+     "note": "A 和 B 中间 = giữa A và B",
+     "ex": {
+      "h": "我坐在爸爸和妈妈中间。",
+      "p": "Wǒ zuò zài bàba hé māma zhōngjiān.",
+      "vi": "Tôi ngồi giữa bố và mẹ."
+     }
+    },
+    {
      "h": "黑色",
      "p": "hēisè",
      "m": "Màu đen",
@@ -1450,7 +1562,8 @@
    ],
    "groups": {
     "1": "Nhóm ôn 1: 丈夫 旁边 真 粉色 颜色 牛奶 房间",
-    "2": "Nhóm ôn 2: 手表 千 报纸 送 一下 左边 红色"
+    "2": "Nhóm ôn 2: 手表 千 报纸 送 一下 左边 红色",
+    "3": "Nhóm ôn 3 (phương vị): 右边 上边 下边 前边 后边 里边 外边 中间"
    },
    "homework": [
     "Viết mỗi từ mới ít nhất 3 lần (chụp hình gửi)",
