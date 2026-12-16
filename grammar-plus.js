@@ -165,6 +165,35 @@
     return '<nav class="gpd-toc" aria-label="Mục lục">' + toc.join('') + '</nav>' + sec.join('') +
       '<div class="gpd-next"><button class="btn" data-act="gmTab" data-t="theory">📖 Đọc lý thuyết đầy đủ</button><button class="btn pri" data-act="gmTab" data-t="ex">✏️ Làm bài tập</button></div>';
   }
+  /* ---------- tab Tóm tắt (v85): học để NHỚ SÂU ----------
+     Thứ tự theo cách bộ nhớ hoạt động: hiểu bản chất → một câu mẹo để móc vào trí nhớ → công thức → cách chọn →
+     đặt cạnh nhau cái dễ nhầm → lỗi của chính người Việt → tự kiểm tra (nhớ lại chủ động). Dùng nội dung "Hiểu sâu" có sẵn. */
+  function sumView(g) {
+    var d = DEEP[g.id] || {}, sec = [], toc = [];
+    function add(id, ic, title, body, sub) { toc.push('<a href="#gpd-' + id + '" data-gpj="' + id + '">' + ic + ' ' + title + '</a>'); sec.push('<section class="gpd-s" id="gpd-' + id + '"><h2><span>' + ic + '</span>' + title + '</h2>' + (sub ? '<p class="gsum-sub">' + sub + '</p>' : '') + body + '</section>'); }
+    if (d.core) add('core', '💡', 'Hiểu bản chất', '<p class="gpd-core">' + rich(d.core) + '</p>' + timeline(d.tl), 'Đọc chậm đoạn này trước. Hiểu “vì sao” thì công thức tự nhớ.');
+    if (d.memo) add('memo', '🔑', 'Câu thần chú', '<div class="gpd-memo">' + rich(d.memo) + '</div>', 'Đọc to 3 lần, rồi che lại và thử nói lại bằng lời của bạn.');
+    var rows = g.summary || [];
+    if (rows.length) add('sum', '🗂', 'Bảng công thức', '<div class="gsum">' + rows.map(function (r) {
+      return '<div class="gsum-r"><div class="gsum-n">' + H(r[0]) + '</div><div class="gsum-f">' + H(r[1]) + '</div>' + (r[2] ? '<div class="gsum-e">' + H(r[2]) + ' ' + (/✘|→/.test(r[2]) ? '' : spk(r[2])) + '</div>' : '') + '</div>';
+    }).join('') + '</div>', 'Mỗi dòng: tên mục · cách dùng / công thức · câu ví dụ (bấm 🔊 để nghe và nói theo).');
+    if (d.steps && d.steps.length) add('steps', '🧭', 'Gặp câu hỏi thì nghĩ theo thứ tự này', '<ol class="gpd-steps">' + d.steps.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ol>');
+    if (d.pairs && d.pairs.length) add('pairs', '⚖️', 'Đặt cạnh nhau cho khỏi nhầm', d.pairs.map(function (p) {
+      return '<div class="gpd-pair"><div class="gpd-pa"><span class="gpd-tag">A</span><div class="gpd-en">' + H(p.a[0]) + ' ' + spk(p.a[0]) + '</div><div class="gpd-vi">' + H(p.a[1]) + '</div></div>' +
+        '<div class="gpd-pb"><span class="gpd-tag">B</span><div class="gpd-en">' + H(p.b[0]) + ' ' + (/✘/.test(p.b[0]) ? '' : spk(p.b[0])) + '</div><div class="gpd-vi">' + H(p.b[1]) + '</div></div>' +
+        '<div class="gpd-why">→ ' + rich(p.why) + '</div></div>';
+    }).join(''), 'Đọc câu A và B, tự đoán khác nhau ở đâu trước khi đọc dòng giải thích.');
+    if (d.vn && d.vn.length) add('vn', '🇻🇳', 'Vì sao người Việt hay sai', '<ul class="gpd-vn">' + d.vn.map(function (x) { return '<li>' + rich(x) + '</li>'; }).join('') + '</ul>');
+    if (d.errs && d.errs.length) add('errs', '🚫', 'Lỗi hay gặp, sửa thế nào', '<div class="gpd-errs">' + d.errs.map(function (e) {
+      return '<div class="gpd-err"><div class="gpd-bad"><span>✘</span>' + H(e[0]) + '</div><div class="gpd-good"><span>✔</span>' + H(e[1]) + ' ' + spk(e[1].replace(/\s*\(.*\)$/, '')) + '</div><div class="gpd-ew">' + rich(e[2]) + '</div></div>';
+    }).join('') + '</div>');
+    if (d.quiz && d.quiz.length) add('quiz', '⚡', 'Tự kiểm tra 30 giây', '<div class="gpd-quiz" data-n="' + d.quiz.length + '">' + d.quiz.map(function (q, i) {
+      return '<div class="gpd-q" data-a="' + q.a + '"><div class="gpd-qq"><b>' + (i + 1) + '.</b> ' + H(q.q) + '</div><div class="gpd-qo">' + q.o.map(function (o, j) { return '<button type="button" data-gpq="' + j + '">' + H(o) + '</button>'; }).join('') + '</div><div class="gpd-qw" hidden>' + rich(q.why || '') + '</div></div>';
+    }).join('') + '<div class="gpd-score" hidden></div></div>', 'Nhớ lại chủ động là cách ghi nhớ mạnh nhất: trả lời trước, xem giải thích sau.');
+    if (d.ielts) add('ielts', '🎯', 'Dùng trong IELTS', '<p class="gpd-core">' + rich(d.ielts.x) + '</p>' + (d.ielts.ex || []).map(function (x) { return '<div class="gpd-ex"><div class="gpd-en">' + H(x[0]) + ' ' + (/→/.test(x[0]) ? '' : spk(x[0])) + '</div><div class="gpd-vi">' + H(x[1] || '') + '</div></div>'; }).join(''));
+    return '<nav class="gpd-toc" aria-label="Mục lục">' + toc.join('') + '</nav>' + sec.join('') +
+      '<div class="gpd-next"><button class="btn" data-act="gmTab" data-t="theory">📖 Đọc lý thuyết đầy đủ</button><button class="btn pri" data-act="gmTab" data-t="ex">✏️ Làm bài tập</button></div>';
+  }
   D.addEventListener('click', function (e) {
     var b = e.target.closest('[data-gpq]'); if (b) {
       var q = b.closest('.gpd-q'); if (q.classList.contains('done')) return; q.classList.add('done');
@@ -180,7 +209,7 @@
   });
 
   /* ---------- bọc VIEWS.gm ---------- */
-  var TABS = [['theory', '📖 Lý thuyết'], ['sum', '🗂 Tóm tắt'], ['ex', '✏️ Bài tập']];
+  var TABS = [['theory', '📖 Lý thuyết'], ['sum', '🧠 Tóm tắt dễ nhớ'], ['ex', '✏️ Bài tập']];
   function tabBar(g, cur) { return '<div class="bt gp-tabs">' + TABS.map(function (t) { return '<button class="' + (cur === t[0] ? 'on' : '') + '" data-act="gmTab" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
   function topHead(g) {
     var r = res(g), tot = setsOf(g);
@@ -197,6 +226,7 @@
     /* thay phần đầu cũ (nút quay lại + h1 + mô tả + thanh tab) bằng phần đầu mới */
     h = h.replace(/<div class="row" style="margin-bottom:8px"><button class="btn sm" data-act="gmBack">[\s\S]*?<\/button><\/div><h1[^>]*>[\s\S]*?<\/h1><p class="muted"[^>]*>[\s\S]*?<\/p>/, topHead(g));
     h = h.replace(/<div class="bt" style="margin-bottom:14px">[\s\S]*?<\/div>/, tabBar(g, G.tab));
+    if (G.tab === 'sum') h = h.replace(/<div class="panel"><div class="gtab"><table><tr><th>Mục<\/th>[\s\S]*?<\/table><\/div><\/div>/, function () { return sumView(g); });
     return '<div class="gpx gpx-' + H(G.tab || 'theory') + '">' + h + '</div>';
   };
   /* mở chủ điểm có phần Hiểu sâu thì vào thẳng tab đó lần đầu */
@@ -292,6 +322,7 @@
     '.gpd-qo{display:flex;flex-wrap:wrap;gap:8px}.gpd-qo button{font:inherit;font-weight:600;padding:9px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);color:var(--text);cursor:pointer;transition:border-color .15s,transform .1s}',
     '.gpd-qo button:hover:not(:disabled){border-color:var(--pri)}.gpd-qo button:active{transform:scale(.97)}.gpd-qo button:disabled{cursor:default}',
     '.gpd-qo button.right{border-color:var(--go);background:var(--go-soft);color:var(--go)}.gpd-qo button.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}',
+    '.gsum{display:grid;gap:8px}.gsum-r{display:grid;grid-template-columns:minmax(140px,1fr) 2fr;gap:4px 14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.gsum-n{font-weight:800;color:var(--pri);grid-row:span 2}.gsum-f{line-height:1.55}.gsum-e{font-style:italic;color:var(--muted)}.gsum-sub{margin:-4px 0 10px;font-size:13px;color:var(--muted)}@media(max-width:640px){.gsum-r{grid-template-columns:1fr}.gsum-n{grid-row:auto}}',
     '.gpd-q.ok .gpd-qo button.right{animation:lxok .6s}.gpd-q.no .gpd-qo button.wrong{animation:lxno .42s}',
     '.gpd-qw{margin-top:10px;font-size:14.5px;padding:9px 14px;border-radius:12px;background:var(--surface2)}',
     '.gpd-score{margin-top:12px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--gold) 14%,var(--surface2));display:flex;flex-wrap:wrap;gap:10px;align-items:center}.gpd-score b{font:500 24px/1 Fraunces,serif;color:var(--gold)}',
