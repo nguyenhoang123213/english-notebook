@@ -2,7 +2,7 @@
 /* Khu học tiếng Trung: thẻ từ vựng (7 mốc nhớ), ngữ pháp và bài tập theo buổi. Dữ liệu lưu riêng ở khóa zh.v1 */
 const KEY = 'zh.v1', INT = [0, 60e3, 300e3, 600e3, 864e5, 3 * 864e5, 7 * 864e5, 30 * 864e5];
 const LVN = ['', 'Khó', 'Khá khó', 'Nhẹ nhớ', 'Nhớ', 'Nhớ dai', 'Nhớ siêu dai', 'Khắc cốt ghi tâm'], LVT = ['', '1 phút', '5 phút', '10 phút', '1 ngày', '3 ngày', '7 ngày', '1 tháng'];
-const SEED = ['zh_pack_hsk2_b1.json', 'zh_pack_hsk2_b2.json', 'zh_pack_hsk2_b3.json', 'zh_pack_hsk2_b4.json'];
+const SEED = ['zh_pack_hsk2_b1.json', 'zh_pack_hsk2_b2.json', 'zh_pack_hsk2_b3.json', 'zh_pack_hsk2_b4.json', 'zh_pack_hsk2_b5.json'];
 const $ = (s, r = document) => r.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -286,10 +286,19 @@ VIEWS.lesson = bar => {
   const rows = l.vocab.map(w => { const c = card(cid(l, w)), st = c.b === 0 ? '<span class="tag">mới</span>' : `<span class="tag">${LVN[c.b]}</span>`; return `<tr><td class="hz cn">${esc(w.h)}</td><td class="py">${esc(w.p)}</td><td>${esc(w.m)}<div class="small muted">${esc(w.pos || '')}</div></td><td>${st}</td><td><button class="ico" data-say="${esc(w.h)}" title="Nghe">🔊</button></td></tr>`; }).join('');
   const hw = (l.homework || []).map((t, i) => `<label class="chk"><input type="checkbox" data-hw="${esc(l.id)}|${i}" ${S.hw[l.id + '|' + i] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('');
   
-  const nT = (l.texts || []).length, nG = (l.grammar || []).length, nE = sentsOf(l).length;
+  const nT = (l.texts || []).length, nG = (l.grammar || []).length;
+  /* v87: trang buổi học dạng "đề cương": mỗi mục một dòng, có dấu ✓ khi đã làm, bấm là vào thẳng */
+  const ws = l.vocab.map(w => card(cid(l, w))), learned = ws.filter(c => c.b > 0).length, mem = ws.filter(c => stOf(c) === 'k').length, r = S.res[l.id];
+  const it = (ok, ic, lab, sub, attrs) => `<button class="zsy-i" ${attrs}><i class="zk ${ok ? 'ok' : ''}">${ok ? '✓' : ic}</i><span><b>${lab}</b>${sub ? `<small>${sub}</small>` : ''}</span><em>›</em></button>`;
+  const vocab = it(learned === ws.length && ws.length > 0, '🃏', 'Từ vựng: Flashcards', `Đã học ${learned}/${ws.length} · đã nhớ ${mem}`, `data-go="cards" data-lid="${esc(l.id)}"`) +
+    VM.filter(m => m[0] !== 'cards' && m[0] !== 'list').map(m => it(doneToday(vmKey(m)), m[2], 'Luyện tập: ' + m[3], m[4] + (doneToday(vmKey(m)) ? ' · hôm nay đã làm' : ''), `data-go="${m[0]}" ${m[1] ? `data-vm="${m[1]}"` : ''} data-lid="${esc(l.id)}"`)).join('');
+  const texts = (l.texts || []).map((t, i) => it(false, String(i + 1), esc(t.title), esc(t.viTitle || ''), `data-go="text" data-ti="${i}" data-lid="${esc(l.id)}"`)).join('');
+  const gram = it(false, '📘', 'Ngữ pháp: Bài giảng', `${nG} điểm ngữ pháp`, `data-go="grammar" data-lid="${esc(l.id)}"`) + it(r && r.best >= 80, '✏️', 'Luyện tập: Bài tập ngữ pháp', r ? `Điểm tốt nhất ${r.best}%` : 'Chưa làm', `data-go="ex" data-lid="${esc(l.id)}"`);
   return bar + `<h1 class="cn">${esc(l.title)}</h1><p class="muted" style="margin-top:-6px">${esc(l.course)} · Buổi ${l.no}${l.viTitle ? ' · ' + esc(l.viTitle) : ''}</p>
-  <div class="steps"><button data-go="cards"><b>1</b><span>Học thẻ</span><small>${l.vocab.length} từ</small></button><button data-go="text"><b>2</b><span>Bài khóa</span><small>${nT} bài</small></button><button data-go="grammar"><b>3</b><span>Ngữ pháp</span><small>${nG} điểm</small></button><button data-go="ex"><b>4</b><span>Bài tập</span><small>${nE} câu mẫu</small></button></div>
-  <h2>Từ vựng (${l.vocab.length})</h2><div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>Hán tự</th><th>Pinyin</th><th>Nghĩa</th><th>Trạng thái</th><th></th></tr>${rows}</table></div>
+  <div class="zsy"><section class="card zsy-s"><h3>📚 Từ vựng <small>${ws.length} từ</small></h3>${vocab}</section>
+  <section class="card zsy-s"><h3>📖 Bài khóa <small>${nT} bài</small></h3>${texts || '<p class="muted">Không có.</p>'}</section>
+  <section class="card zsy-s"><h3>🧩 Ngữ pháp <small>${nG} điểm</small></h3>${gram}</section></div>
+  <details class="fold"><summary>Bảng từ vựng (${l.vocab.length})</summary><div class="card" style="padding:6px 10px;overflow-x:auto"><table><tr><th>Hán tự</th><th>Pinyin</th><th>Nghĩa</th><th>Trạng thái</th><th></th></tr>${rows}</table></div></details>
   <details class="fold"><summary>Câu mẫu trong bài (${(l.sentences || []).length})</summary><div class="card">${(l.sentences || []).map(s => `<div class="ex1"><div class="row"><span class="hz cn">${esc(s.h)}</span><button class="ico" data-say="${esc(s.h)}">🔊</button></div><div class="py">${esc(s.p)}</div><div class="muted">${esc(s.vi)}</div></div>`).join('')}</div></details>
   <details class="fold"><summary>Bài tập về nhà (${(l.homework || []).length})</summary><div class="card">${hw || '<span class="muted">Không có.</span>'}</div></details>`;
 };
@@ -424,7 +433,7 @@ function autoPlay() { const E = ui.ex; if (E && E.qs[E.i] && E.qs[E.i].auto) set
 /* ---------- sự kiện ---------- */
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-go],[data-say],[data-grade],[data-tq],[data-ti],[data-opt],[data-tk],[data-un],[data-act]'); if (!t || t.tagName === 'SELECT' || t.tagName === 'INPUT') return; const d = t.dataset;
-  if (d.go) { if (d.go === 'cards') { ui.grp = 0; } if (d.vm) ui.vm = d.vm; go(d.go, d.lid); return; }
+  if (d.go) { if (d.go === 'cards') { ui.grp = 0; } if (d.vm) ui.vm = d.vm; if (d.ti != null) ui.ti = +d.ti; go(d.go, d.lid); return; }
   if (d.say) { say(d.say); return; }
   if (d.ti != null) { ui.ti = +d.ti; stopSay(); render(); return; }
   if (d.tq) { const [qi, oi] = d.tq.split('|').map(Number), l = curL(), tx = l.texts[ui.ti || 0], key = l.id + '|' + tx.id; ui.tans = ui.tans || {}; ui.tans[key] = ui.tans[key] || {}; if (ui.tans[key][qi] == null) { ui.tans[key][qi] = oi; const ok = tx.quiz[qi].a === oi, r = S.res[l.id] = S.res[l.id] || { best: 0 }; r.tx = r.tx || {}; r.tx[tx.id] = r.tx[tx.id] || { ok: 0, n: 0 }; r.tx[tx.id].n++; if (ok) r.tx[tx.id].ok++; save(); render(); } return; }

@@ -1,0 +1,193 @@
+{"format": "len-trinh-pack", "version": 1, "lessons": [{"id": "hsk2-b5", "course": "HSK 2", "no": 5, "title": "就买这件吧", "viTitle": "Mua luôn chiếc này đi",
+"vocab": [
+{"h": "外面", "p": "wàimiàn", "m": "Bên ngoài", "pos": "danh từ (phương vị)", "core": 1, "grp": 1, "note": "去外面吃 = ra ngoài ăn · Đối lập: 里面", "ex": {"h": "外面下雨了，我们在家吃吧。", "p": "Wàimiàn xià yǔ le, wǒmen zài jiā chī ba.", "vi": "Bên ngoài mưa rồi, chúng ta ăn ở nhà nhé."}, "xs": [{"h": "孩子们在外面玩儿。", "p": "Háizimen zài wàimiàn wánr.", "vi": "Bọn trẻ đang chơi ở bên ngoài."}]},
+{"h": "准备", "p": "zhǔnbèi", "m": "Chuẩn bị; dự định", "pos": "động từ", "core": 1, "grp": 1, "note": "准备 + V = định làm gì: 你准备做什么？", "ex": {"h": "明天考试，你准备好了吗？", "p": "Míngtiān kǎoshì, nǐ zhǔnbèi hǎo le ma?", "vi": "Mai thi rồi, bạn chuẩn bị xong chưa?"}, "xs": [{"h": "妈妈在厨房准备晚饭。", "p": "Māma zài chúfáng zhǔnbèi wǎnfàn.", "vi": "Mẹ đang chuẩn bị bữa tối trong bếp."}]},
+{"h": "就", "p": "jiù", "m": "Thì, liền (đưa ra kết luận hoặc quyết định)", "pos": "phó từ", "core": 1, "grp": 1, "note": "就 + V + 吧: vậy thì… đi · Xem ngữ pháp 1", "ex": {"h": "你累了，就早点儿睡吧。", "p": "Nǐ lèi le, jiù zǎo diǎnr shuì ba.", "vi": "Bạn mệt rồi thì ngủ sớm đi."}, "xs": [{"h": "没有茶，就喝水吧。", "p": "Méiyǒu chá, jiù hē shuǐ ba.", "vi": "Không có trà thì uống nước vậy."}]},
+{"h": "鱼", "p": "yú", "m": "Con cá; món cá", "pos": "danh từ", "core": 1, "grp": 1, "note": "Lượng từ: 条 tiáo · 鱼肉 = thịt cá · 钓鱼 = câu cá", "ex": {"h": "我挺喜欢吃鱼。", "p": "Wǒ tǐng xǐhuan chī yú.", "vi": "Tôi khá thích ăn cá."}, "xs": [{"h": "河里有很多鱼。", "p": "Hé li yǒu hěn duō yú.", "vi": "Dưới sông có rất nhiều cá."}]},
+{"h": "吧", "p": "ba", "m": "Đi, nhé, nhỉ (trợ từ cuối câu: đề nghị, đồng ý, đoán)", "pos": "trợ từ", "core": 1, "grp": 1, "note": "Đề nghị: 走吧！ · Đoán: 你是老师吧？ · Xem ngữ pháp 4", "ex": {"h": "我们一起去吧！", "p": "Wǒmen yìqǐ qù ba!", "vi": "Chúng mình cùng đi nhé!"}, "xs": [{"h": "你是新来的同学吧？", "p": "Nǐ shì xīn lái de tóngxué ba?", "vi": "Bạn là bạn học mới đến phải không?"}]},
+{"h": "可以", "p": "kěyǐ", "m": "Có thể, được; (khá) được", "pos": "động từ năng nguyện / tính từ", "core": 1, "grp": 1, "note": "还可以 = cũng được, tạm được", "ex": {"h": "我可以坐这儿吗？", "p": "Wǒ kěyǐ zuò zhèr ma?", "vi": "Tôi có thể ngồi đây không?"}, "xs": [{"h": "这个菜的味道还可以。", "p": "Zhège cài de wèidao hái kěyǐ.", "vi": "Vị món này cũng tạm được."}]},
+{"h": "不错", "p": "búcuò", "m": "Không tệ, khá tốt", "pos": "tính từ", "core": 1, "grp": 1, "note": "不 đọc thành bú vì đứng trước thanh 4 (错 cuò)", "ex": {"h": "你的汉语说得不错。", "p": "Nǐ de Hànyǔ shuō de búcuò.", "vi": "Tiếng Trung của bạn nói khá tốt."}, "xs": [{"h": "今天天气不错，我们出去走走吧。", "p": "Jīntiān tiānqì búcuò, wǒmen chūqu zǒuzou ba.", "vi": "Hôm nay trời đẹp, chúng mình ra ngoài đi dạo đi."}]},
+{"h": "还", "p": "hái", "m": "Còn, vẫn; (khá) tạm", "pos": "phó từ", "core": 1, "grp": 1, "note": "还好 / 还行 / 还可以 = tạm được · Xem ngữ pháp 2", "ex": {"h": "A：你身体怎么样？ B：还好。", "p": "A: Nǐ shēntǐ zěnmeyàng? B: Hái hǎo.", "vi": "A: Sức khỏe bạn thế nào? B: Cũng ổn."}, "xs": [{"h": "已经十点了，他还在睡觉。", "p": "Yǐjīng shí diǎn le, tā hái zài shuìjiào.", "vi": "Đã 10 giờ rồi mà anh ấy vẫn đang ngủ."}]},
+{"h": "件", "p": "jiàn", "m": "Chiếc, bộ, kiện (lượng từ)", "pos": "lượng từ", "core": 1, "grp": 1, "note": "Đã gặp ở Buổi 3 · 一件衣服 · 一件事 (một việc)", "ex": {"h": "这件衣服多少钱？", "p": "Zhè jiàn yīfu duōshao qián?", "vi": "Bộ quần áo này bao nhiêu tiền?"}, "xs": [{"h": "我有一件事想问你。", "p": "Wǒ yǒu yí jiàn shì xiǎng wèn nǐ.", "vi": "Tôi có một việc muốn hỏi bạn."}]},
+{"h": "衣服", "p": "yīfu", "m": "Quần áo", "pos": "danh từ", "core": 1, "grp": 1, "note": "Lượng từ: 件 jiàn · 一件衣服", "ex": {"h": "我不喜欢这件衣服，还有别的吗？", "p": "Wǒ bù xǐhuan zhè jiàn yīfu, hái yǒu bié de ma?", "vi": "Tôi không thích bộ này, còn cái khác không?"}, "xs": [{"h": "衣柜里有很多好看的衣服。", "p": "Yīguì li yǒu hěn duō hǎokàn de yīfu.", "vi": "Trong tủ có rất nhiều quần áo đẹp."}]},
+{"h": "饭馆", "p": "fànguǎn", "m": "Quán ăn, nhà hàng", "pos": "danh từ", "core": 1, "grp": 1, "note": "去饭馆吃饭 = đi ăn tiệm", "ex": {"h": "学校旁边有一个小饭馆。", "p": "Xuéxiào pángbiān yǒu yí ge xiǎo fànguǎn.", "vi": "Bên cạnh trường có một quán ăn nhỏ."}, "xs": [{"h": "这家饭馆的鱼很好吃。", "p": "Zhè jiā fànguǎn de yú hěn hǎochī.", "vi": "Món cá của quán này rất ngon."}]},
+{"h": "考试", "p": "kǎoshì", "m": "Thi, kiểm tra; kỳ thi", "pos": "động từ / danh từ", "core": 1, "grp": 2, "note": "期末考试 = thi cuối kỳ", "ex": {"h": "我昨天有考试，考试很难。", "p": "Wǒ zuótiān yǒu kǎoshì, kǎoshì hěn nán.", "vi": "Hôm qua tôi có bài thi, đề rất khó."}, "xs": [{"h": "我们下个月要期末考试。", "p": "Wǒmen xià ge yuè yào qīmò kǎoshì.", "vi": "Tháng sau chúng tôi phải thi cuối kỳ."}]},
+{"h": "意思", "p": "yìsi", "m": "Nghĩa, ý, ý nghĩa", "pos": "danh từ", "core": 1, "grp": 2, "note": "……是什么意思？ = … nghĩa là gì?", "ex": {"h": "这个字是什么意思？", "p": "Zhège zì shì shénme yìsi?", "vi": "Chữ này nghĩa là gì?"}, "xs": [{"h": "我不明白你的意思。", "p": "Wǒ bù míngbai nǐ de yìsi.", "vi": "Tôi không hiểu ý bạn."}]},
+{"h": "对", "p": "duì", "m": "Đối với; (có tác động) tới", "pos": "giới từ", "core": 1, "grp": 2, "note": "A 对 B 好/不好 = A tốt/không tốt cho B · Cũng có nghĩa “đúng”", "ex": {"h": "咖啡喝多了对身体不好。", "p": "Kāfēi hē duō le duì shēntǐ bù hǎo.", "vi": "Uống nhiều cà phê không tốt cho sức khỏe."}, "xs": [{"h": "老师对我们很好。", "p": "Lǎoshī duì wǒmen hěn hǎo.", "vi": "Thầy cô đối xử với chúng tôi rất tốt."}]},
+{"h": "咖啡", "p": "kāfēi", "m": "Cà phê", "pos": "danh từ", "core": 1, "grp": 2, "note": "Đã gặp ở Buổi 3 · 咖啡馆 = quán cà phê", "ex": {"h": "考试完后我们去咖啡馆吧。", "p": "Kǎoshì wán hòu wǒmen qù kāfēiguǎn ba.", "vi": "Thi xong chúng mình đi quán cà phê nhé."}, "xs": [{"h": "休息一下吧，喝咖啡吗？", "p": "Xiūxi yíxià ba, hē kāfēi ma?", "vi": "Nghỉ một lát đi, uống cà phê không?"}]},
+{"h": "以后", "p": "yǐhòu", "m": "Sau này, về sau; sau khi", "pos": "danh từ (thời gian)", "core": 1, "grp": 2, "note": "Đã gặp ở Buổi 2 · Đứng đầu câu: 以后我… · V + 以后 = sau khi làm…", "ex": {"h": "以后我少喝一点儿。", "p": "Yǐhòu wǒ shǎo hē yìdiǎnr.", "vi": "Sau này tôi sẽ uống ít đi."}, "xs": [{"h": "下课以后我们去打球吧。", "p": "Xià kè yǐhòu wǒmen qù dǎ qiú ba.", "vi": "Tan học xong chúng mình đi chơi bóng nhé."}]},
+{"h": "有点儿", "p": "yǒudiǎnr", "m": "Hơi, có một chút (thường là không hài lòng)", "pos": "phó từ", "core": 1, "grp": 2, "note": "有点儿 + tính từ · Xem ngữ pháp 3", "ex": {"h": "今天天气有点儿冷。", "p": "Jīntiān tiānqì yǒudiǎnr lěng.", "vi": "Hôm nay trời hơi lạnh."}, "xs": [{"h": "这件衣服有点儿贵。", "p": "Zhè jiàn yīfu yǒudiǎnr guì.", "vi": "Bộ quần áo này hơi đắt."}]},
+{"h": "打球", "p": "dǎ qiú", "m": "Chơi bóng (bóng rổ, cầu lông, bóng bàn…)", "pos": "cụm động từ", "core": 1, "grp": 2, "note": "So sánh: 踢足球 = đá bóng (dùng chân)", "ex": {"h": "我平时下午五点去打球。", "p": "Wǒ píngshí xiàwǔ wǔ diǎn qù dǎ qiú.", "vi": "Bình thường tôi đi chơi bóng lúc 5 giờ chiều."}, "xs": [{"h": "这两天有点儿累，不去打球了。", "p": "Zhè liǎng tiān yǒudiǎnr lèi, bú qù dǎ qiú le.", "vi": "Mấy hôm nay hơi mệt, không đi chơi bóng nữa."}]},
+{"h": "杯", "p": "bēi", "m": "Cốc, ly (lượng từ)", "pos": "lượng từ", "core": 1, "grp": 2, "note": "一杯咖啡 · 两杯茶 · 杯子 = cái cốc", "ex": {"h": "我已经喝了两杯咖啡了。", "p": "Wǒ yǐjīng hē le liǎng bēi kāfēi le.", "vi": "Tôi đã uống hai cốc cà phê rồi."}, "xs": [{"h": "请给我一杯水。", "p": "Qǐng gěi wǒ yì bēi shuǐ.", "vi": "Làm ơn cho tôi một cốc nước."}]},
+{"h": "字", "p": "zì", "m": "Chữ", "pos": "danh từ", "core": 1, "grp": 2, "note": "汉字 = chữ Hán · 写字 = viết chữ", "ex": {"h": "很多字我都不知道是什么意思。", "p": "Hěn duō zì wǒ dōu bù zhīdào shì shénme yìsi.", "vi": "Nhiều chữ tôi đều không biết nghĩa là gì."}, "xs": [{"h": "你的字写得真好看。", "p": "Nǐ de zì xiě de zhēn hǎokàn.", "vi": "Chữ bạn viết đẹp thật."}]},
+{"h": "少", "p": "shǎo", "m": "Ít; (làm gì) ít đi", "pos": "tính từ", "core": 1, "grp": 2, "note": "少 + V + 一点儿 = bớt làm gì · Đối lập: 多", "ex": {"h": "以后我少喝一点儿。", "p": "Yǐhòu wǒ shǎo hē yìdiǎnr.", "vi": "Sau này tôi sẽ uống ít đi một chút."}, "xs": [{"h": "这儿的人很少。", "p": "Zhèr de rén hěn shǎo.", "vi": "Ở đây ít người lắm."}]},
+{"h": "食品", "p": "shípǐn", "m": "Thực phẩm, đồ ăn", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "超市里有很多食品。", "p": "Chāoshì li yǒu hěn duō shípǐn.", "vi": "Trong siêu thị có rất nhiều thực phẩm."}},
+{"h": "饭", "p": "fàn", "m": "Cơm", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "我每天吃两碗饭。", "p": "Wǒ měi tiān chī liǎng wǎn fàn.", "vi": "Mỗi ngày tôi ăn hai bát cơm."}},
+{"h": "肉", "p": "ròu", "m": "Thịt", "pos": "danh từ", "core": 0, "grp": 3, "note": "鱼肉 = thịt cá · 牛肉 = thịt bò", "ex": {"h": "他不吃肉，只吃菜。", "p": "Tā bù chī ròu, zhǐ chī cài.", "vi": "Anh ấy không ăn thịt, chỉ ăn rau."}},
+{"h": "海鲜", "p": "hǎixiān", "m": "Hải sản", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "我们去海边吃海鲜吧。", "p": "Wǒmen qù hǎibiān chī hǎixiān ba.", "vi": "Chúng mình ra biển ăn hải sản đi."}},
+{"h": "汤", "p": "tāng", "m": "Canh, súp", "pos": "danh từ", "core": 0, "grp": 3, "note": "喝汤 = ăn canh (người Trung nói “uống” canh)", "ex": {"h": "妈妈做的汤很好喝。", "p": "Māma zuò de tāng hěn hǎohē.", "vi": "Canh mẹ nấu rất ngon."}},
+{"h": "米粉", "p": "mǐfěn", "m": "Bún, phở (sợi gạo)", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "早上我常常吃一碗米粉。", "p": "Zǎoshang wǒ chángcháng chī yì wǎn mǐfěn.", "vi": "Buổi sáng tôi thường ăn một bát bún."}},
+{"h": "面条", "p": "miàntiáo", "m": "Mì", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "生日那天要吃面条。", "p": "Shēngrì nà tiān yào chī miàntiáo.", "vi": "Ngày sinh nhật phải ăn mì."}},
+{"h": "沙拉", "p": "shālā", "m": "Salad", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "我晚饭只吃一点儿沙拉。", "p": "Wǒ wǎnfàn zhǐ chī yìdiǎnr shālā.", "vi": "Bữa tối tôi chỉ ăn một chút salad."}},
+{"h": "蔬菜", "p": "shūcài", "m": "Rau củ", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "多吃蔬菜对身体好。", "p": "Duō chī shūcài duì shēntǐ hǎo.", "vi": "Ăn nhiều rau tốt cho sức khỏe."}},
+{"h": "素菜", "p": "sùcài", "m": "Món chay", "pos": "danh từ", "core": 0, "grp": 3, "note": "Slide ghi 素材 sùcái, nhưng “đồ chay” đúng là 素菜 sùcài (素材 = tư liệu)", "ex": {"h": "这家饭馆有很多素菜。", "p": "Zhè jiā fànguǎn yǒu hěn duō sùcài.", "vi": "Quán này có nhiều món chay."}},
+{"h": "水果", "p": "shuǐguǒ", "m": "Hoa quả, trái cây", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "你喜欢吃什么水果？", "p": "Nǐ xǐhuan chī shénme shuǐguǒ?", "vi": "Bạn thích ăn hoa quả gì?"}},
+{"h": "甜品", "p": "tiánpǐn", "m": "Đồ ngọt, tráng miệng", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "吃完饭我们来点儿甜品吧。", "p": "Chī wán fàn wǒmen lái diǎnr tiánpǐn ba.", "vi": "Ăn xong mình gọi chút đồ ngọt nhé."}},
+{"h": "包子", "p": "bāozi", "m": "Bánh bao", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "这个包子是肉的。", "p": "Zhège bāozi shì ròu de.", "vi": "Cái bánh bao này nhân thịt."}},
+{"h": "面包", "p": "miànbāo", "m": "Bánh mì", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "早饭我吃了一个面包。", "p": "Zǎofàn wǒ chī le yí ge miànbāo.", "vi": "Bữa sáng tôi ăn một cái bánh mì."}},
+{"h": "鸡蛋", "p": "jīdàn", "m": "Trứng gà", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "冰箱里还有三个鸡蛋。", "p": "Bīngxiāng li hái yǒu sān ge jīdàn.", "vi": "Trong tủ lạnh vẫn còn ba quả trứng."}},
+{"h": "火锅", "p": "huǒguō", "m": "Lẩu", "pos": "danh từ", "core": 0, "grp": 3, "ex": {"h": "天冷了，我们去吃火锅吧！", "p": "Tiān lěng le, wǒmen qù chī huǒguō ba!", "vi": "Trời lạnh rồi, đi ăn lẩu thôi!"}},
+{"h": "茶", "p": "chá", "m": "Trà", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "爷爷每天早上喝茶。", "p": "Yéye měi tiān zǎoshang hē chá.", "vi": "Ông nội sáng nào cũng uống trà."}},
+{"h": "奶茶", "p": "nǎichá", "m": "Trà sữa", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "我想喝一杯奶茶。", "p": "Wǒ xiǎng hē yì bēi nǎichá.", "vi": "Tôi muốn uống một ly trà sữa."}},
+{"h": "矿泉水", "p": "kuàngquánshuǐ", "m": "Nước khoáng", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "请给我一瓶矿泉水。", "p": "Qǐng gěi wǒ yì píng kuàngquánshuǐ.", "vi": "Cho tôi một chai nước khoáng."}},
+{"h": "啤酒", "p": "píjiǔ", "m": "Bia", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "开车的人不能喝啤酒。", "p": "Kāichē de rén bù néng hē píjiǔ.", "vi": "Người lái xe không được uống bia."}},
+{"h": "果汁", "p": "guǒzhī", "m": "Nước ép trái cây", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "孩子们都喜欢喝果汁。", "p": "Háizimen dōu xǐhuan hē guǒzhī.", "vi": "Trẻ con đều thích uống nước ép."}},
+{"h": "可口可乐", "p": "Kěkǒukělè", "m": "Coca-Cola", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "可口可乐喝多了对牙不好。", "p": "Kěkǒukělè hē duō le duì yá bù hǎo.", "vi": "Uống nhiều Coca không tốt cho răng."}},
+{"h": "汽水", "p": "qìshuǐ", "m": "Nước ngọt có ga", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "天太热了，来一瓶汽水吧。", "p": "Tiān tài rè le, lái yì píng qìshuǐ ba.", "vi": "Trời nóng quá, cho một chai nước ngọt đi."}},
+{"h": "酸奶", "p": "suānnǎi", "m": "Sữa chua", "pos": "danh từ", "core": 0, "grp": 4, "note": "Slide ghi 优格 yōugé (cách nói ở Đài Loan); Trung Quốc đại lục thường nói 酸奶", "ex": {"h": "我每天吃一杯酸奶。", "p": "Wǒ měi tiān chī yì bēi suānnǎi.", "vi": "Mỗi ngày tôi ăn một hộp sữa chua."}},
+{"h": "冰淇淋", "p": "bīngqílín", "m": "Kem", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "小孩子都爱吃冰淇淋。", "p": "Xiǎo háizi dōu ài chī bīngqílín.", "vi": "Trẻ nhỏ đều thích ăn kem."}},
+{"h": "椰子汁", "p": "yēzizhī", "m": "Nước dừa", "pos": "danh từ", "core": 0, "grp": 4, "ex": {"h": "在海边喝椰子汁真舒服。", "p": "Zài hǎibiān hē yēzizhī zhēn shūfu.", "vi": "Uống nước dừa ở bờ biển thật dễ chịu."}}
+],
+"groups": {
+"1": "Nhóm 1 (bài khóa 1–2): 外面 准备 就 鱼 吧 可以 不错 还 件 衣服 饭馆",
+"2": "Nhóm 2 (bài khóa 3–4): 考试 意思 对 咖啡 以后 有点儿 打球 杯 字 少",
+"3": "Mở rộng: đồ ăn (食品)",
+"4": "Mở rộng: đồ uống"
+},
+"texts": [
+{"id": "t1", "title": "第一课文：在家吃鱼", "viTitle": "Bài khóa 1: Ăn cá ở nhà", "scene": "Hai người bàn tối nay ăn ở đâu và nấu món gì.", "lines": [
+{"s": "A", "h": "晚上我们去饭馆吃饭，怎么样？", "p": "Wǎnshang wǒmen qù fànguǎn chī fàn, zěnmeyàng?", "vi": "Tối nay chúng mình đi quán ăn nhé, thế nào?"},
+{"s": "B", "h": "我不想去外面吃，我想在家吃。", "p": "Wǒ bù xiǎng qù wàimiàn chī, wǒ xiǎng zài jiā chī.", "vi": "Mình không muốn ra ngoài ăn, mình muốn ăn ở nhà."},
+{"s": "A", "h": "那你准备做什么呢？", "p": "Nà nǐ zhǔnbèi zuò shénme ne?", "vi": "Vậy bạn định nấu món gì?"},
+{"s": "B", "h": "就做你爱吃的鱼吧。", "p": "Jiù zuò nǐ ài chī de yú ba.", "vi": "Thì nấu món cá bạn thích ăn nhé."}
+], "quiz": [
+{"q": "B 想在哪儿吃饭？", "o": ["在饭馆", "在家", "在学校"], "a": 1, "exp": "B nói: 我想在家吃。"},
+{"q": "B 准备做什么？", "o": ["面条", "鱼", "包子"], "a": 1, "exp": "就做你爱吃的鱼吧 → nấu cá."}
+]},
+{"id": "t2", "title": "第二课文：买衣服", "viTitle": "Bài khóa 2: Mua quần áo", "scene": "Hai bạn đi chọn quần áo, cái đầu hơi to nên chọn cái nhỏ hơn.", "lines": [
+{"s": "A", "h": "帮我看一下这件衣服怎么样。", "p": "Bāng wǒ kàn yíxià zhè jiàn yīfu zěnmeyàng.", "vi": "Xem giúp mình bộ này thế nào."},
+{"s": "B", "h": "颜色还可以，就是有点儿大。", "p": "Yánsè hái kěyǐ, jiùshì yǒudiǎnr dà.", "vi": "Màu cũng được, chỉ có điều hơi to."},
+{"s": "A", "h": "这件小的怎么样？", "p": "Zhè jiàn xiǎo de zěnmeyàng?", "vi": "Cái nhỏ này thì sao?"},
+{"s": "B", "h": "这件不错，就买这件吧。", "p": "Zhè jiàn búcuò, jiù mǎi zhè jiàn ba.", "vi": "Cái này không tệ, mua luôn cái này đi."}
+], "quiz": [
+{"q": "第一件衣服怎么样？", "o": ["颜色不好", "有点儿大", "有点儿小"], "a": 1, "exp": "颜色还可以，就是有点儿大 → màu được nhưng hơi to."},
+{"q": "她们最后买了哪件？", "o": ["大的", "小的", "红色的"], "a": 1, "exp": "这件小的……就买这件吧 → mua cái nhỏ."}
+]},
+{"id": "t3", "title": "第三课文：昨天的考试", "viTitle": "Bài khóa 3: Bài thi hôm qua", "scene": "Một bạn không đi chơi bóng vì mệt và đang nghĩ về bài thi hôm qua.", "lines": [
+{"s": "A", "h": "今天去不去打球？", "p": "Jīntiān qù bu qù dǎ qiú?", "vi": "Hôm nay có đi chơi bóng không?"},
+{"s": "B", "h": "这两天有点儿累，不去打球了。", "p": "Zhè liǎng tiān yǒudiǎnr lèi, bú qù dǎ qiú le.", "vi": "Mấy hôm nay hơi mệt, không đi chơi bóng nữa."},
+{"s": "A", "h": "你在做什么呢？是在想昨天的考试吗？", "p": "Nǐ zài zuò shénme ne? Shì zài xiǎng zuótiān de kǎoshì ma?", "vi": "Bạn đang làm gì thế? Đang nghĩ về bài thi hôm qua à?"},
+{"s": "B", "h": "是啊，我觉得听和说还可以，读和写不好，很多字我都不知道是什么意思。", "p": "Shì a, wǒ juéde tīng hé shuō hái kěyǐ, dú hé xiě bù hǎo, hěn duō zì wǒ dōu bù zhīdào shì shénme yìsi.", "vi": "Ừ, mình thấy nghe và nói cũng tạm, đọc và viết thì không tốt, nhiều chữ mình đều không biết nghĩa là gì."}
+], "quiz": [
+{"q": "B 为什么不去打球？", "o": ["要考试", "有点儿累", "下雨了"], "a": 1, "exp": "这两天有点儿累，不去打球了。"},
+{"q": "B 觉得考试哪部分不好？", "o": ["听和说", "读和写", "都不好"], "a": 1, "exp": "听和说还可以，读和写不好。"}
+]},
+{"id": "t4", "title": "第四课文：少喝咖啡", "viTitle": "Bài khóa 4: Uống ít cà phê thôi", "scene": "Đồng nghiệp rủ nghỉ uống cà phê, nhưng người kia đã uống hai cốc rồi.", "lines": [
+{"s": "A", "h": "休息一下吧，喝咖啡吗？", "p": "Xiūxi yíxià ba, hē kāfēi ma?", "vi": "Nghỉ một lát đi, uống cà phê không?"},
+{"s": "B", "h": "不喝了，我已经喝两杯了。", "p": "Bù hē le, wǒ yǐjīng hē liǎng bēi le.", "vi": "Không uống nữa, mình đã uống hai cốc rồi."},
+{"s": "A", "h": "是啊，咖啡喝多了对身体不好。", "p": "Shì a, kāfēi hē duō le duì shēntǐ bù hǎo.", "vi": "Đúng đấy, uống nhiều cà phê không tốt cho sức khỏe."},
+{"s": "B", "h": "以后我少喝一点儿，每天喝一杯。", "p": "Yǐhòu wǒ shǎo hē yìdiǎnr, měi tiān hē yì bēi.", "vi": "Sau này mình sẽ uống ít đi, mỗi ngày một cốc."}
+], "quiz": [
+{"q": "B 今天喝了几杯咖啡？", "o": ["一杯", "两杯", "三杯"], "a": 1, "exp": "我已经喝两杯了。"},
+{"q": "以后 B 每天喝几杯？", "o": ["一杯", "两杯", "不喝"], "a": 0, "exp": "以后我少喝一点儿，每天喝一杯。"}
+]}
+],
+"grammar": [
+{"id": "g1", "title": "就: thì, vậy thì… (đưa ra kết luận, quyết định)", "formula": "(Tình huống / lý do), 就 + V (+ 吧)", "notes": [
+"Vế trước nêu tình huống hoặc lý do, 就 ở vế sau đưa ra kết luận hoặc cách giải quyết: “vậy thì…”, “thế thì cứ…”.",
+"Hay đi với 吧 ở cuối câu để thành lời đề nghị nhẹ nhàng: 就……吧.",
+"就 là phó từ, đứng sau chủ ngữ và trước động từ: 我们就去吧 (không nói 就我们去吧 khi muốn nói “thì chúng ta đi”).",
+"Trong bài khóa 2 có 就是 = “chỉ có điều”: 颜色还可以，就是有点儿大."], "examples": [
+{"h": "你不想去，就在家休息吧。", "p": "Nǐ bù xiǎng qù, jiù zài jiā xiūxi ba.", "vi": "Bạn không muốn đi thì ở nhà nghỉ đi."},
+{"h": "这儿的咖啡不错，就喝咖啡吧。", "p": "Zhèr de kāfēi búcuò, jiù hē kāfēi ba.", "vi": "Cà phê ở đây khá ngon, vậy uống cà phê đi."},
+{"h": "就做你爱吃的鱼吧。", "p": "Jiù zuò nǐ ài chī de yú ba.", "vi": "Thì nấu món cá bạn thích ăn nhé."},
+{"h": "这件不错，就买这件吧。", "p": "Zhè jiàn búcuò, jiù mǎi zhè jiàn ba.", "vi": "Cái này được đấy, mua luôn cái này đi."}
+]},
+{"id": "g2", "title": "还 + 可以 / 好 / 行: cũng tạm, cũng được", "formula": "还 + 可以 / 好 / 行 / 不错", "notes": [
+"Diễn tả mức độ tạm chấp nhận được: không xuất sắc nhưng cũng không tệ. Tương đương “cũng được, cũng ổn, tàm tạm”.",
+"Thường dùng để trả lời câu hỏi 怎么样？",
+"Phân biệt với 还 = “vẫn, còn”: 他还在睡觉 (anh ấy vẫn đang ngủ), 还有别的吗？ (còn cái khác không?)."], "examples": [
+{"h": "A：你身体怎么样？ B：还好。", "p": "A: Nǐ shēntǐ zěnmeyàng? B: Hái hǎo.", "vi": "A: Sức khỏe bạn thế nào? B: Cũng ổn."},
+{"h": "A：这件衣服大吗？ B：还行，不太大。", "p": "A: Zhè jiàn yīfu dà ma? B: Hái xíng, bú tài dà.", "vi": "A: Bộ này có to không? B: Cũng được, không to lắm."},
+{"h": "我觉得听和说还可以，读和写不好。", "p": "Wǒ juéde tīng hé shuō hái kěyǐ, dú hé xiě bù hǎo.", "vi": "Mình thấy nghe và nói cũng tạm, đọc và viết thì không tốt."}
+]},
+{"id": "g3", "title": "有点儿 + tính từ: hơi…, có chút… (không hài lòng)", "formula": "S + 有点儿 + Adj / V tâm lý", "notes": [
+"有点儿 đứng TRƯỚC tính từ, nghĩa là “hơi, có một chút”, thường mang ý không vừa ý: 有点儿贵, 有点儿累, 有点儿冷.",
+"Không dùng với ý khen: thường không nói 有点儿漂亮.",
+"Khác với 一点儿: 一点儿 đứng SAU tính từ để so sánh hoặc yêu cầu: 便宜一点儿吧 (rẻ hơn chút đi). ✘ 有点儿便宜一点儿.",
+"Văn nói hay bỏ 儿: 有点大."], "examples": [
+{"h": "今天天气有点儿冷。", "p": "Jīntiān tiānqì yǒudiǎnr lěng.", "vi": "Hôm nay trời hơi lạnh."},
+{"h": "我昨天有点儿累。", "p": "Wǒ zuótiān yǒudiǎnr lèi.", "vi": "Hôm qua tôi hơi mệt."},
+{"h": "这件衣服有点儿大。", "p": "Zhè jiàn yīfu yǒudiǎnr dà.", "vi": "Bộ quần áo này hơi to."},
+{"h": "这件有点儿大，有小一点儿的吗？", "p": "Zhè jiàn yǒudiǎnr dà, yǒu xiǎo yìdiǎnr de ma?", "vi": "Cái này hơi to, có cái nhỏ hơn chút không?"}
+]},
+{"id": "g4", "title": "吧 cuối câu: đề nghị, đồng ý, phỏng đoán", "formula": "Câu + 吧", "notes": [
+"Đề nghị, rủ rê (= nhé, đi): 我们走吧！ 休息一下吧。",
+"Đồng ý, quyết định (= vậy đi): 好吧。 就买这件吧。",
+"Phỏng đoán, cần xác nhận (= phải không, chắc là): 你是越南人吧？ – khác 吗 là người nói đã đoán trước câu trả lời."], "examples": [
+{"h": "休息一下吧，喝咖啡吗？", "p": "Xiūxi yíxià ba, hē kāfēi ma?", "vi": "Nghỉ một lát đi, uống cà phê không?"},
+{"h": "好吧，我们明天再去。", "p": "Hǎo ba, wǒmen míngtiān zài qù.", "vi": "Thôi được, mai chúng mình đi lại."},
+{"h": "你是新来的老师吧？", "p": "Nǐ shì xīn lái de lǎoshī ba?", "vi": "Thầy là giáo viên mới đến phải không ạ?"}
+]},
+{"id": "g5", "title": "V + 多了 · 少 + V + 一点儿: làm nhiều quá / bớt làm", "formula": "V + 多了 + (对……不好) · 少 / 多 + V + 一点儿", "notes": [
+"V + 多了 = làm (cái gì) quá nhiều: 咖啡喝多了对身体不好.",
+"少 / 多 đứng TRƯỚC động từ để khuyên làm ít đi / nhiều lên: 少喝一点儿, 多吃一点儿蔬菜.",
+"对 + người/vật + 好 / 不好 = tốt / không tốt cho…"], "examples": [
+{"h": "咖啡喝多了对身体不好。", "p": "Kāfēi hē duō le duì shēntǐ bù hǎo.", "vi": "Uống nhiều cà phê không tốt cho sức khỏe."},
+{"h": "以后我少喝一点儿。", "p": "Yǐhòu wǒ shǎo hē yìdiǎnr.", "vi": "Sau này tôi uống ít đi."},
+{"h": "你太瘦了，多吃一点儿吧。", "p": "Nǐ tài shòu le, duō chī yìdiǎnr ba.", "vi": "Bạn gầy quá, ăn nhiều thêm chút đi."}
+]}
+],
+"sentences": [
+{"h": "我们下个月要期末考试。", "p": "Wǒmen xià ge yuè yào qīmò kǎoshì.", "vi": "Tháng sau chúng tôi phải thi cuối kỳ."},
+{"h": "考试完后我们去咖啡馆吧。", "p": "Kǎoshì wán hòu wǒmen qù kāfēiguǎn ba.", "vi": "Thi xong chúng mình đi quán cà phê nhé."},
+{"h": "我们周末一起去看打球比赛吗？", "p": "Wǒmen zhōumò yìqǐ qù kàn dǎ qiú bǐsài ma?", "vi": "Cuối tuần chúng mình cùng đi xem thi đấu bóng không?"},
+{"h": "我们周末去钓鱼吗？", "p": "Wǒmen zhōumò qù diàoyú ma?", "vi": "Cuối tuần chúng mình đi câu cá không?"},
+{"h": "你们刚刚比赛完了，应该休息一下。", "p": "Nǐmen gānggāng bǐsài wán le, yīnggāi xiūxi yíxià.", "vi": "Các bạn vừa thi đấu xong, nên nghỉ ngơi một chút."},
+{"h": "今天你学习好多了，休息一下吧。", "p": "Jīntiān nǐ xuéxí hǎo duō le, xiūxi yíxià ba.", "vi": "Hôm nay bạn học nhiều rồi, nghỉ một chút đi."},
+{"h": "你不想去，就在家休息吧。", "p": "Nǐ bù xiǎng qù, jiù zài jiā xiūxi ba.", "vi": "Bạn không muốn đi thì ở nhà nghỉ đi."},
+{"h": "这儿的咖啡不错，就喝咖啡吧。", "p": "Zhèr de kāfēi búcuò, jiù hē kāfēi ba.", "vi": "Cà phê ở đây khá ngon, vậy uống cà phê đi."},
+{"h": "A：昨天的考试怎么样？ B：还可以。", "p": "A: Zuótiān de kǎoshì zěnmeyàng? B: Hái kěyǐ.", "vi": "A: Bài thi hôm qua thế nào? B: Cũng tạm."},
+{"h": "今天天气有点儿冷。", "p": "Jīntiān tiānqì yǒudiǎnr lěng.", "vi": "Hôm nay trời hơi lạnh."},
+{"h": "这件衣服有点儿大。", "p": "Zhè jiàn yīfu yǒudiǎnr dà.", "vi": "Bộ quần áo này hơi to."},
+{"h": "我挺喜欢吃鱼肉。", "p": "Wǒ tǐng xǐhuan chī yúròu.", "vi": "Tôi khá thích ăn thịt cá."}
+],
+"exercises": [
+{"t": "mcq", "q": "你不想去饭馆，____在家吃吧。", "o": ["就", "还", "对"], "a": 0, "exp": "Vế trước nêu tình huống, 就 đưa ra quyết định: vậy thì ăn ở nhà."},
+{"t": "mcq", "q": "这件衣服____大，有小一点儿的吗？", "o": ["有点儿", "一点儿", "不错"], "a": 0, "exp": "有点儿 + tính từ = hơi (không hài lòng). 一点儿 đứng sau tính từ."},
+{"t": "mcq", "q": "A：你的汉语怎么样？ B：____可以。", "o": ["还", "就", "对"], "a": 0, "exp": "还可以 = cũng tạm được."},
+{"t": "mcq", "q": "咖啡喝多了____身体不好。", "o": ["对", "给", "跟"], "a": 0, "exp": "对 + N + 不好 = không tốt cho …"},
+{"t": "mcq", "q": "这个字是什么____？", "o": ["意思", "考试", "外面"], "a": 0, "exp": "……是什么意思？ = … nghĩa là gì?"},
+{"t": "mcq", "q": "我已经喝了两____咖啡了。", "o": ["杯", "件", "本"], "a": 0, "exp": "Lượng từ cho đồ uống trong cốc: 杯."},
+{"t": "mcq", "q": "我想买一____衣服。", "o": ["件", "杯", "个"], "a": 0, "exp": "Lượng từ của quần áo: 件."},
+{"t": "mcq", "q": "明天考试，你____好了吗？", "o": ["准备", "休息", "觉得"], "a": 0, "exp": "准备好了 = chuẩn bị xong rồi."},
+{"t": "mcq", "q": "外面下雨了，我们别去了____。", "o": ["吧", "吗", "呢"], "a": 0, "exp": "Đề nghị → 吧 ở cuối câu."},
+{"t": "mcq", "q": "你是越南人____？（Người nói đã đoán là đúng）", "o": ["吧", "呢", "了"], "a": 0, "exp": "吧 = phỏng đoán, cần xác nhận (phải không)."},
+{"t": "mcq", "q": "这家饭馆的鱼____，我们常来。", "o": ["不错", "有点儿", "少"], "a": 0, "exp": "不错 = khá ngon, không tệ."},
+{"t": "mcq", "q": "以后我____喝一点儿咖啡。", "o": ["少", "有点儿", "就"], "a": 0, "exp": "少 + V + 一点儿 = bớt làm gì đi."},
+{"t": "mcq", "q": "你太瘦了，____吃一点儿吧。", "o": ["多", "少", "有点儿"], "a": 0, "exp": "多 + V + 一点儿 = làm nhiều thêm."},
+{"t": "mcq", "q": "已经十点了，他____在睡觉。", "o": ["还", "就", "对"], "a": 0, "exp": "还 = vẫn (hành động vẫn tiếp diễn)."},
+{"t": "mcq", "q": "Câu nào ĐÚNG?", "o": ["今天有点儿冷。", "今天冷有点儿。", "今天有点儿冷一点儿。"], "a": 0, "exp": "有点儿 đứng trước tính từ, không đi kèm 一点儿."},
+{"t": "mcq", "q": "Câu nào ĐÚNG?", "o": ["这件便宜一点儿吧。", "这件有点儿便宜吧。", "这件一点儿便宜吧。"], "a": 0, "exp": "Yêu cầu (rẻ hơn chút): Adj + 一点儿. 有点儿 dùng cho điều không vừa ý."},
+{"t": "mcq", "q": "颜色还可以，____有点儿大。", "o": ["就是", "就", "还是"], "a": 0, "exp": "就是 = chỉ có điều (nêu điểm chưa ổn)."},
+{"t": "mcq", "q": "“打球” nghĩa là gì?", "o": ["Chơi bóng", "Đá bóng", "Xem bóng"], "a": 0, "exp": "打球 = chơi bóng (dùng tay/vợt). Đá bóng là 踢足球."},
+{"t": "mcq", "q": "“外面” nghĩa là gì?", "o": ["Bên ngoài", "Bên trong", "Bên cạnh"], "a": 0, "exp": "外面 = bên ngoài; 里面 = bên trong; 旁边 = bên cạnh."},
+{"t": "mcq", "q": "A：今天去不去打球？ B：我有点儿累，____去了。", "o": ["不", "没", "别"], "a": 0, "exp": "不……了 = không (làm) nữa, quyết định thay đổi."},
+{"t": "mcq", "q": "Từ nào KHÔNG phải đồ uống?", "o": ["包子", "果汁", "奶茶"], "a": 0, "exp": "包子 = bánh bao (đồ ăn)."},
+{"t": "mcq", "q": "“火锅” là món gì?", "o": ["Lẩu", "Mì", "Canh"], "a": 0, "exp": "火锅 huǒguō = lẩu."},
+{"t": "order", "p": "Wǒ bù xiǎng qù wàimiàn chī.", "vi": "Tôi không muốn ra ngoài ăn.", "tok": ["我", "不想", "去", "外面", "吃"], "exp": "不想 + 去 + nơi chốn + V."},
+{"t": "order", "p": "Jiù zuò nǐ ài chī de yú ba.", "vi": "Thì nấu món cá bạn thích ăn nhé.", "tok": ["就", "做", "你爱吃的", "鱼", "吧"], "exp": "就 + V + … + 吧."},
+{"t": "order", "p": "Yánsè hái kěyǐ, jiùshì yǒudiǎnr dà.", "vi": "Màu cũng được, chỉ có điều hơi to.", "tok": ["颜色", "还可以，", "就是", "有点儿", "大"], "exp": "还可以 (tạm được) + 就是 (chỉ có điều) + 有点儿 + Adj."},
+{"t": "order", "p": "Zhè jiàn búcuò, jiù mǎi zhè jiàn ba.", "vi": "Cái này được đấy, mua luôn cái này đi.", "tok": ["这件", "不错，", "就", "买", "这件", "吧"], "exp": "就 + V + 吧: đưa ra quyết định."},
+{"t": "order", "p": "Zhè liǎng tiān yǒudiǎnr lèi.", "vi": "Mấy hôm nay hơi mệt.", "tok": ["这", "两天", "有点儿", "累"], "exp": "有点儿 đứng trước tính từ 累."},
+{"t": "order", "p": "Hěn duō zì wǒ dōu bù zhīdào shì shénme yìsi.", "vi": "Nhiều chữ tôi đều không biết nghĩa là gì.", "tok": ["很多字", "我", "都", "不知道", "是什么意思"], "exp": "Đưa tân ngữ 很多字 lên đầu để nhấn mạnh, 都 đi trước phủ định."},
+{"t": "order", "p": "Kāfēi hē duō le duì shēntǐ bù hǎo.", "vi": "Uống nhiều cà phê không tốt cho sức khỏe.", "tok": ["咖啡", "喝多了", "对", "身体", "不好"], "exp": "V + 多了 + 对 + N + 不好."},
+{"t": "order", "p": "Yǐhòu wǒ shǎo hē yìdiǎnr.", "vi": "Sau này tôi uống ít đi một chút.", "tok": ["以后", "我", "少", "喝", "一点儿"], "exp": "少 + V + 一点儿."},
+{"t": "order", "p": "Nǐ zhǔnbèi zuò shénme ne?", "vi": "Bạn định làm món gì?", "tok": ["你", "准备", "做", "什么", "呢"], "exp": "准备 + V = định làm gì."},
+{"t": "order", "p": "Bāng wǒ kàn yíxià zhè jiàn yīfu.", "vi": "Xem giúp tôi bộ quần áo này.", "tok": ["帮", "我", "看一下", "这件", "衣服"], "exp": "帮 + người + V + 一下."},
+{"t": "order", "p": "Wǒ yǐjīng hē liǎng bēi le.", "vi": "Tôi đã uống hai cốc rồi.", "tok": ["我", "已经", "喝", "两杯", "了"], "exp": "已经 + V + số lượng + 了."}
+],
+"homework": [
+"Viết mỗi từ mới ít nhất 3 lần (chụp hình gửi)",
+"Đọc lại 4 đoạn văn (第一～第四课文), che pinyin và quay video"
+]}]}

@@ -1,0 +1,48 @@
+/* gx4.css (v87): tab Bài tập ngữ pháp theo dạng, gọn kiểu "một bài một trang". */
+.gx4{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+.gx4-nav{position:sticky;top:74px;display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.gx4-k{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.gx4-k:hover{background:color-mix(in srgb,var(--pri) 8%,transparent)}
+.gx4-k.on{background:color-mix(in srgb,var(--pri) 16%,transparent);box-shadow:inset 3px 0 0 var(--pri)}
+.gx4-kt{flex:1;line-height:1.3}.gx4-kt b{font-weight:700}
+.gx4-k small{font-size:12px;opacity:.7;white-space:nowrap}
+.gx4-ic{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:13px;background:color-mix(in srgb,var(--muted) 18%,transparent)}
+.gx4-ic.ok{background:#16a34a;color:#fff;font-weight:800}
+.gx4-main{min-width:0}
+.gx4-card{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:16px 18px;margin-bottom:14px}
+.gx4-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.gx4-t{border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer}
+.gx4-t:hover:not(:disabled){border-color:var(--pri)}
+.gx4-t.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.gx4-t:disabled{opacity:.45;cursor:default}
+.gx4-lv{margin:0 0 0 auto!important}
+.gx4-h h3{margin:2px 0 4px;font-size:19px}
+.gx4-no{font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;opacity:.6}
+.gx4-ins{margin:4px 0 6px;font-style:italic;font-weight:600}
+.gx4-body .gq{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px;margin:0;background:transparent}
+.gx4-body .gq:last-child{border-bottom:0}
+.gx4-body .gq.ok{background:transparent}.gx4-body .gq.bad{background:transparent}
+.gx4-body .gkind{display:none}
+.gx4-body.noexp .gexp{display:none}
+.gx4-body.noexp .gq>.row:has([data-act="gmAI"]){display:none}
+.gx4-res{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin-top:12px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--muted) 12%,transparent)}
+.gx4-res b{font-size:18px}.gx4-res.good b{color:#16a34a}.gx4-res.mid b{color:#d97706}.gx4-res.low b{color:#dc2626}
+.gx4-exb{margin-top:10px;border:0;background:none;color:var(--pri);font:inherit;font-weight:600;cursor:pointer;padding:4px 0}
+.gx4-cnt{margin-top:8px}
+.gx4-pgr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gx4-sw{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.gx4-sw input{position:absolute;opacity:0;width:0;height:0}
+.gx4-sw span{width:36px;height:20px;border-radius:999px;background:color-mix(in srgb,var(--muted) 35%,transparent);position:relative;transition:.2s}
+.gx4-sw span::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
+.gx4-sw input:checked+span{background:var(--pri)}.gx4-sw input:checked+span::after{left:19px}
+.gx4-lbl{margin:14px 0 8px;font-weight:700}
+.gx4-nums{display:flex;flex-wrap:wrap;gap:8px}
+.gx4-n{min-width:34px;height:34px;padding:0 8px;border:1.5px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:9px;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.gx4-n.good{border-color:#16a34a;color:#16a34a}.gx4-n.mid{border-color:#d97706;color:#d97706}.gx4-n.low{border-color:#dc2626;color:#dc2626}
+.gx4-n.on{background:var(--pri);border-color:var(--pri);color:#fff}
+@media(max-width:900px){
+  .gx4{grid-template-columns:minmax(0,1fr);gap:10px}
+  .gx4-nav{position:static;flex-direction:row;overflow-x:auto;padding:6px;scrollbar-width:none}
+  .gx4-k{flex:none;width:auto;padding:8px 12px}.gx4-kt b{display:none}
+  .gx4-card{padding:14px}
+}

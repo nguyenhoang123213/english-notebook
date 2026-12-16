@@ -1569,6 +1569,36 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     const tipB = !tipM ? '' : tipOn ? ` <span class="gtip-t">💡 ${esc(tipM[1])}</span>` : (q.hint ? '' : ` <button class="gtip" data-act="gmHint" data-i="${i}" title="Xem gợi ý" aria-label="Xem gợi ý">💡</button>`);
     return `<div class="gq ${chk ? (ok ? 'ok' : 'bad') : ''}"><div class="gqq"><b>${i + 1}.</b> ${kind ? `<span class="gkind">${kind}</span> ` : ''}${inl ? esc(qq).replace(/_{3,}/, () => inl) : esc(qq)}${tipB}</div>${pre}${body}${chk ? `<div class="gexp"><b>${status}</b> Đáp án: <b>${esc(ansText(q))}</b>${alts}<br>${safe(q.exp)}</div>${aib}` : ''}</div>`;
   };
+  /* v87: tab Bài tập kiểu "theo dạng" — cột trái chọn dạng bài, mỗi bài một trang, Kiểm tra / Đáp án / Xoá hết,
+     giải thích chi tiết gập lại, chuyển bài trước/sau, danh sách bài đánh số (màu theo điểm). */
+  const KND = [['dien', '✏️', 'Điền từ chỗ trống'], ['chon', '🔘', 'Chọn đáp án đúng'], ['viet', '✍️', 'Viết câu'], ['sua', '🛠', 'Sửa lỗi sai'], ['xep', '🧩', 'Sắp xếp thành câu'], ['doc', '📖', 'Đọc hiểu'], ['nghe', '🎧', 'Nghe và chép']];
+  const kindOf = s => {
+    if (s.kind) return s.kind;
+    const t = s.title || '';
+    if (/^Điền/i.test(t)) return 'dien'; if (/^(Chọn|Nối cột)/i.test(t)) return 'chon'; if (/^(Sửa|Tìm lỗi)/i.test(t)) return 'sua';
+    if (/^(Viết|Gộp|Kết hợp|Nối câu|Biến đổi|Rút gọn)/i.test(t)) return 'viet'; if (/^(Sắp xếp|Xếp)/i.test(t)) return 'xep'; if (/^Nghe/i.test(t)) return 'nghe'; if (/^Đọc/i.test(t)) return 'doc';
+    const c = {}; (s.items || []).forEach(q => { const k = q.ls || q.au || q.t === 'dict' ? 'nghe' : q.rd ? 'doc' : q.t === 'mcq' || q.t === 'match' ? 'chon' : q.t === 'cz' ? (q.b.every(b => b.o) ? 'chon' : 'dien') : q.t === 'fx' || q.t === 'fix' ? 'sua' : q.t === 'order' ? 'xep' : q.t === 'comb' || q.t === 'rew' || q.t === 'short' ? 'viet' : 'dien'; c[k] = (c[k] || 0) + 1; });
+    return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || 'dien';
+  };
+  const byKind = (g, k) => gSets(g).map((s, i) => i).filter(i => kindOf(gSets(g)[i]) === k).sort((a, b) => lvOf(g, a) - lvOf(g, b) || a - b);
+  const kindSeq = g => KND.flatMap(k => byKind(g, k[0]));
+  const autoOn = () => { try { return localStorage.getItem('gm.auto') !== '0'; } catch (e) { return true; } };
+  const exView = (g, head) => {
+    const G = ui.gm, GS = gSets(g); if (!GS.length) return head + '<div class="panel"><p>Chủ điểm này chưa có bài tập.</p></div>';
+    if (!GS[G.set]) G.set = kindSeq(g)[0];
+    const cur = kindOf(GS[G.set]); G.kind = cur;
+    const R = (S.gmRes || {})[g.id] || {}, ids = byKind(g, cur), pos = ids.indexOf(G.set), set = GS[G.set], qs = set.items;
+    const nav = KND.map(k => { const L = byKind(g, k[0]); if (!L.length) return ''; const d = L.filter(i => R[i] != null).length, all = d === L.length; return `<button class="gx4-k ${k[0] === cur ? 'on' : ''}" data-act="gmKind" data-k="${k[0]}"><span class="gx4-ic ${all ? 'ok' : ''}">${all ? '✓' : k[1]}</span><span class="gx4-kt"><b>Luyện tập:</b> ${k[2]}</span><small>${d}/${L.length}</small></button>`; }).join('');
+    const sc = qs.reduce((s, q, i) => s + sOf(q, i), 0), tot = qs.reduce((s, q) => s + bl(q), 0), pct = tot ? Math.round(100 * sc / tot) : 0;
+    const lv = lvOf(g, G.set), done = Object.keys(G.ans).filter(k => G.ans[k] !== '' && G.ans[k] != null).length;
+    const tools = `<div class="gx4-tools"><button class="gx4-t pri" data-act="gmCheck" ${G.chk ? 'disabled' : ''}>✓ Kiểm tra</button><button class="gx4-t" data-act="gmShow" ${G.chk ? 'disabled' : ''}>⚑ Đáp án</button><button class="gx4-t" data-act="gmReset">⊗ Xoá hết</button><span class="gx4-lv glvb lv${lv}">${GLV[lv][0]} ${GLV[lv][1].replace(/^Cấp \d · /, '')}</span></div>`;
+    const top = `<div class="gx4-h"><span class="gx4-no">${KND.find(k => k[0] === cur)[2]} · Bài ${pos + 1}/${ids.length}</span><h3>${esc(set.title.replace(/^[^:]+:\s*/, ''))}</h3>${set.ins ? `<p class="gx4-ins">${safe(set.ins)}</p>` : ''}</div>`;
+    const res = G.chk ? `<div class="gx4-res ${pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low'}"><b>${sc}/${tot} đúng · ${pct}%</b><span>${pct === 100 ? 'Tuyệt vời! 🎉' : pct >= 80 ? 'Rất tốt, xem lại câu sai nhé.' : 'Mở giải thích bên dưới để hiểu vì sao.'}</span></div><button class="gx4-exb" data-act="gmExp">${G.exOpen ? '▴ Ẩn giải thích chi tiết' : '▾ Giải thích chi tiết đáp án'}</button>` : `<div class="gx4-cnt small muted">Đã làm ${done}/${qs.length} câu</div>`;
+    const box = ids.map((i, n) => { const r = R[i]; return `<button class="gx4-n ${i === G.set ? 'on' : ''} ${r == null ? '' : r >= 80 ? 'good' : r >= 50 ? 'mid' : 'low'}" data-act="gmSet" data-i="${i}" title="${esc(GS[i].title)}${r != null ? ' · ' + r + '%' : ''}">${n + 1}</button>`; }).join('');
+    const seq = kindSeq(g), sp = seq.indexOf(G.set);
+    const pager = `<div class="gx4-card gx4-pg"><div class="gx4-pgr"><button class="gx4-t" data-act="gmPrev" ${sp <= 0 ? 'disabled' : ''}>‹ Bài trước</button><label class="gx4-sw"><input type="checkbox" data-act="gmAuto" ${autoOn() ? 'checked' : ''}><span></span>Tự chuyển bài khi đúng hết</label><button class="gx4-t" data-act="gmNext" ${sp >= seq.length - 1 ? 'disabled' : ''}>Bài sau ›</button></div><div class="gx4-lbl">Danh sách bài tập:</div><div class="gx4-nums">${box}</div></div>`;
+    return head + `<div class="gx4"><aside class="gx4-nav">${nav}</aside><div class="gx4-main"><div class="gx4-card">${tools}${top}<div class="gx4-body ${G.exOpen ? '' : 'noexp'}">${qs.map((q, i) => qHtml(q, i, i > 0 && qs[i - 1].ctx === q.ctx)).join('')}</div>${res}</div>${pager}</div></div>`;
+  };
   VIEWS.gm = () => {
     const all = S.grammar || [], G = ui.gm;
     if (!all.length) return `<h1>Ngữ pháp</h1><div class="panel"><p>Chưa có bài ngữ pháp. Gói <code>pack_grammar_modals_lentrinh.json</code> sẽ tự nạp khi bạn mở web qua mạng, hoặc nhập thủ công ở trang Chủ đề.</p></div>`;
@@ -1583,6 +1613,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
       return head + `<div class="panel"><div class="small muted" style="margin-bottom:6px">Nhảy tới mục:</div><div class="row">${toc}</div></div><div class="panel gth">${g.theory.map(block).join('')}</div>`;
     }
     if (G.tab === 'sum') return head + `<div class="panel"><div class="gtab"><table><tr><th>Mục</th><th>Cách dùng / công thức</th><th>Ví dụ</th></tr>${(g.summary || []).map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])} ${spk(r[2])}</td></tr>`).join('')}</table></div></div>`;
+    if (G.tab === 'ex') return exView(g, head);
     let qs = itemsOf(g), setTabs = '';
     if (G.tab === 'ex') { const R = (S.gmRes || {})[g.id] || {}, GS = gSets(g), ord = lvOrder(g); setTabs = [1, 2, 3].map(lv => { const ids = ord.filter(i => lvOf(g, i) === lv); return ids.length ? `<div class="glv"><span class="glvb lv${lv}">${GLV[lv][0]} ${GLV[lv][1]}</span><div class="bt">${ids.map(i => `<button class="${G.set === i ? 'on' : ''}" data-act="gmSet" data-i="${i}" title="${esc(GS[i].title)}">${(f0 => f0 ? f0.ls ? '🎧' : f0.au ? '🎧' : f0.rd ? '📖' : f0.t === 'comb' ? '🔀' : f0.t === 'rew' ? '♻️' : '' : '')(GS[i].items[0])}${i + 1}${R[i] != null ? ' · ' + R[i] + '%' : ''}</button>`).join('')}</div></div>` : ''; }).join('') + `<p><b>${esc(GS[G.set].title)}</b> <span class="glvb lv${lvOf(g, G.set)}">${GLV[lvOf(g, G.set)][0]} ${GLV[lvOf(g, G.set)][1]}</span></p>${GS[G.set].ins ? `<div class="gins">${safe(GS[G.set].ins)}</div>` : ''}`; }
     else if (!qs.length) return head + `<div class="panel"><p>Ôn tổng hợp: 20 câu ngẫu nhiên trộn từ các bài tập. Chọn mức độ:</p><div class="row"><button class="btn" data-act="gmMix" data-lv="1">🟢 Cơ bản</button><button class="btn" data-act="gmMix" data-lv="2">🟡 Trung bình</button><button class="btn" data-act="gmMix" data-lv="3">🔴 Nâng cao</button><button class="btn pri" data-act="gmMix" data-lv="0">🎲 Tất cả</button></div></div>`;
@@ -1598,7 +1629,11 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     gmBack: () => { ui.gm.id = null; render(); },
     gmTab: el => { ui.gm.tab = el.dataset.t; reset(); ui.gm.mix = null; render(); window.scrollTo(0, 0); },
     gmSet: el => { ui.gm.set = +el.dataset.i; reset(); render(); },
-    gmNext: () => { const o = lvOrder(curG()); ui.gm.set = o[Math.min(o.length - 1, o.indexOf(ui.gm.set) + 1)]; reset(); render(); window.scrollTo(0, 0); },
+    gmNext: () => { const o = kindSeq(curG()); ui.gm.set = o[Math.min(o.length - 1, o.indexOf(ui.gm.set) + 1)]; reset(); render(); window.scrollTo(0, 0); },
+    gmPrev: () => { const o = kindSeq(curG()); ui.gm.set = o[Math.max(0, o.indexOf(ui.gm.set) - 1)]; reset(); render(); window.scrollTo(0, 0); },
+    gmKind: el => { const g = curG(), L = byKind(g, el.dataset.k), R = (S.gmRes || {})[g.id] || {}; ui.gm.set = L.find(i => R[i] == null) ?? L[0]; reset(); render(); window.scrollTo(0, 0); },
+    gmExp: () => keep(() => { ui.gm.exOpen = !ui.gm.exOpen; }),
+    gmAuto: el => { try { localStorage.setItem('gm.auto', el.checked ? '1' : '0'); } catch (e) { } },
     gmReset: () => { reset(); if (ui.gm.tab === 'mix') { /* giữ bộ câu hiện tại */ } render(); window.scrollTo(0, 0); },
     gmMix: el => { const g = curG(), lv = +((el && el.dataset && el.dataset.lv) || 0); ui.gm.mixLv = lv; const pool = gSets(g).flatMap((s, i) => (!lv || lvOf(g, i) === lv) ? s.items.filter(it => !it.ls && !it.au && (!it.ctx || it.ctx.length < 260)) : []); ui.gm.mix = shuffle(pool).slice(0, 20); reset(); render(); window.scrollTo(0, 0); },
     gmShow: () => { ui.gm.chk = true; render(); },
@@ -1620,6 +1655,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
       if (ui.gm.tab === 'ex') { S.gmRes = S.gmRes || {}; const r = S.gmRes[g.id] = S.gmRes[g.id] || {}; r[ui.gm.set] = Math.max(r[ui.gm.set] || 0, pct); }
       try { if (window.IELTS) qs.forEach((q, i) => IELTS.res({ src: 'gm', ref: g.id, title: g.title }, Object.assign({}, q, { q: (q.s ? q.s + ' — ' : '') + q.q, a: q.t === 'mcq' ? q.a : [ansText(q)], o: q.o || [] , t: q.t === 'mcq' ? 'mcq' : 'fill' }), q.t === 'mcq' ? ui.gm.ans[i] : String(Array.isArray(ui.gm.ans[i]) ? ui.gm.ans[i].join(',') : (ui.gm.ans[i] || '')), okOf(q, i))); } catch (e) { }
       try { bump('gm'); } catch (e) { } save(); render(); window.scrollTo(0, 0);
+      if (ui.gm.tab === 'ex' && pct === 100 && autoOn()) { const s0 = ui.gm.set, o = kindSeq(g); if (o.indexOf(s0) < o.length - 1) setTimeout(() => { if (ui.view === 'gm' && ui.gm.set === s0 && ui.gm.chk) ACT.gmNext(); }, 1800); }
     },
   });
   document.addEventListener('change', e => { const d = e.target.dataset || {}; if (d.gq != null) ui.gm.ans[d.gq] = e.target.value; if (d.cz != null) { const [i, j] = d.cz.split(':').map(Number), q = itemsOf(curG())[i]; const arr = Array.isArray(ui.gm.ans[i]) ? ui.gm.ans[i].slice() : q.b.map(() => ''); arr[j] = e.target.value; ui.gm.ans[i] = arr; } if (d.gm != null) { const [i, j] = d.gm.split(':').map(Number), q = itemsOf(curG())[i]; const arr = Array.isArray(ui.gm.ans[i]) ? ui.gm.ans[i].slice() : q.l.map(() => ''); arr[j] = e.target.value; ui.gm.ans[i] = arr; } });
