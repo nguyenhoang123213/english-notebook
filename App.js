@@ -1522,8 +1522,38 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     L.push('ĐÁP ÁN ĐÚNG: ' + ansText(q) + (q.a && q.t !== 'mcq' && q.t !== 'cz' && q.t !== 'match' && q.a.length > 1 ? ' (cũng chấp nhận: ' + q.a.slice(1).join(' / ') + ')' : '') + (full ? '\nCâu hoàn chỉnh: ' + full.slice(0, 500) : ''));
     L.push('NGƯỜI HỌC TRẢ LỜI: ' + mine + (okOf(q, i) ? ' (đúng)' : (mine === no ? '' : ' (chưa khớp đáp án)')));
     if (q.exp) L.push('Lời giải sẵn có: ' + tx(q.exp).slice(0, 400));
-    L.push('Yêu cầu: 1) Nói ngắn câu trả lời của người học đúng hay sai, sai ở đâu (nếu khác đáp án nhưng vẫn đúng ngữ pháp thì nói rõ). 2) Giải thích quy tắc áp dụng cho CHÍNH câu này, chỉ ra từ/dấu hiệu trong câu quyết định đáp án. 3) Vì sao các phương án khác sai (nếu có lựa chọn). 4) 1–2 ví dụ tương tự kèm nghĩa tiếng Việt. Dùng **đậm** cho ý chính.');
+    L.push(['Viết lời giải SIÊU CHI TIẾT, dễ hiểu như dạy người mới bắt đầu, theo đúng các mục sau (mỗi mục một tiêu đề **đậm**):',
+      '**1. Dịch câu**: câu hoàn chỉnh và nghĩa tiếng Việt tự nhiên.',
+      '**2. Phân tích câu**: chủ ngữ, động từ, tân ngữ; chỗ cần điền/sửa đóng vai trò gì trong câu. Giải thích thuật ngữ bằng lời đơn giản.',
+      '**3. Dấu hiệu nhận biết**: chỉ ra chính xác từ/dấu hiệu trong câu quyết định đáp án.',
+      '**4. Quy tắc**: công thức + giải thích như nói với người mới học, kèm 1 ví dụ.',
+      '**5. Bạn trả lời thế nào**: câu trả lời của người học đúng hay sai, sai ở đâu; nếu khác đáp án nhưng vẫn đúng ngữ pháp thì nói rõ.',
+      '**6. Vì sao các phương án khác sai** (từng phương án nếu có lựa chọn; nếu không, nêu 2 lỗi hay gặp).',
+      '**7. Mẹo nhớ**: một câu ngắn dễ thuộc.',
+      '**8. Ví dụ thêm**: 3 câu ngắn dùng đúng quy tắc này, mỗi câu kèm nghĩa tiếng Việt.'].join('\n'));
     return L.join('\n\n');
+  };
+  /* v89: lời giải AI siêu chi tiết lưu vĩnh viễn trên máy (mở lại không tốn tiền) + đoạn lý thuyết liên quan */
+  let GDP = {}; try { GDP = JSON.parse(localStorage.getItem('gm.deep.v1') || '{}'); } catch (e) { }
+  const deepK = (g, q) => { const s = g.id + '|' + JSON.stringify([q.q, q.s, q.src, q.pre, q.bad, q.a, q.tx]); let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return 'k' + (h >>> 0).toString(36); };
+  const mdDeep = s => esc(s).replace(/^#{1,4}\s*(.+)$/gm, '<b class="gx-hd">$1</b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[-•*]\s+(.*)$/gm, '<li>$1</li>').replace(/(<li>.*<\/li>\n?)+/g, m => '<ul>' + m.replace(/\n/g, '') + '</ul>').replace(/\n/g, '<br>');
+  const strip = s => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const theoryHint = q => {
+    const g = curG(); if (!g || !g.theory || !q.exp) return '';
+    const terms = [...String(q.exp).matchAll(/<b>([^<]+)<\/b>/g)].map(m => m[1]).concat([strip(q.exp)]);
+    const STOP = /^(the|and|that|this|with|for|not|are|was|câu|dùng|sau|trước|là|không|chủ|ngữ|động|từ|danh|mệnh|đề)$/i;
+    for (const t of terms) {
+      const w = (t.match(/[A-Za-z][A-Za-z’'-]{2,}/g) || []).filter(x => !STOP.test(x))[0]; if (!w) continue;
+      const re = new RegExp('\\b' + w.replace(/[’']/g, '.') + '\\b', 'i'); let head = '';
+      for (const b of g.theory) {
+        if (b.t === 'h' || b.t === 'h3') { head = strip(b.x); continue; }
+        const txt = strip(b.x || '') + ' ' + strip([].concat(b.lines || [], b.items || [], (b.rows || []).flat(), (b.ex || []).map(e => [].concat(e).join(' — '))).join(' · '));
+        const m = txt.match(re); if (!m || !/^\d/.test(head)) continue;
+        const st = Math.max(0, m.index - 110), snip = (st ? '…' : '') + txt.slice(st, m.index + 220) + (m.index + 220 < txt.length ? '…' : '');
+        return `<div class="gx-th"><b>📖 Lý thuyết liên quan: ${esc(head)}</b><div>${esc(snip)}</div></div>`;
+      }
+    }
+    return '';
   };
   /* v88: lời giải chi tiết cho từng câu: bạn trả lời gì, đáp án, câu hoàn chỉnh (nghe được), vì sao */
   const expHtml = (q, i, v, ok, status, alts) => {
@@ -1540,7 +1570,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
       (mine && !ok ? `<div class="gx-row"><span>Bạn trả lời</span><s>${esc(mine)}</s></div>` : '') +
       (q.t !== 'cz' ? `<div class="gx-row"><span>Đáp án</span><b>${esc(ansText(q))}</b>${alts}</div>` : '') +
       (full ? `<div class="gx-row"><span>Câu đúng</span><i>${esc(full)}</i>${say}</div>` : '') +
-      (q.exp ? `<div class="gx-why"><b>💡 Vì sao?</b> ${safe(q.exp)}</div>` : '') + `</div>`;
+      (q.exp ? `<div class="gx-why"><b>💡 Vì sao?</b> ${safe(q.exp)}</div>` : '') + theoryHint(q) + `</div>`;
   };
   const qHtml = (q, i, same) => {
     const chk = ui.gm.chk, v = ui.gm.ans[i], ok = chk && okOf(q, i); let body = '', pre = '';
@@ -1579,7 +1609,8 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     }
     const kind = { order: '🧩 Sắp xếp câu', match: '🔗 Nối cột', fix: '🛠 Sửa lỗi sai', short: '✍️ Viết câu ngắn', comb: '🔀 Gộp câu', rew: '♻️ Viết lại câu', dict: '🎧 Nghe chép', cz: '📝 Điền đoạn', fx: '🛠 Sửa gạch chân' }[q.t];
     const open = q.t === 'comb' || q.t === 'rew', status = chk ? (ok ? '✔ Đúng.' : (!answered(q, v) ? '○ Bạn chưa trả lời.' : (open ? '✘ Chưa khớp đáp án mẫu (câu của bạn vẫn có thể đúng, hãy bấm nhờ AI chấm).' : '✘ Chưa đúng.'))) : '';
-    const ax = (ui.gm.aiX || {})[i], aib = chk ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="gmAI" data-i="${i}" ${ax && ax.busy ? 'disabled' : ''}>${ax && ax.busy ? '⏳ AI đang giải thích…' : (ax && ax.text ? '🤖 Hỏi AI lại' : '🤖 AI giải thích câu này')}</button></div>${ax && ax.err ? `<div class="gaierr small">⚠ ${esc(ax.err)}</div>` : ''}${ax && ax.text ? `<div class="gai">${esc(ax.text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div>` : ''}` : '';
+    const ax0 = (ui.gm.aiX || {})[i], cached = chk && !(ax0 && (ax0.text || ax0.busy)) ? GDP[deepK(curG(), q)] : '', ax = cached ? { text: cached } : ax0;
+    const aib = chk ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="gmAI" data-i="${i}" ${ax && ax.busy ? 'disabled' : ''}>${ax && ax.busy ? '⏳ AI đang viết lời giải từng bước…' : (ax && ax.text ? '🔍 Giải thích siêu chi tiết lại' : '🔍 Giải thích siêu chi tiết (AI)')}</button></div>${ax && ax.err ? `<div class="gaierr small">⚠ ${esc(ax.err)}</div>` : ''}${ax && ax.text ? `<div class="gx-ai">${mdDeep(ax.text)}</div>` : ''}` : '';
     const alts = q.t !== 'mcq' && q.t !== 'match' && q.t !== 'cz' && q.a.length > 1 ? ` <span class="muted small">(cũng chấp nhận: ${esc(q.a.slice(1).filter(x => !/^(no pronoun|none|x|0)$/i.test(x)).map(x => x === '-' ? 'bỏ trống' : x).join(' / '))})</span>` : '';
     /* gợi ý tiếng Việt trong ngoặc ở cuối câu: ẩn khỏi câu, chạm 💡 mới hiện (gợi ý từ gốc tiếng Anh như "(legal)" vẫn giữ) */
     const tipM = typeof q.q === 'string' && q.q.match(/\s*\(([^()]*[^\x00-\x7F][^()]*)\)\s*$/), qq = tipM ? q.q.slice(0, tipM.index) : q.q, tipOn = tipM && (chk || (ui.gm.hn || {})[i]);
@@ -1660,7 +1691,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
       const i = +el.dataset.i, g = curG(), q = itemsOf(g)[i]; if (!q) return; const X = ui.gm.aiX = ui.gm.aiX || {}; if (X[i] && X[i].busy) return; const v = ui.gm.ans[i];
       const text = aiPrompt(g, q, i, v);
       X[i] = { busy: true }; keep(() => { });
-      try { if (!window.AI || !AI.api) throw new Error('Trợ lý AI chưa sẵn sàng.'); const j = await AI.api({ task: 'explain', text, quality: 'fast' }); X[i] = { text: j.text || 'AI không trả lời.' }; } catch (e) { X[i] = { err: e.message }; }
+      try { if (!window.AI || !AI.api) throw new Error('Trợ lý AI chưa sẵn sàng.'); const j = await AI.api({ task: 'explain', deep: true, text, quality: 'fast' }); X[i] = { text: j.text || 'AI không trả lời.' }; if (j.text) { GDP[deepK(g, q)] = j.text; try { localStorage.setItem('gm.deep.v1', JSON.stringify(GDP)); } catch (e) { } } } catch (e) { X[i] = { err: e.message }; }
       keep(() => { });
     },
     gmPick: el => keep(() => { const i = +el.dataset.i; ui.gm.pk = ui.gm.pk || {}; (ui.gm.pk[i] = ui.gm.pk[i] || []).push(+el.dataset.w); setOrd(i); }),

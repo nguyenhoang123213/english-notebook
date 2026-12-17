@@ -413,6 +413,59 @@ function buildEx(l) {
   return shuffle(out);
 }
 const weakKind = l => { const st = (S.res[l.id] || {}).kinds || {}, a = Object.keys(st).filter(k => st[k].n >= 2).map(k => [k, st[k].ok / st[k].n]).sort((x, y) => x[1] - y[1]); return a.length && a[0][1] < 0.8 ? a[0] : null; };
+/* v89: lời giải siêu chi tiết cho bài tập tiếng Trung: câu đúng + pinyin + nghĩa, tách từng từ (Hán · pinyin · nghĩa),
+   điểm ngữ pháp liên quan, và nút AI giải thích từng bước (lưu lại, mở lại không tốn tiền). */
+const DEEP_K = 'zh.deep.v1'; let DEEP = {}; try { DEEP = JSON.parse(localStorage.getItem(DEEP_K) || '{}'); } catch (e) { }
+const deepKey = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return 'k' + (h >>> 0).toString(36); };
+const isHan = s => /[一-鿿]/.test(s || '');
+const zhDict = () => { if (zhDict.m && zhDict.n === S.lessons.length) return zhDict.m; const m = new Map(); S.lessons.forEach(l => (l.vocab || []).forEach(w => { if (w.h && !m.has(w.h)) m.set(w.h, w); })); (window.ZH_DICT1 || []).forEach(([h, p, mm]) => { if (h && !m.has(h)) m.set(h, { h, p, m: mm }); }); zhDict.m = m; zhDict.n = S.lessons.length; return m; };
+const zhSeg = s => { const m = zhDict(), out = []; let i = 0; const t = String(s || ''); while (i < t.length) { if (!isHan(t[i])) { i++; continue; } let hit = null; for (let n = Math.min(6, t.length - i); n >= 1; n--) { const w = m.get(t.slice(i, i + n)); if (w) { hit = w; break; } } if (hit) { if (!out.some(x => x.h === hit.h)) out.push(hit); i += hit.h.length; } else { if (!out.some(x => x.h === t[i])) out.push({ h: t[i], p: '', m: '' }); i++; } } return out; };
+const zhSegAll = s => { const m = zhDict(), out = []; let i = 0; const t = String(s || ''); while (i < t.length) { if (!isHan(t[i])) { i++; continue; } let hit = null; for (let n = Math.min(6, t.length - i); n >= 1; n--) { const w = m.get(t.slice(i, i + n)); if (w) { hit = w; break; } } out.push(hit || { h: t[i], p: '' }); i += hit ? hit.h.length : 1; } return out; };
+const zhFull = q => { if (q.kd === 'fill') return /_{2,}|＿/.test(q.p) ? q.p.replace(/\s*[(（][^()（）]*[)）]\s*$/, '').replace(/_{2,}|＿+/, q.a) : (isHan(q.a) ? q.a : ''); if (q.kd === 'cz') return (q.big || '').replace(/＿+/, q.a); if (q.kd === 'li' || q.kd === 'tf') return q.auto || q.big || ''; return isHan(q.a) ? q.a : ''; };
+const zhMeaning = (l, h) => { const k = h.replace(/^[AB][:：]\s*/, '').replace(/[，。？！、\s“”]/g, ''); const s = drillOf(l).concat(sentsOf(l)).find(x => x.h.replace(/[，。？！、\s“”]/g, '') === k); return s || null; };
+function zhExp(l, q, mine, ok) {
+  const full = zhFull(q), core = full.replace(/^[AB][:：]\s*/, '').replace(/\s*[AB][:：]\s*/g, ' '), sm = core ? zhMeaning(l, core) : null;
+  const py0 = sm && sm.p ? sm.p : (core ? pyOf(l, core.replace(/[，。？！、\s]/g, '')) : ''), sg = core && !py0 ? zhSegAll(core) : [], py = py0 || (sg.length && sg.every(w => w.p) ? sg.map(w => w.p).join(' ') : '');
+  const vi = (sm && sm.vi) || (q.kd === 'tr' ? q.big : q.kd === 'li' ? q.a : q.sub && q.kd !== 'tf' ? q.sub : (q.kd === 'tf' && q.a === 'Khớp' ? q.sub : ''));
+  const words = core ? zhSeg(core) : zhSeg(q.p + (isHan(q.a) ? q.a : ''));
+  const key = isHan(q.a) && q.a.length <= 4 ? q.a : '', gp0 = (l.grammar || []).filter(g => key && (g.title || '').includes(key)), gp = (gp0.length ? gp0 : (l.grammar || []).filter(g => key && (g.formula || '').startsWith(key))).slice(0, 2);
+  const ak = deepKey(l.id + '|' + q.p + '|' + q.a), ai = DEEP[ak], E = ui.ex;
+  return `<div class="zx">` +
+    (!ok && mine ? `<div class="zx-r"><span>Bạn chọn</span><s class="cn">${esc(mine)}</s></div>` : '') +
+    (full ? `<div class="zx-r"><span>Câu đúng</span><b class="cn" style="font-size:19px">${esc(full)}</b> <button class="ico" data-say="${esc(core)}">🔊</button></div>` : '') +
+    (py ? `<div class="zx-r"><span>Pinyin</span><i>${esc(py)}</i></div>` : '') +
+    (vi ? `<div class="zx-r"><span>Nghĩa</span><span class="zx-v">${esc(vi)}</span></div>` : '') +
+    (words.length ? `<div class="zx-h">🧩 Tách từng từ</div><div class="zx-w">${words.map(w => `<div class="zx-wi ${w.h === q.a || (key && w.h.includes(key)) ? 'on' : ''}"><b class="cn">${esc(w.h)}</b><i>${esc(w.p || '')}</i><span>${esc(w.m || '—')}</span></div>`).join('')}</div>` : '') +
+    (q.exp && !/^[一-鿿].*\(.*\)/.test(q.exp) ? `<div class="zx-why"><b>💡 Vì sao?</b> ${esc(q.exp)}</div>` : '') +
+    gp.map(g => `<div class="zx-g"><b>📘 ${esc(g.title)}</b>${g.formula ? `<div class="formula cn">${esc(g.formula)}</div>` : ''}${(g.notes || []).length ? `<ul>${g.notes.slice(0, 3).map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>`).join('') +
+    `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="zdeep" ${E.deepBusy ? 'disabled' : ''}>${E.deepBusy ? '⏳ AI đang giải thích từng bước…' : ai ? '🔍 Giải thích siêu chi tiết lại' : '🔍 Giải thích siêu chi tiết (AI)'}</button></div>` +
+    (E.deepErr ? `<div class="small" style="color:#dc2626">⚠ ${esc(E.deepErr)}</div>` : '') +
+    (ai ? `<div class="zx-ai">${mdx(ai)}</div>` : '') + `</div>`;
+}
+const mdx = s => esc(s).replace(/^#{1,4}\s*(.+)$/gm, '<b class="zx-hd">$1</b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[-•]\s+(.*)$/gm, '<li>$1</li>').replace(/(<li>.*<\/li>\n?)+/g, m => '<ul>' + m.replace(/\n/g, '') + '</ul>').replace(/\n/g, '<br>');
+async function zhDeep() {
+  const l = curL(), E = ui.ex, q = E && E.qs[E.i]; if (!q || E.deepBusy) return;
+  const mine = q.k === 'o' ? (E.ord || []).map(i => q.tok.find(x => x.i === i).t).join('') : E.sel != null ? q.o[E.sel] : '';
+  const full = zhFull(q), ok = q.k === 'o' ? E.ok : q.o[E.sel] === q.a, ak = deepKey(l.id + '|' + q.p + '|' + q.a);
+  const T = ['Bạn đang chữa MỘT câu bài tập tiếng Trung (HSK) cho người Việt mới học. Chỉ nói về đúng câu này.',
+    'Bài: ' + (l.course || '') + ' Buổi ' + l.no + ' – ' + l.title + ' (' + (l.viTitle || '') + ')',
+    'Dạng bài: ' + (KIND[q.kd] || q.kd) + '\nĐề: ' + q.p + (q.big ? '\nNội dung: ' + q.big : '') + (q.sub ? '\nNghĩa/ghi chú: ' + q.sub : '') + (q.o ? '\nCác lựa chọn: ' + q.o.join(' | ') : '') + (q.tok ? '\nCác mảnh: ' + q.tok.map(x => x.t).join(' / ') : ''),
+    'ĐÁP ÁN ĐÚNG: ' + q.a + (full && full !== q.a ? '\nCâu hoàn chỉnh: ' + full : ''),
+    'NGƯỜI HỌC TRẢ LỜI: ' + (mine || '(chưa trả lời)') + (ok ? ' (đúng)' : ' (sai)'),
+    q.exp ? 'Ghi chú sẵn có: ' + q.exp : '',
+    'Viết lời giải SIÊU CHI TIẾT, dễ hiểu như dạy người mới bắt đầu, theo đúng các mục sau (mỗi mục một tiêu đề **đậm**):',
+    '**1. Câu hoàn chỉnh**: chữ Hán, pinyin có dấu, nghĩa tiếng Việt tự nhiên.',
+    '**2. Tách từng từ**: mỗi từ một dòng: Hán – pinyin – từ loại – nghĩa trong câu này.',
+    '**3. Cấu trúc câu**: chỉ ra chủ ngữ, vị ngữ, thành phần chính; viết công thức (ví dụ: S + 就 + V + 吧) và so sánh trật tự với tiếng Việt.',
+    '**4. Vì sao đáp án đúng**: dấu hiệu nào trong câu quyết định đáp án.',
+    '**5. Vì sao các lựa chọn khác sai** (từng lựa chọn, kèm nghĩa của nó) hoặc lỗi trong câu trả lời của người học.',
+    '**6. Lỗi người Việt hay mắc** với điểm này.',
+    '**7. Mẹo nhớ** một câu ngắn.',
+    '**8. Ví dụ thêm**: 3 câu ngắn dùng đúng điểm này, mỗi câu có Hán, pinyin, nghĩa.'].filter(Boolean).join('\n\n');
+  E.deepBusy = true; E.deepErr = ''; render();
+  try { if (!window.AI || !AI.api) throw new Error('Trợ lý AI chưa sẵn sàng.'); const j = await AI.api({ task: 'explain', deep: true, lang: 'zh', text: T }); DEEP[ak] = j.text || 'AI không trả lời.'; try { localStorage.setItem(DEEP_K, JSON.stringify(DEEP)); } catch (e) { } } catch (e) { E.deepErr = e.message; }
+  E.deepBusy = false; const y = scrollY; render(); scrollTo(0, y);
+}
 VIEWS.ex = bar => {
   const l = curL(); if (!l) return empty(); const E = ui.ex;
   if (!E) { const r = S.res[l.id], n = (l.exercises || []).length; return bar + `<h1>Bài tập ngữ pháp · Buổi ${l.no}</h1><div class="card"><p>Mỗi lượt gồm khoảng 16 câu trộn <b>7 dạng</b>: điền từ, sắp xếp câu, chọn bản dịch, nghe chọn nghĩa, đúng/sai, tìm câu đúng ngữ pháp và điền từ vựng vào câu. Bài tự ưu tiên dạng bạn hay sai.</p>${weakKind(l) ? `<p class="hint">Dạng cần luyện thêm: <b>${KIND[weakKind(l)[0]]}</b> (đúng ${Math.round(weakKind(l)[1] * 100)}%).</p>` : ''}${r ? `<p class="muted">Lần gần nhất ${r.last}%, tốt nhất ${r.best}% (${r.date}).</p>` : ''}<button class="btn pri" data-act="exstart" ${n || sentsOf(l).length ? '' : 'disabled'}>▶ Bắt đầu làm bài</button></div>`; }
@@ -420,9 +473,9 @@ VIEWS.ex = bar => {
   const q = E.qs[E.i], pg = `<div class="row small muted"><span>Câu ${E.i + 1}/${E.qs.length}</span><span class="sp"></span><span>Đúng ${E.score}</span></div><div class="bar"><i style="width:${Math.round(100 * E.i / E.qs.length)}%"></i></div>`;
   if (q.k === 'o') {
     const used = E.ord || [], shown = used.map(i => q.tok.find(x => x.i === i));
-    return bar + pg + `<div class="card"><div class="muted small">Sắp xếp thành câu đúng</div><h2 style="margin:6px 0">${esc(q.p)}</h2><div class="ans cn">${shown.map(x => `<button class="tok" data-un="${x.i}" ${E.done ? 'disabled' : ''}>${esc(x.t)}</button>`).join('')}</div><div class="row">${q.tok.filter(x => !used.includes(x.i)).map(x => `<button class="tok cn" data-tk="${x.i}">${esc(x.t)}</button>`).join('')}</div>${E.done ? `<div class="fb ${E.ok ? 'ok' : 'no'}">${E.ok ? '✅ Chính xác!' : '❌ Chưa đúng. Đáp án: <b class="cn">' + esc(q.a) + '</b>'}<div class="py">${esc(pyOf(l, q.a))}</div>${q.exp ? `<div class="small">${esc(q.exp)}</div>` : ''}<div class="row" style="margin-top:8px"><button class="ico" data-say="${esc(q.a)}">🔊</button><button class="btn pri" data-act="exnext">Tiếp ▶</button></div></div>` : `<div class="row" style="margin-top:12px"><button class="btn pri" data-act="excheck" ${used.length ? '' : 'disabled'}>Kiểm tra</button><button class="btn" data-act="exclear">Xóa</button></div>`}</div>`;
+    return bar + pg + `<div class="card"><div class="muted small">Sắp xếp thành câu đúng</div><h2 style="margin:6px 0">${esc(q.p)}</h2><div class="ans cn">${shown.map(x => `<button class="tok" data-un="${x.i}" ${E.done ? 'disabled' : ''}>${esc(x.t)}</button>`).join('')}</div><div class="row">${q.tok.filter(x => !used.includes(x.i)).map(x => `<button class="tok cn" data-tk="${x.i}">${esc(x.t)}</button>`).join('')}</div>${E.done ? `<div class="fb ${E.ok ? 'ok' : 'no'}">${E.ok ? '✅ Chính xác!' : '❌ Chưa đúng. Đáp án: <b class="cn">' + esc(q.a) + '</b>'}${zhExp(l, q, shown.map(x => x.t).join(''), E.ok)}<div class="row" style="margin-top:8px"><button class="btn pri" data-act="exnext">Tiếp ▶</button></div></div>` : `<div class="row" style="margin-top:12px"><button class="btn pri" data-act="excheck" ${used.length ? '' : 'disabled'}>Kiểm tra</button><button class="btn" data-act="exclear">Xóa</button></div>`}</div>`;
   }
-  return bar + pg + `<div class="card"><div class="muted small">${KIND[q.kd] || (q.k === 'v' ? 'Từ vựng' : 'Ngữ pháp')}</div><h2 style="margin:6px 0">${esc(q.p)}</h2>${q.big ? `<div class="hz ${q.han || /[\u4e00-\u9fff]/.test(q.big) ? 'cn' : ''}" style="font-size:${q.sm ? 26 : 52}px;text-align:center">${esc(q.big)}</div>` : ''}${q.sub ? `<div class="muted" style="text-align:center;margin-bottom:6px">${esc(q.sub)}</div>` : ''}${q.auto || q.say ? `<div style="text-align:center"><button class="btn" data-say="${esc(q.auto || q.say)}">🔊 Nghe</button></div>` : ''}<div class="opts">${q.o.map((o, i) => `<button class="opt ${q.han ? 'cn' : ''} ${E.sel != null ? (o === q.a ? 'good' : i === E.sel ? 'bad' : '') : ''}" data-opt="${i}" ${E.sel != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>${E.sel != null ? `<div class="fb ${q.o[E.sel] === q.a ? 'ok' : 'no'}">${q.o[E.sel] === q.a ? '✅ Đúng!' : '❌ Chưa đúng. Đáp án: <b class="cn">' + esc(q.a) + '</b>'}${q.exp ? `<div class="small" style="margin-top:4px">${esc(q.exp)}</div>` : ''}<div class="row" style="margin-top:8px"><button class="btn pri" data-act="exnext">Tiếp ▶</button></div></div>` : ''}</div>`;
+  return bar + pg + `<div class="card"><div class="muted small">${KIND[q.kd] || (q.k === 'v' ? 'Từ vựng' : 'Ngữ pháp')}</div><h2 style="margin:6px 0">${esc(q.p)}</h2>${q.big ? `<div class="hz ${q.han || /[\u4e00-\u9fff]/.test(q.big) ? 'cn' : ''}" style="font-size:${q.sm ? 26 : 52}px;text-align:center">${esc(q.big)}</div>` : ''}${q.sub ? `<div class="muted" style="text-align:center;margin-bottom:6px">${esc(q.sub)}</div>` : ''}${q.auto || q.say ? `<div style="text-align:center"><button class="btn" data-say="${esc(q.auto || q.say)}">🔊 Nghe</button></div>` : ''}<div class="opts">${q.o.map((o, i) => `<button class="opt ${q.han ? 'cn' : ''} ${E.sel != null ? (o === q.a ? 'good' : i === E.sel ? 'bad' : '') : ''}" data-opt="${i}" ${E.sel != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>${E.sel != null ? `<div class="fb ${q.o[E.sel] === q.a ? 'ok' : 'no'}">${q.o[E.sel] === q.a ? '✅ Đúng!' : '❌ Chưa đúng. Đáp án: <b class="cn">' + esc(q.a) + '</b>'}${zhExp(l, q, q.o[E.sel], q.o[E.sel] === q.a)}<div class="row" style="margin-top:8px"><button class="btn pri" data-act="exnext">Tiếp ▶</button></div></div>` : ''}</div>`;
 };
 const pyOf = (l, h) => { const s = drillOf(l).concat(l.sentences || [], (l.grammar || []).flatMap(g => g.examples || [])).find(x => x.h.replace(/[，。？！、\s]/g, '') === h); return s ? s.p : ''; };
 function exFinish() { const E = ui.ex, l = curL(), pct = Math.round(100 * E.score / E.qs.length), r = S.res[l.id] = S.res[l.id] || { best: 0 }; r.last = pct; r.best = Math.max(r.best || 0, pct); r.date = today(); save(); }
@@ -457,7 +510,8 @@ document.addEventListener('click', e => {
   else if (a === 'tredo') { const l = curL(), tx = l.texts[ui.ti || 0]; if (ui.tans) delete ui.tans[l.id + '|' + tx.id]; render(); }
   else if (a === 'exstart') exStart(false);
   else if (a === 'exwrong') exStart(true);
-  else if (a === 'exnext') { E.i++; E.sel = null; E.ord = []; E.done = false; if (E.i >= E.qs.length) exFinish(); render(); autoPlay(); }
+  else if (a === 'zdeep') { zhDeep(); return; }
+  else if (a === 'exnext') { E.i++; E.sel = null; E.deepErr = ''; E.ord = []; E.done = false; if (E.i >= E.qs.length) exFinish(); render(); autoPlay(); }
   else if (a === 'excheck') { const q = E.qs[E.i], got = E.ord.map(i => q.tok.find(x => x.i === i).t).join(''); exAnswered(got === q.a, q); render(); }
   else if (a === 'exclear') { E.ord = []; render(); }
 });

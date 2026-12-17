@@ -52,3 +52,6 @@
 .gx-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.gx-row>span{flex:none;min-width:84px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;opacity:.6}
 .gx-row s{color:#dc2626;opacity:.85}.gx-row b{color:#16a34a}.gx-row i{font-style:normal}
 .gx-why{margin-top:3px;padding:8px 10px;border-left:3px solid var(--pri);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--pri) 8%,transparent);line-height:1.55}
+.gx-ai{margin-top:8px;padding:10px 12px;border-left:3px solid #7c3aed;border-radius:0 10px 10px 0;background:color-mix(in srgb,#7c3aed 8%,transparent);line-height:1.6}.gx-ai ul{margin:2px 0;padding-left:18px}.gx-ai .gx-hd{display:block;margin-top:6px}
+.gx-th{margin-top:3px;padding:8px 10px;border-left:3px solid #2563eb;border-radius:0 8px 8px 0;background:color-mix(in srgb,#2563eb 7%,transparent);line-height:1.55;font-size:14px}.gx-th>div{margin-top:3px;opacity:.9}
+/* nút AI hiện cả khi gập lời giải cũng được, nhưng chỉ ẩn khi người dùng chọn ẩn */
