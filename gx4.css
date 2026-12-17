@@ -46,3 +46,9 @@
   .gx4-k{flex:none;width:auto;padding:8px 12px}.gx4-kt b{display:none}
   .gx4-card{padding:14px}
 }
+/* v88: lời giải chi tiết từng câu */
+.gx-exp{display:flex;flex-direction:column;gap:5px;margin-top:10px;padding:10px 12px;border:0;border-radius:12px;background:color-mix(in srgb,var(--muted) 10%,transparent);font-size:14.5px}
+.gx-st{font-weight:700}.gx-st.ok{color:#16a34a}.gx-st.no{color:#dc2626}
+.gx-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.gx-row>span{flex:none;min-width:84px;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;opacity:.6}
+.gx-row s{color:#dc2626;opacity:.85}.gx-row b{color:#16a34a}.gx-row i{font-style:normal}
+.gx-why{margin-top:3px;padding:8px 10px;border-left:3px solid var(--pri);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--pri) 8%,transparent);line-height:1.55}

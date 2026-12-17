@@ -1525,6 +1525,23 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     L.push('Yêu cầu: 1) Nói ngắn câu trả lời của người học đúng hay sai, sai ở đâu (nếu khác đáp án nhưng vẫn đúng ngữ pháp thì nói rõ). 2) Giải thích quy tắc áp dụng cho CHÍNH câu này, chỉ ra từ/dấu hiệu trong câu quyết định đáp án. 3) Vì sao các phương án khác sai (nếu có lựa chọn). 4) 1–2 ví dụ tương tự kèm nghĩa tiếng Việt. Dùng **đậm** cho ý chính.');
     return L.join('\n\n');
   };
+  /* v88: lời giải chi tiết cho từng câu: bạn trả lời gì, đáp án, câu hoàn chỉnh (nghe được), vì sao */
+  const expHtml = (q, i, v, ok, status, alts) => {
+    const has = x => x !== undefined && x !== null && x !== '';
+    let mine = '', full = '';
+    if (q.t === 'mcq') { mine = has(v) ? q.o[+v] : ''; if (/_{3,}/.test(q.q)) full = q.q.replace(/\s*\([^()]*[^\x00-\x7F][^()]*\)\s*$/, '').replace(/_{3,}/, q.o[q.a]); }
+    else if (q.t === 'fill') { mine = has(v) ? v : ''; if (/_{3,}/.test(q.q)) full = q.q.replace(/\s*\([^()]*[^\x00-\x7F][^()]*\)\s*$/, '').replace(/_{3,}/, q.a[0] === '-' ? '' : q.a[0]).replace(/\s+([,.?!])/g, '$1').replace(/\s{2,}/g, ' '); }
+    else if (q.t === 'fx') { mine = has(v) ? v : ''; full = [q.pre, q.a[0] === '-' ? '' : q.a[0], q.post].join(' ').replace(/\s+([,.?!])/g, '$1').replace(/\s{2,}/g, ' ').trim(); }
+    else if (q.t === 'cz') { full = ''; }
+    else if (q.t !== 'match') { mine = has(v) ? String(v) : ''; }
+    full = full.replace(/^[AB]: .*? — B: /, 'B: ');
+    const say = full && !/[^\x00-\x7F’‘“”–—…]/.test(full) ? ' ' + spk(full.replace(/^B: /, '')) : '';
+    return `<div class="gexp gx-exp"><div class="gx-st ${ok ? 'ok' : 'no'}">${status}</div>` +
+      (mine && !ok ? `<div class="gx-row"><span>Bạn trả lời</span><s>${esc(mine)}</s></div>` : '') +
+      (q.t !== 'cz' ? `<div class="gx-row"><span>Đáp án</span><b>${esc(ansText(q))}</b>${alts}</div>` : '') +
+      (full ? `<div class="gx-row"><span>Câu đúng</span><i>${esc(full)}</i>${say}</div>` : '') +
+      (q.exp ? `<div class="gx-why"><b>💡 Vì sao?</b> ${safe(q.exp)}</div>` : '') + `</div>`;
+  };
   const qHtml = (q, i, same) => {
     const chk = ui.gm.chk, v = ui.gm.ans[i], ok = chk && okOf(q, i); let body = '', pre = '';
     if (q.ctx && !same) pre += q.ls ? (chk ? `<div class="gctx"><div class="small muted">🎧 Bản ghi lời nghe:</div>${esc(q.ctx).replace(/\n/g, '<br>')}</div>` : `<div class="gctx gaud"><b>🎧 Bài nghe</b> <button class="btn sm" data-act="gmSay" data-i="${i}" data-m="ctx">🔊 Nghe</button> <button class="btn sm" data-act="gmSay" data-i="${i}" data-m="ctxs">🐢 Nghe chậm</button><div class="small muted">Nghe nhiều lần tùy ý. Bản ghi chỉ hiện sau khi bạn kiểm tra đáp án.</div></div>`) : `<div class="gctx">${q.rd ? '<div class="small muted">📖 Đọc đoạn văn rồi trả lời:</div>' : ''}${esc(q.ctx).replace(/\n/g, '<br>')}</div>`;
@@ -1563,11 +1580,11 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     const kind = { order: '🧩 Sắp xếp câu', match: '🔗 Nối cột', fix: '🛠 Sửa lỗi sai', short: '✍️ Viết câu ngắn', comb: '🔀 Gộp câu', rew: '♻️ Viết lại câu', dict: '🎧 Nghe chép', cz: '📝 Điền đoạn', fx: '🛠 Sửa gạch chân' }[q.t];
     const open = q.t === 'comb' || q.t === 'rew', status = chk ? (ok ? '✔ Đúng.' : (!answered(q, v) ? '○ Bạn chưa trả lời.' : (open ? '✘ Chưa khớp đáp án mẫu (câu của bạn vẫn có thể đúng, hãy bấm nhờ AI chấm).' : '✘ Chưa đúng.'))) : '';
     const ax = (ui.gm.aiX || {})[i], aib = chk ? `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="gmAI" data-i="${i}" ${ax && ax.busy ? 'disabled' : ''}>${ax && ax.busy ? '⏳ AI đang giải thích…' : (ax && ax.text ? '🤖 Hỏi AI lại' : '🤖 AI giải thích câu này')}</button></div>${ax && ax.err ? `<div class="gaierr small">⚠ ${esc(ax.err)}</div>` : ''}${ax && ax.text ? `<div class="gai">${esc(ax.text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>')}</div>` : ''}` : '';
-    const alts = q.t !== 'mcq' && q.t !== 'match' && q.t !== 'cz' && q.a.length > 1 ? ` <span class="muted small">(cũng chấp nhận: ${esc(q.a.slice(1).join(' / '))})</span>` : '';
+    const alts = q.t !== 'mcq' && q.t !== 'match' && q.t !== 'cz' && q.a.length > 1 ? ` <span class="muted small">(cũng chấp nhận: ${esc(q.a.slice(1).filter(x => !/^(no pronoun|none|x|0)$/i.test(x)).map(x => x === '-' ? 'bỏ trống' : x).join(' / '))})</span>` : '';
     /* gợi ý tiếng Việt trong ngoặc ở cuối câu: ẩn khỏi câu, chạm 💡 mới hiện (gợi ý từ gốc tiếng Anh như "(legal)" vẫn giữ) */
     const tipM = typeof q.q === 'string' && q.q.match(/\s*\(([^()]*[^\x00-\x7F][^()]*)\)\s*$/), qq = tipM ? q.q.slice(0, tipM.index) : q.q, tipOn = tipM && (chk || (ui.gm.hn || {})[i]);
     const tipB = !tipM ? '' : tipOn ? ` <span class="gtip-t">💡 ${esc(tipM[1])}</span>` : (q.hint ? '' : ` <button class="gtip" data-act="gmHint" data-i="${i}" title="Xem gợi ý" aria-label="Xem gợi ý">💡</button>`);
-    return `<div class="gq ${chk ? (ok ? 'ok' : 'bad') : ''}"><div class="gqq"><b>${i + 1}.</b> ${kind ? `<span class="gkind">${kind}</span> ` : ''}${inl ? esc(qq).replace(/_{3,}/, () => inl) : esc(qq)}${tipB}</div>${pre}${body}${chk ? `<div class="gexp"><b>${status}</b> Đáp án: <b>${esc(ansText(q))}</b>${alts}<br>${safe(q.exp)}</div>${aib}` : ''}</div>`;
+    return `<div class="gq ${chk ? (ok ? 'ok' : 'bad') : ''}"><div class="gqq"><b>${i + 1}.</b> ${kind ? `<span class="gkind">${kind}</span> ` : ''}${inl ? esc(qq).replace(/_{3,}/, () => inl) : esc(qq)}${tipB}</div>${pre}${body}${chk ? expHtml(q, i, v, ok, status, alts) + aib : ''}</div>`;
   };
   /* v87: tab Bài tập kiểu "theo dạng" — cột trái chọn dạng bài, mỗi bài một trang, Kiểm tra / Đáp án / Xoá hết,
      giải thích chi tiết gập lại, chuyển bài trước/sau, danh sách bài đánh số (màu theo điểm). */
@@ -1593,11 +1610,11 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     const lv = lvOf(g, G.set), done = Object.keys(G.ans).filter(k => G.ans[k] !== '' && G.ans[k] != null).length;
     const tools = `<div class="gx4-tools"><button class="gx4-t pri" data-act="gmCheck" ${G.chk ? 'disabled' : ''}>✓ Kiểm tra</button><button class="gx4-t" data-act="gmShow" ${G.chk ? 'disabled' : ''}>⚑ Đáp án</button><button class="gx4-t" data-act="gmReset">⊗ Xoá hết</button><span class="gx4-lv glvb lv${lv}">${GLV[lv][0]} ${GLV[lv][1].replace(/^Cấp \d · /, '')}</span></div>`;
     const top = `<div class="gx4-h"><span class="gx4-no">${KND.find(k => k[0] === cur)[2]} · Bài ${pos + 1}/${ids.length}</span><h3>${esc(set.title.replace(/^[^:]+:\s*/, ''))}</h3>${set.ins ? `<p class="gx4-ins">${safe(set.ins)}</p>` : ''}</div>`;
-    const res = G.chk ? `<div class="gx4-res ${pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low'}"><b>${sc}/${tot} đúng · ${pct}%</b><span>${pct === 100 ? 'Tuyệt vời! 🎉' : pct >= 80 ? 'Rất tốt, xem lại câu sai nhé.' : 'Mở giải thích bên dưới để hiểu vì sao.'}</span></div><button class="gx4-exb" data-act="gmExp">${G.exOpen ? '▴ Ẩn giải thích chi tiết' : '▾ Giải thích chi tiết đáp án'}</button>` : `<div class="gx4-cnt small muted">Đã làm ${done}/${qs.length} câu</div>`;
+    const res = G.chk ? `<div class="gx4-res ${pct >= 80 ? 'good' : pct >= 50 ? 'mid' : 'low'}"><b>${sc}/${tot} đúng · ${pct}%</b><span>${pct === 100 ? 'Tuyệt vời! 🎉' : pct >= 80 ? 'Rất tốt, xem lại câu sai nhé.' : 'Mở giải thích bên dưới để hiểu vì sao.'}</span></div><button class="gx4-exb" data-act="gmExp">${G.exOpen !== false ? '▴ Ẩn giải thích chi tiết' : '▾ Hiện giải thích chi tiết'}</button>` : `<div class="gx4-cnt small muted">Đã làm ${done}/${qs.length} câu</div>`;
     const box = ids.map((i, n) => { const r = R[i]; return `<button class="gx4-n ${i === G.set ? 'on' : ''} ${r == null ? '' : r >= 80 ? 'good' : r >= 50 ? 'mid' : 'low'}" data-act="gmSet" data-i="${i}" title="${esc(GS[i].title)}${r != null ? ' · ' + r + '%' : ''}">${n + 1}</button>`; }).join('');
     const seq = kindSeq(g), sp = seq.indexOf(G.set);
     const pager = `<div class="gx4-card gx4-pg"><div class="gx4-pgr"><button class="gx4-t" data-act="gmPrev" ${sp <= 0 ? 'disabled' : ''}>‹ Bài trước</button><label class="gx4-sw"><input type="checkbox" data-act="gmAuto" ${autoOn() ? 'checked' : ''}><span></span>Tự chuyển bài khi đúng hết</label><button class="gx4-t" data-act="gmNext" ${sp >= seq.length - 1 ? 'disabled' : ''}>Bài sau ›</button></div><div class="gx4-lbl">Danh sách bài tập:</div><div class="gx4-nums">${box}</div></div>`;
-    return head + `<div class="gx4"><aside class="gx4-nav">${nav}</aside><div class="gx4-main"><div class="gx4-card">${tools}${top}<div class="gx4-body ${G.exOpen ? '' : 'noexp'}">${qs.map((q, i) => qHtml(q, i, i > 0 && qs[i - 1].ctx === q.ctx)).join('')}</div>${res}</div>${pager}</div></div>`;
+    return head + `<div class="gx4"><aside class="gx4-nav">${nav}</aside><div class="gx4-main"><div class="gx4-card">${tools}${top}<div class="gx4-body ${G.exOpen !== false ? '' : 'noexp'}">${qs.map((q, i) => qHtml(q, i, i > 0 && qs[i - 1].ctx === q.ctx)).join('')}</div>${res}</div>${pager}</div></div>`;
   };
   VIEWS.gm = () => {
     const all = S.grammar || [], G = ui.gm;
@@ -1632,7 +1649,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     gmNext: () => { const o = kindSeq(curG()); ui.gm.set = o[Math.min(o.length - 1, o.indexOf(ui.gm.set) + 1)]; reset(); render(); window.scrollTo(0, 0); },
     gmPrev: () => { const o = kindSeq(curG()); ui.gm.set = o[Math.max(0, o.indexOf(ui.gm.set) - 1)]; reset(); render(); window.scrollTo(0, 0); },
     gmKind: el => { const g = curG(), L = byKind(g, el.dataset.k), R = (S.gmRes || {})[g.id] || {}; ui.gm.set = L.find(i => R[i] == null) ?? L[0]; reset(); render(); window.scrollTo(0, 0); },
-    gmExp: () => keep(() => { ui.gm.exOpen = !ui.gm.exOpen; }),
+    gmExp: () => keep(() => { ui.gm.exOpen = ui.gm.exOpen === false; }),
     gmAuto: el => { try { localStorage.setItem('gm.auto', el.checked ? '1' : '0'); } catch (e) { } },
     gmReset: () => { reset(); if (ui.gm.tab === 'mix') { /* giữ bộ câu hiện tại */ } render(); window.scrollTo(0, 0); },
     gmMix: el => { const g = curG(), lv = +((el && el.dataset && el.dataset.lv) || 0); ui.gm.mixLv = lv; const pool = gSets(g).flatMap((s, i) => (!lv || lvOf(g, i) === lv) ? s.items.filter(it => !it.ls && !it.au && (!it.ctx || it.ctx.length < 260)) : []); ui.gm.mix = shuffle(pool).slice(0, 20); reset(); render(); window.scrollTo(0, 0); },
