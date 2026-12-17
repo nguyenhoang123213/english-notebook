@@ -34,7 +34,7 @@
       '<div class="gpc-t"><span class="gpc-band">' + H(g.band || '') + '</span>' + '</div>' +
       '<b class="gpc-n">' + H(g.title) + '</b><div class="gpc-vi">' + H(g.vi || '') + '</div>' +
       '<div class="gpc-in">' + H(g.intro || '') + '</div>' +
-      '<div class="gpc-p"><div class="gpc-bar"><i style="width:' + pct + '%"></i></div><span>' + r.done + '/' + tot + ' bài' + (r.done ? ' · TB ' + r.avg + '%' : '') + '</span></div></button>';
+      '<div class="gpc-p"><div class="gpc-bar"><i style="width:' + pct + '%"></i></div><span>' + (tot && r.done >= tot ? '✓ ' : '') + 'Đã làm ' + r.done + '/' + tot + ' bài · ' + pct + '%' + (r.done ? ' · điểm TB ' + r.avg + '%' : '') + '</span></div></button>';
   }
   function listView() {
     var all = S.grammar || [], by = {}; all.forEach(function (g) { by[g.id] = g; });
@@ -168,10 +168,52 @@
   /* ---------- tab Tóm tắt (v85): học để NHỚ SÂU ----------
      Thứ tự theo cách bộ nhớ hoạt động: hiểu bản chất → một câu mẹo để móc vào trí nhớ → công thức → cách chọn →
      đặt cạnh nhau cái dễ nhầm → lỗi của chính người Việt → tự kiểm tra (nhớ lại chủ động). Dùng nội dung "Hiểu sâu" có sẵn. */
+  /* v90: SƠ ĐỒ TƯ DUY toàn bộ lý thuyết của chủ điểm: mỗi mục lớn là một nhánh, mục nhỏ là nhánh con,
+     nội dung tách thành gạch đầu dòng ngắn, mỗi ý kèm ví dụ (tiếng Anh · nghĩa · nghe). Dựng tự động từ phần Lý thuyết nên luôn đầy đủ. */
+  function sents(x) { return String(x || '').split(/(?<=[.!?:;])\s+(?=[A-ZÀ-Ỹ<“(])/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function exL(e) { if (!e) return ''; var en = e[0] || e.en, vi = e[1] || e.vi; return '<li class="gmm-ex"><span class="gmm-vd">VD</span><span class="gmm-en">' + rich(en) + '</span> ' + (/✘|→|…/.test(en) ? '' : spk(String(en).replace(/<[^>]+>/g, ''))) + (vi ? '<span class="gmm-vi">' + rich(vi) + '</span>' : '') + (e.no ? '<span class="gmm-no">✘ ' + rich(e.no) + '</span>' : '') + '</li>'; }
+  function node(b) {
+    switch (b.t) {
+      case 'p': return sents(b.x).map(function (s) { return '<li>' + rich(s) + '</li>'; }).join('');
+      case 'note': return '<li class="gmm-note ' + (b.k || '') + '">' + (b.k === 'warn' ? '⚠️ ' : '💡 ') + rich(b.x) + '</li>';
+      case 'group': return '<li class="gmm-grp">' + rich(b.x) + '</li>';
+      case 'rule': return '<li class="gmm-rule"><span class="gmm-tag">' + rich(b.tag || '') + '</span> ' + rich(b.x || '') + ((b.ex || []).length ? '<ul>' + b.ex.map(exL).join('') + '</ul>' : '') + '</li>';
+      case 'form': return '<li class="gmm-form"><div class="gmm-f">' + (b.lines || []).map(function (l) { return '<div>' + rich(l) + '</div>'; }).join('') + '</div>' + ((b.ex || []).length ? '<ul>' + b.ex.map(exL).join('') + '</ul>' : '') + '</li>';
+      case 'ex': return exL(b);
+      case 'list': return '<li class="gmm-chips">' + (b.items || []).map(function (x) { return '<span>' + rich(x) + '</span>'; }).join('') + '</li>';
+      case 'tbl': return '<li class="gmm-tw"><table class="gmm-t">' + (b.head ? '<tr>' + b.head.map(function (h) { return '<th>' + rich(h) + '</th>'; }).join('') + '</tr>' : '') + (b.rows || []).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + rich(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></li>';
+      case 'cmp': return (b.rows || []).map(function (r) {
+        return '<li class="gmm-rule"><span class="gmm-tag">' + rich(r[0]) + '</span><ul>' + r.slice(1).map(function (c, k) { if (!Array.isArray(c) || !c[0]) return ''; return '<li><b>' + rich((b.head || [])[k + 1] || '') + ':</b> ' + rich(c[0]) + (c[1] ? '<ul>' + exL([c[1], c[2]]) + '</ul>' : '') + '</li>'; }).join('') + '</ul></li>';
+      }).join('');
+      default: return b.x ? '<li>' + rich(b.x) + '</li>' : '';
+    }
+  }
+  function mindMap(g) {
+    var br = [], cur = null, sub = null;
+    (g.theory || []).forEach(function (b) {
+      if (b.t === 'h') { cur = { h: b.x, items: [], subs: [] }; sub = null; br.push(cur); return; }
+      if (!cur) { cur = { h: g.vi || g.title, items: [], subs: [] }; br.push(cur); }
+      if (b.t === 'h3') { sub = { h: b.x, items: [] }; cur.subs.push(sub); return; }
+      (sub || cur).items.push(node(b));
+    });
+    var d = DEEP[g.id] || {};
+    if (d.errs && d.errs.length) br.push({ h: '🚫 Lỗi người Việt hay mắc', items: d.errs.map(function (e) { return '<li class="gmm-err"><div class="gmm-bad">✘ ' + rich(e[0]) + '</div><div class="gmm-good">✔ ' + rich(e[1]) + ' ' + spk(String(e[1]).replace(/\s*\(.*\)$/, '').replace(/<[^>]+>/g, '')) + '</div><div class="gmm-why">→ ' + rich(e[2]) + '</div></li>'; }), subs: [] });
+    var C = ['#2563eb', '#16a34a', '#d97706', '#db2777', '#7c3aed', '#0891b2', '#dc2626', '#65a30d'];
+    return '<div class="gmm"><div class="gmm-root"><b>' + H(g.title) + '</b><span>' + H(g.vi || '') + '</span></div>' +
+      '<div class="gmm-tools"><button class="btn sm" data-gmm="1">⊕ Mở hết</button><button class="btn sm" data-gmm="0">⊖ Gập hết</button></div>' +
+      br.map(function (b, i) {
+        var c = C[i % C.length];
+        return '<details class="gmm-b" style="--c:' + c + '" ' + (i < 2 ? 'open' : '') + '><summary><span class="gmm-dot"></span>' + rich(b.h) + '</summary><div class="gmm-in">' +
+          (b.items.length ? '<ul class="gmm-ul">' + b.items.join('') + '</ul>' : '') +
+          b.subs.map(function (s) { return '<details class="gmm-s" open><summary>' + rich(s.h) + '</summary><ul class="gmm-ul">' + s.items.join('') + '</ul></details>'; }).join('') + '</div></details>';
+      }).join('') + '</div>';
+  }
+  D.addEventListener('click', function (e) { var t = e.target.closest('[data-gmm]'); if (!t) return; D.querySelectorAll('.gmm details').forEach(function (x) { x.open = t.dataset.gmm === '1'; }); });
   function sumView(g) {
     var d = DEEP[g.id] || {}, sec = [], toc = [];
     function add(id, ic, title, body, sub) { toc.push('<a href="#gpd-' + id + '" data-gpj="' + id + '">' + ic + ' ' + title + '</a>'); sec.push('<section class="gpd-s" id="gpd-' + id + '"><h2><span>' + ic + '</span>' + title + '</h2>' + (sub ? '<p class="gsum-sub">' + sub + '</p>' : '') + body + '</section>'); }
-    if (d.core) add('core', '💡', 'Hiểu bản chất', '<p class="gpd-core">' + rich(d.core) + '</p>' + timeline(d.tl), 'Đọc chậm đoạn này trước. Hiểu “vì sao” thì công thức tự nhớ.');
+    add('map', '🗺', 'Sơ đồ tư duy: toàn bộ kiến thức', mindMap(g), 'Mỗi nhánh là một mục lớn; chạm để mở/gập. Ý nào cũng có ví dụ (bấm 🔊 để nghe).');
+    if (d.core) add('core', '💡', 'Hiểu bản chất', '<ul class="gmm-ul gpd-cl">' + sents(d.core).map(function (s) { return '<li>' + rich(s) + '</li>'; }).join('') + '</ul>' + timeline(d.tl), 'Đọc chậm đoạn này trước. Hiểu “vì sao” thì công thức tự nhớ.');
     if (d.memo) add('memo', '🔑', 'Câu thần chú', '<div class="gpd-memo">' + rich(d.memo) + '</div>', 'Đọc to 3 lần, rồi che lại và thử nói lại bằng lời của bạn.');
     var rows = g.summary || [];
     if (rows.length) add('sum', '🗂', 'Bảng công thức', '<div class="gsum">' + rows.map(function (r) {
@@ -209,7 +251,7 @@
   });
 
   /* ---------- bọc VIEWS.gm ---------- */
-  var TABS = [['theory', '📖 Lý thuyết'], ['sum', '🧠 Tóm tắt dễ nhớ'], ['ex', '✏️ Bài tập']];
+  var TABS = [['theory', '📖 Lý thuyết'], ['sum', '🗺 Tóm tắt sơ đồ'], ['ex', '✏️ Bài tập']];
   function tabBar(g, cur) { return '<div class="bt gp-tabs">' + TABS.map(function (t) { return '<button class="' + (cur === t[0] ? 'on' : '') + '" data-act="gmTab" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
   function topHead(g) {
     var r = res(g), tot = setsOf(g);

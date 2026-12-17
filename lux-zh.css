@@ -134,3 +134,7 @@ button.card,.lcard,.tk-sc,.steps button,.mtt{transition:transform .22s var(--eas
 .zx-why,.zx-g,.zx-ai{padding:9px 11px;border-radius:0 10px 10px 0;border-left:3px solid #e11d48;background:rgba(225,29,72,.06);line-height:1.6}
 .zx-g{border-left-color:#2563eb;background:rgba(37,99,235,.06)}.zx-g ul{margin:4px 0 0;padding-left:18px}
 .zx-ai{border-left-color:#7c3aed;background:rgba(124,58,237,.07)}.zx-ai ul{margin:2px 0;padding-left:18px}.zx-hd{display:block;margin-top:6px}
+/* v90: khu Tất cả các buổi */
+.mixbox .mx-r{margin-top:12px;padding-top:12px;border-top:1px solid rgba(127,127,127,.18)}
+.mixbox .mx-h{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.mixbox .mx-h small{opacity:.7}
+.mixbox .row{gap:8px;flex-wrap:wrap;align-items:center}
