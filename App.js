@@ -1561,10 +1561,10 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
     const tidy = s => s.replace(/\s+([,.?!])/g, '$1').replace(/\s{2,}/g, ' ').trim();
     let f = '';
     if (q.full) f = q.full;
-    else if (q.t === 'mcq') f = /_{3,}/.test(q.q) ? cut(q.q).replace(/_{3,}(\s*\([a-z]+(?: [a-z]+)?\))?/i, q.o[q.a] === '(bỏ trống)' ? '' : q.o[q.a]) : (String(q.o[q.a]).split(/\s+/).length >= 4 ? q.o[q.a] : '');
-    else if (q.t === 'fill') f = /_{3,}/.test(q.q) ? cut(q.q).replace(/_{3,}(\s*\([a-z]+(?: [a-z]+)?\))?/i, q.a[0] === '-' ? '' : q.a[0]) : '';
+    else if (q.t === 'mcq') f = /_{3,}/.test(q.q) ? cut(q.q).replace(/_{3,}(\s*\([a-z]+(?: \/? ?[a-z]+){0,3}\))?/i, q.o[q.a] === '(bỏ trống)' ? '' : q.o[q.a]) : (String(q.o[q.a]).split(/\s+/).length >= 4 ? q.o[q.a] : '');
+    else if (q.t === 'fill') f = /_{3,}/.test(q.q) ? cut(q.q).replace(/_{3,}(\s*\([a-z]+(?: \/? ?[a-z]+){0,3}\))?/i, q.a[0] === '-' ? '' : q.a[0]) : '';
     else if (q.t === 'fx') f = [q.pre, q.a[0] === '-' ? '' : q.a[0], q.post].join(' ');
-    else if (q.t === 'cz') f = String(q.tx || '').replace(/\{(\d+)\}/g, (m, n) => { const b = q.b[n - 1]; if (!b) return m; const a = b.o ? b.o[b.a] : b.a[0]; return a === '-' || a === '(bỏ trống)' ? '' : a; });
+    else if (q.t === 'cz') f = String(q.tx || '').replace(/\{(\d+)\}(\s*\([a-z]+(?: \/? ?[a-z]+){0,3}\))?/g, (m, n) => { const b = q.b[n - 1]; if (!b) return m; const a = b.o ? b.o[b.a] : b.a[0]; return a === '-' || a === '(bỏ trống)' ? '' : a; });
     else if (q.t !== 'match' && Array.isArray(q.a) && String(q.a[0]).split(/\s+/).length >= 3) f = q.a[0];
     return tidy(f).replace(/^[AB]: .*? — B: /, 'B: ');
   };
@@ -1746,7 +1746,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
   document.addEventListener('input', e => { const d = e.target.dataset || {}; if (d.gf != null) ui.gm.ans[d.gf] = e.target.value; if (d.cz != null) { const [i, j] = d.cz.split(':').map(Number), q = itemsOf(curG())[i]; const arr = Array.isArray(ui.gm.ans[i]) ? ui.gm.ans[i].slice() : q.b.map(() => ''); arr[j] = e.target.value; ui.gm.ans[i] = arr; } });
 })();
 
-const SEED_PACKS = ['pack_vocab_ielts_reading_lentrinh.json', 'pack_vocab_ielts_bio_lentrinh.json', 'pack_vocab_ielts_space_lentrinh.json', 'pack_grammar_modals_lentrinh.json', 'pack_grammar_verbforms_lentrinh.json', 'pack_grammar_conj_lentrinh.json', 'pack_grammar_present_lentrinh.json', 'pack_grammar_past_lentrinh.json', 'pack_grammar_perfect_lentrinh.json', 'pack_grammar_future_lentrinh.json', 'pack_grammar_nouns_lentrinh.json', 'pack_grammar_determiners_lentrinh.json', 'pack_grammar_pronouns_lentrinh.json', 'pack_grammar_adjectives_lentrinh.json', 'pack_grammar_comparison_lentrinh.json', 'pack_grammar_prepositions_lentrinh.json', 'pack_grammar_phrasal_lentrinh.json', 'pack_grammar_clauses_lentrinh.json', 'pack_grammar_relative_lentrinh.json', 'pack_vocab_phrasal_lentrinh.json', 'pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
+const SEED_PACKS = ['pack_vocab_ielts_reading_lentrinh.json', 'pack_vocab_ielts_bio_lentrinh.json', 'pack_vocab_ielts_space_lentrinh.json', 'pack_grammar_modals_lentrinh.json', 'pack_grammar_verbforms_lentrinh.json', 'pack_grammar_conj_lentrinh.json', 'pack_grammar_present_lentrinh.json', 'pack_grammar_past_lentrinh.json', 'pack_grammar_perfect_lentrinh.json', 'pack_grammar_future_lentrinh.json', 'pack_grammar_nouns_lentrinh.json', 'pack_grammar_determiners_lentrinh.json', 'pack_grammar_pronouns_lentrinh.json', 'pack_grammar_adjectives_lentrinh.json', 'pack_grammar_comparison_lentrinh.json', 'pack_grammar_prepositions_lentrinh.json', 'pack_grammar_phrasal_lentrinh.json', 'pack_grammar_clauses_lentrinh.json', 'pack_grammar_relative_lentrinh.json', 'pack_grammar_conditionals_lentrinh.json', 'pack_vocab_phrasal_lentrinh.json', 'pack_lessons_lentrinh.json', 'pack_ielts_lentrinh.json', 'pack_levels_lentrinh.json', 'pack_articles_lentrinh.json', 'pack_family_lentrinh.json', 'pack_child_development_lentrinh.json', 'pack_travel_lentrinh.json', 'pack_health_lentrinh.json'];
 (async function seedPacks() {
   if (!/^https?:/.test(location.protocol)) return;
   S.seeded = S.seeded || {}; let changed = false;

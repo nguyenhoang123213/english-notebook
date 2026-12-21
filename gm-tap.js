@@ -2,7 +2,7 @@
    - Điền từ (fill, short ngắn, ô trống gõ trong đoạn văn) → chọn 1 trong 4 đáp án.
    - Sửa phần gạch chân (fx) → chọn cách sửa đúng.
    - Viết câu (gộp câu, viết lại, sửa câu, viết ngắn dài, nghe chép) → xếp các ô từ thành câu.
-   Đáp án nhiễu lấy từ: dạng khác của động từ gợi ý, hộp từ, đáp án các câu khác cùng bài, rồi cùng chủ điểm.
+   Đáp án nhiễu: ưu tiên danh sách soạn tay q.op / b.op (v91), rồi dạng khác của động từ gợi ý, hộp từ, đáp án các câu khác cùng bài, rồi cùng chủ điểm.
    Bật "⌨️ Gõ tay" trong trang bài tập để quay lại kiểu gõ. Kết quả xáo trộn cố định cho mỗi câu. */
 (function () {
   var base = window.gmFixSets || function (g, s) { return s; };
@@ -66,19 +66,19 @@
       var out = items.map(function (q) {
         var A = q.a && Array.isArray(q.a) ? q.a : null;
         if (q.t === 'fill' || (q.t === 'short' && A && wc(A[0]) <= 3)) {
-          var op = pick(A[0], A, [verbForms(q, A[0]), q.bx || s.bx || [], same, topic], 3);
+          var op = pick(A[0], A, [q.op || [], verbForms(q, A[0]), q.bx || s.bx || [], same, topic], 3);
           if (op.length < 2) return q; ch = true; return toMcq(q, op);
         }
         if (q.t === 'fx') {
           var full = [q.pre, A[0] === '-' ? '' : A[0], q.post].join(' ').replace(/\s+([,.?!])/g, '$1').replace(/\s{2,}/g, ' ').trim();
-          var op2 = pick(A[0], A, [[q.bad], verbForms({ q: '' }, A[0]), mutate(A[0]), share(same, [A[0], q.bad]), share(topic, [A[0], q.bad])], 3);
+          var op2 = pick(A[0], A, [q.op || [], [q.bad], verbForms({ q: '' }, A[0]), mutate(A[0]), share(same, [A[0], q.bad]), share(topic, [A[0], q.bad])], 3);
           if (op2.length < 2) return q; ch = true;
           return toMcq({ q: (q.pre ? q.pre + ' ' : '') + '[ ' + q.bad + ' ] ' + (q.post || ''), a: A, exp: q.exp, au: q.au, ctx: q.ctx }, op2, { full: full, under: q.bad });
         }
         if (q.t === 'cz') {
           var cz = false, nb = q.b.map(function (b, j) {
             if (b.o) return b; var others = q.b.filter(function (x, k) { return k !== j && !x.o; }).map(function (x) { return x.a[0]; });
-            var op3 = pick(b.a[0], b.a, [verbForms({ q: '' }, b.a[0]), q.bx || s.bx || [], others, same, topic], 3); if (op3.length < 2) return b;
+            var op3 = pick(b.a[0], b.a, [b.op || [], verbForms({ q: '' }, b.a[0]), q.bx || s.bx || [], others, same, topic], 3); if (op3.length < 2) return b;
             cz = true; var o = shuf([show(b.a[0])].concat(op3), hsh(q.tx + '#' + j)); return Object.assign({}, b, { o: o, a: o.indexOf(show(b.a[0])) });
           });
           if (!cz) return q; ch = true; return Object.assign({}, q, { b: nb, _tap: 1 });
