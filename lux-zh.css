@@ -135,6 +135,16 @@ button.card,.lcard,.tk-sc,.steps button,.mtt{transition:transform .22s var(--eas
 .zx-g{border-left-color:#2563eb;background:rgba(37,99,235,.06)}.zx-g ul{margin:4px 0 0;padding-left:18px}
 .zx-ai{border-left-color:#7c3aed;background:rgba(124,58,237,.07)}.zx-ai ul{margin:2px 0;padding-left:18px}.zx-hd{display:block;margin-top:6px}
 /* v90: khu Tất cả các buổi */
-.mixbox .mx-r{margin-top:12px;padding-top:12px;border-top:1px solid rgba(127,127,127,.18)}
-.mixbox .mx-h{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.mixbox .mx-h small{opacity:.7}
-.mixbox .row{gap:8px;flex-wrap:wrap;align-items:center}
+/* v93: trang đầu Thẻ từ vựng */
+.fh-go{display:flex!important;flex-direction:column;align-items:center;gap:2px;width:100%;padding:14px!important;margin:0 0 14px}.fh-go b{font-size:17px}.fh-go small{font-size:13px;font-weight:500;opacity:.9}
+.fh-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin:0 0 14px;border-radius:16px;background:color-mix(in srgb,#16a34a 14%,transparent)}.fh-done>div{display:flex;flex-wrap:wrap;gap:8px}
+.fh-3{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.fh-3 b{display:block;font-size:28px;line-height:1.2}.fh-3 span{font-size:13px;color:var(--muted)}
+.fh-3 b.r,.fh-n b.r{color:var(--bad)}
+.fh-heat{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin:16px 0 10px}.fh-heat i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.fh-heat .h1{background:color-mix(in srgb,#16a34a 35%,var(--card))}.fh-heat .h2{background:color-mix(in srgb,#16a34a 55%,var(--card))}.fh-heat .h3{background:color-mix(in srgb,#16a34a 78%,var(--card))}.fh-heat .h4{background:#16a34a}
+.fh-st p{margin:0;text-align:center}
+.fh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.fh-c{display:flex;flex-direction:column;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.fh-c>b{font-size:16px}.fh-c p{margin:4px 0 12px;font-size:13.5px;color:var(--muted)}
+.fh-n{display:flex;flex-direction:column;gap:3px;margin:auto 0 12px;font-size:13.5px}.fh-c .btn{width:100%;justify-content:center}
+.zhow .fh-o{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}.zhow ul{margin:12px 0 0;padding-left:18px}
+@media(max-width:520px){.fh-g{grid-template-columns:1fr 1fr;gap:10px}.fh-c{padding:13px}.fh-heat{gap:2px}.fh-done .btn,.fh-done>div{width:100%;justify-content:center}}
