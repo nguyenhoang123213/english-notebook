@@ -47,12 +47,14 @@
     now = now || new Date(); const L = SRS.lib, rec = SRS.f.repeat(SRS.cardOf(s, now), now), R = L.Rating, out = {};
     [R.Again, R.Hard, R.Good, R.Easy].forEach(r => { const x = rec[r]; out[r] = { card: x.card, log: x.log }; });
     /* Khoảng ôn theo bậc thang cố định (thay cho khoảng FSRS tăng quá nhanh): 1 → 2 → 3 → 5 → 7 → 13 → 15 ngày → 1 tháng → 3 tháng.
-       Good lên 1 bậc, Easy lên 2 bậc, Hard giữ nguyên bậc hiện tại. Thẻ đang học (1m, 10m) vẫn theo các bước học. */
+       Good lên 1 bậc, Easy lên 2 bậc, Hard lùi 1 bậc. Thẻ đang học (1m, 10m) vẫn theo các bước học. */
     const rv = c => c.state === L.State.Review, bump = (c, d) => { c.due = new Date(now.getTime() + d * DAY); c.scheduled_days = d; };
     const src = SRS.cardOf(s, now), prev = src.state === L.State.Review ? (src.scheduled_days || 0) : 0;
     let cur = -1; LADDER.forEach((d, i) => { if (prev >= d) cur = i; });
+    /* v92: thẻ chưa có dấu s.lv còn giữ khoảng cách phình to của thuật toán cũ → chỉ tính tối đa bậc 3 ngày, rồi leo dần từng bậc. */
+    if (!s.lv) cur = Math.min(cur, 2);
     const step = k => LADDER[Math.min(LADDER.length - 1, Math.max(0, k))];
-    if (rv(out[R.Hard].card)) bump(out[R.Hard].card, step(cur));
+    if (rv(out[R.Hard].card)) bump(out[R.Hard].card, step(cur - 1));
     if (rv(out[R.Good].card)) bump(out[R.Good].card, step(cur + 1));
     if (rv(out[R.Easy].card)) bump(out[R.Easy].card, step(cur + 2));
     [R.Again, R.Hard, R.Good, R.Easy].forEach(r => { out[r].label = SRS.label(out[r].card, now); });
@@ -60,7 +62,7 @@
   };
   SRS.legacy = c => { const S = SRS.lib.State; return c.state === S.New ? 0 : c.state === S.Relearning ? 1 : c.state === S.Learning ? (c.learning_steps >= 1 ? 3 : 2) : (c.scheduled_days < 3 ? 4 : c.scheduled_days < 7 ? 5 : c.scheduled_days < 30 ? 6 : 7); };
   /* Áp dụng đúng lịch của nút đã bấm (lấy từ bản tính trước p), không tính lại. */
-  SRS.apply = (s, p, rating) => { const c = p.rec[rating].card; s.f = SRS.ser(c); s.due = c.due.getTime(); s.b = SRS.legacy(c); return c; };
+  SRS.apply = (s, p, rating) => { const c = p.rec[rating].card; s.lv = 1; s.f = SRS.ser(c); s.due = c.due.getTime(); s.b = SRS.legacy(c); return c; };
   SRS.isLearning = s => { if (!SRS.ok || !s.f) return false; const S = SRS.lib.State; return s.f.state === S.Learning || s.f.state === S.Relearning; };
   SRS.isReview = s => !!(SRS.ok && s.f && s.f.state === SRS.lib.State.Review);
 })();
