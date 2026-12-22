@@ -148,3 +148,4 @@ button.card,.lcard,.tk-sc,.steps button,.mtt{transition:transform .22s var(--eas
 .fh-n{display:flex;flex-direction:column;gap:3px;margin:auto 0 12px;font-size:13.5px}.fh-c .btn{width:100%;justify-content:center}
 .zhow .fh-o{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:12px}.zhow ul{margin:12px 0 0;padding-left:18px}
 @media(max-width:520px){.fh-g{grid-template-columns:1fr 1fr;gap:10px}.fh-c{padding:13px}.fh-heat{gap:2px}.fh-done .btn,.fh-done>div{width:100%;justify-content:center}}
+.fh-3{margin:18px 0}.fh-3 b.g{color:#16a34a}.fh-dt b,.fh-dt small{display:block}.fh-dt small{color:var(--muted)}.fh-b{display:flex;flex-direction:column;gap:8px}.fh-ok{font-size:13.5px;font-weight:600;color:#16a34a;padding:8px 0}

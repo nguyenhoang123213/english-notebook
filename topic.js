@@ -45,7 +45,7 @@
   }
   function body(t, s) {
     const P = ui.tp;
-    if (s.id === 'cards') { const q = (typeof cardQueue === 'function') ? cardQueue(t.id) : null, due = q ? q.due.length : 0, fresh = q ? q.fresh.length : 0; return `<h2 style="margin-top:0">🃏 Flashcards: ${esc(t.name)}</h2><p>Ôn bằng thẻ ghi nhớ giãn cách (FSRS): từ nào bạn quên sẽ quay lại sớm, từ nhớ tốt sẽ lùi xa hơn.</p>${head(t)}<p class="small muted">Hôm nay: <b>${due}</b> thẻ đến hạn ôn, <b>${fresh}</b> thẻ mới.</p><button class="btn pri big" data-act="startCards" data-tid="${t.id}">▶ Bắt đầu học thẻ</button>`; }
+    if (s.id === 'cards') { const q = (typeof cardQueue === 'function') ? cardQueue(t.id) : null, due = q ? q.due.length : 0; const left = learnedOf(t).n - learnedOf(t).k; return `<h2 style="margin-top:0">🃏 Flashcards: ${esc(t.name)}</h2><div class="row">${left ? `<button class="btn pri big" data-act="newW" data-tid="${t.id}">Học từ mới (còn ${left})</button>` : '<p>✓ Đã học hết từ mới.</p>'}${due ? `<button class="btn big" data-fc="rev" data-tid="${t.id}">🔁 Ôn ${due} từ</button>` : ''}</div>`; }
     if (s.id === 'match') {
       const M = P.m;
       if (!M) return `<h2 style="margin-top:0">🧩 Tìm cặp</h2><p>Nối đúng từ tiếng Anh với nghĩa tiếng Việt. Mỗi vòng 6 từ, bấm từ bên trái rồi bấm nghĩa bên phải.</p>${head(t)}<div class="row">${sel('mn', P.mn || 3, [[2, '2 vòng (12 từ)'], [3, '3 vòng (18 từ)'], [5, '5 vòng (30 từ)']], 'Số vòng')}<button class="btn pri big" data-act="tpMatch" ${t.words.length < 4 ? 'disabled' : ''}>▶ Bắt đầu</button></div>`;

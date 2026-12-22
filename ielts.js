@@ -102,7 +102,7 @@
   function nextLesson() { for (const st of PATH) { for (let i = 0; i < st.L.length; i++) { const x = lessonInfo(st.L[i]); if (!x.done && !x.soon && !x.miss) return { st, i, l: st.L[i], x }; } } return null; }
   function openLesson(l) {
     if (l.k === 'gm') { ui.view = 'gm'; ACT.gmOpen({ dataset: { id: l.id } }); return; }
-    if (l.k === 'vocab') { startCards(l.id); return; }
+    if (l.k === 'vocab') { const t = S.topics.find(x => x.id === l.id); if (t && learnedOf(t).k < learnedOf(t).n) ACT.newW({ dataset: { tid: l.id } }); else startCards(l.id); return; }
     if (l.v) { ui.view = l.v; render(); window.scrollTo(0, 0); }
   }
   VIEWS.path = () => {
@@ -146,14 +146,14 @@
     const c = counts(), vs = vocabStats(), st = streak(), g = P().goal, B = Object.values(E()), open = B.filter(e => !e.mastered), done = S.log[today()] || 0, nx = nextLesson();
     const gms = (S.grammar || []).map(x => gmProg(x.id)), gmDone = gms.filter(x => x.done).length, ex = (ui.dashShow = ui.dashShow || {});
     const recs = [];
-    if (c.cards) recs.push(['🃏', `Ôn ${c.cards} thẻ từ vựng đến hạn / mới hôm nay`, 'cards']);
+    if (c.cards) recs.push(['🃏', `Ôn ${c.cards} từ vựng đến hạn`, 'cards']);
     if (open.length) recs.push(['📒', `Ôn ${Math.min(10, open.length)} lỗi chưa thuộc trong Sổ lỗi`, 'enb']);
     if (nx) recs.push(['🧭', `Học tiếp: ${nx.x.title} (${nx.st.name.split(' · ')[0]})`, 'next']);
     const days = []; for (let i = 13; i >= 0; i--) { const d = addDays(today(), -i); days.push({ d, n: S.log[d] || 0 }); } const mx = Math.max(5, ...days.map(x => x.n));
     const act14 = days.filter(x => x.n > 0).length, lb = listeningBand();
     const dleft = g.date ? Math.ceil((new Date(g.date + 'T00:00:00') - new Date(today() + 'T00:00:00')) / 864e5) : null;
     const wk = Object.entries(cnt).map(([k, f]) => [k, f()]);
-    return `<h1>Dashboard</h1><p class="muted" style="margin-top:0">Số liệu lấy từ dữ liệu học thật của bạn trên thiết bị này.</p>
+    return `<h1>Dashboard</h1><p class="muted" style="margin-top:0">Số liệu lấy từ dữ liệu học thật của bạn.</p>${window.SYNC ? SYNC.box() : ''}
     <div class="panel"><div class="row"><b>🎯 Mục tiêu IELTS:</b><label>Band <select data-ipg="band">${['5.0', '5.5', '6.0', '6.5', '7.0', '7.5', '8.0', '8.5'].map(b => `<option ${g.band === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label><label>Ngày thi dự kiến <input type="date" data-ipg="date" value="${esc(g.date)}"></label>${dleft !== null ? `<span class="chip ${dleft < 30 ? 'y' : ''}">${dleft >= 0 ? 'Còn ' + dleft + ' ngày' : 'Đã qua ' + (-dleft) + ' ngày'}</span>` : ''}</div>
     <div class="small muted" style="margin-top:6px">${skillBands()}</div></div>
     <div class="panel"><h2 style="margin-top:0">📌 Hôm nay nên làm gì</h2>${recs.length ? recs.map((r, i) => `<div class="row" style="padding:7px 0;${i ? 'border-top:1px solid var(--line)' : ''}"><span style="font-size:20px">${r[0]}</span><span style="flex:1">${esc(r[1])}</span><button class="btn sm pri" data-act="ipRec" data-to="${r[2]}">Làm ngay</button></div>`).join('') : '<p>🎉 Hôm nay bạn đã xong mọi việc đến hạn. Có thể học thêm bài mới trong Lộ trình.</p>'}</div>
