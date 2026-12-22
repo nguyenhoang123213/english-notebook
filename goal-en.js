@@ -8,7 +8,7 @@
   if (typeof S === 'undefined' || typeof VIEWS === 'undefined' || typeof ACT === 'undefined') return;
   if (!S.settings.ng20) { S.settings.ng20 = 1; if (!(S.settings.newPerDay >= 20)) S.settings.newPerDay = 20; }
   const GOAL = () => S.settings.newPerDay || 20;
-  const isFresh = w => !(w.srs && w.srs.r && (w.srs.r.b > 0 || w.srs.r.f));
+  const isFresh = notYet;
   const newWords = tid => (tid && tid !== 'all' ? S.topics.filter(t => t.id === tid) : S.topics).flatMap(t => t.words.filter(isFresh).map(w => ({ t, w })));
   const st = () => { const n = dayRec().nwW || 0, g = GOAL(), left = newWords().length, tgt = Math.min(g, n + left); return { n, g, tgt, left, done: n >= g || left === 0 }; };
   const H = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -18,14 +18,15 @@
     return `<div class="msn ${m.done ? 'ok' : ''}"><span class="msn-i">${m.done ? '✓' : '🎯'}</span><div class="msn-t"><b>${m.done ? 'Đã hoàn thành nhiệm vụ hôm nay' : 'Nhiệm vụ hôm nay: học ' + m.tgt + ' từ mới'}</b><small>${m.n}/${m.tgt} từ mới${m.tgt < m.g ? ' · chỉ còn ' + m.tgt + ' từ chưa học nên học hết là xong' : ''}</small><div class="msn-bar"><i style="width:${pct}%"></i></div></div>${m.done ? '' : `<button class="btn pri" data-act="newW" data-tid="">Chọn chủ đề</button>`}</div>`;
   };
   /* Số từ đã học / tổng số từ của một chủ đề (hiện ở góc thẻ chủ đề). */
-  window.learnedOf = t => { const n = (t.words || []).length; return { n, k: n - (t.words || []).filter(isFresh).length }; };
+  window.learnedOf = t => { const n = (t.words || []).length; return { n, k: n - (t.words || []).filter(isFresh).length, mid: (t.words || []).filter(w => midW((w.srs || {}).r)).length }; };
 
   window.goalEn = st;
   /* Học từ mới: chỉ lấy từ của chủ đề được bấm. Không có chủ đề cụ thể thì mở trang Flashcards để chọn. */
   function start(tid) {
     const t = S.topics.find(x => x.id === tid);
     if (!t) { ui.view = 'cards'; ui.cs = null; render(); const h = document.querySelector('.fc-h'); if (h) h.scrollIntoView({ block: 'start' }); return; }
-    const pick = newWords(tid).slice(0, GOAL()); if (!pick.length) { toast('Chủ đề này đã học hết từ mới rồi.'); return; }
+    /* từ đang học dở (chưa nhớ) luôn ra trước, còn chỗ mới lấy từ mới */
+    const nw = newWords(tid), mid = x => midW((x.w.srs || {}).r), pick = nw.filter(mid).concat(nw.filter(x => !mid(x))).slice(0, GOAL()); if (!pick.length) { toast('Chủ đề này đã học hết từ mới rồi.'); return; }
     const queue = pick.map(x => cardsOf(x.t).find(c => c.w === x.w)).filter(Boolean);
     ui.tid = tid;
     ui.cs = { queue, i: 0, flipped: false, res: null, val: '', n: 0, again: 0, fresh: queue.length, done: !queue.length, empty: !queue.length, q: { due: [], fresh: queue, totalNew: queue.length }, msn: 1 };
@@ -33,13 +34,12 @@
   }
   ACT.newW = el => start(el.dataset.tid);
 
-  /* Đếm từ mới: lần chấm đầu tiên của thẻ nhận biết (r) của một từ. */
+  /* Đếm từ mới: chỉ tính khi từ đã qua hết các bước học (nhớ rồi), không tính ở lần chấm đầu. */
   const adv = window.advance;
   if (typeof adv === 'function') window.advance = function (c, g, kind) {
-    const k = c && c.queue && c.queue[c.i], f = kind !== 'sent' && k && k.ty === 'r' && !k.s.f && !k.s.b && typeof SRS !== 'undefined' && SRS.ok;
-    if (f) { const r = dayRec(); r.nwW = (r.nwW || 0) + 1; }
+    const k = c && c.queue && c.queue[c.i], f = kind !== 'sent' && k && isFresh(k.w) && typeof SRS !== 'undefined' && SRS.ok;
     adv.apply(this, arguments);
-    if (f) { const r = dayRec(); if (!r.msnW && st().done) { r.msnW = 1; save(); toast('✅ Hoàn thành nhiệm vụ: đã học ' + r.nwW + ' từ mới hôm nay!'); render(); } }
+    if (f && !isFresh(k.w)) { const r = dayRec(); r.nwW = (r.nwW || 0) + 1; save(); if (!r.msnW && st().done) { r.msnW = 1; save(); toast('✅ Hoàn thành nhiệm vụ: đã học ' + r.nwW + ' từ mới hôm nay!'); render(); } }
   };
 
   /* Chèn ô nhiệm vụ vào các trang. */

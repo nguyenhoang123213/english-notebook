@@ -18,15 +18,15 @@
   window.fcHome = function () {
     var due = dueMap(), learned = 0, mem = 0, cells = [], g = window.goalEn ? goalEn() : null;
     var cards = topics().map(function (t) {
-      var k = learnedOf(t).k, n = t.words.length, left = n - k, d = due.m[t.id] || 0, id = esc(t.id); learned += k;
+      var lo = learnedOf(t), k = lo.k, n = t.words.length, left = n - k, d = due.m[t.id] || 0, id = esc(t.id); learned += k;
       t.words.forEach(function (w) { var c = cell(w); if (c[0] === 'k') mem++; cells.push('<i class="' + c + '" title="' + esc(w.w) + ' · ' + LAB[c] + '"></i>'); });
-      return '<article class="fc-tp"><b class="fc-nm">' + esc(t.name) + '</b><span class="fc-wc">Đã học ' + k + '/' + n + ' từ</span>' +
+      return '<article class="fc-tp"><b class="fc-nm">' + esc(t.name) + '</b><span class="fc-wc">Đã học ' + k + '/' + n + ' từ' + (lo.mid ? ' · <em>' + lo.mid + ' từ chưa nhớ</em>' : '') + '</span>' +
         '<div class="fc-bar"><i class="k" style="width:' + (n ? Math.round(100 * k / n) : 0) + '%"></i></div>' +
-        '<div class="fc-btns">' + (left ? '<button class="btn sm pri" data-act="newW" data-tid="' + id + '">Học từ mới</button>' : '<span class="fc-ok">✓ Đã học hết</span>') +
+        '<div class="fc-btns">' + (left ? '<button class="btn sm pri" data-act="newW" data-tid="' + id + '">' + (lo.mid ? 'Học tiếp' : 'Học từ mới') + '</button>' : '<span class="fc-ok">✓ Đã học hết</span>') +
         (d ? '<button class="btn sm" data-fc="rev" data-tid="' + id + '">Ôn ' + d + ' từ</button>' : '') + '</div></article>';
     }).join('');
     return '<h1>Flashcards</h1>' +
-      (due.n ? '<button class="fc-main" data-fc="rev" data-tid="all">🔁 Ôn tập ' + due.n + ' từ<small>Các từ đến hạn hôm nay, trộn mọi chủ đề</small></button>'
+      (due.n ? '<button class="fc-main" data-fc="rev" data-tid="all">🔁 Ôn tập ' + due.n + ' từ<small>Từ đến hạn và từ chưa nhớ, trộn mọi chủ đề</small></button>'
         : '<div class="fc-done"><b>✓ ' + (learned ? 'Không còn từ nào cần ôn lúc này' : 'Chưa có từ nào để ôn') + '</b><span>Chọn một chủ đề bên dưới để học từ mới.</span></div>') +
       '<div class="fc-big"><div><b>' + learned + '</b><span>Đã học</span></div><div><b class="g">' + mem + '</b><span>Đã nhớ</span></div><div><b>' + (g ? g.n + '/' + g.tgt : 0) + '</b><span>Từ mới hôm nay</span></div></div>' +
       '<h2 class="fc-h">Học từ mới theo chủ đề</h2><div class="fc-tps">' + cards + '</div>' +
@@ -49,7 +49,7 @@
     '.fc-done{padding:14px 18px;border-radius:16px;background:color-mix(in srgb,#16a34a 14%,var(--surface))}.fc-done b{display:block;font-size:16px}.fc-done span{font-size:13.5px;color:var(--muted)}',
     '.fc-big{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:18px 0}.fc-big b{display:block;font-size:26px;line-height:1.2;color:var(--text)}.fc-big b.g{color:#16a34a}.fc-big span{font-size:13px;color:var(--muted)}',
     '.fc-h{margin:6px 0 10px}.fc-tps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}',
-    '.fc-tp{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}.fc-nm{font-size:15px;line-height:1.35}.fc-wc{font-size:13px;color:var(--muted);margin-top:auto}',
+    '.fc-tp{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}.fc-nm{font-size:15px;line-height:1.35}.fc-wc{font-size:13px;color:var(--muted);margin-top:auto}.fc-wc em{font-style:normal;font-weight:600;color:#d97706}',
     '.fc-bar{height:6px;border-radius:3px;background:var(--surface2);overflow:hidden}.fc-bar i{display:block;height:100%;border-radius:3px;background:#16a34a}',
     '.fc-btns{display:flex;gap:6px;align-items:center;margin-top:4px}.fc-btns .btn{flex:1}.fc-ok{flex:1;font-size:13.5px;font-weight:600;color:#16a34a}',
     '.fc-more{margin:18px 0}.fc-more summary{cursor:pointer;font-size:14px;color:var(--muted);padding:8px 0}',

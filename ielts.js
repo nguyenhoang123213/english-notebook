@@ -86,7 +86,7 @@
   ];
   const sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
   function gmProg(id) { const g = (S.grammar || []).find(x => x.id === id); if (!g) return { miss: true }; const r = (S.gmRes || {})[id] || {}, n = g.sets.length, k = Object.keys(r).length, avg = k ? Object.values(r).reduce((a, b) => a + b, 0) / k : 0; const skip = P().skip[id]; return { g, n, k, avg, p: skip ? 1 : Math.min(1, k / n), done: !!skip || (k >= Math.ceil(0.7 * n) && avg >= 70), skip: !!skip, label: skip ? 'Đã qua bài kiểm tra bỏ qua' : `${k}/${n} bộ · trung bình ${Math.round(avg)}%` }; }
-  function vocProg(id) { const tp = S.topics.find(x => x.id === id); if (!tp) return { miss: true }; const n = tp.words.length, k = tp.words.filter(w => w.srs && w.srs.r && w.srs.r.b > 0).length; return { tp, n, k, p: n ? k / n : 0, done: n > 0 && k / n >= 0.8, label: `${k}/${n} từ đã học qua thẻ` }; }
+  function vocProg(id) { const tp = S.topics.find(x => x.id === id); if (!tp) return { miss: true }; const n = tp.words.length, k = tp.words.filter(w => !notYet(w)).length; return { tp, n, k, p: n ? k / n : 0, done: n > 0 && k / n >= 0.8, label: `${k}/${n} từ đã học qua thẻ` }; }
   const cnt = {
     lt: () => Object.keys(S.ltRes || {}).length, lc: () => Object.keys(S.lcRes || {}).length, dict: () => Object.keys(S.dict || {}).length,
     write: () => Object.values(S.writingSubs || {}).reduce((a, b) => a + b.length, 0), shadow: () => Object.values(S.spRes || {}).filter(v => typeof v === 'number' && v >= 70).length

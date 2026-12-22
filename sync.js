@@ -107,8 +107,8 @@
   /* Phiên thẻ đang mở: bỏ các thẻ phía sau mà máy kia vừa ôn xong (chưa đến hạn nữa). */
   function trimSession() {
     const c = ui.cs, now = Date.now(); if (!c) return;
-    if (APP === 'zh') { if (!c.prac && c.pool) c.pool = c.pool.filter(id => { const x = card(id); return id === c.cur || x.b === 0 || x.due <= now; }); }
-    else if (c.queue) c.queue = c.queue.filter((k, i) => i <= c.i || !used(k.s) || !(k.s.due > now));
+    if (APP === 'zh') { if (!c.prac && c.pool) c.pool = c.pool.filter(id => { const x = card(id); return id === c.cur || x.b === 0 || x.due <= now + 12e5; }); }
+    else if (c.queue) c.queue = c.queue.filter((k, i) => i <= c.i || !used(k.s) || !(k.s.due > now + 12e5)); /* từ đang học dở (hẹn vài phút) vẫn giữ lại */
   }
   const idle = () => { const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false; return APP === 'zh' ? ui.view === 'home' || (ui.view === 'cards' && (!ui.cs || !ui.cs.started)) || ui.view === 'lesson' && !ui.ex : ['dash', 'home'].indexOf(ui.view) >= 0 || (ui.view === 'cards' && !ui.cs); };
   function changed() { trimSession(); save(); if (idle()) { const y = window.scrollY; if (APP === 'zh' && ui.view === 'cards') ui.cs = null; render(); window.scrollTo(0, y); } }
