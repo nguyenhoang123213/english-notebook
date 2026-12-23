@@ -185,7 +185,10 @@ function zStats() {
 function hub(inner, bar) {
   const l = curL(), key = curKey();
   const nav = VM.map(m => { const k = vmKey(m), dn = doneToday(k); return `<button class="${k === key ? 'on' : ''}" data-go="${m[0]}" ${m[1] ? `data-vm="${m[1]}"` : ''}><i class="zk ${dn ? 'ok' : ''}">${dn ? '✓' : m[2]}</i><span><b>${m[3]}</b><small>${m[4]}</small></span></button>`; }).join('');
-  return bar + `<div class="zv"><aside class="zvnav"><div class="zvh">Buổi ${l.no}<small>${esc(l.viTitle || l.title)}</small></div>${nav}<button class="zvback" data-go="lesson">← Về buổi học</button></aside><div class="zvmain">${ui.view === 'cards' ? '' : zStats()}${inner}</div></div>`;
+  /* ôn tổng thì ghi là ôn mọi buổi, chỉ ghi tên buổi khi đang học hoặc ôn đúng buổi đó */
+  const C = ui.view === 'cards' ? ui.cs : null, on = C && C.started, sl = on ? (C.prac ? C.plid : C.lid) : '', all = ui.view === 'cards' && (!on || !sl || sl === 'all'), hl = (sl && S.lessons.find(x => x.id === sl)) || l;
+  const head = all ? (on ? 'Ôn tập tổng hợp' : 'Từ vựng') + '<small>Tất cả các buổi</small>' : `Buổi ${hl.no}<small>${esc(hl.viTitle || hl.title)}</small>`;
+  return bar + `<div class="zv"><aside class="zvnav"><div class="zvh">${head}</div>${nav}${all ? '' : `<button class="zvback" data-go="lesson" data-lid="${esc(hl.id)}">← Về buổi học</button>`}</aside><div class="zvmain">${ui.view === 'cards' ? '' : zStats()}${inner}</div></div>`;
 }
 VIEWS.vx = bar => {
   const m = VM.find(x => x[1] === (ui.vm || 'mc')) || VM[1], o = ui.vo = ui.vo || { scope: 'cur', size: '20', weak: true }, l = curL(), pr = (S.mp || {})[vmKey(m)] || { n: 0, ok: 0 }, tot = o.scope === 'all' ? words('all').length : l.vocab.length;

@@ -43,13 +43,18 @@
     return (Math.round(d / 36.5) / 10) + 'y';
   };
   /* Tính trước cả 4 lịch (Again, Hard, Good, Easy) từ MỘT bản sao của thẻ; không động vào dữ liệu đã lưu. */
+  /* v99: từ đang học dở (chưa qua đủ 1m, 10m) mà lần cuối bấm Khó hoặc Nhớ, nay quay lại sau 6 tiếng trở lên → coi như đã nhớ từ lần trước:
+     xếp lịch theo ngày (Khó 1d, Nhớ 2d, Dễ 3d), không bắt học lại từ 1m, 6m, 10m. Lần cuối bấm Quên thì vẫn học lại từ đầu. */
+  SRS.held = (c, now) => c.state === SRS.lib.State.Learning && !!c.last_review && ms(now) - ms(c.last_review) >= 6 * 36e5 && ms(c.due) - ms(c.last_review) >= 5 * 6e4;
+  const promote = c => { const r = Object.assign({}, c); r.state = SRS.lib.State.Review; r.stability = Math.max(1, c.stability || 0); r.difficulty = c.difficulty || 5; r.learning_steps = 0; r.scheduled_days = 1; return r; };
   SRS.preview = (s, now) => {
-    now = now || new Date(); const L = SRS.lib, rec = SRS.f.repeat(SRS.cardOf(s, now), now), R = L.Rating, out = {};
+    now = now || new Date(); const L = SRS.lib, src0 = SRS.cardOf(s, now), held = SRS.held(src0, now), src = held ? promote(src0) : src0, rec = SRS.f.repeat(src, now), R = L.Rating, out = {};
+    if (held) rec[R.Again] = SRS.f.repeat(src0, now)[R.Again]; /* bấm Quên: vẫn là từ chưa nhớ */
     [R.Again, R.Hard, R.Good, R.Easy].forEach(r => { const x = rec[r]; out[r] = { card: x.card, log: x.log }; });
     /* Khoảng ôn theo bậc thang cố định (thay cho khoảng FSRS tăng quá nhanh): 1 → 2 → 3 → 5 → 7 → 13 → 15 ngày → 1 tháng → 3 tháng.
        Good lên 1 bậc, Easy lên 2 bậc, Hard lùi 1 bậc. Thẻ đang học (1m, 10m) vẫn theo các bước học. */
     const rv = c => c.state === L.State.Review, bump = (c, d) => { c.due = new Date(now.getTime() + d * DAY); c.scheduled_days = d; };
-    const src = SRS.cardOf(s, now), prev = src.state === L.State.Review ? (src.scheduled_days || 0) : 0;
+    const prev = src.state === L.State.Review ? (src.scheduled_days || 0) : 0;
     let cur = -1; LADDER.forEach((d, i) => { if (prev >= d) cur = i; });
     /* v92: thẻ chưa có dấu s.lv còn giữ khoảng cách phình to của thuật toán cũ → chỉ tính tối đa bậc 3 ngày, rồi leo dần từng bậc. */
     if (!s.lv) cur = Math.min(cur, 2);
