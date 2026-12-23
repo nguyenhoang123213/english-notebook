@@ -85,7 +85,7 @@
       { k: 'soon', t: 'Thi thử đầy đủ 4 kỹ năng (Mock Test)', hint: 'Thuộc Phase 3, chưa làm.' }] }
   ];
   const sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
-  function gmProg(id) { const g = (S.grammar || []).find(x => x.id === id); if (!g) return { miss: true }; const r = (S.gmRes || {})[id] || {}, n = g.sets.length, k = Object.keys(r).length, avg = k ? Object.values(r).reduce((a, b) => a + b, 0) / k : 0; const skip = P().skip[id]; return { g, n, k, avg, p: skip ? 1 : Math.min(1, k / n), done: !!skip || (k >= Math.ceil(0.7 * n) && avg >= 70), skip: !!skip, label: skip ? 'Đã qua bài kiểm tra bỏ qua' : `${k}/${n} bộ · trung bình ${Math.round(avg)}%` }; }
+  function gmProg(id) { const g = (S.grammar || []).find(x => x.id === id); if (!g) return { miss: true }; const st = gmStat(g), n = Math.min(st.n, g.sets.length), k = Math.min(n, st.done), avg = st.avg; const skip = P().skip[id]; return { g, n, k, avg, p: skip ? 1 : Math.min(1, k / n), done: !!skip || (k >= Math.ceil(0.7 * n) && avg >= 70), skip: !!skip, label: skip ? 'Đã qua bài kiểm tra bỏ qua' : `${k}/${n} bộ · trung bình ${Math.round(avg)}%` }; }
   function vocProg(id) { const tp = S.topics.find(x => x.id === id); if (!tp) return { miss: true }; const n = tp.words.length, k = tp.words.filter(w => !notYet(w)).length; return { tp, n, k, p: n ? k / n : 0, done: n > 0 && k / n >= 0.8, label: `${k}/${n} từ đã học qua thẻ` }; }
   const cnt = {
     lt: () => Object.keys(S.ltRes || {}).length, lc: () => Object.keys(S.lcRes || {}).length, dict: () => Object.keys(S.dict || {}).length,

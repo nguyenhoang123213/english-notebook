@@ -57,8 +57,8 @@
 
   /* ---------- NGỮ PHÁP ---------- */
   function gramWeak(g) {
-    const out = [], R = (S.gmRes || {})[g.id] || {}, ks = Object.keys(R);
-    if (ks.length) out.push(`Đã làm ${ks.length}/${g.sets.length} bộ bài tập, điểm trung bình ${Math.round(ks.reduce((a, k) => a + R[k], 0) / ks.length)}%.`);
+    const out = [], st = gmStat(g);
+    if (st.done) out.push(`Đã làm ${st.done}/${st.n} bộ bài tập, điểm trung bình ${st.avg}%.`);
     Object.values(S.enb || {}).filter(e => (e.src === 'gm' || e.src === 'aig') && e.ref === g.id && !e.mastered).sort((a, b) => b.n - a.n).slice(0, 8).forEach(e => out.push(`Sai ${e.n} lần: "${cut(e.q, 160)}" — chọn/gõ: "${cut(e.user, 60)}", đáp án đúng: "${cut(e.aTxt, 60)}". Giải thích: ${cut(e.exp, 160)}`));
     return out.length ? out.join('\n') : 'Chưa có dữ liệu lỗi.';
   }

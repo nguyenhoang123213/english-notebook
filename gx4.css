@@ -83,3 +83,6 @@
 .gmm-tw{list-style:none;margin-left:-16px!important;overflow-x:auto}.gmm-t{border-collapse:collapse;font-size:13.5px}.gmm-t th,.gmm-t td{border:1px solid color-mix(in srgb,currentColor 15%,transparent);padding:4px 7px;text-align:left}
 .gmm-err{list-style:none;margin-left:-16px!important;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,currentColor 5%,transparent)}.gmm-bad{color:#dc2626;text-decoration:line-through}.gmm-good{color:#16a34a;font-weight:600}.gmm-why{opacity:.85}
 .gmm-form{list-style:none;margin-left:-16px!important}
+/* v97: điện thoại: 12 dạng bài thành lưới 2 cột, thấy hết không phải vuốt ngang */
+@media(max-width:900px){.gx4-nav{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;overflow:visible!important;padding:12px!important;position:static!important}.gx4-nav .gx4-prog{grid-column:1/-1;margin:0 0 4px!important}.gx4-nav .gx4-k{width:100%!important;min-width:0!important;min-height:48px;padding:6px 8px!important;gap:7px!important;margin:0!important}.gx4-nav .gx4-kt{white-space:normal!important;font-size:13.5px;line-height:1.25;min-width:0;flex:1}.gx4-nav .gx4-ic{flex:none}}
+@media(min-width:620px) and (max-width:900px){.gx4-nav{grid-template-columns:repeat(3,1fr)}}

@@ -23,8 +23,8 @@
 
   function H(s) { return esc(String(s == null ? '' : s)); }
   function rich(s) { return H(s).replace(/&lt;(\/?)(b|i|em)&gt;/g, '<$1$2>'); }
-  function setsOf(g) { return ((g.sets || []).length) + (((window.GMX && window.GMX[g.id]) || []).length); }
-  function res(g) { var r = (S.gmRes || {})[g.id] || {}, v = Object.keys(r).map(function (k) { return +r[k] || 0; }); return { done: v.length, avg: v.length ? Math.round(v.reduce(function (a, b) { return a + b; }, 0) / v.length) : 0 }; }
+  function setsOf(g) { return gmStat(g).n; }
+  function res(g) { return gmStat(g); }
   function lvRange(b) { var m = String(b || '').toUpperCase().match(/[ABC][12]/g) || []; if (!m.length) return [0, 5]; var a = LV.indexOf(m[0]), z = LV.indexOf(m[m.length - 1]); return [Math.max(0, a), Math.max(a, z)]; }
 
   /* ---------- danh sách chủ điểm ---------- */
