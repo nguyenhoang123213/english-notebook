@@ -17,7 +17,7 @@
   const used = s => !!(s && (s.b > 0 || s.f || s.reps)), when = s => (s && s.f && s.f.last_review) || 1;
 
   /* ---------- đọc / ghi từng mục trong dữ liệu app ---------- */
-  const MAPS = APP === 'zh' ? ['res', 'hw', 'mp', 'match'] : ['enb', 'artRead', 'journal', 'dict', 'placed', 'lcRes', 'ltRes', 'spRes', 'writingSubs', 'wDraft', 'shadow', 'ipath', 'iskill'];
+  const MAPS = APP === 'zh' ? ['res', 'hw', 'mp', 'match', 'wr'] : ['enb', 'artRead', 'journal', 'dict', 'placed', 'lcRes', 'ltRes', 'spRes', 'writingSubs', 'wDraft', 'shadow', 'ipath', 'iskill'];
   const SETS = APP === 'zh' ? ['newPerDay', 'py'] : ['newPerDay', 'newSent', 'sentGoal', 'goalDays'];
   const SKIPD = { plans: 1, msn: 1 };
   /* phần của RIÊNG máy này trong một ngày = số đang hiện − phần máy khác đã cộng vào */

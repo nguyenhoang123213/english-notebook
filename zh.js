@@ -48,6 +48,9 @@ const curL = () => S.lessons.find(l => l.id === ui.lid) || L()[0];
 const cid = (l, w) => l.id + '|' + w.h, card = id => S.cards[id] || { b: 0, due: 0, st: 'N', iv: 0, ease: 2.5 };
 const words = (lid, grp) => L().filter(l => !lid || lid === 'all' || l.id === lid).flatMap(l => l.vocab.filter(w => !grp || String(w.grp) === String(grp)).map(w => ({ l, w, id: cid(l, w) })));
 const isDue = id => { const c = card(id); return c.b > 0 && c.due <= Date.now(); };
+/* v100: mặt thẻ có hai kiểu: chữ in và chữ viết tay (kiểu Khải như trong sách) */
+const hzPair = h => { const n = Math.min(5, [...h].length); return `<div class="hzp" data-n="${n}"><div><div class="hanzi cn" data-n="${n}">${esc(h)}</div><small>Chữ in</small></div><div><div class="hanzi kai" data-n="${n}">${esc(h)}</div><small>Viết tay</small></div></div>`; };
+const wrBtn = (id, h) => isHan(h) ? `<button class="btn sm" data-wr="word" data-id="${esc(id)}">🖌️ Tập viết</button>` : '';
 function applyFix(l) {
   const F = (window.ZHFIX || {})[l && l.id]; if (!F) return l; const T = a => ({ h: a[0], p: a[1], vi: a[2] });
   (l.vocab || []).forEach(w => { if (F.vex && F.vex[w.h]) w.ex = T(F.vex[w.h]); if (F.xs && F.xs[w.h]) w.xs = [T(F.xs[w.h])]; });
@@ -188,7 +191,7 @@ function hub(inner, bar) {
   /* ôn tổng thì ghi là ôn mọi buổi, chỉ ghi tên buổi khi đang học hoặc ôn đúng buổi đó */
   const C = ui.view === 'cards' ? ui.cs : null, on = C && C.started, sl = on ? (C.prac ? C.plid : C.lid) : '', all = ui.view === 'cards' && (!on || !sl || sl === 'all'), hl = (sl && S.lessons.find(x => x.id === sl)) || l;
   const head = all ? (on ? 'Ôn tập tổng hợp' : 'Từ vựng') + '<small>Tất cả các buổi</small>' : `Buổi ${hl.no}<small>${esc(hl.viTitle || hl.title)}</small>`;
-  return bar + `<div class="zv"><aside class="zvnav"><div class="zvh">${head}</div>${nav}${all ? '' : `<button class="zvback" data-go="lesson" data-lid="${esc(hl.id)}">← Về buổi học</button>`}</aside><div class="zvmain">${ui.view === 'cards' ? '' : zStats()}${inner}</div></div>`;
+  return (ui.wr ? '' : bar) + `<div class="zv${ui.wr ? ' wr-on' : ''}"><aside class="zvnav"><div class="zvh">${head}</div>${nav}${all ? '' : `<button class="zvback" data-go="lesson" data-lid="${esc(hl.id)}">← Về buổi học</button>`}</aside><div class="zvmain">${ui.view === 'cards' || ui.wr ? '' : zStats()}${inner}</div></div>`;
 }
 VIEWS.vx = bar => {
   const m = VM.find(x => x[1] === (ui.vm || 'mc')) || VM[1], o = ui.vo = ui.vo || { scope: 'cur', size: '20', weak: true }, l = curL(), pr = (S.mp || {})[vmKey(m)] || { n: 0, ok: 0 }, tot = o.scope === 'all' ? words('all').length : l.vocab.length;
@@ -356,10 +359,10 @@ VIEWS.cards = () => {
     const pid = C.pool[0];
     if (!pid) return `<div class="card" style="text-align:center"><div class="score">🌟</div><h2>Ôn lại xong ${C.done} từ</h2><p class="muted">${C.miss ? 'Có ' + C.miss + ' lần chưa nhớ, các từ đó đã được hỏi lại cho đến khi nhớ.' : 'Bạn nhớ hết ngay lần đầu, giỏi lắm!'}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="prac" data-lid="${esc(C.plid || '')}">🔁 Ôn lại lần nữa</button><button class="btn" data-act="pstop">Về trang Flashcards</button></div></div>`;
     const pf = findW(pid), pw = pf.w;
-    const pfront = `<div class="hanzi cn" data-n="${Math.min(5, [...pw.h].length)}">${esc(pw.h)}</div>${S.settings.py || C.flip ? `<div class="pinyin">${esc(pw.p)}</div>` : ''}`;
+    const pfront = `${hzPair(pw.h)}${S.settings.py || C.flip ? `<div class="pinyin">${esc(pw.p)}</div>` : ''}`;
     const pback = C.flip ? `<div class="mean">${esc(pw.m)}</div>${pw.ex ? `<div class="exbox"><div class="row"><span class="cn" style="font-size:19px">${esc(pw.ex.h)}</span><button class="ico" data-say="${esc(pw.ex.h)}">🔊</button></div><div class="py small">${esc(pw.ex.p)}</div><div class="small muted">${esc(pw.ex.vi)}</div></div>` : ''}` : '';
     const pbtn = C.flip ? `<div class="grades zbar2" style="grid-template-columns:1fr 1fr"><button class="g1" data-act="pno"><b>✗ Chưa nhớ</b><small>hỏi lại sau</small></button><button class="g3" data-act="pok"><b>✓ Nhớ rồi</b><small>sang từ khác</small></button></div>` : `<div class="zbar2"><button class="btn pri big" data-act="flip">Lật thẻ</button></div>`;
-    return `<div class="row small muted"><span>🔁 Ôn lại · còn <b>${C.pool.length}</b> từ</span><span class="sp"></span><span>Đã nhớ ${C.done}</span><button class="btn sm" data-act="pstop">Dừng</button></div><div class="card fc${C.flip ? '' : ' ztap'}"${C.flip ? '' : ' data-act="flip"'}>${pfront}<button class="ico" data-say="${esc(pw.h)}" title="Nghe">🔊</button>${pback}</div>${pbtn}`;
+    return `<div class="row small muted"><span>🔁 Ôn lại · còn <b>${C.pool.length}</b> từ</span><span class="sp"></span><span>Đã nhớ ${C.done}</span>${C.flip ? wrBtn(pid, pw.h) : ''}<button class="btn sm" data-act="pstop">Dừng</button></div><div class="card fc${C.flip ? '' : ' ztap'}"${C.flip ? '' : ' data-act="flip"'}>${pfront}<button class="ico" data-say="${esc(pw.h)}" title="Nghe">🔊</button>${pback}</div>${pbtn}`;
   }
   const now = Date.now(), lr = lrnCards(), dueL = lr.filter(x => card(x.id).due <= now);
   C.pool = C.pool.filter((x, i, a) => a.indexOf(x) === i && findW(x) && (card(x).b === 0 || card(x).st !== 'L'));
@@ -370,11 +373,11 @@ VIEWS.cards = () => {
     return cardsDone(C);
   }
   const f = findW(id), w = f.w, c = card(id);
-  const front = `<div class="hanzi cn" data-n="${Math.min(5, [...w.h].length)}">${esc(w.h)}</div>${S.settings.py || C.flip ? `<div class="pinyin">${esc(w.p)}</div>` : ''}`;
+  const front = `${hzPair(w.h)}${S.settings.py || C.flip ? `<div class="pinyin">${esc(w.p)}</div>` : ''}`;
   const back = C.flip ? `<div class="mean">${esc(w.m)}</div><div class="small muted">${esc(w.pos || '')}${w.note ? ' · ' + esc(w.note) : ''}</div>${w.ex ? `<div class="exbox"><div class="row"><span class="cn" style="font-size:19px">${esc(w.ex.h)}</span><button class="ico" data-say="${esc(w.ex.h)}">🔊</button></div><div class="py small">${esc(w.ex.p)}</div><div class="small muted">${esc(w.ex.vi)}</div></div>` : ''}` : '';
   const GV = { 1: 'Quên', 2: 'Khó', 3: 'Nhớ', 4: 'Dễ' };
   const pv = C.flip ? pvOf(id) : null, grades = C.flip ? (pv ? `<div class="grades zbar2" style="grid-template-columns:repeat(4,1fr)">${[1, 2, 3, 4].map(g => `<button class="g${g}" data-grade="${g}" title="${GN[g]} (phím ${g})"><small style="font-weight:800;color:inherit">${pv.rec[g].label}</small><b>${GV[g]}</b></button>`).join('')}</div>` : `<p class="muted small">${SRS.err ? '⚠ ' + esc(SRS.err) : '⏳ Đang nạp thư viện FSRS...'}</p>`) : `<div class="zbar2"><button class="btn pri big" data-act="flip">Lật thẻ</button></div>`;
-  return `<div class="row small muted"><span>${counts}</span><span class="sp"></span><button class="btn sm" data-vx="word" data-id="${esc(id)}">✏️</button>${stop}</div><div class="card fc${C.flip ? '' : ' ztap'}"${C.flip ? '' : ' data-act="flip"'}>${front}<button class="ico" data-say="${esc(w.h)}" title="Nghe">🔊</button>${back}</div>${grades}`;
+  return `<div class="row small muted"><span>${counts}</span><span class="sp"></span>${C.flip ? wrBtn(id, w.h) : ''}<button class="btn sm" data-vx="word" data-id="${esc(id)}">✏️</button>${stop}</div><div class="card fc${C.flip ? '' : ' ztap'}"${C.flip ? '' : ' data-act="flip"'}>${front}<button class="ico" data-say="${esc(w.h)}" title="Nghe">🔊</button>${back}</div>${grades}`;
 };
 function grade(g) {
   const C = ui.cs; if (!C || C.prac || !C.cur || !C.flip || !SRS.ok) return; const id = C.cur, c = S.cards[id] = S.cards[id] || { b: 0, due: 0, st: 'N', iv: 0, ease: 2.5, lapses: 0, n: 0 };
@@ -394,11 +397,11 @@ VIEWS.text = bar => {
   const ti = Math.min(ui.ti || 0, T.length - 1), tx = T[ti], showPy = l.rev ? !!ui.rpy : ui.tpy !== false, showVi = l.rev ? !!ui.rvi : ui.tvi !== false, key = l.id + '|' + tx.id, ans = (ui.tans || {})[key] || {};
   ui.ti = ti;
   const tabs = l.rev ? `<button class="btn" data-ti="${Math.max(0, ti - 1)}" ${ti ? '' : 'disabled'} aria-label="Bài trước">←</button><select data-act="tsel" aria-label="Chọn bài khóa" style="flex:1;min-width:0;max-width:420px">${T.map((t, i) => `<option value="${i}" ${i === ti ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}</select><button class="btn" data-ti="${Math.min(T.length - 1, ti + 1)}" ${ti < T.length - 1 ? '' : 'disabled'} aria-label="Bài sau">→</button>` : T.map((t, i) => `<button class="btn ${i === ti ? 'pri' : ''}" data-ti="${i}">${esc(t.title.split('：')[0])}</button>`).join('');
-  const lines = tx.lines.map(x => `<div class="bub ${x.s === 'A' ? 'a' : 'b'}"><div class="who">${esc(x.s)}</div><div class="bd"><div class="row"><span class="cn" style="font-size:21px">${esc(x.h)}</span><button class="ico" data-say="${esc(x.h)}" title="Nghe câu này">🔊</button></div>${showPy ? `<div class="py small">${esc(x.p)}</div>` : ''}${showVi ? `<div class="small muted">${esc(x.vi)}</div>` : ''}</div></div>`).join('');
+  const lines = tx.lines.map(x => `<div class="bub ${x.s === 'A' ? 'a' : 'b'}"><div class="who">${esc(x.s)}</div><div class="bd"><div class="row"><span class="${ui.kai ? 'kai' : 'cn'}" style="font-size:${ui.kai ? 24 : 21}px">${esc(x.h)}</span><button class="ico" data-say="${esc(x.h)}" title="Nghe câu này">🔊</button></div>${showPy ? `<div class="py small">${esc(x.p)}</div>` : ''}${showVi ? `<div class="small muted">${esc(x.vi)}</div>` : ''}</div></div>`).join('');
   const done = Object.keys(ans).length, ok = tx.quiz.filter((q, i) => ans[i] === q.a).length;
   const quiz = tx.quiz.map((q, qi) => `<div class="card"><b>Câu ${qi + 1}.</b> ${esc(q.q)}<div class="row" style="margin-top:8px">${q.o.map((o, oi) => { const sel = ans[qi] === oi, right = ans[qi] != null && oi === q.a; return `<button class="btn ${ans[qi] != null ? (right ? 'pri' : sel ? 'bad' : '') : ''}" data-tq="${qi}|${oi}" ${ans[qi] != null ? 'disabled' : ''}><span class="cn">${esc(o)}</span></button>`; }).join('')}</div>${ans[qi] != null ? `<p class="small ${ans[qi] === q.a ? '' : 'muted'}" style="margin:8px 0 0">${ans[qi] === q.a ? '✔ Đúng.' : '✘ Chưa đúng.'} Trong bài: <span class="cn">${esc(q.exp)}</span></p>` : ''}</div>`).join('');
   return bar + `<h1 class="cn">${esc(l.rev ? tx.title.split('：')[1] : tx.title)}</h1><p class="muted" style="margin-top:-6px">${esc(tx.viTitle)} · ${esc(tx.scene)}</p><div class="row" style="margin-bottom:10px${l.rev ? ';flex-wrap:nowrap' : ''}">${tabs}</div>
-  <div class="row" style="margin-bottom:10px"><button class="btn pri" data-act="playall">▶ Nghe cả bài</button><button class="btn" data-act="stopall">⏹ Dừng</button><label class="small"><input type="checkbox" data-act="tpy2" ${showPy ? 'checked' : ''}> Pinyin</label><label class="small"><input type="checkbox" data-act="tvi2" ${showVi ? 'checked' : ''}> Nghĩa tiếng Việt</label></div>
+  <div class="row" style="margin-bottom:10px"><button class="btn pri" data-act="playall">▶ Nghe cả bài</button><button class="btn" data-act="stopall">⏹ Dừng</button><label class="small"><input type="checkbox" data-act="tpy2" ${showPy ? 'checked' : ''}> Pinyin</label><label class="small"><input type="checkbox" data-act="tvi2" ${showVi ? 'checked' : ''}> Nghĩa tiếng Việt</label><label class="small"><input type="checkbox" data-act="kai" ${ui.kai ? 'checked' : ''}> Chữ viết tay</label></div>
   <details class="fold"><summary>Cách luyện hay nhất</summary><p class="small muted" style="margin:6px 0">Tắt Pinyin và Nghĩa, nghe cả bài rồi tự đọc theo từng câu, sau đó bật lại để kiểm tra. Có thể chỉnh giọng ở Tổng quan → Cài đặt.</p></details>
   <div class="dlg">${lines}</div><h2>Câu hỏi hiểu bài ${done ? `· ${ok}/${tx.quiz.length}` : ''}</h2>${quiz}${done === tx.quiz.length ? `<div class="row"><button class="btn" data-act="tredo">↻ Làm lại</button>${ti < T.length - 1 ? `<button class="btn pri" data-ti="${ti + 1}">Bài khóa tiếp theo →</button>` : ''}</div>` : ''}`;
 };
@@ -550,6 +553,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const t = e.target, a = t.dataset && t.dataset.act;
   if (a === 'pick') { ui.lid = t.value; ui.cs = null; ui.ex = null; ui.ti = 0; stopSay(); render(); }
+  else if (a === 'kai') { ui.kai = t.checked; render(); }
   else if (a === 'tsel') { ui.ti = +t.value; stopSay(); render(); }
   else if (a === 'tpy2') { ui[curL().rev ? 'rpy' : 'tpy'] = t.checked; render(); } else if (a === 'tvi2') { ui[curL().rev ? 'rvi' : 'tvi'] = t.checked; render(); }
   else if (a === 'npd') { S.settings.newPerDay = +t.value; save(); render(); }
