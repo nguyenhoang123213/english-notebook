@@ -489,4 +489,80 @@ F* 那你休息一下，我在家给你做面条。|Vậy anh nghỉ một chút
 - 火锅|Lẩu|Đây là đề nghị ban đầu, nhưng người nam không muốn ra ngoài.
 - 面包|Bánh mì|Người nữ nói 面条 miàntiáo (mì sợi), không phải 面包 miànbāo (bánh mì).
 ! Kế hoạch thay đổi giữa chừng: 火锅 bị từ chối, sau đó người nữ nói 那……我在家给你做面条. 给你做 = nấu cho anh. Phương án cuối cùng mới là đáp án.
+
+# hsk2-b7
+F 你怎么不吃了？羊肉不好吃吗？|Sao anh không ăn nữa? Thịt dê không ngon à?
+M* 很好吃，但是我已经吃了很多了。|Ngon lắm, nhưng tôi ăn nhiều rồi.
+F 那喝点儿茶吧。|Vậy uống chút trà đi.
+? 男的为什么不吃了？|Vì sao người nam không ăn nữa?
+= 吃了很多了|Đã ăn nhiều rồi
+- 羊肉不好吃|Thịt dê không ngon|Anh ấy nói 很好吃 (rất ngon).
+- 想喝茶|Muốn uống trà|Trà là lời mời của người nữ, không phải lý do.
+! 怎么不……了？ = sao lại không … nữa? Lý do nằm sau 但是: 我已经吃了很多了 (tôi đã ăn nhiều rồi).
+
+M 你姐姐在家吗？|Chị gái bạn có nhà không?
+F* 不在，她去游泳了。|Không, chị ấy đi bơi rồi.
+M 她经常去游泳吗？|Chị ấy hay đi bơi à?
+F 是啊，每个星期去三次。|Ừ, mỗi tuần đi ba lần.
+? 姐姐现在在做什么？|Bây giờ chị gái đang làm gì?
+= 游泳|Bơi
+- 打篮球|Chơi bóng rổ|Trong bài không nhắc đến bóng rổ.
+- 在家休息|Nghỉ ở nhà|Người nữ nói 不在 (không có nhà).
+! 去游泳了 = đã đi bơi rồi, chưa về. 每个星期去三次 (mỗi tuần ba lần) là thông tin thêm, câu hỏi hỏi việc đang làm.
+
+F 苹果多少钱一斤？|Táo bao nhiêu tiền nửa cân (500 g)?
+M 五块钱一斤。|5 tệ nửa cân.
+F* 我要两公斤。|Tôi lấy 2 kg.
+M 好，两公斤二十块。|Được, 2 kg là 20 tệ.
+? 女的买了多少苹果？|Người nữ mua bao nhiêu táo?
+= 两公斤|2 kg
+- 两斤|1 kg (hai cân Trung Quốc)|两斤 chỉ là 1 kg. Người nữ nói 两公斤.
+- 五斤|2,5 kg|五 là giá tiền: 五块钱一斤.
+! Nghe kỹ 斤 (500 g) hay 公斤 (1 kg). 两公斤 = 四斤, mỗi 斤 5 tệ nên hết 20 tệ.
+
+M 小王今天怎么没来上课？|Hôm nay sao Tiểu Vương không đi học?
+F* 他告诉我他感冒了，要去医院。|Cậu ấy nói với tôi là bị cảm, phải đi bệnh viện.
+M 那我下课以后去看他。|Vậy tan học tôi đi thăm cậu ấy.
+? 小王怎么了？|Tiểu Vương bị sao?
+= 感冒了|Bị cảm
+- 去旅游了|Đi du lịch|Cậu ấy đi bệnh viện, không đi du lịch.
+- 起晚了|Dậy muộn|Trong bài không nói cậu ấy dậy muộn.
+! 告诉 + 我 + điều được báo: 他告诉我他感冒了. Sau 告诉我 chính là thông tin cần nghe.
+
+F 昨天你去打篮球了吗？|Hôm qua anh có đi chơi bóng rổ không?
+M* 没去，因为昨天一直下雨。|Không đi, vì hôm qua mưa suốt.
+F 那你做什么了？|Vậy anh làm gì?
+M 我在家看书。|Tôi ở nhà đọc sách.
+? 男的昨天为什么没去打篮球？|Vì sao hôm qua người nam không đi chơi bóng rổ?
+= 下雨了|Trời mưa
+- 太累了|Mệt quá|Trong bài không nói anh ấy mệt.
+- 要看书|Phải đọc sách|Đọc sách là việc anh ấy làm ở nhà vì mưa, không phải lý do.
+! Sau 因为 là lý do: 昨天一直下雨 (hôm qua mưa suốt). 一直 + động từ = liên tục không ngừng.
+
+M 门外的自行车是你的吗？|Xe đạp ngoài cửa là của bạn à?
+F* 不是，是我姐姐的，我的是红色的。|Không, của chị gái tôi, xe của tôi màu đỏ.
+M 你姐姐的自行车真漂亮！|Xe của chị bạn đẹp thật!
+? 门外的自行车是谁的？|Xe đạp ngoài cửa là của ai?
+= 姐姐|Chị gái của người nữ
+- 女的|Người nữ|Người nữ nói 不是. Xe của cô ấy màu đỏ, là chiếc khác.
+- 男的|Người nam|Người nam là người hỏi và khen xe.
+! 是我姐姐的 = là của chị gái tôi (bỏ chữ 自行车 ở cuối). 我的是红色的 nói về chiếc xe khác, dùng để đánh lạc hướng.
+
+F 你现在多少公斤？|Bây giờ anh bao nhiêu cân?
+M* 七十公斤，我这个月天天都跑步。|70 kg, tháng này ngày nào tôi cũng chạy bộ.
+F 我也想跑步，但是没有时间。|Tôi cũng muốn chạy bộ nhưng không có thời gian.
+? 男的这个月天天做什么？|Tháng này ngày nào người nam cũng làm gì?
+= 跑步|Chạy bộ
+- 游泳|Bơi|Người nam nói 跑步 (chạy bộ).
+- 打羽毛球|Đánh cầu lông|Trong bài không nhắc đến cầu lông.
+! 天天都 + động từ = ngày nào cũng làm. Câu hỏi hỏi việc làm, không hỏi cân nặng 七十公斤.
+
+M 服务员，有牛肉面吗？|Phục vụ ơi, có mì bò không?
+F 对不起，今天没有牛肉了。|Xin lỗi, hôm nay hết thịt bò rồi.
+M* 那来一碗鸡肉面条吧。|Vậy cho một bát mì gà đi.
+? 男的要吃什么？|Người nam sẽ ăn gì?
+= 鸡肉面条|Mì gà
+- 牛肉面|Mì bò|Hôm nay 没有牛肉了 (hết thịt bò).
+- 米饭|Cơm|Trong bài không nhắc đến cơm.
+! 来 + món = gọi món. Món đầu tiên đã hết, 那来……吧 (vậy cho…) mới là món anh ấy chọn.
 `);

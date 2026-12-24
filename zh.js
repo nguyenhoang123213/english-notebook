@@ -2,7 +2,7 @@
 /* Khu học tiếng Trung: thẻ từ vựng (7 mốc nhớ), ngữ pháp và bài tập theo buổi. Dữ liệu lưu riêng ở khóa zh.v1 */
 const KEY = 'zh.v1', INT = [0, 60e3, 300e3, 600e3, 864e5, 3 * 864e5, 7 * 864e5, 30 * 864e5];
 const LVN = ['', 'Khó', 'Khá khó', 'Nhẹ nhớ', 'Nhớ', 'Nhớ dai', 'Nhớ siêu dai', 'Khắc cốt ghi tâm'], LVT = ['', '1 phút', '5 phút', '10 phút', '1 ngày', '3 ngày', '7 ngày', '1 tháng'];
-const SEED = ['zh_pack_hsk2_b1.json', 'zh_pack_hsk2_b2.json', 'zh_pack_hsk2_b3.json', 'zh_pack_hsk2_b4.json', 'zh_pack_hsk2_b5.json', 'zh_pack_hsk2_b6.json'];
+const SEED = ['zh_pack_hsk2_b1.json', 'zh_pack_hsk2_b2.json', 'zh_pack_hsk2_b3.json', 'zh_pack_hsk2_b4.json', 'zh_pack_hsk2_b5.json', 'zh_pack_hsk2_b6.json', 'zh_pack_hsk2_b7.json'];
 const $ = (s, r = document) => r.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -436,7 +436,7 @@ VIEWS.text = bar => {
 /* ---------- ngữ pháp ---------- */
 VIEWS.grammar = bar => {
   const l = curL(); if (!l) return empty();
-  const g = (l.grammar || []).map((x, i) => `<div class="card"><span class="tag">Điểm ${i + 1}</span><h2 style="margin:8px 0 4px">${esc(x.title)}</h2><div class="formula cn">${esc(x.formula)}</div><ul>${(x.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul>${x.table ? `<div style="overflow-x:auto"><table><tr>${x.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${x.table.rows.map(r => `<tr>${r.map((c, j) => `<td class="${j === 0 ? 'hz cn' : 'cn'}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}<h3 style="margin:14px 0 4px">Ví dụ</h3>${x.examples.map(e => `<div class="ex1"><div class="row"><span class="hz cn">${esc(e.h)}</span><button class="ico" data-say="${esc(e.h)}">🔊</button></div>${ui.py ? `<div class="py">${esc(e.p)}</div>` : ''}${ui.vi ? `<div class="muted">${esc(e.vi)}</div>` : ''}</div>`).join('')}</div>`).join('');
+  const g = (l.grammar || []).map((x, i) => `<div class="card"><span class="tag">Điểm ${i + 1}</span><h2 style="margin:8px 0 4px">${esc(x.title)}</h2><div class="formula cn">${esc(x.formula)}</div><ul>${(x.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul>${x.table ? `<div style="overflow-x:auto"><table><tr>${x.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${x.table.rows.map(r => `<tr>${r.map((c, j) => `<td class="${j === 0 ? (isHan(c) ? 'hz cn' : 'zt-l') : 'cn'}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>` : ''}<h3 style="margin:14px 0 4px">Ví dụ</h3>${x.examples.map(e => `<div class="ex1"><div class="row"><span class="hz cn">${esc(e.h)}</span><button class="ico" data-say="${esc(e.h)}">🔊</button></div>${ui.py ? `<div class="py">${esc(e.p)}</div>` : ''}${ui.vi ? `<div class="muted">${esc(e.vi)}</div>` : ''}</div>`).join('')}</div>`).join('');
   return bar + `<h1>Ngữ pháp · Buổi ${l.no}</h1><div class="row" style="margin-bottom:10px"><label class="small"><input type="checkbox" data-act="tpy" ${ui.py ? 'checked' : ''}> Hiện pinyin</label><label class="small"><input type="checkbox" data-act="tvi" ${ui.vi ? 'checked' : ''}> Hiện nghĩa</label><span class="sp"></span><button class="btn pri" data-go="ex">✏️ Làm bài tập</button></div>${g || '<div class="card muted">Buổi này chưa có ngữ pháp.</div>'}`;
 };
 
@@ -456,8 +456,8 @@ function buildSec(l, sec) {
 }
 function buildEx(l) {
   const ss = drillOf(l), c = [], ex = l.exercises || [], other = (x, key) => shuffle(ss.filter(y => y.h !== x.h)).slice(0, 3).map(y => y[key]);
-  ex.filter(e => e.t === 'mcq').forEach(e => c.push({ sk: e.q, kd: 'fill', k: 'g', p: e.q, o: shuffle(e.o), a: e.o[e.a], han: 1, exp: e.exp || '' }));
-  ex.filter(e => e.t === 'order').forEach(e => c.push({ sk: e.tok.join(''), kd: 'order', k: 'o', p: e.vi, tok: shuffle(e.tok.map((t, i) => ({ t, i }))), a: e.tok.join(''), exp: e.exp || '' }));
+  ex.filter(e => e.t === 'mcq').forEach(e => c.push({ sk: e.q, kd: 'fill', k: 'g', p: e.q, o: shuffle(e.o), a: e.o[e.a], han: 1, exp: e.exp || '', x: e.x, w: e.w ? e.o.map((o, i) => [o, e.w[i]]).filter(y => y[1]) : undefined }));
+  ex.filter(e => e.t === 'order').forEach(e => c.push({ sk: e.tok.join(''), kd: 'order', k: 'o', p: e.vi, tok: shuffle(e.tok.map((t, i) => ({ t, i }))), a: e.tok.join(''), alt: e.alt, x: e.alt ? [e.tok.join(''), e.p, e.vi] : undefined, exp: e.exp || '' }));
   if (ss.length >= 4) ss.forEach(x => {
     c.push({ sk: x.h, kd: 'tr', k: 'g', p: 'Chọn câu tiếng Trung đúng với nghĩa:', big: x.vi, sm: 1, o: shuffle([x.h].concat(other(x, 'h'))), a: x.h, han: 1, exp: `${x.h} (${x.p})` });
     c.push({ sk: x.h, kd: 'li', k: 'g', p: '🔊 Nghe câu và chọn nghĩa đúng', auto: x.h, o: shuffle([x.vi].concat(other(x, 'vi'))), a: x.vi, exp: `${x.h} (${x.p}): ${x.vi}` });
@@ -467,7 +467,7 @@ function buildEx(l) {
   const V = l.vocab || [];
   ss.forEach(x => { const w = V.filter(v => v.h.length > 0 && x.h.includes(v.h)).sort((p, q) => q.h.length - p.h.length)[0]; if (!w) return; const pool = shuffle(V.filter(v => v.h !== w.h && !x.h.includes(v.h))).slice(0, 3); if (pool.length < 3) return; c.push({ sk: x.h, kd: 'cz', k: 'v', p: 'Chọn từ điền vào chỗ trống:', big: x.h.replace(w.h, '＿＿'), sm: 1, sub: x.vi, o: shuffle([w.h].concat(pool.map(v => v.h))), a: w.h, han: 1, exp: `${w.h} (${w.p}): ${w.m} · ${x.h}` }); });
   /* tìm câu đúng ngữ pháp: câu gốc và 3 câu bị đảo vị trí 2 từ liền kề (chỉ dùng câu có thể tách bằng bài sắp xếp) */
-  ex.filter(e => e.t === 'order' && e.tok.length >= 4).forEach(e => { const good = e.tok.join(''), bad = new Set(); for (let t = 0; t < 12 && bad.size < 3; t++) { const i = Math.floor(Math.random() * (e.tok.length - 1)), z = e.tok.slice(); [z[i], z[i + 1]] = [z[i + 1], z[i]]; const j = z.join(''); if (j !== good) bad.add(j); } if (bad.size >= 2) c.push({ sk: good, kd: 'fx', k: 'g', p: 'Câu nào đúng ngữ pháp?', sub: e.vi, o: shuffle([good].concat([...bad])), a: good, han: 1, exp: e.exp || good }); });
+  ex.filter(e => e.t === 'order' && e.tok.length >= 4).forEach(e => { const good = e.tok.join(''), bad = new Set(); for (let t = 0; t < 12 && bad.size < 3; t++) { const i = Math.floor(Math.random() * (e.tok.length - 1)), z = e.tok.slice(); [z[i], z[i + 1]] = [z[i + 1], z[i]]; const j = z.join(''); if (j !== good && !(e.alt || []).includes(j)) bad.add(j); } if (bad.size >= 2) c.push({ sk: good, kd: 'fx', k: 'g', p: 'Câu nào đúng ngữ pháp?', sub: e.vi, o: shuffle([good].concat([...bad])), a: good, han: 1, exp: e.exp || good }); });
   /* thông minh: ưu tiên dạng làm sai nhiều, nhưng luôn trộn nhiều dạng (tối đa 4 câu mỗi dạng) */
   const used = new Set(), st = (S.res[l.id] || {}).kinds || {}, cnt = {}, out = [], rest = shuffle(c), wt = q => { const k = st[q.kd]; return k && k.n >= 2 ? 1 + 2 * (1 - k.ok / k.n) : 1.5; };
   while (out.length < 16 && rest.length) { const ok = rest.filter(q => (cnt[q.kd] || 0) < 4); const src = ok.length ? ok : rest, sum = src.reduce((t, q) => t + wt(q), 0); let r = Math.random() * sum, pick = src[0]; for (const q of src) { r -= wt(q); if (r <= 0) { pick = q; break; } } rest.splice(rest.indexOf(pick), 1); if (used.has(pick.sk)) continue; used.add(pick.sk); cnt[pick.kd] = (cnt[pick.kd] || 0) + 1; out.push(pick); }

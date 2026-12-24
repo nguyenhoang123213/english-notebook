@@ -1,0 +1,217 @@
+{"format": "len-trinh-pack", "version": 1, "lessons": [{"id": "hsk2-b7", "course": "HSK 2", "no": 7, "title": "你怎么不吃了", "viTitle": "Sao bạn không ăn nữa",
+"vocab": [
+{"h": "门", "p": "mén", "m": "Cửa, cánh cửa", "pos": "danh từ", "core": 1, "grp": 1, "note": "Lượng từ: 个 · 开门 = mở cửa · 门外 = ngoài cửa", "ex": {"h": "谁在门外？你去开一下门吧。", "p": "Shéi zài mén wài? Nǐ qù kāi yíxià mén ba.", "vi": "Ai ở ngoài cửa thế? Bạn ra mở cửa đi."}, "xs": [{"h": "教室的门是白色的。", "p": "Jiàoshì de mén shì báisè de.", "vi": "Cửa lớp học màu trắng."}]},
+{"h": "外", "p": "wài", "m": "Ngoài, bên ngoài", "pos": "danh từ (phương vị)", "core": 1, "grp": 1, "note": "Đứng ngay sau danh từ: 门外, 国外 · Đứng một mình thì nói 外面, 外边", "ex": {"h": "学校外有很多小饭馆。", "p": "Xuéxiào wài yǒu hěn duō xiǎo fànguǎn.", "vi": "Ngoài trường có rất nhiều quán ăn nhỏ."}, "xs": [{"h": "孩子们在门外玩儿。", "p": "Háizimen zài mén wài wánr.", "vi": "Bọn trẻ đang chơi ở ngoài cửa."}]},
+{"h": "自行车", "p": "zìxíngchē", "m": "Xe đạp", "pos": "danh từ", "core": 1, "grp": 1, "note": "Lượng từ: 辆 liàng · Đi xe đạp = 骑自行车 (骑 qí = cưỡi, không dùng 坐 hay 开)", "ex": {"h": "我每天骑自行车去学校。", "p": "Wǒ měi tiān qí zìxíngchē qù xuéxiào.", "vi": "Hằng ngày tôi đạp xe đến trường."}, "xs": [{"h": "这个红色的自行车是谁的？", "p": "Zhège hóngsè de zìxíngchē shì shéi de?", "vi": "Chiếc xe đạp màu đỏ này của ai?"}]},
+{"h": "好吃", "p": "hǎochī", "m": "Ngon (món ăn)", "pos": "tính từ", "core": 1, "grp": 1, "note": "Đồ uống ngon thì nói 好喝 · Đối lập: 不好吃", "ex": {"h": "妈妈做的鱼真好吃！", "p": "Māma zuò de yú zhēn hǎochī!", "vi": "Cá mẹ nấu ngon thật!"}, "xs": [{"h": "这个面包不太好吃。", "p": "Zhège miànbāo bú tài hǎochī.", "vi": "Cái bánh mì này không ngon lắm."}]},
+{"h": "面条", "p": "miàntiáo", "m": "Mì, mì sợi", "pos": "danh từ", "core": 1, "grp": 1, "note": "Đã gặp ở Buổi 5 · 来一点儿面条 = cho một ít mì (来 dùng khi gọi món)", "ex": {"h": "你想吃面条还是米饭？", "p": "Nǐ xiǎng chī miàntiáo háishi mǐfàn?", "vi": "Bạn muốn ăn mì hay ăn cơm?"}, "xs": [{"h": "早上我吃了一碗面条。", "p": "Zǎoshang wǒ chī le yì wǎn miàntiáo.", "vi": "Buổi sáng tôi đã ăn một bát mì."}]},
+{"h": "羊肉", "p": "yángròu", "m": "Thịt dê, thịt cừu", "pos": "danh từ", "core": 1, "grp": 1, "note": "羊 (dê, cừu) + 肉 (thịt) · Tên con vật + 肉 = thịt con đó", "ex": {"h": "他不爱吃羊肉。", "p": "Tā bú ài chī yángròu.", "vi": "Anh ấy không thích ăn thịt dê."}, "xs": [{"h": "这家饭馆的羊肉很有名。", "p": "Zhè jiā fànguǎn de yángròu hěn yǒumíng.", "vi": "Thịt dê của quán này rất nổi tiếng."}]},
+{"h": "打篮球", "p": "dǎ lánqiú", "m": "Chơi bóng rổ", "pos": "cụm động từ", "core": 1, "grp": 2, "note": "打 dùng cho môn chơi bằng tay: 打篮球, 打羽毛球 · Đá bóng là 踢足球", "ex": {"h": "下课以后我们一起去打篮球吧。", "p": "Xià kè yǐhòu wǒmen yìqǐ qù dǎ lánqiú ba.", "vi": "Tan học mình cùng đi chơi bóng rổ nhé."}, "xs": [{"h": "我哥哥很高，他喜欢打篮球。", "p": "Wǒ gēge hěn gāo, tā xǐhuan dǎ lánqiú.", "vi": "Anh trai tôi rất cao, anh ấy thích chơi bóng rổ."}]},
+{"h": "因为", "p": "yīnwèi", "m": "Bởi vì, vì", "pos": "liên từ", "core": 1, "grp": 2, "note": "因为 + lý do · Trả lời cho câu hỏi 为什么 · Xem ngữ pháp 3", "ex": {"h": "我不喝咖啡，因为喝了睡不好。", "p": "Wǒ bù hē kāfēi, yīnwèi hē le shuì bu hǎo.", "vi": "Tôi không uống cà phê, vì uống vào ngủ không ngon."}, "xs": [{"h": "因为今天很冷，我没去跑步。", "p": "Yīnwèi jīntiān hěn lěng, wǒ méi qù pǎobù.", "vi": "Vì hôm nay rất lạnh nên tôi không đi chạy bộ."}]},
+{"h": "所以", "p": "suǒyǐ", "m": "Nên, cho nên", "pos": "liên từ", "core": 1, "grp": 2, "note": "所以 + kết quả, luôn ở vế sau · Xem ngữ pháp 3", "ex": {"h": "我起晚了，所以没吃早饭。", "p": "Wǒ qǐ wǎn le, suǒyǐ méi chī zǎofàn.", "vi": "Tôi dậy muộn nên chưa ăn sáng."}, "xs": [{"h": "明天有考试，所以我要早点儿睡。", "p": "Míngtiān yǒu kǎoshì, suǒyǐ wǒ yào zǎo diǎnr shuì.", "vi": "Mai có bài thi nên tôi phải ngủ sớm."}]},
+{"h": "游泳", "p": "yóuyǒng", "m": "Bơi, bơi lội", "pos": "động từ", "core": 1, "grp": 2, "note": "Động từ tách được: 游了一个小时泳 = bơi một tiếng · Không nói 游泳一个小时", "ex": {"h": "你会游泳吗？", "p": "Nǐ huì yóuyǒng ma?", "vi": "Bạn biết bơi không?"}, "xs": [{"h": "天气热的时候，我喜欢去游泳。", "p": "Tiānqì rè de shíhou, wǒ xǐhuan qù yóuyǒng.", "vi": "Khi trời nóng, tôi thích đi bơi."}]},
+{"h": "经常", "p": "jīngcháng", "m": "Thường xuyên, hay", "pos": "phó từ", "core": 1, "grp": 2, "note": "Đứng trước động từ · Gần nghĩa 常常 · Câu phủ định hay dùng 不常: 我不常喝茶", "ex": {"h": "我经常在公园跑步。", "p": "Wǒ jīngcháng zài gōngyuán pǎobù.", "vi": "Tôi thường chạy bộ ở công viên."}, "xs": [{"h": "她经常帮我学习汉语。", "p": "Tā jīngcháng bāng wǒ xuéxí Hànyǔ.", "vi": "Cô ấy thường giúp tôi học tiếng Trung."}]},
+{"h": "公斤", "p": "gōngjīn", "m": "Ki-lô-gam (kg)", "pos": "lượng từ", "core": 1, "grp": 2, "note": "1 公斤 = 1 kg = 2 斤 · Xem ngữ pháp 6", "ex": {"h": "我妹妹四十五公斤。", "p": "Wǒ mèimei sìshíwǔ gōngjīn.", "vi": "Em gái tôi nặng 45 kg."}, "xs": [{"h": "妈妈买了两公斤苹果。", "p": "Māma mǎi le liǎng gōngjīn píngguǒ.", "vi": "Mẹ mua hai cân táo (2 kg)."}]},
+{"h": "姐姐", "p": "jiějie", "m": "Chị gái", "pos": "danh từ", "core": 1, "grp": 2, "note": "Chữ 姐 thứ hai đọc nhẹ · 哥哥 anh trai, 弟弟 em trai, 妹妹 em gái", "ex": {"h": "我姐姐在医院工作。", "p": "Wǒ jiějie zài yīyuàn gōngzuò.", "vi": "Chị gái tôi làm việc ở bệnh viện."}, "xs": [{"h": "他有两个姐姐。", "p": "Tā yǒu liǎng ge jiějie.", "vi": "Anh ấy có hai chị gái."}]},
+{"h": "怎么", "p": "zěnme", "m": "Sao, sao lại; như thế nào", "pos": "đại từ nghi vấn", "core": 1, "grp": 3, "note": "怎么 + không / chưa… = sao lại… · 怎么 + động từ = làm… thế nào · Xem ngữ pháp 1", "ex": {"h": "你怎么还没睡？", "p": "Nǐ zěnme hái méi shuì?", "vi": "Sao bạn còn chưa ngủ?"}, "xs": [{"h": "这个菜怎么做？", "p": "Zhège cài zěnme zuò?", "vi": "Món này nấu thế nào?"}]},
+{"h": "一直", "p": "yìzhí", "m": "Liên tục, suốt, luôn", "pos": "phó từ", "core": 1, "grp": 3, "note": "一直 + động từ = làm liên tục không dừng · 一直走 = đi thẳng · Xem ngữ pháp 4", "ex": {"h": "他一直在看手机。", "p": "Tā yìzhí zài kàn shǒujī.", "vi": "Anh ấy cứ xem điện thoại suốt."}, "xs": [{"h": "昨天晚上一直下雨。", "p": "Zuótiān wǎnshang yìzhí xià yǔ.", "vi": "Tối qua mưa suốt."}]},
+{"h": "告诉", "p": "gàosu", "m": "Bảo, nói cho (ai) biết", "pos": "động từ", "core": 1, "grp": 3, "note": "告诉 + người + điều muốn nói · Không thêm 对 hay 给 · Xem ngữ pháp 5", "ex": {"h": "请告诉我你的名字。", "p": "Qǐng gàosu wǒ nǐ de míngzi.", "vi": "Hãy cho tôi biết tên của bạn."}, "xs": [{"h": "他没告诉我他住在哪儿。", "p": "Tā méi gàosu wǒ tā zhù zài nǎr.", "vi": "Anh ấy không nói cho tôi biết anh ấy sống ở đâu."}]},
+{"h": "斤", "p": "jīn", "m": "Cân Trung Quốc (500 gram)", "pos": "lượng từ", "core": 1, "grp": 3, "note": "1 斤 = 500 g = nửa cân Việt Nam · 半斤 = 250 g · Xem ngữ pháp 6", "ex": {"h": "西瓜多少钱一斤？", "p": "Xīguā duōshao qián yì jīn?", "vi": "Dưa hấu bao nhiêu tiền nửa cân (500 g)?"}, "xs": [{"h": "我要一斤牛肉。", "p": "Wǒ yào yì jīn niúròu.", "vi": "Tôi lấy nửa cân thịt bò (500 g)."}]},
+{"h": "次", "p": "cì", "m": "Lần (lượng từ đếm số lần)", "pos": "lượng từ", "core": 1, "grp": 3, "note": "Động từ + số + 次 + tân ngữ · Hai lần = 两次, không nói 二次 · Xem ngữ pháp 7", "ex": {"h": "这个电影我看了两次。", "p": "Zhège diànyǐng wǒ kàn le liǎng cì.", "vi": "Phim này tôi xem hai lần rồi."}, "xs": [{"h": "他每个月去一次北京。", "p": "Tā měi ge yuè qù yí cì Běijīng.", "vi": "Mỗi tháng anh ấy đi Bắc Kinh một lần."}]},
+{"h": "听说", "p": "tīngshuō", "m": "Nghe nói", "pos": "động từ", "core": 1, "grp": 3, "note": "Đứng đầu câu, báo tin nghe được từ người khác", "ex": {"h": "听说那家饭馆的菜很好吃。", "p": "Tīngshuō nà jiā fànguǎn de cài hěn hǎochī.", "vi": "Nghe nói món ăn của quán đó rất ngon."}, "xs": [{"h": "听说明天会下雨。", "p": "Tīngshuō míngtiān huì xià yǔ.", "vi": "Nghe nói mai sẽ mưa."}]},
+{"h": "感冒", "p": "gǎnmào", "m": "Cảm, bị cảm", "pos": "động từ / danh từ", "core": 1, "grp": 3, "note": "感冒了 = bị cảm rồi · Không cần thêm từ “bị”", "ex": {"h": "我感冒了，今天想在家休息。", "p": "Wǒ gǎnmào le, jīntiān xiǎng zài jiā xiūxi.", "vi": "Tôi bị cảm, hôm nay muốn ở nhà nghỉ."}, "xs": [{"h": "天气冷的时候很多人感冒。", "p": "Tiānqì lěng de shíhou hěn duō rén gǎnmào.", "vi": "Khi trời lạnh nhiều người bị cảm."}]},
+{"h": "受不了", "p": "shòubuliǎo", "m": "Không chịu nổi", "pos": "cụm động từ", "core": 1, "grp": 3, "note": "Động từ + 不了 = không … nổi, không … được · 起不了床 = không dậy nổi", "ex": {"h": "今天太热了，我受不了了。", "p": "Jīntiān tài rè le, wǒ shòubuliǎo le.", "vi": "Hôm nay nóng quá, tôi không chịu nổi nữa."}, "xs": [{"h": "他一直说话，我真受不了。", "p": "Tā yìzhí shuōhuà, wǒ zhēn shòubuliǎo.", "vi": "Anh ấy nói chuyện suốt, tôi thật không chịu nổi."}]},
+{"h": "打羽毛球", "p": "dǎ yǔmáoqiú", "m": "Đánh cầu lông", "pos": "cụm động từ", "core": 1, "grp": 3, "note": "羽毛 = lông vũ · Môn dùng tay hoặc vợt thì đi với 打", "ex": {"h": "爸爸每天早上去打羽毛球。", "p": "Bàba měi tiān zǎoshang qù dǎ yǔmáoqiú.", "vi": "Sáng nào bố cũng đi đánh cầu lông."}, "xs": [{"h": "打羽毛球的时候要穿运动鞋。", "p": "Dǎ yǔmáoqiú de shíhou yào chuān yùndòngxié.", "vi": "Khi đánh cầu lông phải đi giày thể thao."}]},
+{"h": "牛肉", "p": "niúròu", "m": "Thịt bò", "pos": "danh từ", "core": 0, "grp": 4, "note": "牛 = con bò", "ex": {"h": "牛肉面很好吃。", "p": "Niúròu miàn hěn hǎochī.", "vi": "Mì bò rất ngon."}, "xs": [{"h": "今天的牛肉有点儿贵。", "p": "Jīntiān de niúròu yǒudiǎnr guì.", "vi": "Thịt bò hôm nay hơi đắt."}]},
+{"h": "猪肉", "p": "zhūròu", "m": "Thịt lợn", "pos": "danh từ", "core": 0, "grp": 4, "note": "猪 = con lợn · Thực đơn chỉ ghi 肉 thường là thịt lợn", "ex": {"h": "妈妈准备做猪肉。", "p": "Māma zhǔnbèi zuò zhūròu.", "vi": "Mẹ định nấu thịt lợn."}, "xs": [{"h": "这个包子是猪肉的。", "p": "Zhège bāozi shì zhūròu de.", "vi": "Cái bánh bao này nhân thịt lợn."}]},
+{"h": "鸡肉", "p": "jīròu", "m": "Thịt gà", "pos": "danh từ", "core": 0, "grp": 4, "note": "鸡 = con gà · 鸡蛋 = trứng gà", "ex": {"h": "运动以后可以吃点儿鸡肉。", "p": "Yùndòng yǐhòu kěyǐ chī diǎnr jīròu.", "vi": "Tập xong có thể ăn chút thịt gà."}, "xs": [{"h": "我女儿最爱吃鸡肉。", "p": "Wǒ nǚ'ér zuì ài chī jīròu.", "vi": "Con gái tôi thích ăn thịt gà nhất."}]},
+{"h": "鸭肉", "p": "yāròu", "m": "Thịt vịt", "pos": "danh từ", "core": 0, "grp": 4, "note": "鸭 = con vịt · Món nổi tiếng: 北京烤鸭 = vịt quay Bắc Kinh", "ex": {"h": "你吃过北京的鸭肉吗？", "p": "Nǐ chī guo Běijīng de yāròu ma?", "vi": "Bạn từng ăn thịt vịt Bắc Kinh chưa?"}, "xs": [{"h": "我觉得鸭肉比鸡肉好吃。", "p": "Wǒ juéde yāròu bǐ jīròu hǎochī.", "vi": "Tôi thấy thịt vịt ngon hơn thịt gà."}]},
+{"h": "兔肉", "p": "tùròu", "m": "Thịt thỏ", "pos": "danh từ", "core": 0, "grp": 4, "note": "兔 = con thỏ", "ex": {"h": "她不想吃兔肉。", "p": "Tā bù xiǎng chī tùròu.", "vi": "Cô ấy không muốn ăn thịt thỏ."}, "xs": [{"h": "这个饭馆有兔肉吗？", "p": "Zhège fànguǎn yǒu tùròu ma?", "vi": "Quán này có thịt thỏ không?"}]},
+{"h": "鸟肉", "p": "niǎoròu", "m": "Thịt chim", "pos": "danh từ", "core": 0, "grp": 4, "note": "鸟 = con chim", "ex": {"h": "我没吃过鸟肉。", "p": "Wǒ méi chī guo niǎoròu.", "vi": "Tôi chưa ăn thịt chim bao giờ."}, "xs": [{"h": "他说鸟肉不好吃。", "p": "Tā shuō niǎoròu bù hǎochī.", "vi": "Anh ấy nói thịt chim không ngon."}]},
+{"h": "蛙肉", "p": "wāròu", "m": "Thịt ếch", "pos": "danh từ", "core": 0, "grp": 4, "note": "蛙 = con ếch · Trong quán hay ghi 牛蛙 (ếch bò)", "ex": {"h": "越南人也吃蛙肉。", "p": "Yuènán rén yě chī wāròu.", "vi": "Người Việt Nam cũng ăn thịt ếch."}, "xs": [{"h": "蛙肉和鸡肉有点儿像。", "p": "Wāròu hé jīròu yǒudiǎnr xiàng.", "vi": "Thịt ếch hơi giống thịt gà."}]}
+],
+"groups": {
+"1": "Nhóm 1 (bài khóa 1–2): 门 外 自行车 好吃 面条 羊肉",
+"2": "Nhóm 2 (bài khóa 3–4): 打篮球 因为 所以 游泳 经常 公斤 姐姐",
+"3": "Nhóm 3 (ghi chú trên lớp): 怎么 一直 告诉 斤 次 听说 感冒 受不了 打羽毛球",
+"4": "Mở rộng: các loại thịt"
+},
+"texts": [
+{"id": "t1", "title": "第一课文：门外的自行车", "viTitle": "Bài khóa 1: Chiếc xe đạp ngoài cửa", "scene": "Hai người nói chuyện ở trường, hỏi xem Tiểu Vương đã đến chưa.", "lines": [
+{"s": "A", "h": "你知道小王今天什么时候来学校吗？", "p": "Nǐ zhīdào Xiǎo Wáng jīntiān shénme shíhou lái xuéxiào ma?", "vi": "Bạn có biết hôm nay lúc nào Tiểu Vương đến trường không?"},
+{"s": "B", "h": "他已经来了。", "p": "Tā yǐjīng lái le.", "vi": "Cậu ấy đến rồi."},
+{"s": "A", "h": "你怎么知道他来了？", "p": "Nǐ zěnme zhīdào tā lái le?", "vi": "Sao bạn biết cậu ấy đến rồi?"},
+{"s": "B", "h": "我在门外看见他的自行车了。", "p": "Wǒ zài mén wài kànjiàn tā de zìxíngchē le.", "vi": "Mình thấy xe đạp của cậu ấy ở ngoài cửa rồi."}
+], "quiz": [
+{"q": "小王来学校了吗？", "o": ["还没来", "已经来了", "明天来"], "a": 1, "exp": "B nói 他已经来了 (cậu ấy đến rồi). 已经……了 = đã … rồi."},
+{"q": "B 在门外看见了什么？", "o": ["小王", "小王的书", "小王的自行车"], "a": 2, "exp": "我在门外看见他的自行车了: B thấy xe đạp, không thấy người. Từ chiếc xe mới đoán ra Tiểu Vương đã đến."}
+]},
+{"id": "t2", "title": "第二课文：你怎么不吃了", "viTitle": "Bài khóa 2: Sao bạn không ăn nữa", "scene": "Hai người đang ăn ở nhà hàng, một người bỗng không ăn nữa.", "lines": [
+{"s": "A", "h": "今天的羊肉很好吃，你怎么不吃了？", "p": "Jīntiān de yángròu hěn hǎochī, nǐ zěnme bù chī le?", "vi": "Thịt dê hôm nay rất ngon, sao bạn không ăn nữa?"},
+{"s": "B", "h": "这个星期天天都吃羊肉，不想吃了。", "p": "Zhège xīngqī tiāntiān dōu chī yángròu, bù xiǎng chī le.", "vi": "Tuần này ngày nào cũng ăn thịt dê, không muốn ăn nữa."},
+{"s": "A", "h": "那你还想吃什么？", "p": "Nà nǐ hái xiǎng chī shénme?", "vi": "Vậy bạn còn muốn ăn gì?"},
+{"s": "B", "h": "来一点儿面条吧。", "p": "Lái yìdiǎnr miàntiáo ba.", "vi": "Cho một ít mì đi."}
+], "quiz": [
+{"q": "B 为什么不想吃羊肉了？", "o": ["羊肉不好吃", "这个星期天天都吃羊肉", "羊肉太贵了"], "a": 1, "exp": "这个星期天天都吃羊肉，不想吃了: ngày nào cũng ăn nên chán. A còn khen 羊肉很好吃 nên không phải vì dở."},
+{"q": "B 想吃什么？", "o": ["面条", "羊肉", "米饭"], "a": 0, "exp": "来一点儿面条吧 = cho một ít mì. 来 ở đây nghĩa là gọi món."}
+]},
+{"id": "t3", "title": "第三课文：天天游泳", "viTitle": "Bài khóa 3: Ngày nào cũng đi bơi", "scene": "Hai người bạn nói chuyện ở phòng tập về bóng rổ và bơi lội.", "lines": [
+{"s": "A", "h": "昨天你们怎么都没去打篮球？", "p": "Zuótiān nǐmen zěnme dōu méi qù dǎ lánqiú?", "vi": "Hôm qua sao các bạn đều không đi chơi bóng rổ?"},
+{"s": "B", "h": "因为昨天下雨，所以我们都没去。我去游泳了。", "p": "Yīnwèi zuótiān xià yǔ, suǒyǐ wǒmen dōu méi qù. Wǒ qù yóuyǒng le.", "vi": "Vì hôm qua mưa nên bọn mình đều không đi. Mình đi bơi."},
+{"s": "A", "h": "你经常游泳吗？", "p": "Nǐ jīngcháng yóuyǒng ma?", "vi": "Bạn thường đi bơi không?"},
+{"s": "B", "h": "这个月我天天游泳，我现在七十公斤了。", "p": "Zhège yuè wǒ tiāntiān yóuyǒng, wǒ xiànzài qīshí gōngjīn le.", "vi": "Tháng này ngày nào mình cũng bơi, bây giờ mình 70 kg rồi."}
+], "quiz": [
+{"q": "他们昨天为什么没去打篮球？", "o": ["太累了", "下雨了", "要考试"], "a": 1, "exp": "因为昨天下雨，所以我们都没去. Lý do đứng sau 因为."},
+{"q": "B 现在多少公斤？", "o": ["六十公斤", "七十公斤", "十七公斤"], "a": 1, "exp": "七十 = 70. Đảo lại 十七 là 17, hai số này rất dễ nghe nhầm."}
+]},
+{"id": "t4", "title": "第四课文：小张去北京了", "viTitle": "Bài khóa 4: Tiểu Trương đi Bắc Kinh rồi", "scene": "Đồng nghiệp hỏi nhau vì sao mấy hôm nay không thấy Tiểu Trương.", "lines": [
+{"s": "A", "h": "这两天怎么没看见小张？", "p": "Zhè liǎng tiān zěnme méi kànjiàn Xiǎo Zhāng?", "vi": "Mấy hôm nay sao không thấy Tiểu Trương?"},
+{"s": "B", "h": "他去北京了。", "p": "Tā qù Běijīng le.", "vi": "Anh ấy đi Bắc Kinh rồi."},
+{"s": "A", "h": "去北京了？是去旅游吗？", "p": "Qù Běijīng le? Shì qù lǚyóu ma?", "vi": "Đi Bắc Kinh rồi à? Đi du lịch à?"},
+{"s": "B", "h": "不是，听说是去看他姐姐。", "p": "Bú shì, tīngshuō shì qù kàn tā jiějie.", "vi": "Không phải, nghe nói là đi thăm chị gái."}
+], "quiz": [
+{"q": "小张去哪儿了？", "o": ["医院", "学校", "北京"], "a": 2, "exp": "他去北京了 = anh ấy đi Bắc Kinh rồi."},
+{"q": "小张去北京做什么？", "o": ["看姐姐", "旅游", "工作"], "a": 0, "exp": "A đoán là 旅游 nhưng B nói 不是，听说是去看他姐姐. 看 + người = đi thăm."}
+]}
+],
+"grammar": [
+{"id": "g1", "title": "怎么: sao lại…? (hỏi nguyên nhân, ngạc nhiên)", "formula": "S + 怎么 + (不 / 没 / 这么) + V / Adj ？", "notes": [
+"Hỏi nguyên nhân kèm thái độ ngạc nhiên: sự việc khác với điều mình nghĩ. Dịch là “sao lại”, “sao mà”.",
+"怎么 đứng sau chủ ngữ, trước động từ hoặc tính từ: 你怎么不吃了？ (không nói 你不吃了怎么？).",
+"Khác 为什么: 为什么 chỉ hỏi lý do, giọng bình thường. 怎么 có thêm ý “lạ nhỉ”.",
+"怎么 còn hỏi cách làm khi đi thẳng với động từ: 这个字怎么写？ = viết thế nào? Mẹo: sau 怎么 có 不, 没, 这么 hoặc cuối câu có 了 thì thường là “sao lại”; chỉ có động từ thì là “làm thế nào”."],
+"table": {"head": ["Từ", "Hỏi gì", "Ví dụ"], "rows": [["怎么", "Sao lại (ngạc nhiên)", "你怎么没来？ Sao bạn không đến?"], ["怎么", "Làm thế nào (cách)", "你怎么来的？ Bạn đến bằng cách nào?"], ["为什么", "Vì sao (hỏi lý do)", "你为什么学汉语？ Vì sao bạn học tiếng Trung?"]]},
+"examples": [
+{"h": "你怎么不高兴了？", "p": "Nǐ zěnme bù gāoxìng le?", "vi": "Sao bạn lại không vui rồi?"},
+{"h": "今天怎么这么冷？", "p": "Jīntiān zěnme zhème lěng?", "vi": "Hôm nay sao mà lạnh thế?"},
+{"h": "小张怎么还没来？", "p": "Xiǎo Zhāng zěnme hái méi lái?", "vi": "Sao Tiểu Trương vẫn chưa đến?"}
+]},
+{"id": "g2", "title": "AA + 都: mỗi, mọi… đều… (cái nào cũng)", "formula": "S + AA (lượng từ lặp lại) + 都 + V / Adj", "notes": [
+"Lặp lại lượng từ để nói mọi thành viên trong nhóm đều có chung một đặc điểm: 个个 = ai cũng, cái nào cũng; 件件 = (quần áo) cái nào cũng; 天天 = ngày nào cũng.",
+"Danh từ đứng trước, AA đứng sau: 同学们个个都很高兴 (không nói 个个同学们).",
+"Chọn đúng lượng từ của danh từ: quần áo 件件, sách 本本, người 个个.",
+"天天 gần như 每天. Hai cách đều đúng: 我天天都跑步 = 我每天都跑步. Với 天天, có thể bỏ 都: 这个月我天天游泳.",
+"AA không làm tân ngữ: không nói 我喜欢件件衣服. Nói 每件衣服我都喜欢."],
+"table": {"head": ["AA", "Dùng cho", "Nghĩa"], "rows": [["个个", "người, đồ vật", "ai cũng, cái nào cũng"], ["件件", "quần áo, sự việc", "bộ nào cũng, việc nào cũng"], ["天天", "ngày", "ngày nào cũng"], ["人人", "người nói chung", "người người, ai ai cũng"]]},
+"examples": [
+{"h": "我们班的学生个个都很聪明。", "p": "Wǒmen bān de xuésheng gègè dōu hěn cōngming.", "vi": "Học sinh lớp chúng tôi ai cũng thông minh."},
+{"h": "她的衣服件件都很贵。", "p": "Tā de yīfu jiànjiàn dōu hěn guì.", "vi": "Quần áo của cô ấy cái nào cũng đắt."},
+{"h": "爷爷天天都看报纸。", "p": "Yéye tiāntiān dōu kàn bàozhǐ.", "vi": "Ông ngày nào cũng đọc báo."}
+]},
+{"id": "g3", "title": "因为……，所以……: vì … nên …", "formula": "因为 + nguyên nhân，所以 + kết quả", "notes": [
+"Giống hệt thứ tự tiếng Việt “vì … nên …”: nguyên nhân trước, kết quả sau.",
+"Có thể bỏ một trong hai từ: 我感冒了，所以没去上课 hoặc 因为感冒了，我没去上课.",
+"Trả lời câu hỏi 为什么 thì dùng 因为: A：你为什么不来？ B：因为我很忙。",
+"Hai vế cùng chủ ngữ thì chỉ cần nói một lần: 因为他每天跑步，所以身体很好.",
+"Không ghép 因为 với 但是. Muốn nói “tuy … nhưng …” phải dùng cặp từ khác."],
+"examples": [
+{"h": "因为天气太热，所以我不想出去。", "p": "Yīnwèi tiānqì tài rè, suǒyǐ wǒ bù xiǎng chūqu.", "vi": "Vì trời nóng quá nên tôi không muốn ra ngoài."},
+{"h": "因为他经常运动，所以很少生病。", "p": "Yīnwèi tā jīngcháng yùndòng, suǒyǐ hěn shǎo shēngbìng.", "vi": "Vì anh ấy thường vận động nên ít khi ốm."},
+{"h": "A：你怎么没吃早饭？ B：因为我起晚了。", "p": "A: Nǐ zěnme méi chī zǎofàn? B: Yīnwèi wǒ qǐ wǎn le.", "vi": "A: Sao bạn chưa ăn sáng? B: Vì tôi dậy muộn."}
+]},
+{"id": "g4", "title": "一直 + V: liên tục làm gì đó", "formula": "S + 一直 + (在 / 不 / 没) + V", "notes": [
+"Nói một việc diễn ra không ngừng, hoặc một trạng thái giữ nguyên suốt một thời gian: “suốt”, “cứ … mãi”, “luôn”.",
+"一直 đứng trước động từ. Hay đi với 在 để nhấn mạnh đang làm liên tục: 她一直在看报纸.",
+"Phủ định: 一直 đứng trước 不 / 没: 他一直没来 = anh ấy mãi vẫn chưa đến.",
+"Khác 经常: 一直 là một mạch không nghỉ; 经常 là lặp lại nhiều lần, giữa các lần có nghỉ.",
+"Nghĩa khác khi chỉ đường: 一直走 = đi thẳng."],
+"table": {"head": ["Từ", "Cách diễn ra", "Ví dụ"], "rows": [["一直", "liền một mạch, không dừng", "他一直在睡觉。 Anh ấy ngủ suốt."], ["经常", "nhiều lần, có ngắt quãng", "他经常睡觉很晚。 Anh ấy hay ngủ muộn."]]},
+"examples": [
+{"h": "他一直在等你。", "p": "Tā yìzhí zài děng nǐ.", "vi": "Anh ấy chờ bạn suốt."},
+{"h": "这个星期一直很冷。", "p": "Zhège xīngqī yìzhí hěn lěng.", "vi": "Tuần này lạnh suốt."},
+{"h": "我一直想去北京旅游。", "p": "Wǒ yìzhí xiǎng qù Běijīng lǚyóu.", "vi": "Tôi luôn muốn đi Bắc Kinh du lịch."},
+{"h": "你一直走，学校就在前面。", "p": "Nǐ yìzhí zǒu, xuéxiào jiù zài qiánmiàn.", "vi": "Bạn cứ đi thẳng, trường ở ngay phía trước."}
+]},
+{"id": "g5", "title": "So sánh 告诉 và 说", "formula": "告诉 + người + điều muốn nói  ·  (对 / 跟 + người) + 说 + lời nói", "notes": [
+"告诉 = báo cho ai biết. Bắt buộc có người nghe đứng ngay sau: 告诉我, 告诉老师.",
+"说 = nói ra lời. Sau 说 là lời nói hoặc một thứ tiếng: 说汉语, 他说他很忙.",
+"Muốn nêu người nghe với 说 thì phải thêm 对 hoặc 跟 ở trước: 他对我说…. Không nói 他说我… với nghĩa “anh ấy nói với tôi” (说我 dễ bị hiểu là “mắng tôi”).",
+"告诉 không đi với 对, 跟, 给: không nói 对我告诉, 告诉给我.",
+"Mẹo: nhìn chữ ngay sau chỗ trống. Là người → 告诉. Là lời nói hoặc thứ tiếng → 说. Phía trước có 对 / 跟 → 说."],
+"table": {"head": ["", "告诉", "说"], "rows": [["Nghĩa", "bảo, cho ai biết", "nói"], ["Người nghe", "đứng ngay sau, bắt buộc", "đặt trước, cần 对 / 跟"], ["Cùng một ý", "他告诉我他很忙。", "他对我说他很忙。"], ["Tiếng nước nào", "✘ không dùng", "✔ 说汉语"], ["Câu sai hay gặp", "✘ 他对我告诉…", "✘ 他说我他很忙。"]]},
+"examples": [
+{"h": "你告诉他了吗？", "p": "Nǐ gàosu tā le ma?", "vi": "Bạn nói cho anh ấy biết chưa?"},
+{"h": "妈妈告诉我饭在桌子上。", "p": "Māma gàosu wǒ fàn zài zhuōzi shang.", "vi": "Mẹ bảo tôi cơm ở trên bàn."},
+{"h": "妈妈对我说：“早点儿回家。”", "p": "Māma duì wǒ shuō: “Zǎo diǎnr huí jiā.”", "vi": "Mẹ nói với tôi: “Về nhà sớm nhé.”"},
+{"h": "他说他今天不来了。", "p": "Tā shuō tā jīntiān bù lái le.", "vi": "Anh ấy nói hôm nay không đến nữa."}
+]},
+{"id": "g6", "title": "公斤 và 斤: nói cân nặng, mua đồ theo cân", "formula": "1 公斤 = 1 kg = 2 斤  ·  1 斤 = 500 g", "notes": [
+"公斤 = ki-lô-gam, giống “cân” của Việt Nam. 斤 = cân Trung Quốc, chỉ 500 gram, bằng nửa cân Việt Nam.",
+"Ở chợ và siêu thị Trung Quốc, giá thường tính theo 斤. Muốn mua 1 kg thì nói 两斤.",
+"Đổi nhanh: 公斤 × 2 = 斤. Ví dụ 70 公斤 = 140 斤.",
+"Nói cân nặng không cần 是: 我七十公斤. Hỏi: 你多少公斤？",
+"Thêm 了 ở cuối khi con số đã thay đổi: 我现在七十公斤了 = giờ tôi 70 kg rồi (trước đó khác)."],
+"table": {"head": ["Tiếng Trung", "Pinyin", "Bằng"], "rows": [["半斤", "bàn jīn", "250 g"], ["一斤", "yì jīn", "500 g"], ["两斤", "liǎng jīn", "1 kg = 一公斤"], ["五斤", "wǔ jīn", "2,5 kg"], ["十斤", "shí jīn", "5 kg = 五公斤"]]},
+"examples": [
+{"h": "A：你多少公斤？ B：五十五公斤。", "p": "A: Nǐ duōshao gōngjīn? B: Wǔshíwǔ gōngjīn.", "vi": "A: Bạn nặng bao nhiêu cân? B: 55 kg."},
+{"h": "羊肉三十五块钱一斤。", "p": "Yángròu sānshíwǔ kuài qián yì jīn.", "vi": "Thịt dê 35 tệ một cân 500 g."},
+{"h": "我买了三斤水果。", "p": "Wǒ mǎi le sān jīn shuǐguǒ.", "vi": "Tôi mua 1,5 kg hoa quả."}
+]},
+{"id": "g7", "title": "V + số + 次 + tân ngữ: làm mấy lần", "formula": "S + thời gian + V + số + 次 + tân ngữ", "notes": [
+"次 = lần. Số lần đứng sau động từ, trước tân ngữ: 看三次报纸 (đọc báo ba lần).",
+"Khác tiếng Việt: ta nói “đọc báo ba lần”, tiếng Trung nói “đọc ba lần báo”.",
+"Từ chỉ khoảng thời gian đứng trước động từ: 每个星期, 每天, 每周.",
+"Hai lần là 两次, không nói 二次. Hỏi số lần: 几次？",
+"Động từ hai chữ tách được thì 次 chen vào giữa: 跑两次步, 游三次泳."],
+"examples": [
+{"h": "她每个星期做三次运动。", "p": "Tā měi ge xīngqī zuò sān cì yùndòng.", "vi": "Mỗi tuần cô ấy tập thể thao ba lần."},
+{"h": "这个药每天吃两次。", "p": "Zhège yào měi tiān chī liǎng cì.", "vi": "Thuốc này mỗi ngày uống hai lần."},
+{"h": "你一个月看几次电影？", "p": "Nǐ yí ge yuè kàn jǐ cì diànyǐng?", "vi": "Một tháng bạn xem phim mấy lần?"}
+]}
+],
+"sentences": [
+{"h": "看报纸的时候，她一直不说话。", "p": "Kàn bàozhǐ de shíhou, tā yìzhí bù shuōhuà.", "vi": "Lúc đọc báo cô ấy không nói gì suốt."},
+{"h": "喝牛奶对身体很好，我每天早上都喝。", "p": "Hē niúnǎi duì shēntǐ hěn hǎo, wǒ měi tiān zǎoshang dōu hē.", "vi": "Uống sữa rất tốt cho sức khỏe, sáng nào tôi cũng uống."},
+{"h": "我平时早上六点起床，今天太累了，起不了床。", "p": "Wǒ píngshí zǎoshang liù diǎn qǐchuáng, jīntiān tài lèi le, qǐ bu liǎo chuáng.", "vi": "Bình thường tôi dậy lúc 6 giờ sáng, hôm nay mệt quá không dậy nổi."},
+{"h": "我不爱跑步，我爱打羽毛球。", "p": "Wǒ bú ài pǎobù, wǒ ài dǎ yǔmáoqiú.", "vi": "Tôi không thích chạy bộ, tôi thích đánh cầu lông."},
+{"h": "我感冒了，受不了了，所以要吃药。", "p": "Wǒ gǎnmào le, shòubuliǎo le, suǒyǐ yào chī yào.", "vi": "Tôi bị cảm, không chịu nổi nữa nên phải uống thuốc."},
+{"h": "今天打了两个小时篮球，好累！", "p": "Jīntiān dǎ le liǎng ge xiǎoshí lánqiú, hǎo lèi!", "vi": "Hôm nay chơi bóng rổ hai tiếng, mệt quá!"},
+{"h": "我姐姐每个星期去两次超市。", "p": "Wǒ jiějie měi ge xīngqī qù liǎng cì chāoshì.", "vi": "Mỗi tuần chị tôi đi siêu thị hai lần."},
+{"h": "五十公斤是一百斤。", "p": "Wǔshí gōngjīn shì yìbǎi jīn.", "vi": "50 kg là 100 cân Trung Quốc."}
+],
+"exercises": [
+{"t": "mcq", "q": "你____不高兴？", "o": ["怎么", "什么", "哪儿"], "a": 0, "exp": "怎么 + 不 + tính từ = sao lại không…, hỏi lý do kèm ngạc nhiên. (Ngữ pháp 1)", "w": ["", "什么 hỏi “cái gì”, đi với danh từ, không đứng trước 不高兴.", "哪儿 hỏi “ở đâu”."], "x": ["你怎么不高兴？", "Nǐ zěnme bù gāoxìng?", "Sao bạn không vui?"]},
+{"t": "mcq", "q": "今天____这么热？", "o": ["怎么", "怎么样", "多少"], "a": 0, "exp": "怎么 + 这么 + tính từ = sao mà … thế. (Ngữ pháp 1)", "w": ["", "怎么样 đứng cuối câu để hỏi “thế nào”: 天气怎么样？", "多少 hỏi số lượng."], "x": ["今天怎么这么热？", "Jīntiān zěnme zhème rè?", "Hôm nay sao mà nóng thế?"]},
+{"t": "mcq", "q": "去火车站____走？", "o": ["怎么", "为什么", "几"], "a": 0, "exp": "怎么 + động từ (không có 不, 没, 了) = hỏi cách làm: đi thế nào. (Ngữ pháp 1)", "w": ["", "为什么 hỏi lý do, ở đây người nói hỏi đường.", "几 hỏi số lượng, phải có lượng từ theo sau."], "x": ["去火车站怎么走？", "Qù huǒchēzhàn zěnme zǒu?", "Đi ra ga tàu đi thế nào?"]},
+{"t": "mcq", "q": "同学们____都很高兴。", "o": ["个个", "个", "每"], "a": 0, "exp": "AA + 都: lặp lượng từ 个 thành 个个 = ai ai cũng. (Ngữ pháp 2)", "w": ["", "个 đứng một mình không mang nghĩa “ai cũng”, phải lặp lại.", "每 phải có lượng từ theo sau: 每个同学都…."], "x": ["同学们个个都很高兴。", "Tóngxuémen gègè dōu hěn gāoxìng.", "Các bạn học ai cũng rất vui."]},
+{"t": "mcq", "q": "这个商店的衣服____都很漂亮。", "o": ["件件", "天天", "杯杯"], "a": 0, "exp": "Quần áo đếm bằng 件 nên lặp thành 件件: cái nào cũng đẹp. (Ngữ pháp 2)", "w": ["", "天天 = ngày nào cũng, nói về thời gian.", "杯 là lượng từ của đồ uống."], "x": ["这个商店的衣服件件都很漂亮。", "Zhège shāngdiàn de yīfu jiànjiàn dōu hěn piàoliang.", "Quần áo cửa hàng này cái nào cũng đẹp."]},
+{"t": "mcq", "q": "他____都去公园跑步。", "o": ["天天", "天", "一天"], "a": 0, "exp": "天天 + 都 = ngày nào cũng. 天 vừa là danh từ vừa dùng như lượng từ nên lặp thẳng được. (Ngữ pháp 2)", "w": ["", "天 đứng một mình không có nghĩa “ngày nào cũng”.", "一天 = một ngày, không đi với 都 ở đây."], "x": ["他天天都去公园跑步。", "Tā tiāntiān dōu qù gōngyuán pǎobù.", "Ngày nào anh ấy cũng ra công viên chạy bộ."]},
+{"t": "mcq", "q": "这些苹果，个个____很大。", "o": ["都", "也", "还"], "a": 0, "exp": "AA luôn đi với 都 để gộp tất cả lại. (Ngữ pháp 2)", "w": ["", "也 = cũng, dùng khi so với thứ khác đã nhắc trước đó.", "还 = còn, vẫn."], "x": ["这些苹果，个个都很大。", "Zhèxiē píngguǒ, gègè dōu hěn dà.", "Chỗ táo này quả nào cũng to."]},
+{"t": "mcq", "q": "____她生病了，所以没去学校。", "o": ["因为", "但是", "以后"], "a": 0, "exp": "Vế sau có 所以 (nên) thì vế trước là 因为 (vì). (Ngữ pháp 3)", "w": ["", "但是 = nhưng, không ghép cặp với 所以.", "以后 = sau khi, đứng sau sự việc: 生病以后."], "x": ["因为她生病了，所以没去学校。", "Yīnwèi tā shēngbìng le, suǒyǐ méi qù xuéxiào.", "Vì cô ấy bị ốm nên không đến trường."]},
+{"t": "mcq", "q": "因为他每天跑步，____身体很好。", "o": ["所以", "但是", "因为"], "a": 0, "exp": "因为 + lý do, 所以 + kết quả. Chạy bộ là lý do, khỏe là kết quả. (Ngữ pháp 3)", "w": ["", "Tiếng Trung không ghép 因为 với 但是.", "因为 đã dùng ở vế trước để nêu lý do."], "x": ["因为他每天跑步，所以身体很好。", "Yīnwèi tā měi tiān pǎobù, suǒyǐ shēntǐ hěn hǎo.", "Vì ngày nào anh ấy cũng chạy bộ nên rất khỏe."]},
+{"t": "mcq", "q": "A：你为什么不吃了？ B：____我不饿。", "o": ["因为", "所以", "怎么"], "a": 0, "exp": "Hỏi 为什么 (vì sao) thì trả lời bằng 因为 (vì). (Ngữ pháp 3)", "w": ["", "所以 mở đầu kết quả, không nêu lý do.", "怎么 là từ để hỏi, không dùng để trả lời."], "x": ["A：你为什么不吃了？ B：因为我不饿。", "A: Nǐ wèishénme bù chī le? B: Yīnwèi wǒ bú è.", "A: Sao bạn không ăn nữa? B: Vì tôi không đói."]},
+{"t": "mcq", "q": "从早上到现在，他____在看书。", "o": ["一直", "一次", "一下"], "a": 0, "exp": "Từ sáng đến giờ, làm không nghỉ → 一直 + 在 + động từ. (Ngữ pháp 4)", "w": ["", "一次 = một lần, trái với ý “suốt từ sáng”.", "一下 đứng sau động từ: 看一下."], "x": ["从早上到现在，他一直在看书。", "Cóng zǎoshang dào xiànzài, tā yìzhí zài kàn shū.", "Từ sáng đến giờ anh ấy đọc sách suốt."]},
+{"t": "mcq", "q": "我每个星期____去游泳，有时候两次，有时候三次。", "o": ["经常", "一直", "已经"], "a": 0, "exp": "Việc lặp lại nhiều lần, có ngắt quãng (hai, ba lần) → 经常. (Ngữ pháp 4)", "w": ["", "一直 là liên tục không ngắt, không hợp với “hai lần, ba lần”.", "已经 = đã, cần 了 ở cuối."], "x": ["我每个星期经常去游泳，有时候两次，有时候三次。", "Wǒ měi ge xīngqī jīngcháng qù yóuyǒng, yǒu shíhou liǎng cì, yǒu shíhou sān cì.", "Tuần nào tôi cũng hay đi bơi, lúc hai lần, lúc ba lần."]},
+{"t": "mcq", "q": "到前面以后，你____走，医院就在右边。", "o": ["一直", "经常", "一起"], "a": 0, "exp": "一直走 = đi thẳng mãi, câu chỉ đường rất hay gặp. (Ngữ pháp 4)", "w": ["", "经常 = thường xuyên, không dùng để chỉ đường.", "一起 = cùng nhau, ở đây chỉ có một người đi."], "x": ["到前面以后，你一直走，医院就在右边。", "Dào qiánmiàn yǐhòu, nǐ yìzhí zǒu, yīyuàn jiù zài yòubian.", "Đến phía trước rồi bạn cứ đi thẳng, bệnh viện ở bên phải."]},
+{"t": "mcq", "q": "老师____我们明天有考试。", "o": ["告诉", "说", "听说"], "a": 0, "exp": "Ngay sau chỗ trống là người nghe (我们), rồi đến nội dung → 告诉 + người + điều. (Ngữ pháp 5)", "w": ["", "说 không đi thẳng với người nghe. Phải nói 对我们说.", "听说 = nghe nói, đứng trước nội dung nghe được."], "x": ["老师告诉我们明天有考试。", "Lǎoshī gàosu wǒmen míngtiān yǒu kǎoshì.", "Thầy cô báo cho chúng tôi biết mai có bài thi."]},
+{"t": "mcq", "q": "她对我____：“谢谢你！”", "o": ["说", "告诉", "听"], "a": 0, "exp": "Có 对 + người ở trước → dùng 说. (Ngữ pháp 5)", "w": ["", "告诉 không đi với 对. Nói thẳng: 她告诉我….", "听 = nghe."], "x": ["她对我说：“谢谢你！”", "Tā duì wǒ shuō: “Xièxie nǐ!”", "Cô ấy nói với tôi: “Cảm ơn bạn!”"]},
+{"t": "mcq", "q": "你会____汉语吗？", "o": ["说", "告诉", "问"], "a": 0, "exp": "Nói một thứ tiếng = 说 + tên tiếng. (Ngữ pháp 5)", "w": ["", "告诉 phải có người nghe theo sau.", "问 = hỏi."], "x": ["你会说汉语吗？", "Nǐ huì shuō Hànyǔ ma?", "Bạn biết nói tiếng Trung không?"]},
+{"t": "mcq", "q": "别____他这件事。", "o": ["告诉", "说", "对"], "a": 0, "exp": "Sau chỗ trống có hai phần: người (他) và việc (这件事) → 告诉. (Ngữ pháp 5)", "w": ["", "说 không có người nghe đứng liền sau. Nói 别对他说这件事 mới đúng.", "对 cần thêm 说 phía sau: 对他说."], "x": ["别告诉他这件事。", "Bié gàosu tā zhè jiàn shì.", "Đừng nói cho anh ấy biết việc này."]},
+{"t": "mcq", "q": "一公斤是____斤。", "o": ["两", "一", "五"], "a": 0, "exp": "1 公斤 = 1000 g, 1 斤 = 500 g, vậy 1 公斤 = 2 斤. Trước lượng từ dùng 两, không dùng 二. (Ngữ pháp 6)", "w": ["", "一斤 chỉ có 500 g, bằng nửa 公斤.", "五斤 = 2,5 kg."], "x": ["一公斤是两斤。", "Yì gōngjīn shì liǎng jīn.", "Một ki-lô-gam là hai cân Trung Quốc."]},
+{"t": "mcq", "q": "Bạn muốn mua 1 kg táo ở chợ Trung Quốc. Nói câu nào?", "o": ["我要两斤苹果。", "我要一斤苹果。", "我要半斤苹果。"], "a": 0, "exp": "1 kg = 两斤. Ở chợ Trung Quốc người ta bán theo 斤 (500 g). (Ngữ pháp 6)", "w": ["", "一斤 chỉ được 500 g.", "半斤 chỉ được 250 g."], "x": ["我要两斤苹果。", "Wǒ yào liǎng jīn píngguǒ.", "Tôi lấy 1 kg táo."]},
+{"t": "mcq", "q": "苹果五块钱一斤，两公斤____钱。", "o": ["二十块", "十块", "五块"], "a": 0, "exp": "两公斤 = 四斤. 5 tệ × 4 = 20 tệ. Nhớ đổi 公斤 sang 斤 trước khi tính. (Ngữ pháp 6)", "w": ["", "十块 là tiền của 两斤 (1 kg).", "五块 là tiền của 一斤 (500 g)."], "x": ["苹果五块钱一斤，两公斤二十块钱。", "Píngguǒ wǔ kuài qián yì jīn, liǎng gōngjīn èrshí kuài qián.", "Táo 5 tệ một cân 500 g, 2 kg là 20 tệ."]},
+{"t": "mcq", "q": "我每天喝两____牛奶。（hai lần）", "o": ["次", "个", "件"], "a": 0, "exp": "次 đếm số lần làm việc: 喝两次牛奶 = uống sữa hai lần. (Ngữ pháp 7)", "w": ["", "个 đếm đồ vật, người.", "件 đếm quần áo, sự việc."], "x": ["我每天喝两次牛奶。", "Wǒ měi tiān hē liǎng cì niúnǎi.", "Mỗi ngày tôi uống sữa hai lần."]},
+{"t": "mcq", "q": "Câu nào ĐÚNG?", "o": ["我每个星期打三次篮球。", "我每个星期三次打篮球。", "我三次打篮球每个星期。"], "a": 0, "exp": "Thời gian + động từ + số lần + 次 + tân ngữ: 打 + 三次 + 篮球. (Ngữ pháp 7)", "w": ["", "Số lần phải đứng sau động từ 打, không đứng trước.", "Thời gian 每个星期 phải đứng trước động từ, số lần đứng sau động từ."], "x": ["我每个星期打三次篮球。", "Wǒ měi ge xīngqī dǎ sān cì lánqiú.", "Mỗi tuần tôi chơi bóng rổ ba lần."]},
+{"t": "mcq", "q": "Câu nào ĐÚNG?", "o": ["他告诉我他感冒了。", "他说我他感冒了。", "他对我告诉他感冒了。"], "a": 0, "exp": "告诉 + 我 + nội dung, không cần giới từ. (Ngữ pháp 5)", "w": ["", "说 không đi liền với người nghe. Sửa: 他对我说他感冒了.", "告诉 không đi với 对. Bỏ 对 và đưa 我 ra sau 告诉."], "x": ["他告诉我他感冒了。", "Tā gàosu wǒ tā gǎnmào le.", "Anh ấy nói với tôi là anh ấy bị cảm."]},
+{"t": "mcq", "q": "我____了，想去医院看医生。", "o": ["感冒", "好吃", "经常"], "a": 0, "exp": "Đi khám bác sĩ → 感冒了 (bị cảm).", "w": ["", "好吃 = ngon, tả món ăn.", "经常 = thường xuyên, phải có động từ theo sau."], "x": ["我感冒了，想去医院看医生。", "Wǒ gǎnmào le, xiǎng qù yīyuàn kàn yīshēng.", "Tôi bị cảm rồi, muốn đến bệnh viện khám."]},
+{"t": "mcq", "q": "我在____看见了小王的自行车。", "o": ["门外", "好吃", "游泳"], "a": 0, "exp": "在 + nơi chốn. 门外 = ngoài cửa. (Bài khóa 1)", "w": ["", "好吃 là tính từ, không chỉ nơi chốn.", "游泳 là việc làm, không chỉ nơi chốn."], "x": ["我在门外看见了小王的自行车。", "Wǒ zài mén wài kànjiàn le Xiǎo Wáng de zìxíngchē.", "Tôi thấy xe đạp của Tiểu Vương ở ngoài cửa."]},
+{"t": "mcq", "q": "服务员，来一点儿____吧。", "o": ["面条", "自行车", "公斤"], "a": 0, "exp": "来 + món = cho tôi món…, cách gọi đồ ăn trong quán. (Bài khóa 2)", "w": ["", "自行车 = xe đạp, không gọi trong quán ăn.", "公斤 là đơn vị, phải có số phía trước."], "x": ["服务员，来一点儿面条吧。", "Fúwùyuán, lái yìdiǎnr miàntiáo ba.", "Phục vụ ơi, cho một ít mì nhé."]},
+{"t": "order", "p": "Nǐ zěnme bù chī le?", "vi": "Sao bạn không ăn nữa?", "tok": ["你", "怎么", "不", "吃", "了"], "exp": "怎么 đứng sau chủ ngữ, trước 不 + động từ. 不……了 = không … nữa.", "alt": ["怎么你不吃了"]},
+{"t": "order", "p": "Zuótiān nǐmen zěnme méi lái shàng kè?", "vi": "Hôm qua sao các bạn không đến lớp?", "tok": ["昨天", "你们", "怎么", "没来", "上课"], "exp": "Thời gian + chủ ngữ + 怎么 + 没 + động từ. Việc đã qua phủ định bằng 没.", "alt": ["你们昨天怎么没来上课", "昨天怎么你们没来上课"]},
+{"t": "order", "p": "Zhège xīngqī wǒ tiāntiān dōu chī yángròu.", "vi": "Tuần này ngày nào tôi cũng ăn thịt dê.", "tok": ["这个", "星期", "我", "天天", "都", "吃", "羊肉"], "exp": "Khoảng thời gian lớn (这个星期) đứng trước, rồi 天天 + 都 + động từ.", "alt": ["我这个星期天天都吃羊肉", "这个星期天天我都吃羊肉"]},
+{"t": "order", "p": "Tā mǎi de shuǐguǒ gègè dōu hěn hǎochī.", "vi": "Hoa quả anh ấy mua quả nào cũng ngon.", "tok": ["他", "买的", "水果", "个个", "都", "很好吃"], "exp": "Danh từ đứng trước, AA (个个) đứng ngay sau nó, rồi đến 都."},
+{"t": "order", "p": "Yīnwèi zuótiān xià yǔ, suǒyǐ wǒmen dōu méi qù.", "vi": "Vì hôm qua mưa nên chúng tôi đều không đi.", "tok": ["因为", "昨天", "下雨，", "所以", "我们", "都", "没去"], "exp": "因为 + lý do，所以 + kết quả. 都 đứng trước 没.", "alt": ["昨天因为下雨，所以我们都没去"]},
+{"t": "order", "p": "Yīnwèi tài lèi le, suǒyǐ tā qǐ bu liǎo chuáng.", "vi": "Vì mệt quá nên anh ấy không dậy nổi.", "tok": ["因为", "太累了，", "所以", "他", "起不了床"], "exp": "起床 tách ra khi thêm 不了: 起 + 不了 + 床, không nói 起床不了."},
+{"t": "order", "p": "Tā yìzhí zài kàn bàozhǐ.", "vi": "Cô ấy đọc báo suốt.", "tok": ["她", "一直", "在", "看", "报纸"], "exp": "一直 đứng trước 在 + động từ, nhấn mạnh việc không ngừng."},
+{"t": "order", "p": "Wǒ yìzhí méi gàosu māma zhè jiàn shì.", "vi": "Tôi mãi vẫn chưa nói cho mẹ biết việc này.", "tok": ["我", "一直", "没", "告诉", "妈妈", "这件事"], "exp": "一直 đứng trước 没. 告诉 + người (妈妈) + việc (这件事)."},
+{"t": "order", "p": "Yīshēng gàosu wǒ měi tiān dōu yào chī yào.", "vi": "Bác sĩ bảo tôi ngày nào cũng phải uống thuốc.", "tok": ["医生", "告诉", "我", "每天", "都要", "吃药"], "exp": "告诉 + 我 + cả một câu nội dung. Uống thuốc là 吃药, không dùng 喝."},
+{"t": "order", "p": "Tā duì wǒ shuō tā bù xiǎng qù.", "vi": "Anh ấy nói với tôi là anh ấy không muốn đi.", "tok": ["他", "对", "我", "说", "他", "不想", "去"], "exp": "Dùng 说 thì người nghe đặt trước, đi với 对: 对 + 我 + 说."},
+{"t": "order", "p": "Wǒ měi zhōu kàn sān cì bàozhǐ.", "vi": "Mỗi tuần tôi đọc báo ba lần.", "tok": ["我", "每周", "看", "三次", "报纸"], "exp": "Động từ + số lần + tân ngữ: 看 + 三次 + 报纸.", "alt": ["每周我看三次报纸"]},
+{"t": "order", "p": "Wǒ xiànzài qīshí gōngjīn le.", "vi": "Bây giờ tôi 70 kg rồi.", "tok": ["我", "现在", "七十", "公斤", "了"], "exp": "Nói cân nặng không cần 是: 我 + số + 公斤. 了 ở cuối báo số đã thay đổi so với trước.", "alt": ["现在我七十公斤了"]},
+{"t": "order", "p": "Niúròu sìshí kuài qián yì jīn.", "vi": "Thịt bò 40 tệ nửa cân (500 g).", "tok": ["牛肉", "四十块", "钱", "一斤"], "exp": "Giá + 一斤: số tiền đứng trước, đơn vị đứng sau.", "alt": ["牛肉一斤四十块钱"]},
+{"t": "order", "p": "Tīngshuō tā qù Běijīng kàn tā jiějie le.", "vi": "Nghe nói anh ấy đi Bắc Kinh thăm chị gái rồi.", "tok": ["听说", "他", "去", "北京", "看", "他姐姐", "了"], "exp": "听说 đứng đầu câu. 去 + nơi + 看 + người = đi đâu thăm ai."}
+],
+"homework": [
+"Viết mỗi từ mới ít nhất 3 lần (chụp hình gửi)",
+"Đọc lại 4 đoạn văn (第一～第四课文), che pinyin và quay video"
+]}]}
