@@ -89,7 +89,7 @@
       return sec(g[1], g[2], g[3], buck[i].map(function (t) {
         var w = (t.words || []).length, p = (t.passages || []).length;
         return '<div class="gpc gpv" data-lv="0-5" data-q="' + H(String(t.name || '').toLowerCase() + ' ' + (t.words || []).map(function (x) { return x.w; }).join(' ').toLowerCase()) + '">' +
-          '<div class="gpc-t"><span class="gpc-band">' + w + ' từ</span>' + (p ? '<span class="gpc-deep">' + p + ' đoạn văn</span>' : '') + (window.learnedOf ? '<span class="lc-cnt" style="margin-left:auto" title="Số từ đã học / tổng số từ">' + learnedOf(t).k + '/' + w + '</span>' : '') + '</div>' +
+          '<div class="gpc-t"><span class="gpc-band">' + w + ' từ</span>' + (p ? '<span class="gpc-deep">' + p + ' đoạn văn</span>' : '') + '</div>' + (window.fcLine && w ? fcLine(fcCnt(t)) : '') +
           '<b class="gpc-n">' + H(t.name) + '</b><div class="gpc-in">' + H((t.words || []).slice(0, 6).map(function (x) { return x.w; }).join(' · ')) + (w > 6 ? ' …' : '') + '</div>' +
           '<div class="gpv-b">' + (window.learnedOf ? '<button class="btn sm go" data-act="newW" data-tid="' + H(t.id) + '"' + (learnedOf(t).k < w ? '' : ' disabled') + '>➕ Học từ mới</button>' : '') + '<button class="btn sm pri" data-fc="rev" data-tid="' + H(t.id) + '">🔁 Ôn tập</button><button class="btn sm" data-act="openTp" data-tid="' + H(t.id) + '">📚 Học chủ đề</button></div></div>';
       }).join(''));

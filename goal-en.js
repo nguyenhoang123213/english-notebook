@@ -10,7 +10,9 @@
   const GOAL = () => S.settings.newPerDay || 20;
   const isFresh = notYet;
   const newWords = tid => (tid && tid !== 'all' ? S.topics.filter(t => t.id === tid) : S.topics).flatMap(t => t.words.filter(isFresh).map(w => ({ t, w })));
-  const st = () => { const n = dayRec().nwW || 0, g = GOAL(), left = newWords().length, tgt = Math.min(g, n + left); return { n, g, tgt, left, done: n >= g || left === 0 }; };
+  /* v102: đếm từ mới từ chính các thẻ (s.nd = ngày thuộc từ mới): ôn lại từ học dở hôm trước không tính, hai máy đồng bộ không đếm trùng. */
+  const nwToday = () => { const d = today(); let n = 0; S.topics.forEach(t => t.words.forEach(w => { if (((w.srs || {}).r || {}).nd === d) n++; })); return n; };
+  const st = () => { const n = nwToday(), g = GOAL(), left = newWords().length, tgt = Math.min(g, n + left); return { n, g, tgt, left, done: n >= g || left === 0 }; };
   const H = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   window.msnBoxEn = function (tid) {
@@ -38,8 +40,9 @@
   const adv = window.advance;
   if (typeof adv === 'function') window.advance = function (c, g, kind) {
     const k = c && c.queue && c.queue[c.i], f = kind !== 'sent' && k && isFresh(k.w) && typeof SRS !== 'undefined' && SRS.ok;
+    if (f && !(k.s.b > 0) && !k.s.f) k.s.d0 = today();
     adv.apply(this, arguments);
-    if (f && !isFresh(k.w)) { const r = dayRec(); r.nwW = (r.nwW || 0) + 1; save(); if (!r.msnW && st().done) { r.msnW = 1; save(); toast('✅ Hoàn thành nhiệm vụ: đã học ' + r.nwW + ' từ mới hôm nay!'); render(); } }
+    if (f && !isFresh(k.w) && (c.msn || k.s.d0 === today())) { const r = dayRec(); k.s.nd = today(); save(); if (!r.msnW && st().done) { r.msnW = 1; save(); toast('✅ Hoàn thành nhiệm vụ: đã học ' + nwToday() + ' từ mới hôm nay!'); render(); } }
   };
 
   /* Chèn ô nhiệm vụ vào các trang. */

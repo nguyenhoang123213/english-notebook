@@ -165,3 +165,20 @@ button.card,.lcard,.tk-sc,.steps button,.mtt{transition:transform .22s var(--eas
 .wr-seg{display:flex;gap:8px;flex-wrap:wrap}.wr-seg button{flex:1 1 90px;min-height:46px;padding:8px 10px;border-radius:12px;border:1px solid rgba(127,127,127,.35);background:transparent;color:inherit;font:inherit;cursor:pointer}.wr-seg button b,.wr-seg button small{display:block}.wr-seg button small{font-size:12.5px;opacity:.65}.wr-seg button.on{border:2px solid var(--zh);background:color-mix(in srgb,var(--zh) 14%,transparent)}
 @media(max-width:900px){.zv.wr-on>.zvnav{display:none}}
 @media(max-width:900px){.fc:has(>.hzp){padding-top:56px}}
+/* v101: bảng flashcard kiểu Anki */
+.fq{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px;font-size:13.5px;font-weight:600}.fq i{font-style:normal}.fq i.n,.fq4 b.n,.fqc.n{color:#5b9dff!important}.fq i.l,.fq4 b.l,.fqc.l{color:#f0a02e!important}.fq i.d,.fq4 b.d,.fqc.d{color:#f26d61!important}.fq i.k,.fq4 b.k,.fqc.k{color:#2fb765!important}
+:root:not([data-theme=dark]) .fq i.n{color:#1d5fcc!important}:root:not([data-theme=dark]) .fq i.l{color:#a65f00!important}:root:not([data-theme=dark]) .fq i.d{color:#c0322a!important}:root:not([data-theme=dark]) .fq i.k{color:#14763a!important}
+.fqb{display:flex;height:6px;margin-top:8px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--muted) 28%,transparent)}.fqb i.k{background:#2fb765}.fqb i.d{background:#f26d61}.fqb i.l{background:#f0a02e}
+.fq4{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin:18px 0 4px}.fq4 b{display:block;font-size:28px;line-height:1.2}.fq4 span{font-size:13px;color:var(--muted)}.fqd{text-align:center;margin:6px 0 0}
+.fql{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:18px;overflow:hidden}.fqr{display:flex;align-items:center;gap:16px;padding:14px 16px}.fqr+.fqr{border-top:1px solid var(--line)}.fqt{flex:1;min-width:0}.fqt>span:first-of-type{color:var(--muted);font-size:14px}.fqa{flex:none;display:flex;gap:8px;justify-content:flex-end}.fqa .btn{justify-content:center;min-height:40px}.fh-ok small{display:block;font-weight:500;color:var(--muted)}
+@media(max-width:640px){.fqr{gap:12px;padding:13px}.fqa{flex-direction:column;width:112px}.fqa .btn{width:100%;padding-left:6px;padding-right:6px}.fqt>span:first-of-type{display:block}}
+/* v102: ví dụ trên thẻ và mọi bài tập dùng chữ viết tay; chữ Việt giữ phông cũ, chỉ chữ Hán rơi xuống phông Khải */
+:root{--kai:'KaiTi','楷体','STKaiti','Kaiti SC','LXGW WenKai',serif;--vkai:'Be Vietnam Pro','Segoe UI',Roboto,Arial,var(--kai)}
+.fc,.kaiq,.kaiq button,body.zkai .zvmain,body.zkai #app>.card,body.zkai #app button,body.zkai #app input,body.zkai #app textarea,#vxo.vx-zh,#vxo.vx-zh button,#vxo.vx-zh input,#vxo.vx-zh textarea{font-family:var(--vkai)}
+body.zkai #app :is(h1,h2,h3),#vxo.vx-zh :is(h1,h2,h3){font-family:'Fraunces','Be Vietnam Pro',Georgia,var(--kai)}
+.kaiq .cn,body.zkai #app :is(.cn,.hz),#vxo.vx-zh .vx-cn,#vxo.vx-zh .vx-cn button{font-family:var(--vkai)!important;font-weight:400}
+/* phông Khải có sẵn trên máy trông nhỏ hơn chữ Việt cùng cỡ → phóng riêng chữ Hán lên 120% */
+@font-face{font-family:KaiTo;src:local('KaiTi'),local('STKaiti'),local('Kaiti SC');size-adjust:120%;unicode-range:U+3000-303F,U+3400-9FFF,U+FF00-FFEF}
+:root{--kai:KaiTo,'KaiTi','楷体','STKaiti','Kaiti SC','LXGW WenKai',serif}
+.exbox>.row:first-child{flex-wrap:nowrap}.exbox>.row:first-child .ico{flex:none}
+body.zkai .opt{font-size:18px}
