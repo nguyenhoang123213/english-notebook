@@ -139,14 +139,14 @@
 
   const it_ex = q => q.it.ex ? `<div class="vx-sm" style="margin-top:6px">Câu mẫu: <b class="${V.cfg.lang === 'zh' ? 'vx-cn' : ''}">${esc(q.it.ex)}</b></div>` : '';
   function qBody(q, S) {
-    const z = V.cfg.lang === 'zh', ch = S.checked;
-    let h = `<div class="vx-kind">${esc(q.kind)}</div><div class="vx-p">${esc(q.p)}</div>`;
-    if (q.big) h += `<div class="vx-big ${z && q.type !== 'type' || (z && /[一-鿿]/.test(q.big)) ? 'vx-cn' : ''}">${esc(q.big)}${q.audio ? ` <button class="vx-ico" data-vx="say" data-t="${esc(q.audio)}" aria-label="Nghe">🔊</button>` : ''}</div>`;
+    const z = V.cfg.lang === 'zh', ch = S.checked, T = s => V.cfg.rb ? V.cfg.rb(s, q) : esc(s);
+    let h = `<div class="vx-kind">${esc(q.kind)}</div><div class="vx-p">${T(q.p)}</div>`;
+    if (q.big) h += `<div class="vx-big ${z && q.type !== 'type' || (z && /[一-鿿]/.test(q.big)) ? 'vx-cn' : ''}">${T(q.big)}${q.audio ? ` <button class="vx-ico" data-vx="say" data-t="${esc(q.audio)}" aria-label="Nghe">🔊</button>` : ''}</div>`;
     else if (q.audio) h += `<div class="vx-big"><button class="vx-ico big" data-vx="say" data-t="${esc(q.audio)}">🔊</button></div>`;
-    if (q.sub) h += `<div class="vx-mut vx-sm" style="margin-bottom:8px">${esc(q.sub)}</div>`;
-    if (q.type === 'mcq') h += `<div class="vx-opts">${q.o.map((o, i) => `<button class="vx-opt ${ch ? (i === q.a ? 'right' : (S.sel === i ? 'wrong' : '')) : (S.sel === i ? 'sel' : '')} ${z && /[一-鿿]/.test(o) ? 'vx-cn' : ''}" data-vx="opt" data-i="${i}" ${ch ? 'disabled' : ''}><kbd>${i + 1}</kbd> ${esc(o)}</button>`).join('')}</div>`;
+    if (q.sub) h += `<div class="vx-mut vx-sm" style="margin-bottom:8px">${T(q.sub)}</div>`;
+    if (q.type === 'mcq') h += `<div class="vx-opts">${q.o.map((o, i) => `<button class="vx-opt ${ch ? (i === q.a ? 'right' : (S.sel === i ? 'wrong' : '')) : (S.sel === i ? 'sel' : '')} ${z && /[一-鿿]/.test(o) ? 'vx-cn' : ''}" data-vx="opt" data-i="${i}" ${ch ? 'disabled' : ''}><kbd>${i + 1}</kbd> <span>${T(o)}</span></button>`).join('')}</div>`;
     else if (q.type === 'type') h += `<input class="vx-in" id="vxin" type="text" value="${esc(S.val)}" ${ch ? 'disabled' : ''} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Gõ đáp án rồi nhấn Enter">`;
-    else { const used = S.ord.map(i => q.tok.find(x => x.i === i)); h += `<div class="vx-ordans vx-cn">${used.map(x => `<button class="vx-tok" data-vx="un" data-i="${x.i}" ${ch ? 'disabled' : ''}>${esc(x.t)}</button>`).join('') || '<span class="vx-mut vx-sm">(chưa chọn chữ nào)</span>'}${esc(q.end)}</div><div class="vx-ordpool vx-cn">${q.tok.filter(x => !S.ord.includes(x.i)).map(x => `<button class="vx-tok" data-vx="tk" data-i="${x.i}" ${ch ? 'disabled' : ''}>${esc(x.t)}</button>`).join('')}</div>${ch ? '' : '<button class="vx-btn sm" data-vx="clr">↺ Xóa chọn</button>'}`; }
+    else { const used = S.ord.map(i => q.tok.find(x => x.i === i)); h += `<div class="vx-ordans vx-cn">${used.map(x => `<button class="vx-tok" data-vx="un" data-i="${x.i}" ${ch ? 'disabled' : ''}>${T(x.t)}</button>`).join('') || '<span class="vx-mut vx-sm">(chưa chọn chữ nào)</span>'}${esc(q.end)}</div><div class="vx-ordpool vx-cn">${q.tok.filter(x => !S.ord.includes(x.i)).map(x => `<button class="vx-tok" data-vx="tk" data-i="${x.i}" ${ch ? 'disabled' : ''}>${T(x.t)}</button>`).join('')}</div>${ch ? '' : '<button class="vx-btn sm" data-vx="clr">↺ Xóa chọn</button>'}`; }
     if (ch && q.mk) {
       const r = S.ai;
       h += `<div class="vx-fb ${S.ok ? 'ok' : 'bad'}"><b>${S.ok ? '✔ Câu có dùng đúng từ và đủ dài.' : '✘ Câu chưa dùng từ này hoặc còn quá ngắn.'}</b><div class="vx-sm">Máy chỉ kiểm tra có dùng từ và độ dài, <b>không chấm ngữ pháp</b>. Muốn biết câu đúng sai, bấm nút AI bên dưới.</div>${it_ex(q)}
@@ -168,7 +168,7 @@
       o.innerHTML = `<div class="vx-w"><div class="vx-top"><b>${esc(S.title)}</b><span class="vx-sp"></span><button class="vx-btn sm" data-vx="close">✕ Đóng</button></div><div class="vx-card" style="text-align:center"><div class="vx-score">${pct}%</div><h2>${S.score}/${n} câu đúng</h2><p class="vx-mut">${pct >= 85 ? 'Rất tốt! Các từ này đã khá chắc.' : pct >= 60 ? 'Khá ổn. Ôn lại các từ sai bên dưới.' : 'Cần ôn thêm. Hãy làm lại các câu sai.'}</p><div class="vx-row" style="justify-content:center">${S.wrong.length ? '<button class="vx-btn pri" data-vx="redo">↻ Làm lại ' + S.wrong.length + ' câu sai</button>' : ''}${S.mode === 'set' ? '<button class="vx-btn" data-vx="again">🎲 Bộ mới</button>' : ''}${S.mode === 'word' && V.cfg.lang === 'en' && S.qs[0] ? `<button class="vx-btn pri" data-aiex="word" data-id="${esc(S.qs[0].it.id)}" data-close="1">🤖 AI ra thêm bài cho từ này</button>` : ''}<button class="vx-btn" data-vx="close">Đóng</button></div></div>${ws.length ? `<div class="vx-card"><b>Từ cần ôn lại (${ws.length})</b>${ws.map(info).join('')}</div>` : ''}</div>`; o.scrollTop = 0; return;
     }
     const q = S.qs[S.i], pc = Math.round(100 * S.i / S.qs.length);
-    o.innerHTML = `<div class="vx-w"><div class="vx-top"><b>${esc(S.title)}</b><span class="vx-mut vx-sm">Câu ${S.i + 1}/${S.qs.length} · đúng ${S.score}</span><span class="vx-sp"></span><button class="vx-btn sm" data-vx="close">✕ Dừng</button></div><div class="vx-bar"><i style="width:${pc}%"></i></div><div class="vx-card">${qBody(q, S)}<div class="vx-row" style="margin-top:14px">${S.checked ? `<button class="vx-btn pri big" data-vx="next">${S.i + 1 >= S.qs.length ? 'Xem kết quả' : 'Câu tiếp theo →'} <kbd>Enter</kbd></button>` : `<button class="vx-btn pri big" data-vx="check">Kiểm tra <kbd>Enter</kbd></button>`}</div></div></div>`;
+    o.innerHTML = `<div class="vx-w"><div class="vx-top"><b>${esc(S.title)}</b><span class="vx-mut vx-sm">Câu ${S.i + 1}/${S.qs.length} · đúng ${S.score}</span><span class="vx-sp"></span>${V.cfg.rbOn && V.cfg.rbOn(q) !== null ? `<button class="vx-btn sm" data-vx="rb">${V.cfg.rbOn(q) ? 'Ẩn pinyin' : 'Hiện pinyin'}</button>` : ''}<button class="vx-btn sm" data-vx="close">✕ Dừng</button></div><div class="vx-bar"><i style="width:${pc}%"></i></div><div class="vx-card">${qBody(q, S)}<div class="vx-row" style="margin-top:14px">${S.checked ? `<button class="vx-btn pri big" data-vx="next">${S.i + 1 >= S.qs.length ? 'Xem kết quả' : 'Câu tiếp theo →'} <kbd>Enter</kbd></button>` : `<button class="vx-btn pri big" data-vx="check">Kiểm tra <kbd>Enter</kbd></button>`}</div></div></div>`;
     const inp = document.getElementById('vxin'); if (inp && !S.checked) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   }
 
@@ -202,6 +202,7 @@
     else if (a === 'aichk') aiCheck();
     else if (a === 'tk') { if (!S.checked) { S.ord.push(+el.dataset.i); draw(); } }
     else if (a === 'un') { if (!S.checked) { S.ord = S.ord.filter(i => i !== +el.dataset.i); draw(); } }
+    else if (a === 'rb') { if (V.cfg.rbTog) V.cfg.rbTog(); draw(); }
     else if (a === 'clr') { S.ord = []; draw(); }
     else if (a === 'redo') { const qs = S.wrong.map(q => Object.assign({}, q, { tok: q.tok ? shuffle(q.tok) : q.tok })); V.S = { qs, i: 0, score: 0, wrong: [], sel: null, val: '', ord: [], checked: false, ok: null, title: 'Làm lại câu sai', mode: 'redo', opt: S.opt }; draw(); autoplay(); }
     else if (a === 'again') { const op = S.opt; V.close(); setTimeout(() => V.open(op), 30); }

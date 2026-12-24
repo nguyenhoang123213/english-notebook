@@ -182,3 +182,8 @@ body.zkai #app :is(h1,h2,h3),#vxo.vx-zh :is(h1,h2,h3){font-family:'Fraunces','Be
 :root{--kai:KaiTo,'KaiTi','楷体','STKaiti','Kaiti SC','LXGW WenKai',serif}
 .exbox>.row:first-child{flex-wrap:nowrap}.exbox>.row:first-child .ico{flex:none}
 body.zkai .opt{font-size:18px}
+/* v103: pinyin trên đầu chữ trong bài tập */
+ruby{ruby-align:center;ruby-position:over}ruby rt{font:500 12.5px/1.25 'Be Vietnam Pro','Segoe UI',Arial,sans-serif;letter-spacing:0;color:var(--zh);padding:0 3px;user-select:none;-webkit-user-select:none}
+:is(h2,.opt,.tok,.hz,.cn,.vx-big,.vx-opt,.vx-tok,.vx-p):has(ruby){line-height:1.9}
+.btn.pri ruby rt{color:inherit}.pyb.on{border-color:var(--zh)!important;color:var(--zh)!important}
+:is(.tok,.opt,.vx-tok,.vx-opt,.kaiq .btn):has(ruby){padding-top:20px!important;padding-bottom:6px!important;line-height:1.5}.ans .tok{font-weight:400}
