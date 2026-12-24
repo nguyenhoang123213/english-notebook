@@ -192,3 +192,9 @@ ruby{ruby-align:center;ruby-position:over}ruby rt{font:500 12.5px/1.25 'Be Vietn
 .zsc .opt b{position:absolute;top:8px;left:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1a1315;color:#fff;font-size:14px}.zsc .opt small{padding:8px 10px;font-size:13px;font-weight:500;line-height:1.4}
 .zsc .opt.good{border:3px solid #2fb765!important}.zsc .opt.bad{border:3px solid #f26d61!important}.zsc .opt:disabled:not(.good):not(.bad) svg{opacity:.55}
 @media(max-width:640px){.opts.zsc{grid-template-columns:1fr 1fr;gap:10px}}
+/* v105: nghe hội thoại hai người */
+.dl-s{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,44px);margin:4px 0 16px}.dl-a{flex:none;text-align:center;font-size:13px;opacity:.75;transition:opacity .2s}.dl-a svg{display:block;width:86px;height:86px;border-radius:50%;background:rgba(127,127,127,.16);border:3px solid transparent;margin-bottom:4px;transition:border-color .2s}.dl-a.on{opacity:1;font-weight:700}.dl-a.on svg{border-color:#2fb765}
+.dl-b{display:flex;flex-direction:column;align-items:center;gap:8px}.dl .dl-q{margin:0 0 10px;text-align:center}.dl-q.on{color:#2fb765}.dl-v{text-align:center;margin:-6px 0 10px}.dl .opt small{display:block;font:500 13.5px/1.4 "Be Vietnam Pro",sans-serif;opacity:.8}
+.dl-t{display:flex;flex-direction:column;gap:8px}.dl-l{align-self:flex-start;max-width:88%;padding:8px 12px;border-radius:4px 14px 14px 14px;background:rgba(79,143,216,.14);display:flex;flex-direction:column;gap:1px}.dl-l.F{align-self:flex-end;border-radius:14px 4px 14px 14px;background:rgba(228,104,138,.14)}.dl-l.key{outline:2px solid #2fb765}
+.dl-h{display:flex;align-items:center;gap:8px}.dl-h b{font-size:20px;line-height:1.4}.dl-l i{font-style:normal;font-size:13.5px;opacity:.8}.dl-l span{font-size:14.5px}.dl-l em{font-style:normal;font-size:12.5px;font-weight:700;color:#2fb765}
+@media(max-width:480px){.dl-a svg{width:70px;height:70px}}

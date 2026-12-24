@@ -55,6 +55,7 @@
 
   const key = s => { const m = String(s).match(/^(\S+)\s/); return m && S[m[1]] ? m[1] : ''; };
   window.ZSCENE = {
+    ava: s => `<svg viewBox="0 0 80 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s === "M" ? man(40, 36, 1.15, "#4f8fd8", "#2f2323") : man(40, 36, 1.15, "#e4688a", "#5a3626", 1)}</svg>`,
     has: q => !!(q && q.o && q.o.length && q.o.every(key)),
     svg: s => `<svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${String(s).replace(/^\S+\s/, '')}">${S[key(s)]}</svg>`,
     cap: s => String(s).replace(/^\S+\s/, '')
