@@ -287,7 +287,7 @@ VIEWS.cards = () => {
   let body = '', typed = k.ty !== 'r';
   if (k.ty === 'r') {
     body = `<div class="ctype">Nhận biết · nhớ nghĩa</div><div class="word">${esc(w.w)}</div>${w.ipa ? `<div class="ipa" style="font-size:20px">/${esc(w.ipa)}/</div>` : ''}<div class="muted">${esc(w.pos)}</div><div style="margin-top:10px">${spk(w.w)}</div>`;
-    if (c.flipped) body += `<div class="ans"><div class="vi-big">${esc(w.vi)}</div>${w.def ? `<div class="small muted" style="margin:4px 0 8px;font-style:italic">${esc(w.def)}</div>` : ''}${w.ex ? `<div class="ex">${esc(w.ex)} ${spk(w.ex)}<br><span class="muted">${esc(w.exVi)}</span></div>` : ''}${w.coll && w.coll.length ? `<p class="small" style="margin:8px 0 0"><b>Cụm hay gặp:</b> ${w.coll.map(esc).join(' · ')}</p>` : ''}</div>`;
+    if (c.flipped) body += `<div class="ans"><div class="vi-big">${esc(w.vi)}</div>${w.def ? `<div class="small muted" style="margin:4px 0 8px;font-style:italic">${esc(w.def)}</div>` : ''}${w.ex ? `<div class="ex">${esc(w.ex)} ${spk(w.ex)}<br><span class="muted">${esc(w.exVi)}</span></div>` : ''}${w.coll && w.coll.length ? `<p class="small" style="margin:8px 0 0"><b>${w.pos === 'cụm từ' ? 'Lưu ý' : 'Cụm hay gặp'}:</b> ${w.coll.map(esc).join(' · ')}</p>` : ''}</div>`;
   } else if (k.ty === 'p') {
     body = `<div class="ctype">Gõ từ tiếng Anh</div><div class="vi-big">${esc(w.vi)}</div><p class="muted">${esc(w.pos)} · ${w.w.length} ký tự, bắt đầu bằng “${esc(w.w[0])}”</p>${typedForm(c)}`;
     if (c.res) body += resultHtml(c, w.w, w);

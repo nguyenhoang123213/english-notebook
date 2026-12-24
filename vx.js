@@ -89,8 +89,13 @@
   T.zh.clozeType = it => { const c = clozeZh(it); if (!c) return null; return { it, kind: 'Điền chữ Hán (gõ)', type: 'type', p: 'Gõ chữ Hán còn thiếu trong câu:', big: c.text, sub: (it.exR ? it.exR + ' · ' : '') + (it.exM || '') + ' · gợi ý nghĩa: ' + it.m, acc: [it.t] }; };
   T.en.exListen = (it, pool) => { if (!it.ex || !it.exM) return null; const ds = shuffle(pool.filter(x => x.id !== it.id && x.exM && x.exM !== it.exM)).slice(0, 3).map(x => x.exM); if (ds.length < 2) return null; const o = shuffle([it.exM, ...ds]); return { it, kind: 'Nghe câu – chọn nghĩa', type: 'mcq', p: 'Nghe câu và chọn nghĩa đúng:', big: '🔊', audio: it.ex, auto: 1, o, a: o.indexOf(it.exM) }; };
 
+  /* v106: collocation. Khuyết một từ trong cụm, chọn từ đi đúng cụm; giải thích kèm lưu ý. */
+  T.en.collo = it => { const c = (window.COLLO || {})[it.id]; if (!c) return null; const o = shuffle([c.a, ...c.d]); return { it, kind: 'Chọn từ đi đúng cụm', type: 'mcq', p: 'Chọn từ đi đúng với cụm này:', big: c.t, sub: 'Nghĩa: ' + it.m, o, a: o.indexOf(c.a), why: `Cụm đúng là “${it.t}”. Các từ ${c.d.map(x => '“' + x + '”').join(', ')} không ghép vào đây để tạo nghĩa này.${c.n.length ? ' Lưu ý: ' + c.n.join('; ') + '.' : ''}` }; };
+  /* đáp án nhiễu của collocation: lấy trong cùng chủ đề, bỏ cụm gần nghĩa hoặc cùng tân ngữ để không có hai đáp án đúng */
+  const segs = m => String(m).split(/[,;(]/).map(x => x.trim().toLowerCase()).filter(Boolean), tailW = t => String(t).split(' ').filter(x => !/^(to|for|on|of|in|with)$/.test(x)).pop();
+  const coPool = (it, pool) => { const s = new Set(segs(it.m)), l = tailW(it.t); return pool.filter(x => x.id === it.id || (x.grp === it.grp && tailW(x.t) !== l && !segs(x.m).some(y => s.has(y)))); };
   const SENTK = new Set(['clozeMcq', 'clozeType', 'trans', 'exListen', 'dictCloze', 'dictOrder', 'tfCtx', 'order']);
-  function genFor(it, pool, kinds, lang) { const out = []; const G = T[lang]; (kinds || Object.keys(G)).forEach(k => { let q = null; try { q = G[k](it, pool); } catch (e) { q = null; } if (q) { q.gk = k; out.push(q); } }); return out; }
+  function genFor(it, pool, kinds, lang) { const out = []; if (/^co-/.test(it.grp || '')) pool = coPool(it, pool); const G = T[lang]; (kinds || Object.keys(G)).forEach(k => { let q = null; try { q = G[k](it, pool); } catch (e) { q = null; } if (q) { q.gk = k; out.push(q); } }); return out; }
   const pri = id => { const w = ST.w[id]; if (!w || !w.n) return 2; return (w.ok / w.n < .7 ? 1.5 : 0) + (w.n < 3 ? .5 : 0); };
 
   /* ---------- phiên làm bài ---------- */

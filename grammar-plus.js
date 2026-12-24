@@ -80,6 +80,7 @@
     var VG = [
       [function (id) { return /^rd-bio/.test(id); }, '🌿', 'IELTS · Sinh học & môi trường', 'Động vật, thực vật, nông nghiệp, bảo tồn và từ học thuật'],
       [function (id) { return /^rd-/.test(id); }, '📰', 'IELTS Reading', 'Từ vựng hay gặp trong bài đọc IELTS'],
+      [function (id) { return /^co-/.test(id); }, '🧲', 'Collocation', 'Các cụm từ luôn đi với nhau, chia theo từ chính'],
       [function (id) { return /^pv-/.test(id); }, '🔀', 'Cụm động từ', 'Phrasal verbs chia theo tiểu từ'],
       [function () { return true; }, '📚', 'Chủ đề của bạn', 'Các chủ đề bạn tự nhập']
     ], buck = VG.map(function () { return []; }), n = 0;
