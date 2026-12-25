@@ -17,7 +17,7 @@
     ['Danh từ & từ đi kèm', '🧱', 'Danh từ đếm được, mạo từ, từ hạn định, đại từ', ['gm-nouns', 'gm-determiners', 'gm-pronouns'], 'pos'],
     ['Mô tả & so sánh', '🎨', 'Tính từ và các cấu trúc so sánh', ['gm-adjectives', 'gm-comparison'], 'pos'],
     ['Giới từ & liên từ', '🔗', 'Giới từ chỉ thời gian, nơi chốn và liên từ nối ý', ['gm-prepositions', 'gm-conj'], 'pos'],
-    ['Mệnh đề & câu', '🧬', 'Thành phần câu, mệnh đề độc lập và phụ thuộc, câu đơn, ghép, phức, 4 loại câu theo mục đích, mệnh đề quan hệ và câu điều kiện', ['gm-clauses', 'gm-relative', 'gm-conditionals'], 'clause']
+    ['Mệnh đề & câu', '🧬', 'Thành phần câu, mệnh đề độc lập và phụ thuộc, câu đơn, ghép, phức, 4 loại câu theo mục đích, mệnh đề quan hệ, câu điều kiện và câu gián tiếp', ['gm-clauses', 'gm-relative', 'gm-conditionals', 'gm-reported'], 'clause']
   ];
   var LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -337,7 +337,7 @@
     '.gth .gtag{max-width:none;min-width:0;background:var(--brass-soft);color:var(--text);border-radius:10px;font-size:13.5px;line-height:1.4;align-self:start}',
     '.gth .gnote{border-radius:12px;border-left-width:4px;padding:12px 16px;max-width:76ch}',
     '.gth .gform{background:#0a0e17;color:#f3dca4;border:1px solid rgba(217,180,106,.3);border-radius:14px;padding:14px 18px}.gth .gform .gf{font-size:15px}.gth .gform .gex{background:rgba(255,255,255,.06);border-left-color:#d9b46a}.gth .gform .gen{color:#fff}.gth .gform .gvi{color:rgba(246,241,231,.65)}',
-    '.gth .gtab{border-radius:14px;border:1px solid var(--line);overflow:auto}.gth .gtab table{border-collapse:separate;border-spacing:0;min-width:520px}',
+    '.gth .gtab{border-radius:14px;border:1px solid var(--line);overflow:auto}.gth .gtab table{border-collapse:separate;border-spacing:0;min-width:520px}@media(max-width:640px){.gth .gtab table:not(:has(th:nth-child(3))){min-width:0}}',
     '.gth .gtab th{position:sticky;top:0;background:var(--surface2);font-size:13.5px;color:var(--muted);font-weight:600}.gth .gtab th,.gth .gtab td{border:0;border-bottom:1px solid var(--line);padding:10px 12px}',
     '.gth .gtab tr:nth-child(even) td{background:color-mix(in srgb,var(--surface2) 45%,transparent)}.gth .gtab tr:last-child td{border-bottom:0}',
 '.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:12px 0 16px}.gcard{min-width:0;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.gcard-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:8px}.gcard-h b{font-size:16px;color:var(--text)}.gcard-k{font-size:13px;font-weight:600;padding:3px 10px;border-radius:10px;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.4;background:var(--pri-soft);color:var(--pri)}.gcard-b+.gcard-b{margin-top:8px}.gcard .gp{color:var(--muted);font-size:14.5px}.gcard .gex{margin:6px 0 0}',
