@@ -183,23 +183,23 @@
     /* banner */
     '.lxb{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin:0 0 22px;padding:28px 30px;border-radius:28px;overflow:hidden;isolation:isolate;color:#f6f1e7;border:1px solid rgba(217,180,106,.28);' +
     'background:radial-gradient(70% 120% at 100% 0%,rgba(217,180,106,.26),transparent 60%),' + (IS_ZH ? 'radial-gradient(60% 120% at 0% 100%,rgba(255,116,102,.25),transparent 60%),linear-gradient(130deg,#1a0b0d,#3d1214 55%,#6e2019)' : 'radial-gradient(60% 120% at 0% 100%,rgba(63,214,184,.22),transparent 60%),linear-gradient(130deg,#0f1729,#0a0e17 55%,#0f2c28)') + ';box-shadow:0 34px 70px -36px rgba(0,0,0,.85)}' +
-    '.lxb::after{content:"' + (IS_ZH ? '学' : 'Aa') + '";position:absolute;right:-.04em;bottom:-.25em;font:600 240px/1 ' + (IS_ZH ? '"Noto Serif SC",serif' : 'Fraunces,Georgia,serif') + ';color:transparent;-webkit-text-stroke:1px rgba(243,220,164,.13);z-index:-1;pointer-events:none}' +
+    '.lxb::after{content:"' + (IS_ZH ? '学' : 'Aa') + '";position:absolute;right:-.04em;bottom:-.25em;font:600 240px/1 ' + (IS_ZH ? '"Noto Serif SC",serif' : 'var(--serif)') + ';color:transparent;-webkit-text-stroke:1px rgba(243,220,164,.13);z-index:-1;pointer-events:none}' +
     '.lxb-k{font-size:11.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#d9b46a;margin-bottom:8px}' +
-    '.lxb-h{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:0 0 20px;color:#fbf6ea;letter-spacing:-.02em}' +
+    '.lxb-h{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:0 0 20px;color:#fbf6ea;letter-spacing:-.02em}' +
     '.lxb-h em{font-style:italic;background:linear-gradient(100deg,#f3dca4,#d9b46a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}' +
     '.lxb-sub{margin:-10px 0 18px;color:rgba(246,241,231,.78);font-size:14.5px}.lxb-sub b{color:#f3dca4}' +
     '.lxb-row{display:flex;align-items:center;gap:22px;margin-bottom:22px;flex-wrap:wrap}' +
     '.lxb-ring{position:relative;width:92px;height:92px;flex:none;display:grid;place-items:center;text-align:center}' +
     '.lxb-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.lxb-ring circle{fill:none;stroke-width:7}.lxb-ring .bg{stroke:rgba(255,255,255,.1)}' +
     '.lxb-ring .fg{stroke:#f3dca4;stroke-linecap:round;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1)}' +
-    '.lxb-ring b{font:500 26px/1 Fraunces,Georgia,serif;color:#fff}.lxb-ring span{position:absolute;bottom:22px;font-size:11px;color:rgba(255,255,255,.55)}' +
-    '.lxb-meta{display:grid;gap:10px}.lxb-meta b{display:block;font:500 19px/1.2 Fraunces,Georgia,serif;color:#fbf6ea}.lxb-meta span{font-size:12.5px;color:rgba(246,241,231,.62)}' +
+    '.lxb-ring b{font:500 26px/1 var(--serif);color:#fff}.lxb-ring span{position:absolute;bottom:22px;font-size:11px;color:rgba(255,255,255,.55)}' +
+    '.lxb-meta{display:grid;gap:10px}.lxb-meta b{display:block;font:500 19px/1.2 var(--serif);color:#fbf6ea}.lxb-meta span{font-size:12.5px;color:rgba(246,241,231,.62)}' +
     '.lxb-q{display:flex;flex-wrap:wrap;gap:8px}' +
     '.lxb-q button{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(243,220,164,.25);background:rgba(255,255,255,.06);color:#f6f1e7;font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}' +
     '.lxb-q button:hover{background:rgba(243,220,164,.14);border-color:rgba(243,220,164,.55);transform:translateY(-1px)}' +
     '.lxb-w{position:relative;padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid rgba(243,220,164,.2);display:flex;flex-direction:column}' +
-    '.lxb-word{font:500 clamp(30px,3.4vw,42px)/1.1 ' + (IS_ZH ? '"Noto Serif SC","Songti SC",serif;font-weight:700' : 'Fraunces,Georgia,serif') + ';color:#fff;letter-spacing:-.01em;margin:2px 0 4px}' +
-    '.lxb-ph{font-family:Fraunces,Georgia,serif;font-style:italic;color:#f3dca4;font-size:16px}.lxb-ph i{font-style:normal;font-family:inherit;opacity:.7;font-size:13px;margin-left:6px}' +
+    '.lxb-word{font:500 clamp(30px,3.4vw,42px)/1.1 ' + (IS_ZH ? '"Noto Serif SC","Songti SC",serif;font-weight:700' : 'var(--serif)') + ';color:#fff;letter-spacing:-.01em;margin:2px 0 4px}' +
+    '.lxb-ph{font-family:var(--serif);font-style:italic;color:#f3dca4;font-size:16px}.lxb-ph i{font-style:normal;font-family:inherit;opacity:.7;font-size:13px;margin-left:6px}' +
     '.lxb-m{font-weight:600;font-size:16px;margin:8px 0 10px;color:#fbf6ea}' +
     '.lxb-ex{font-size:14px;line-height:1.5;color:rgba(246,241,231,.85);border-left:2px solid #d9b46a;padding-left:10px;margin-bottom:14px}.lxb-ex small{display:block;color:rgba(246,241,231,.55);font-size:12.5px;margin-top:2px}' +
     '.lxb-wa{display:flex;gap:8px;margin-top:auto}' +

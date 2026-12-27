@@ -1,20 +1,21 @@
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-app="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tiếng Trung · Hệ sinh thái Hoàng Nguyên</title>
-<meta name="theme-color" content="#0d0a0d">
+<meta name="theme-color" content="#fbf9ea">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%235a1a1a%22/><text x=%2232%22 y=%2245%22 text-anchor=%22middle%22 font-size=%2234%22 fill=%22%23f3dca4%22>中</text></svg>">
+<link rel="icon" href="panda.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Serif+SC:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Noto+Serif+SC:wght@600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap"></noscript>
 <link rel="stylesheet" href="zh.css?v=70">
 <link rel="stylesheet" href="polish-zh.css">
 <link rel="stylesheet" href="lux-zh.css?v=109">
-<script>try{var t=localStorage.getItem('eco.theme')||localStorage.getItem('nguyen.theme')||'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}</script>
+<link rel="stylesheet" href="toon.css?v=111">
+<script>try{if(!localStorage.getItem("eco.toon")){localStorage.setItem("eco.toon","1");localStorage.setItem("eco.theme","light");localStorage.setItem("nguyen.theme","light")}document.documentElement.setAttribute("data-theme",localStorage.getItem("eco.theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 </head>
 <body>
 <header><a class="pill" href="index.html">← Hệ sinh thái</a><b class="cn" style="font-size:20px">中文 · Tiếng Trung</b><button id="th" class="pill" type="button">🌓 Giao diện</button></header>
@@ -31,9 +32,11 @@
 <script src="zh.js?v=109"></script>
 <script src="zh-write.js?v=100"></script>
 <script src="talk.js"></script>
-<script src="lux.js?v=58"></script>
-<script src="lux-fx.js?v=58"></script>
+<script src="lux.js?v=111"></script>
+<script src="lux-fx.js?v=111"></script>
 <script src="sync.js?v=100"></script>
+<link rel="stylesheet" href="toon.css?v=111">
+<script src="toon.js?v=111"></script>
 <script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>

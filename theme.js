@@ -8,7 +8,7 @@
   document.body.appendChild(scrim); document.body.appendChild(bar);
   const open = on => document.body.classList.toggle('navopen', on);
   function build() {
-    const cur = (window.ui && ui.view) || '';
+    const on = nav.querySelector('button.on'), cur = on ? on.dataset.v : '';
     bar.innerHTML = PRI.map(p => { const b = nav.querySelector(`[data-v="${p[0]}"]`), n = b && b.querySelector('.badge'); return `<button data-go="${p[0]}" class="${cur === p[0] ? 'on' : ''}" aria-label="${p[2]}"><span>${p[1]}</span>${p[2]}${n ? `<i class="mb-n">${n.textContent}</i>` : ''}</button>`; }).join('') +
       `<button data-menu="1" class="${document.body.classList.contains('navopen') ? 'on' : ''}" aria-label="Mở menu"><span>☰</span>Menu</button>`;
   }

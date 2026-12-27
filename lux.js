@@ -11,8 +11,8 @@
 
   /* ---------- 1. Giao diện sáng/tối ---------- */
   function store(t) { try { KEYS.forEach(function (k) { if (localStorage.getItem(k) !== t) localStorage.setItem(k, t); }); } catch (e) { } }
-  function meta(t) { var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', t === 'light' ? (IS_ZH ? '#f8f2e9' : '#f6f1e7') : (IS_ZH ? '#0d0a0d' : '#0a0e17')); }
-  var cur = R.getAttribute('data-theme') || 'dark'; R.setAttribute('data-theme', cur); meta(cur);
+  function meta(t) { var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', t === 'light' ? (IS_ZH ? '#fbf9ea' : '#fbf9ea') : (IS_ZH ? '#13271c' : '#13271c')); }
+  var cur = R.getAttribute('data-theme') || 'light'; R.setAttribute('data-theme', cur); meta(cur);
   new MutationObserver(function () { var t = R.getAttribute('data-theme'); if (t) { store(t); meta(t); } }).observe(R, { attributes: true, attributeFilter: ['data-theme'] });
   addEventListener('storage', function (e) { if (KEYS.indexOf(e.key) >= 0 && e.newValue && e.newValue !== R.getAttribute('data-theme')) R.setAttribute('data-theme', e.newValue); });
 
