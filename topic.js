@@ -18,12 +18,14 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const SECS = [
     { id: 'cards', g: 'Từ vựng', ic: '🃏', t: 'Flashcards' },
-    { id: 'quiz', g: 'Luyện tập', ic: '✏️', t: 'Trắc nghiệm từ vựng', kinds: ['mean', 'word', 'clozeMcq', 'tf', 'pos', 'trans'], per: 2, d: 'Chọn nghĩa, chọn từ theo nghĩa, điền từ vào câu (chọn), đúng/sai, từ loại, hiểu câu. Câu hỏi lấy từ cả bộ thẻ, trộn ngẫu nhiên.' },
+    { id: 'build', vb: 1, g: 'Luyện tập', ic: '🧩', t: 'Đặt câu (ghép ô từ)' },
+    { id: 'part', vb: 1, on: /^pv-/, ic: '🎯', t: 'Chọn tiểu từ đúng' },
+    { id: 'fill', vb: 1, on: /^(?!pv-|co-)/, ic: '📝', t: 'Điền từ vào câu' },
+    { id: 'quiz', ic: '✏️', t: 'Trắc nghiệm từ vựng', kinds: ['mean', 'word', 'clozeMcq', 'tf', 'pos', 'trans'], per: 2, d: 'Chọn nghĩa, chọn từ theo nghĩa, điền từ vào câu (chọn), đúng/sai, từ loại, hiểu câu. Câu hỏi lấy từ cả bộ thẻ, trộn ngẫu nhiên.' },
     { id: 'collo', co: 1, ic: '🧲', t: 'Chọn từ đi đúng cụm', kinds: ['collo'], per: 1, d: 'Mỗi câu khuyết một từ trong cụm, ví dụ “_____ a decision”. Chọn từ đi đúng cụm, rồi đọc giải thích và lưu ý.' },
     { id: 'match', ic: '✏️', t: 'Tìm cặp' },
     { id: 'listen', ic: '✏️', t: 'Nghe từ vựng', kinds: ['listenMcq', 'listenType'], per: 1, d: 'Nghe phát âm rồi chọn từ hoặc gõ lại từ nghe được. Dùng giọng đọc bạn chọn ở nút 🔊.' },
     { id: 'write', ic: '✏️', t: 'Dịch nghĩa / Điền từ', kinds: ['type', 'clozeType', 'scramble'], per: 1, d: 'Nhìn nghĩa tiếng Việt gõ lại từ tiếng Anh, điền từ vào câu (gõ), xếp lại chữ cái bị xáo trộn.' },
-    { id: 'make', ic: '✏️', t: 'Đặt câu', kinds: ['make'], per: 1, d: 'Tự đặt câu có dùng từ. Máy kiểm tra có dùng từ chưa; bấm nút AI để được sửa ngữ pháp và độ tự nhiên.' },
     { id: 'cloze', ic: '✏️', t: 'Điền đoạn văn (ngân hàng từ)' },
     { id: 'speed', ic: '⚡', t: 'Nước rút 60 giây' },
     { id: 'ai', ic: '🤖', t: 'AI ra bài cho bộ thẻ' },
@@ -46,6 +48,7 @@
   }
   function body(t, s) {
     const P = ui.tp;
+    if (s.vb && window.VB) return VB.body(t, s.id);
     if (s.id === 'cards') { const q = (typeof cardQueue === 'function') ? cardQueue(t.id) : null, due = q ? q.due.length : 0; const left = learnedOf(t).n - learnedOf(t).k; return `<h2 style="margin-top:0">🃏 Flashcards: ${esc(t.name)}</h2><div class="row">${left ? `<button class="btn pri big" data-act="newW" data-tid="${t.id}">Học từ mới (còn ${left})</button>` : '<p>✓ Đã học hết từ mới.</p>'}${due ? `<button class="btn big" data-fc="rev" data-tid="${t.id}">🔁 Ôn ${due} từ</button>` : learnedOf(t).k ? `<button class="btn big" data-fc="prac" data-tid="${t.id}">🔁 Ôn lại ${learnedOf(t).k} từ đã học</button>` : ''}</div>${!due && learnedOf(t).k ? '<p class="small muted">Hôm nay đã ôn hết. Ôn lại bao nhiêu lần cũng được, không ảnh hưởng lịch ôn.</p>' : ''}`; }
     if (s.id === 'match') {
       const M = P.m;
@@ -74,11 +77,12 @@
     const nOpt = [[10, '10 từ'], [20, '20 từ'], [40, '40 từ'], ['all', 'Cả bộ thẻ']];
     return `<h2 style="margin-top:0">${s.ic} ${s.t}</h2><p>${s.d}</p>${head(t)}<div class="row">${sel('n', P.n || 20, nOpt, 'Số từ')}<label class="small"><input type="checkbox" data-tpsel="weak" ${P.weak !== false ? 'checked' : ''}> Ưu tiên từ chưa luyện / hay sai</label><button class="btn pri big" data-act="tpStart" ${t.words.length ? '' : 'disabled'}>▶ Bắt đầu</button></div>`;
   }
+  const vbN = (t, k) => { const x = VB.stat(t, k); return ' <small style="display:inline;font-weight:600;color:var(--muted)">' + x.d + '/' + x.n + ' bài</small>'; };
   VIEWS.tp = () => {
     const t = T(); if (!t) { ui.view = 'home'; return VIEWS.home(); }
     const cur = SECS.find(x => x.id === ui.tp.sec) || SECS[0]; let lastG = '';
-    const items = SECS.filter(x => !x.co || /^co-/.test(t.id)).map(x => { const g = x.g && x.g !== lastG ? `<div class="g">${x.g}</div>` : ''; if (x.g) lastG = x.g; return g + `<button data-act="tpSec" data-s="${x.id}" class="${x.id === cur.id ? 'on' : ''}"><span>${x.ic}</span><span><b>${x.g === 'Từ vựng' ? 'Từ vựng:' : x.id === 'ai' || x.id === 'story' ? '' : 'Luyện tập:'}</b> ${x.t}</span></button>`; }).join('');
-    return `<div class="tpw"><aside class="tpnav"><h2>${esc(t.name)}<small>${t.words.length} từ</small></h2><div class="items">${items}</div><button class="back" data-act="go" data-v="home">← Quay lại các chủ đề</button></aside><section class="panel" style="margin:0">${window.enStats ? enStats(t.id) : ''}${body(t, cur)}</section></div>`;
+    const items = SECS.filter(x => (!x.co || /^co-/.test(t.id)) && (!x.vb || window.VB) && (!x.on || x.on.test(t.id))).map(x => { const g = x.g && x.g !== lastG ? `<div class="g">${x.g}</div>` : ''; if (x.g) lastG = x.g; return g + `<button data-act="tpSec" data-s="${x.id}" class="${x.id === cur.id ? 'on' : ''}"><span>${x.ic}</span><span><b>${x.g === 'Từ vựng' ? 'Từ vựng:' : x.id === 'ai' || x.id === 'story' ? '' : 'Luyện tập:'}</b> ${x.t}${x.vb ? vbN(t, x.id) : ''}</span></button>`; }).join('');
+    return `<div class="tpw"><aside class="tpnav"><h2>${esc(t.name)}<small>${t.words.length} từ</small></h2><div class="items">${items}</div><button class="back" data-act="go" data-v="home">← Quay lại các chủ đề</button></aside><section class="panel" style="margin:0">${window.enStats && !cur.vb ? enStats(t.id) : ''}${body(t, cur)}</section></div>`;
   };
   document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !e.target || e.target.id !== 'tpSpIn') return; const Z = ui.tp && ui.tp.z; if (!Z || Z.end) return;
@@ -90,7 +94,7 @@
   });
   Object.assign(ACT, {
     openTp: el => { ui.tp = { id: el.dataset.tid, sec: 'cards', n: 20, weak: true, mn: 3, an: 10, m: null }; ui.view = 'tp'; render(); window.scrollTo(0, 0); },
-    tpSec: el => { ui.tp.sec = el.dataset.s; ui.tp.m = null; render(); },
+    tpSec: el => { ui.tp.sec = el.dataset.s; ui.tp.m = null; ui.tp.vb = null; render(); },
     tpStart: () => { const t = T(), s = SECS.find(x => x.id === ui.tp.sec); if (!t || !s) return; VX.open({ mode: 'set', grp: t.id, size: String(ui.tp.n || 20), per: s.per, weak: ui.tp.weak !== false, kinds: s.kinds, title: s.t + ': ' + t.name }); },
     tpMatch: () => {
       const t = T(), pool = shuf(t.words.filter(w => w.w && w.vi)).filter((w, i, a) => a.findIndex(x => x.vi === w.vi) === i), per = 6, nr = Math.min(+ui.tp.mn || 3, Math.ceil(pool.length / 4)), rounds = []; if (pool.length < 4) return;

@@ -1,0 +1,124 @@
+{"format": "len-trinh-pack", "version": 1, "grammar": [{"id": "gm-passive", "title": "Passive Voice", "vi": "Câu bị động", "band": "A2–B2",
+"intro": "Câu bị động: khi nào dùng, cách đổi từ chủ động sang bị động ở mọi thì, by và with, câu có hai tân ngữ, It is said that…, have something done, need + V-ing và bảng 100 động từ bất quy tắc.",
+"theory": [
+{"t": "h", "x": "1. Câu chủ động và câu bị động"},
+{"t": "p", "x": "Cùng một sự việc có thể kể theo hai cách. <b>Câu chủ động</b> (active voice) có chủ ngữ là người / vật <b>làm</b> hành động. <b>Câu bị động</b> (passive voice) có chủ ngữ là người / vật <b>nhận</b> hành động."},
+{"t": "tbl", "head": ["", "Câu chủ động", "Câu bị động"], "rows": [
+["Chủ ngữ là", "người / vật làm hành động", "người / vật nhận hành động"],
+["Ví dụ", "A local artist painted this wall in 2015.", "This wall was painted in 2015 (by a local artist)."],
+["Nghĩa", "Một họa sĩ địa phương vẽ bức tường này năm 2015.", "Bức tường này được vẽ năm 2015 (bởi một họa sĩ địa phương)."]]},
+{"t": "form", "lines": ["S + be + VP2 (+ by + O)"], "ex": [["This song is played by thousands of guitarists every day.", "Bài hát này được hàng nghìn người chơi guitar chơi mỗi ngày."]]},
+{"t": "note", "k": "tip", "x": "<b>VP2</b> là quá khứ phân từ (cột 3). Động từ có quy tắc thêm <b>-ed</b>: clean → cleaned. Động từ bất quy tắc phải học thuộc: write → written, xem bảng ở mục 5. Trong câu bị động, <b>be</b> cho biết thì, còn <b>VP2 không bao giờ đổi</b>."},
+
+{"t": "h", "x": "2. Khi nào dùng câu bị động"},
+{"t": "rule", "tag": "Không rõ, không quan trọng hoặc quá rõ ai làm", "x": "Khi nói ra người làm cũng không thêm thông tin gì, ta bỏ người đó và dùng câu bị động.", "ex": [["My bike was stolen last night.", "Xe đạp của tôi bị lấy trộm tối qua. → không biết ai lấy"], ["The driver was fined for speeding.", "Người lái xe bị phạt vì chạy quá tốc độ. → ai cũng biết cảnh sát là người phạt"]]},
+{"t": "rule", "tag": "Muốn nhấn mạnh người / vật nhận tác động", "x": "Điều cần nói tới được đưa lên đầu câu.", "ex": [["All orders are checked twice before delivery.", "Mọi đơn hàng đều được kiểm tra hai lần trước khi giao. → quan tâm tới đơn hàng, không quan tâm ai kiểm tra"]]},
+{"t": "rule", "tag": "Giảm tính chủ quan, văn phong trang trọng", "x": "Dùng trong tin tức, thông báo, bài viết học thuật để câu nghe khách quan, lịch sự hơn.", "ex": [["The missing climber is thought to be alive.", "Người leo núi mất tích được cho là còn sống."], ["Guests are asked to leave their keys at reception.", "Quý khách vui lòng gửi chìa khóa tại quầy lễ tân."]]},
+{"t": "rule", "tag": "Miêu tả một quy trình", "x": "Rất hay gặp trong <b>IELTS Writing Task 1</b> dạng Diagram / Process hoặc Map, vì người đọc quan tâm tới các bước chứ không phải người làm.", "ex": [["First, the olives are picked by hand. They are then washed and crushed, and the oil is separated from the water. Finally, the oil is poured into dark bottles.", "Đầu tiên, ô liu được hái bằng tay. Sau đó chúng được rửa và nghiền, rồi dầu được tách khỏi nước. Cuối cùng, dầu được rót vào chai sẫm màu."]]},
+{"t": "note", "k": "warn", "x": "Quá trình <b>tự nhiên hoặc sinh học</b> thì không dùng bị động cho những việc con vật, cây cối tự làm, vì không có con người tham gia: <i>The butterfly <b>lays</b> its eggs on a leaf. After a week, the eggs <b>hatch</b>.</i> (Bướm đẻ trứng trên lá. Sau một tuần, trứng nở.)"},
+
+{"t": "h", "x": "3. Cách đổi câu chủ động sang câu bị động"},
+{"t": "p", "x": "Làm ba bước: (1) Đưa <b>tân ngữ</b> lên làm chủ ngữ. (2) Đổi động từ thành <b>be + VP2</b>, giữ đúng thì của câu gốc. (3) Đưa chủ ngữ cũ xuống sau <b>by</b>, hoặc bỏ đi nếu không cần."},
+{"t": "h3", "x": "3.1. Bước 1: tân ngữ lên làm chủ ngữ"},
+{"t": "ex", "en": "Mr Dung repairs old clocks. → Old clocks are repaired by Mr Dung.", "vi": "Ông Dũng sửa đồng hồ cũ. → Đồng hồ cũ được ông Dũng sửa."},
+{"t": "p", "x": "Tân ngữ là <b>old clocks</b> (số nhiều) nên khi lên làm chủ ngữ phải dùng <b>are</b>, dù chủ ngữ cũ Mr Dung là số ít."},
+{"t": "note", "k": "warn", "x": "Chỉ động từ <b>có tân ngữ</b> mới đổi được sang bị động. Các động từ như happen, arrive, die, sleep, appear, disappear không có tân ngữ nên không có dạng bị động: ✘ <i>The accident was happened</i> → ✔ <i>The accident <b>happened</b>.</i>"},
+
+{"t": "h3", "x": "3.2. Bước 2: đổi động từ theo từng thì"},
+{"t": "p", "x": "Câu gốc ở thì nào thì <b>be</b> ở thì đó, phía sau luôn là VP2. Bảng dưới dùng cùng một câu để dễ so sánh."},
+{"t": "tbl", "head": ["Thì", "Công thức bị động", "Chủ động", "Bị động"], "rows": [
+["Hiện tại đơn", "am / is / are + VP2", "Dad waters the garden.", "The garden is watered by Dad."],
+["Hiện tại tiếp diễn", "am / is / are + being + VP2", "Dad is watering the garden.", "The garden is being watered by Dad."],
+["Quá khứ đơn", "was / were + VP2", "Dad watered the garden.", "The garden was watered by Dad."],
+["Quá khứ tiếp diễn", "was / were + being + VP2", "Dad was watering the garden.", "The garden was being watered by Dad."],
+["Hiện tại hoàn thành", "has / have + been + VP2", "Dad has watered the garden.", "The garden has been watered by Dad."],
+["Quá khứ hoàn thành", "had + been + VP2", "Dad had watered the garden.", "The garden had been watered by Dad."],
+["Tương lai đơn", "will + be + VP2", "Dad will water the garden.", "The garden will be watered by Dad."],
+["Tương lai tiếp diễn (rất ít dùng)", "will + be + being + VP2", "Dad will be watering the garden.", "The garden will be being watered by Dad."],
+["Tương lai hoàn thành", "will + have + been + VP2", "Dad will have watered the garden.", "The garden will have been watered by Dad."],
+["Be going to", "am / is / are + going to + be + VP2", "Dad is going to water the garden.", "The garden is going to be watered by Dad."],
+["Động từ khuyết thiếu", "can / could / should / must… + be + VP2", "Dad should water the garden.", "The garden should be watered by Dad."],
+["Khuyết thiếu hoàn thành", "can / could / should… + have + been + VP2", "Dad should have watered the garden.", "The garden should have been watered by Dad."],
+["to V", "to be + VP2", "Linh wants people to call her Lily.", "Linh wants to be called Lily."],
+["V-ing", "being + VP2", "I remember Mum taking me to the zoo.", "I remember being taken to the zoo."]]},
+{"t": "note", "k": "tip", "x": "<b>Ba dấu hiệu để nhớ cả bảng:</b> (1) thì tiếp diễn có <b>being</b>. (2) Thì hoàn thành có <b>been</b>. (3) Sau will, can, should, to… dùng <b>be</b>."},
+{"t": "rule", "tag": "Phủ định và câu hỏi", "x": "Thêm <b>not</b> sau trợ động từ đầu tiên. Câu hỏi đảo trợ động từ đầu tiên lên trước chủ ngữ. Không dùng do / does / did.", "ex": [["The lift isn’t being used today.", "Hôm nay thang máy không được sử dụng."], ["Has the bill been paid?", "Hóa đơn đã được thanh toán chưa?"], ["When was this bridge built?", "Cây cầu này được xây khi nào?"]]},
+{"t": "rule", "tag": "get + VP2", "x": "<b>get</b> có thể thay cho <b>be</b> khi nói thân mật, để kể việc bất ngờ hoặc không vui (đôi khi là tin vui).", "ex": [["Our tent got blown away in the storm. (= was blown away)", "Lều của chúng tôi bị thổi bay trong cơn bão."], ["Guess what? Thao got accepted! (= was accepted)", "Đoán xem? Thảo được nhận rồi!"]]},
+
+{"t": "h3", "x": "3.3. Bước 3: by, with hay bỏ đi"},
+{"t": "rule", "tag": "by + người / vật làm hành động", "x": "Chủ ngữ của câu chủ động đứng sau <b>by</b>.", "ex": [["Lightning hit the tower in 1998. → The tower was hit by lightning in 1998.", "Tòa tháp bị sét đánh năm 1998."]]},
+{"t": "rule", "tag": "with + dụng cụ, nguyên liệu", "x": "Đồ vật được người ta <b>dùng</b> để làm thì đi với <b>with</b>, không dùng by.", "ex": [["The soup was stirred with a wooden spoon.", "Món súp được khuấy bằng thìa gỗ."], ["The rolls are filled with cheese.", "Bánh cuộn được nhồi phô mai."]]},
+{"t": "rule", "tag": "Bỏ by + O", "x": "Bỏ khi chủ ngữ cũ là đại từ nhân xưng (I, you, we, they, he, she, it), đại từ bất định (someone, somebody, people…), hoặc khi người làm không quan trọng, quá rõ, không ai biết.", "ex": [["Someone broke my umbrella. → My umbrella was broken.", "Ai đó làm hỏng ô của tôi. → Ô của tôi bị hỏng."], ["Our TV is being repaired (by the technician).", "Ti vi nhà tôi đang được sửa (bởi thợ sửa). → ai cũng biết thợ là người sửa"]]},
+{"t": "note", "k": "tip", "x": "<b>Thứ tự ở cuối câu:</b> nơi chốn + <b>by…</b> + thời gian: <i>The thief was caught <b>at the station</b> <b>by a guard</b> <b>last night</b>.</i>"},
+
+{"t": "h", "x": "4. Các cấu trúc bị động đặc biệt"},
+{"t": "h3", "x": "4.1. Câu có hai tân ngữ"},
+{"t": "p", "x": "Một số động từ có hai tân ngữ. <b>Tân ngữ trực tiếp</b> (DO) là vật được cho, được gửi… <b>Tân ngữ gián tiếp</b> (IO) là người nhận. Cả hai đều có thể làm chủ ngữ câu bị động, tùy bạn muốn nhấn mạnh cái gì."},
+{"t": "ex", "en": "The coach gave every player a medal.", "vi": "Huấn luyện viên tặng mỗi cầu thủ một huy chương. → every player là IO (người nhận), a medal là DO (vật được tặng)."},
+{"t": "form", "lines": ["IO + be + VP2 + DO (+ by Sb)", "DO + be + VP2 + to / for + IO (+ by Sb)"], "ex": [["Every player was given a medal (by the coach).", "Mỗi cầu thủ được tặng một huy chương. → nhấn mạnh người nhận, cách này hay dùng hơn"], ["A medal was given to every player (by the coach).", "Huy chương được trao cho từng cầu thủ. → nhấn mạnh vật, cần thêm to"]]},
+{"t": "tbl", "head": ["Giới từ", "Đi với động từ", "Ví dụ"], "rows": [
+["to", "give, send, show, lend, pay, promise, tell, offer, teach", "An email was sent to all the parents."],
+["for", "buy, make, cook, find, get", "A cake was made for the children."]]},
+{"t": "note", "k": "warn", "x": "Các động từ hay dùng với cấu trúc này: allow, ask, give, send, show, lend, pay, promise, tell, refuse… Với <b>explain, describe, suggest</b> thì người nghe luôn cần to nên không lên làm chủ ngữ được: ✘ <i>I was explained the rules</i> → ✔ <i>The rules <b>were explained to me</b>.</i>"},
+
+{"t": "h3", "x": "4.2. Bị động với động từ tường thuật"},
+{"t": "p", "x": "Dùng để nói “người ta cho rằng, người ta nói rằng” mà không cần nói là ai. Các động từ hay gặp: agree, announce, argue, believe, claim, decide, disclose, expect, feel, hope, know, predict, recognise, report, say, suggest, think, understand…"},
+{"t": "form", "lines": ["It + be + VP2 + that + S + V", "S + be + VP2 + to Vinf"], "ex": [["People say that this well is haunted. → It is said that this well is haunted.", "Người ta nói cái giếng này có ma."], ["People say that this well is haunted. → This well is said to be haunted.", "Cái giếng này được cho là có ma."]]},
+{"t": "rule", "tag": "Việc xảy ra trước: to have VP2", "x": "Nếu việc được kể đã xảy ra <b>trước</b> lúc người ta nói, dùng <b>to have + VP2</b>.", "ex": [["People believe that the king hid the gold. → The king is believed to have hidden the gold.", "Người ta tin rằng nhà vua đã giấu số vàng. → tin ở hiện tại, giấu ở quá khứ"]]},
+{"t": "note", "k": "tip", "x": "Cấu trúc thứ hai chỉ dùng với say, think, believe, know, expect, report, understand… Các động từ agree, announce, argue, decide, hope, predict, suggest thường chỉ dùng với <b>It… that</b>: <i>It was announced that the train was late.</i>"},
+
+{"t": "h3", "x": "4.3. have / get something done"},
+{"t": "p", "x": "Dùng khi <b>người khác làm giúp mình</b>, thường là được trả tiền: cắt tóc, sửa xe, sơn nhà…"},
+{"t": "form", "lines": ["S + have + something + VP2", "S + get + something + VP2 (thân mật hơn)"], "ex": [["We had our roof repaired last month.", "Tháng trước chúng tôi thuê người sửa mái nhà."], ["I need to get my eyes tested.", "Tôi cần đi kiểm tra mắt."]]},
+{"t": "tbl", "head": ["Câu", "Ai làm?"], "rows": [
+["I cut my hair.", "Tôi tự cắt tóc."],
+["I had my hair cut.", "Thợ cắt tóc cho tôi."]]},
+{"t": "note", "k": "warn", "x": "have ở đây là động từ thường. Chia thì ở <b>have</b>, câu hỏi và phủ định dùng <b>do / does / did</b>: <i>Did you <b>have</b> your car washed?</i> <i>She <b>is having</b> her kitchen painted.</i>"},
+
+{"t": "h3", "x": "4.4. need + V-ing"},
+{"t": "form", "lines": ["S (vật) + need + V-ing = S + need + to be + VP2"], "ex": [["The windows need cleaning. = The windows need to be cleaned.", "Cửa sổ cần được lau."]]},
+{"t": "p", "x": "Nghĩa là “cần được làm gì”. Tuy có đuôi -ing nhưng mang nghĩa bị động. So sánh: <i>I need <b>to clean</b> the windows</i> (tôi cần lau) và <i>The windows need <b>cleaning</b></i> (cửa sổ cần được lau)."},
+
+{"t": "h", "x": "5. Động từ bất quy tắc (100 từ)"},
+{"t": "p", "x": "Câu bị động luôn cần VP2 (cột V3). 100 động từ dưới đây được xếp theo <b>nhóm giống nhau</b> để dễ nhớ hơn học theo bảng chữ cái."},
+{"t": "h3", "x": "5.1. Ba cột giống hệt nhau (15 từ)"},
+{"t": "tbl", "head": ["V1", "V2", "V3", "Nghĩa"], "rows": [
+["bet", "bet", "bet", "đặt cược"], ["bid", "bid", "bid", "trả giá"], ["burst", "burst", "burst", "nổ, vỡ"], ["cast", "cast", "cast", "ném, tung"], ["cost", "cost", "cost", "có giá là"], ["cut", "cut", "cut", "cắt"], ["fit", "fitted / fit", "fitted / fit", "làm cho vừa, cho hợp"], ["hit", "hit", "hit", "đánh"], ["hurt", "hurt", "hurt", "làm đau"], ["input", "input", "input", "nhập (vào máy tính)"], ["preset", "preset", "preset", "cài đặt sẵn"], ["put", "put", "put", "đặt, để"], ["read", "read", "read", "đọc"], ["rid", "rid", "rid", "giải thoát"], ["set", "set", "set", "đặt, thiết lập"]]},
+{"t": "note", "k": "warn", "x": "<b>read</b> viết giống nhau nhưng đọc khác: V1 đọc là /riːd/, V2 và V3 đọc là /red/."},
+{"t": "h3", "x": "5.2. V2 = V3, đuôi -ught (6 từ)"},
+{"t": "tbl", "head": ["V1", "V2", "V3", "Nghĩa"], "rows": [
+["bring", "brought", "brought", "mang đến"], ["buy", "bought", "bought", "mua"], ["catch", "caught", "caught", "bắt"], ["fight", "fought", "fought", "chiến đấu"], ["teach", "taught", "taught", "dạy"], ["think", "thought", "thought", "nghĩ"]]},
+{"t": "h3", "x": "5.3. V2 = V3, đuôi -t (11 từ)"},
+{"t": "tbl", "head": ["V1", "V2", "V3", "Nghĩa"], "rows": [
+["bend", "bent", "bent", "uốn cong"], ["build", "built", "built", "xây dựng"], ["creep", "crept", "crept", "bò, trườn, lẻn"], ["deal", "dealt", "dealt", "giao dịch"], ["feel", "felt", "felt", "cảm thấy"], ["keep", "kept", "kept", "giữ"], ["leave", "left", "left", "rời đi"], ["lose", "lost", "lost", "mất"], ["meet", "met", "met", "gặp mặt"], ["send", "sent", "sent", "gửi"], ["sleep", "slept", "slept", "ngủ"]]},
+{"t": "h3", "x": "5.4. V2 = V3, đuôi -d (17 từ)"},
+{"t": "tbl", "head": ["V1", "V2", "V3", "Nghĩa"], "rows": [
+["bind", "bound", "bound", "buộc, trói"], ["bleed", "bled", "bled", "chảy máu"], ["breed", "bred", "bred", "nuôi, sinh sản"], ["feed", "fed", "fed", "cho ăn"], ["find", "found", "found", "tìm thấy"], ["flee", "fled", "fled", "chạy trốn"], ["grind", "ground", "ground", "nghiền, xay"], ["have", "had", "had", "có"], ["hear", "heard", "heard", "nghe"], ["hold", "held", "held", "cầm, nắm"], ["lay", "laid", "laid", "đặt, để"], ["lead", "led", "led", "dẫn dắt"], ["make", "made", "made", "làm, tạo ra"], ["pay", "paid", "paid", "trả tiền"], ["relay", "relaid", "relaid", "đặt lại, lát lại"], ["say", "said", "said", "nói"], ["stand", "stood", "stood", "đứng"]]},
+{"t": "h3", "x": "5.5. V2 = V3, các từ còn lại (10 từ)"},
+{"t": "tbl", "head": ["V1", "V2", "V3", "Nghĩa"], "rows": [
+["cling", "clung", "clung", "bám, dính"], ["dig", "dug", "dug", "đào"], ["get", "got", "got (Mỹ: gotten)", "nhận được"], ["hang", "hung", "hung", "móc, treo lên"], ["light", "lit", "lit", "thắp sáng"], ["sell", "sold", "sold", "bán"], ["shine", "shone", "shone", "chiếu sáng"], ["sit", "sat", "sat", "ngồi"], ["tell", "told", "told", "kể"], ["win", "won", "won", "thắng"]]},
+{"t": "h3", "x": "5.6. V3 giống V1 (3 từ)"},
+{"t": "tbl", "head": ["V1", "V2", "V3", "Nghĩa"], "rows": [
+["become", "became", "become", "trở nên"], ["come", "came", "come", "đến"], ["run", "ran", "run", "chạy"]]},
+{"t": "h3", "x": "5.7. Đổi nguyên âm i – a – u (5 từ)"},
+{"t": "tbl", "head": ["V1", "V2", "V3", "Nghĩa"], "rows": [
+["begin", "began", "begun", "bắt đầu"], ["drink", "drank", "drunk", "uống"], ["ring", "rang", "rung", "rung chuông"], ["sing", "sang", "sung", "hát"], ["swim", "swam", "swum", "bơi"]]},
+{"t": "h3", "x": "5.8. V3 đuôi -en (17 từ)"},
+{"t": "tbl", "head": ["V1", "V2", "V3", "Nghĩa"], "rows": [
+["beat", "beat", "beaten / beat", "đánh, đập"], ["bite", "bit", "bitten", "cắn"], ["break", "broke", "broken", "làm vỡ, phá"], ["choose", "chose", "chosen", "chọn"], ["drive", "drove", "driven", "lái xe"], ["eat", "ate", "eaten", "ăn"], ["fall", "fell", "fallen", "rơi, ngã"], ["forget", "forgot", "forgotten", "quên"], ["forgive", "forgave", "forgiven", "tha thứ"], ["forsake", "forsook", "forsaken", "ruồng bỏ"], ["freeze", "froze", "frozen", "đóng băng"], ["give", "gave", "given", "cho"], ["hide", "hid", "hidden", "giấu, trốn"], ["ride", "rode", "ridden", "cưỡi, đi xe"], ["rise", "rose", "risen", "mọc, tăng lên"], ["steal", "stole", "stolen", "trộm"], ["take", "took", "taken", "lấy, mang"]]},
+{"t": "h3", "x": "5.9. V3 đuôi -n, -ne và từ còn lại (16 từ)"},
+{"t": "tbl", "head": ["V1", "V2", "V3", "Nghĩa"], "rows": [
+["be", "was / were", "been", "thì, là, ở"], ["blow", "blew", "blown", "thổi"], ["do", "did", "done", "làm"], ["draw", "drew", "drawn", "vẽ, kéo"], ["fly", "flew", "flown", "bay"], ["forbear", "forbore", "forborne", "nhịn"], ["foresee", "foresaw", "foreseen", "thấy trước"], ["go", "went", "gone", "đi"], ["grow", "grew", "grown", "mọc, trồng"], ["hew", "hewed", "hewn", "chặt, đốn"], ["know", "knew", "known", "biết"], ["see", "saw", "seen", "thấy"], ["sew", "sewed", "sewn / sewed", "may, khâu"], ["wake", "woke", "woken", "thức dậy"], ["wear", "wore", "worn", "mặc"], ["write", "wrote", "written", "viết"]]},
+
+{"t": "h", "x": "6. Bảng tổng kết"},
+{"t": "tbl", "head": ["Muốn nói", "Cấu trúc", "Ví dụ"], "rows": [
+["Được / bị làm gì", "S + be + VP2", "The road is closed."],
+["Đang được làm", "S + is / are being + VP2", "The road is being repaired."],
+["Đã được làm rồi", "S + has / have been + VP2", "The road has been cleaned."],
+["Sẽ / phải / nên được làm", "S + will / must / should + be + VP2", "The road will be widened."],
+["Bằng dụng cụ gì", "be + VP2 + with", "The box was opened with a key."],
+["Người ta nói rằng", "It is said that… · S + is said to V", "She is said to be very rich."],
+["Thuê, nhờ người làm", "have / get + something + VP2", "I had my shoes mended."],
+["Cần được làm", "need + V-ing", "The plants need watering."]]}
+],
+"sets": []}]}
