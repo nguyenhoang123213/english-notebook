@@ -110,7 +110,7 @@
     if (APP === 'zh') { if (!c.prac && c.pool) c.pool = c.pool.filter(id => { const x = card(id); return id === c.cur || x.b === 0 || x.due <= now + 12e5; }); }
     else if (c.queue) c.queue = c.queue.filter((k, i) => i <= c.i || !used(k.s) || !(k.s.due > now + 12e5)); /* từ đang học dở (hẹn vài phút) vẫn giữ lại */
   }
-  const idle = () => { const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false; return APP === 'zh' ? ui.view === 'home' || (ui.view === 'cards' && (!ui.cs || !ui.cs.started)) || ui.view === 'lesson' && !ui.ex : ['dash', 'home'].indexOf(ui.view) >= 0 || (ui.view === 'cards' && !ui.cs); };
+  const idle = () => { if (document.getElementById('vxo') || document.getElementById('iqo')) return false; const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return false; return APP === 'zh' ? ui.view === 'home' || (ui.view === 'cards' && (!ui.cs || !ui.cs.started)) || ui.view === 'lesson' && !ui.ex : ['dash', 'home'].indexOf(ui.view) >= 0 || (ui.view === 'cards' && !ui.cs && !ui.pr); };
   function changed() { trimSession(); save(); if (idle()) { const y = window.scrollY; if (APP === 'zh' && ui.view === 'cards') ui.cs = null; render(); window.scrollTo(0, y); } }
 
   let t1 = 0, t2 = 0, again = false;

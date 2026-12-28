@@ -288,3 +288,5 @@ label{max-width:100%}label select{max-width:100%}.row>label:has(>select){min-wid
 .gr-b th{white-space:normal!important}.gr-b td{overflow-wrap:break-word}
 .gr-b .gr-two{display:table!important}.gr-b .gr-two.gr-3 td,.gr-b .gr-two.gr-3 th{padding:9px 8px!important}.gr-b .gr-two.gr-3 th:first-child,.gr-b .gr-two.gr-3 td:first-child{padding-left:12px!important}@media(min-width:701px){.gr-b table{display:table!important}}
 .gr-b th,.gr-b td{min-width:0!important}
+/* v114: trang vừa tự tải lại, đang mở lại phần học dở (keep.js gỡ lớp này) */
+html.kp #app{visibility:hidden;max-height:70vh;overflow:hidden}html.kp #app::before{content:"Đang mở lại phần bạn học dở…";visibility:visible;display:block;padding:38vh 20px 0;text-align:center;font:700 18px/1.5 var(--serif)}

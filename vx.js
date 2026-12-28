@@ -119,6 +119,7 @@
   };
   const autoplay = () => { const q = V.S && V.S.qs[V.S.i]; if (q && q.auto && q.audio) setTimeout(() => V.cfg.say(q.audio), 250); };
   function mount() { let o = document.getElementById('vxo'); if (!o) { o = document.createElement('div'); o.id = 'vxo'; document.body.appendChild(o); } o.className = 'vxo vx-' + V.cfg.lang; document.body.style.overflow = 'hidden'; }
+  V.resume = s => { V.S = s; mount(); draw(); }; /* keep.js: mở lại bài đang làm dở */
   V.close = () => { const o = document.getElementById('vxo'); if (o) o.remove(); document.body.style.overflow = ''; try { speechSynthesis.cancel(); } catch (e) { } V.S = null; if (V.cfg.rerender) V.cfg.rerender(); };
 
   function judge(q, S) {

@@ -1,0 +1,10 @@
+{
+  "id": "/english.html", "name": "Nguyên ơi học đi", "short_name": "Nguyên ơi học đi", "lang": "vi",
+  "start_url": "./english.html", "scope": "./", "display": "standalone", "orientation": "any",
+  "background_color": "#fbf9ea", "theme_color": "#fbf9ea",
+  "icons": [
+    { "src": "icon-en-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-en-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-en-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
