@@ -144,6 +144,8 @@
   function next() { const S = V.S; if (!S.checked) return; S.i++; S.sel = null; S.val = ''; S.ord = []; S.checked = false; S.ok = null; S.ai = null; draw(); if (S.i < S.qs.length) autoplay(); }
 
   const it_ex = q => q.it.ex ? `<div class="vx-sm" style="margin-top:6px">Câu mẫu: <b class="${V.cfg.lang === 'zh' ? 'vx-cn' : ''}">${esc(q.it.ex)}</b></div>` : '';
+  /* v115: nghĩa của mọi lựa chọn là chữ Hán hoặc pinyin của từ khác, trong bài từ vựng tiếng Trung */
+  const optM = q => { if (q.type !== 'mcq') return ''; const P = V.items(), r = q.o.map((o, i) => i === q.a ? null : P.find(x => x.t === o || x.m === o || x.exM === o)).map((x, i) => !x ? '' : x.exM === q.o[i] ? `<li>${esc(q.o[i])} = <b class="vx-cn">${esc(x.ex)}</b></li>` : `<li><b class="vx-cn">${esc(x.t)}</b> ${esc(x.r || '')} · ${esc(x.m)}</li>`).join(''); return r ? `<div class="vx-info"><b>Nghĩa các đáp án còn lại</b><ul style="margin:4px 0 0;padding-left:18px">${r}</ul></div>` : ''; };
   function qBody(q, S) {
     const z = V.cfg.lang === 'zh', ch = S.checked, T = s => V.cfg.rb ? V.cfg.rb(s, q) : esc(s);
     let h = `<div class="vx-kind">${esc(q.kind)}</div><div class="vx-p">${T(q.p)}</div>`;
@@ -163,7 +165,7 @@
     if (ch) {
       let ans; if (q.type === 'mcq') ans = q.o[q.a]; else if (q.type === 'order') ans = q.ans + q.end; else ans = q.acc[0];
       let note = ''; if (!S.ok && q.type === 'type') { const v = S.val.trim(); if (q.py) { note = strip(v) === strip(q.acc[0]) ? '⚠ Bạn gõ đúng âm nhưng sai/thiếu thanh điệu.' : ''; } else if (v && lev(v.toLowerCase(), q.acc[0].toLowerCase()) <= 2) note = '⚠ Gần đúng – sai chính tả.'; if (v) note += (note ? ' ' : '') + `Bạn gõ: “${v}”.`; }
-      h += `<div class="vx-fb ${S.ok ? 'ok' : 'bad'}"><b>${S.ok ? '✔ Chính xác!' : '✘ Chưa đúng.'}</b> Đáp án: <b class="${z ? 'vx-cn' : ''}">${esc(ans)}</b>${note ? `<div class="vx-sm">${esc(note)}</div>` : ''}${q.why ? `<div class="vx-sm">${esc(q.why)}</div>` : ''}${info(q.it)}</div>`;
+      h += `<div class="vx-fb ${S.ok ? 'ok' : 'bad'}"><b>${S.ok ? '✔ Chính xác!' : '✘ Chưa đúng.'}</b> Đáp án: <b class="${z ? 'vx-cn' : ''}">${esc(ans)}</b>${note ? `<div class="vx-sm">${esc(note)}</div>` : ''}${q.why ? `<div class="vx-sm">${esc(q.why)}</div>` : ''}${info(q.it)}${z ? optM(q) : ''}</div>`;
     }
     return h;
   }

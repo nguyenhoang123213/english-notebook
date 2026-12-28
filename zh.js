@@ -478,7 +478,7 @@ function zxQ(l, k, e) {
   if (k === 'noi') return Object.assign(b, W, { p: 'Chọn vế sau hợp với vế trên.', big: e.q + '……' });
   if (k === 'dap') return Object.assign(b, W, { p: 'Chọn câu trả lời của B.', big: e.q });
   if (k === 'dich') { const a = e.tok.join(''); return Object.assign(b, { sk: k + a, k: 'o', p: e.vi, tok: shuffle(e.tok.concat(e.add).map((t, i) => ({ t, i }))), a, alt: e.alt, x: [a, '', e.vi], add: e.add }); }
-  if (k === 'doan') return Object.assign(b, { sk: k + e.P.s[0].t + e.n, p: `Chọn từ cho chỗ trống số ${e.n}.`, big: e.P.s.map(s => s.o ? s.t.replace(/\{.+?\}/, s.n === e.n ? `【${s.n}】` : `（${s.n}）`) : s.t).join(''), o: shuffle(e.o), a: e.a });
+  if (k === 'doan') return Object.assign(b, { sk: k + e.P.s[0].t + e.n, p: `Chọn từ cho chỗ trống số ${e.n}.`, big: e.P.s.map(s => s.o ? s.t.replace(/\{.+?\}/, s.n === e.n ? `【${s.n}】` : `（${s.n}）`) : s.t).join(''), o: shuffle(e.o), a: e.a, ph: e.P.s.map(s => s.o ? s.t.replace(/\{.+?\}/, s.o[0]) : s.t).join(''), pv: e.P.s.map(s => s.vi).join(' ') });
   if (k === 'doc') return Object.assign(b, { p: '★ ' + e.q, big: e.big, o: ['Đúng', 'Sai'], a: e.a, han: 0, x: [e.big, '', e.bvi], exp: `Câu ★ nghĩa là “${e.vi}” ${e.exp}`, xl: 'Đoạn văn' });
   return Object.assign(b, { p: '🔊 Nghe câu và chọn nghĩa đúng', auto: e.h, o: shuffle(e.o), a: e.a, han: 0 });
 }
@@ -527,12 +527,12 @@ const askPy = q => /pinyin|phiên âm|thanh điệu|cách đọc/i.test([q.p, q.
 const pyOn = () => !!S.settings.epy, pyT = (s, q) => pyOn() && !(q && askPy(q)) ? zhRuby(s) : esc(s);
 const pyBtn = q => q && askPy(q) ? '' : `<button class="btn sm pyb ${pyOn() ? 'on' : ''}" data-act="epy" aria-pressed="${pyOn()}">${pyOn() ? 'Ẩn pinyin' : 'Hiện pinyin'}</button>`;
 const zhSegAll = s => { const m = zhDict(), out = []; let i = 0; const t = String(s || ''); while (i < t.length) { if (!isHan(t[i])) { i++; continue; } let hit = null; for (let n = Math.min(6, t.length - i); n >= 1; n--) { const w = m.get(t.slice(i, i + n)); if (w) { hit = w; break; } } out.push(hit || { h: t[i], p: '' }); i += hit ? hit.h.length : 1; } return out; };
-const zhFull = q => { if (q.g) return q.x[0]; if (q.kd === 'fill') return /_{2,}|＿/.test(q.p) ? q.p.replace(/\s*[(（][^()（）]*[)）]\s*$/, '').replace(/_{2,}|＿+/, q.a) : (isHan(q.a) ? q.a : ''); if (q.kd === 'cz') return (q.big || '').replace(/＿+/, q.a); if (q.kd === 'li' || q.kd === 'tf') return q.auto || q.big || ''; return isHan(q.a) ? q.a : ''; };
+const zhFull = q => { if (q.g) return q.x[0]; if (q.kd === 'fill') return /_{2,}|＿/.test(q.p) ? q.p.replace(/\s*[(（][^()（）]*[)）]\s*$/, '').replace(/_{2,}|＿+/g, (n => () => { const c = String(q.a).split(/…+/).filter(Boolean); return c.length > 1 ? c[n++] || '' : q.a; })(0)) : (isHan(q.a) ? q.a : ''); if (q.kd === 'cz') return (q.big || '').replace(/＿+/, q.a); if (q.kd === 'li' || q.kd === 'tf') return q.auto || q.big || ''; return isHan(q.a) ? q.a : ''; };
 const zhMeaning = (l, h) => { const k = h.replace(/^[AB][:：]\s*/, '').replace(/[，。？！、\s“”]/g, ''); const s = drillOf(l).concat(sentsOf(l)).find(x => x.h.replace(/[，。？！、\s“”]/g, '') === k); return s || null; };
 function zhExp(l, q, mine, ok) {
   const full = q.x ? q.x[0] : zhFull(q), core = full.replace(/^[AB][:：]\s*/, '').replace(/\s*[AB][:：]\s*/g, ' '), sm = q.x ? { p: q.x[1], vi: q.x[2] } : core ? zhMeaning(l, core) : null;
   const py0 = sm && sm.p ? sm.p : (core ? pyOf(l, core.replace(/[，。？！、\s]/g, '')) : ''), sg = core && !py0 ? zhSegAll(core) : [], py = py0 || (q.g ? pyLine(full) : sg.length && sg.every(w => w.p) ? sg.map(w => w.p).join(' ') : '');
-  const vi = (sm && sm.vi) || (q.kd === 'tr' ? q.big : q.kd === 'li' ? q.a : q.sub && q.kd !== 'tf' ? q.sub : (q.kd === 'tf' && q.a === 'Khớp' ? q.sub : ''));
+  const tr = window.ZHTR, vi = (sm && sm.vi) || (tr && !(q.sub && q.kd !== 'tf') && tr.s(core)) || (q.kd === 'tr' ? q.big : q.kd === 'li' ? q.a : q.sub && q.kd !== 'tf' ? q.sub : (q.kd === 'tf' && q.a === 'Khớp' ? q.sub : ''));
   const words = core ? zhSeg(core) : zhSeg(q.p + (isHan(q.a) ? q.a : ''));
   const key = isHan(q.a) && q.a.length <= 4 ? q.a : '', gp0 = q.g ? [l.grammar[q.g - 1]].filter(Boolean) : (l.grammar || []).filter(g => key && (g.title || '').includes(key)), gp = (gp0.length ? gp0 : (l.grammar || []).filter(g => key && (g.formula || '').startsWith(key))).slice(0, 2);
   const ak = deepKey(l.id + '|' + q.p + '|' + q.a), ai = DEEP[ak], E = ui.ex;
@@ -541,9 +541,11 @@ function zhExp(l, q, mine, ok) {
     (full ? `<div class="zx-r"><span>${q.xl || (q.big && q.x && !q.g ? 'Đoạn văn' : 'Câu đúng')}</span><b class="cn" style="font-size:19px">${esc(full)}</b> <button class="ico" data-say="${esc(core)}">🔊</button></div>` : '') +
     (py ? `<div class="zx-r"><span>Pinyin</span><i>${esc(py)}</i></div>` : '') +
     (vi ? `<div class="zx-r"><span>Nghĩa</span><span class="zx-v">${esc(vi)}</span></div>` : '') +
+    (q.kd === 'doi' && tr && tr.s(q.big) ? `<div class="zx-r"><span>Câu gốc</span><span><b class="cn">${esc(q.big)}</b><br>${esc(tr.s(q.big))}</span></div>` : '') +
+    (q.pv ? `<div class="zx-g"><b>📄 Cả đoạn văn</b><div class="cn" style="font-size:18px">${esc(q.ph)}</div><div>${esc(q.pv)}</div></div>` : '') +
     (words.length ? `<div class="zx-h">🧩 Tách từng từ</div><div class="zx-w">${words.map(w => `<div class="zx-wi ${w.h === q.a || (key && w.h.includes(key)) ? 'on' : ''}"><b class="cn">${esc(w.h)}</b><i>${esc(w.p || '')}</i><span>${esc(w.m || '—')}</span></div>`).join('')}</div>` : '') +
     (q.exp && !/^[一-鿿].*\(.*\)/.test(q.exp) ? `<div class="zx-why"><b>💡 Vì sao?</b> ${esc(q.exp)}</div>` : '') +
-    (q.w && q.w.length ? `<div class="zx-g"><b>✘ Vì sao các đáp án kia sai</b><ul>${q.w.map(y => `<li><b class="cn">${esc(y[0])}</b>: ${esc(y[1])}</li>`).join('')}</ul></div>` : '') +
+    (q.w && q.w.length ? `<div class="zx-g"><b>✘ Vì sao các đáp án kia sai</b><ul>${q.w.map(y => `<li>${optTr(y[0])}<br>${esc(y[1])}</li>`).join('')}</ul></div>` : q.k !== 'o' && q.o && isHan(q.a) ? `<div class="zx-g"><b>📖 Nghĩa từng đáp án</b><ul>${q.o.map(o => `<li>${optTr(o)}${o === q.a ? ' ✔' : ''}</li>`).join('')}</ul></div>` : '') +
     (q.add ? `<div class="zx-r"><span>Từ thừa</span><span class="cn">${q.add.map(esc).join('、')}</span></div>` : '') +
     (q.alt ? `<div class="zx-g"><b>✔ Nói như sau cũng đúng</b><ul>${[q.x[0]].concat(q.alt).filter(y => y !== mine).map(y => `<li class="cn">${esc(y)}</li>`).join('')}</ul></div>` : '') +
     gp.map(g => `<div class="zx-g"><b>📘 ${esc(g.title)}</b>${g.formula ? `<div class="formula cn">${esc(g.formula)}</div>` : ''}${(g.notes || []).length ? `<ul>${g.notes.slice(0, 3).map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>`).join('') +
@@ -551,6 +553,15 @@ function zhExp(l, q, mine, ok) {
     (E.deepErr ? `<div class="small" style="color:#dc2626">⚠ ${esc(E.deepErr)}</div>` : '') +
     (ai ? `<div class="zx-ai">${mdx(ai)}</div>` : '') + `</div>`;
 }
+/* v115: một lựa chọn kèm nghĩa. Từ, cụm từ: pinyin + nghĩa. Cả câu: nghĩa, hoặc ghi rõ là câu sai ngữ pháp. */
+function optTr(o) {
+  const t = window.ZHTR, b = `<b class="cn">${esc(o)}</b>`; if (!t || !isHan(o)) return b;
+  const w = zhDict().get(o), m = t.O.get(o) || (w && w.m) || '';
+  if (m) { const p = /^sai|^không có cách/.test(m) ? '' : zhPy(o).map(x => x[1]).filter(Boolean).join(' '); return b + (p ? ` <i>${esc(p)}</i>` : '') + ` · ${esc(m)}`; }
+  const v = t.s(o); return b + (v ? ` · ${esc(v)}` : t.k(o).length > 4 || /[。？！]$/.test(o) ? ' · <i>sai ngữ pháp</i>' : '');
+}
+/* câu đầy đủ và nghĩa, cho danh sách câu sai cuối bài */
+const qTr = q => { const h = q.x ? q.x[0] : zhFull(q); return [h, (q.x && q.x[2]) || (window.ZHTR && ZHTR.s(h)) || '']; };
 const mdx = s => esc(s).replace(/^#{1,4}\s*(.+)$/gm, '<b class="zx-hd">$1</b>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[-•]\s+(.*)$/gm, '<li>$1</li>').replace(/(<li>.*<\/li>\n?)+/g, m => '<ul>' + m.replace(/\n/g, '') + '</ul>').replace(/\n/g, '<br>');
 async function zhDeep() {
   const l = curL(), E = ui.ex, q = E && E.qs[E.i]; if (!q || E.deepBusy) return;
@@ -579,7 +590,7 @@ VIEWS.ex = bar => {
   const l = curL(); if (!l) return empty(); const E = ui.ex;
   if (!E && l.rev) return bar + `<h1>Bài tập · Buổi ${l.no}</h1><div class="card zsy-s">${secList(l)}</div>`;
   if (!E) { const P = partsOf(l), n = P.reduce((t, p) => t + secN(l, p[0]), 0); return bar + `<h1>Bài tập ngữ pháp · Buổi ${l.no}</h1><p class="muted" style="margin-top:-6px">${n} câu, ${P.length} dạng, có đủ ${(l.grammar || []).length} điểm ngữ pháp của buổi. Đã làm ${secDone(l)}/${P.length} dạng.</p><div class="card zsy-s">${secList(l, [MIX])}</div><div class="zsy xg">${XG.map((g, i) => { const ps = P.filter(p => p[4] === i); return ps.length ? `<section class="card zsy-s"><h3>${g}</h3>${secList(l, ps)}</section>` : ''; }).join('')}</div>`; }
-  if (E.i >= E.qs.length) { const pct = Math.round(100 * E.score / E.qs.length); return bar + `<div class="card" style="text-align:center"><div class="score">${pct}%</div><h2>${E.score}/${E.qs.length} câu đúng</h2><p class="muted">${pct >= 85 ? 'Rất tốt!' : pct >= 60 ? 'Khá ổn, xem lại các câu sai.' : 'Hãy ôn lại thẻ từ vựng và ngữ pháp rồi làm lại nhé.'}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="exstart">↻ Làm lại</button>${E.wrong.length ? '<button class="btn" data-act="exwrong">Làm lại câu sai (' + E.wrong.length + ')</button>' : ''}${l.rev ? '<button class="btn" data-go="lesson">Chọn phần khác</button>' : E.sec ? '<button class="btn" data-go="ex">Chọn bài khác</button>' : ''}<button class="btn" data-go="grammar">Xem ngữ pháp</button></div></div>${E.wrong.length ? `<div class="card"><b>Các câu sai</b>${E.wrong.map(q => `<div class="ex1"><div class="small muted">${esc(q.p)}</div><div class="cn"><b>${esc(q.a)}</b></div><div class="small muted">${esc(q.exp)}</div></div>`).join('')}</div>` : ''}`; }
+  if (E.i >= E.qs.length) { const pct = Math.round(100 * E.score / E.qs.length); return bar + `<div class="card" style="text-align:center"><div class="score">${pct}%</div><h2>${E.score}/${E.qs.length} câu đúng</h2><p class="muted">${pct >= 85 ? 'Rất tốt!' : pct >= 60 ? 'Khá ổn, xem lại các câu sai.' : 'Hãy ôn lại thẻ từ vựng và ngữ pháp rồi làm lại nhé.'}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="exstart">↻ Làm lại</button>${E.wrong.length ? '<button class="btn" data-act="exwrong">Làm lại câu sai (' + E.wrong.length + ')</button>' : ''}${l.rev ? '<button class="btn" data-go="lesson">Chọn phần khác</button>' : E.sec ? '<button class="btn" data-go="ex">Chọn bài khác</button>' : ''}<button class="btn" data-go="grammar">Xem ngữ pháp</button></div></div>${E.wrong.length ? `<div class="card"><b>Các câu sai</b>${E.wrong.map(q => `<div class="ex1"><div class="small muted">${esc(q.p)}</div><div class="cn"><b>${esc(q.a)}</b></div>${qTr(q)[0] && qTr(q)[0] !== q.a ? `<div class="cn">${esc(qTr(q)[0])}</div>` : ''}${qTr(q)[1] ? `<div>${esc(qTr(q)[1])}</div>` : ''}<div class="small muted">${esc(q.exp)}</div></div>`).join('')}</div>` : ''}`; }
   const q = E.qs[E.i], pg = `<div class="row small muted"><span>Câu ${E.i + 1}/${E.qs.length}</span><span>Đúng ${E.score}</span><span class="sp"></span>${pyBtn(q)}</div><div class="bar"><i style="width:${Math.round(100 * E.i / E.qs.length)}%"></i></div>`, T = s => pyT(s, q), pic = window.ZSCENE && ZSCENE.has(q); /* v104: lựa chọn là tranh; chú thích chỉ hiện sau khi trả lời */
   if (q.k === 'o') {
     const used = E.ord || [], shown = used.map(i => q.tok.find(x => x.i === i));
