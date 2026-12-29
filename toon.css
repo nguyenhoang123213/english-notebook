@@ -301,3 +301,5 @@ html.kp #app{visibility:hidden;max-height:70vh;overflow:hidden}html.kp #app::bef
 /* v126: chừa chỗ cho đồi tuyết ở cuối trang tiếng Trung */
 :root[data-app=zh] #app{padding-bottom:190px!important}
 :root[data-app=en] #app{padding-bottom:200px!important}
+
+@media(max-width:860px){:root[data-app=zh] #app{padding-bottom:138px!important}:root[data-app=en] #app{padding-bottom:150px!important}}
