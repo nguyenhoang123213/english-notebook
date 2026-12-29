@@ -28,7 +28,7 @@ function onlineSay(t) { try { stopSay(); aud = new Audio('https://translate.goog
 function toastZ(m) { let t = document.getElementById('ztoast'); if (!t) { t = document.createElement('div'); t.id = 'ztoast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; t.className = 'on'; clearTimeout(toastZ.t); toastZ.t = setTimeout(() => { t.className = ''; }, 3200); }
 function speakList(items, rate) { /* items: [{t, pitch}] đọc lần lượt, hủy được bằng stopSay */
   if (!tts) return; const my = ++sayTok; try { speechSynthesis.cancel(); if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) { }
-  const q = []; items.forEach(it => chunks(it.t).forEach(c => q.push({ t: c, p: it.pitch })));
+  const q = []; items.forEach(it => (window.NV && NV.ready() ? [it.t] : chunks(it.t)).forEach(c => q.push({ t: c, p: it.pitch })));
   setTimeout(() => { if (my !== sayTok) return; q.forEach(x => { try { speechSynthesis.speak(mk(x.t, rate, x.p)); } catch (e) { } }); }, 90);
 }
 /* v105: đọc hội thoại bằng hai giọng (M nam, F nữ), người đang nói sáng lên. Máy chỉ có một giọng thì đổi độ cao để phân biệt. */
@@ -37,25 +37,25 @@ function dlgVoice(s) { const all = zhVoices().filter(v => !/HK|TW|yue|cantonese/
 const dlgMark = i => { document.querySelectorAll('.dl-a').forEach(x => x.classList.toggle('on', i != null && x.dataset.who === i)); const q = document.querySelector('.dl-q'); if (q) q.classList.toggle('on', i === 'Q'); };
 function dlgPlay(lines, ask, slow) {
   stopSay(); dlgMark(null); const my = sayTok, r = (S.settings.rate || 0.9) * (slow ? 0.7 : 1), it = lines.map(x => ({ t: x.h, s: x.s })).concat(ask ? [{ t: ask, s: 'Q' }] : []);
-  if (S.settings.online || !tts || (!zhVoices().length && S.settings.online !== false && S.settings.autoOnline)) {
+  if (!(window.NV && NV.ready()) && (S.settings.online || !tts || (!zhVoices().length && S.settings.online !== false && S.settings.autoOnline))) {
     const step = i => { if (my !== sayTok) return; if (i >= it.length) { dlgMark(null); return; } const x = it[i]; aud = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&q=' + encodeURIComponent(x.t)); try { aud.preservesPitch = false; } catch (e) { } aud.playbackRate = Math.max(0.55, (r + 0.1) * (x.s === 'M' ? 0.84 : 1.04)); aud.onended = () => setTimeout(step, 350, i + 1); dlgMark(x.s); aud.play().catch(() => { if (my !== sayTok) return; dlgMark(null); toastZ('Không phát được giọng online (mạng chặn hoặc trình duyệt không cho).'); }); };
     step(0); return;
   }
   setTimeout(() => {
     if (my !== sayTok) return; try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) { }
-    dlgPlay.u = it.map((x, i) => { const c = x.s === 'Q' ? { v: zhVoice(), p: 1 } : dlgVoice(x.s), u = mk(x.t, r, c.p); if (c.v) { u.voice = c.v; u.lang = c.v.lang; } u.onstart = () => { if (my === sayTok) dlgMark(x.s); }; u.onend = u.onerror = () => { if (my === sayTok && i === it.length - 1) dlgMark(null); }; return u; });
+    dlgPlay.u = it.map((x, i) => { const c = x.s === 'Q' ? { v: zhVoice(), p: 1 } : dlgVoice(x.s), u = mk(x.t, r, c.p); if (c.v) { u.voice = c.v; u.lang = c.v.lang; } if (x.s !== 'Q') u.nvWho = x.s; u.onstart = () => { if (my === sayTok) dlgMark(x.s); }; u.onend = u.onerror = () => { if (my === sayTok && i === it.length - 1) dlgMark(null); }; return u; });
     dlgPlay.u.forEach(u => { try { speechSynthesis.speak(u); } catch (e) { } });
   }, 120);
 }
-function say(t, r) { if (S.settings.online || (tts && !zhVoices().length && S.settings.online !== false && S.settings.autoOnline)) { onlineSay(t); return; } speakList([{ t }], r); }
+function say(t, r) { if (!(window.NV && NV.ready()) && (S.settings.online || (tts && !zhVoices().length && S.settings.online !== false && S.settings.autoOnline))) { onlineSay(t); return; } speakList([{ t }], r); }
 const stopSay = () => { sayTok++; try { speechSynthesis.cancel(); } catch (e) { } try { if (aud) { aud.pause(); aud = null; } } catch (e) { } };
 function voiceBox() {
   const all = zhVoices().slice().sort((a, b) => vScore(b) - vScore(a)), cur = zhVoice();
   if (!tts) return '<p class="small muted">Trình duyệt này không hỗ trợ đọc giọng.</p>';
   const opts = all.map(v => `<option value="${esc(v.name)}" ${cur && v.name === cur.name ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})${/natural|online|neural/i.test(v.name) ? ' ★' : ''}</option>`).join('');
   const bad = cur && /huihui|kangkang|yaoyao/i.test(cur.name) && !/natural|online/i.test(cur.name);
-  return `<div class="vbox"><div class="row"><label>Giọng đọc <select data-act="voice">${opts || '<option value="">(máy chưa có giọng tiếng Trung)</option>'}</select></label><label>Tốc độ <select data-act="rate">${[0.6, 0.7, 0.8, 0.9, 1, 1.1].map(n => `<option value="${n}" ${n === S.settings.rate ? 'selected' : ''}>${n}x</option>`).join('')}</select></label><button class="btn" data-act="vtest">▶ Nghe thử</button><label class="small"><input type="checkbox" data-act="online" ${S.settings.online ? 'checked' : ''}> Dùng giọng online (Google)</label></div>
-  ${!all.length ? '<p class="small muted" style="margin:8px 0 0">Máy chưa có giọng tiếng Trung. Cách nhanh: bật “Dùng giọng online” (cần mạng), hoặc cài giọng: Windows → Cài đặt → Thời gian &amp; ngôn ngữ → Giọng nói → Thêm giọng → Chinese (Simplified). Dùng Microsoft Edge sẽ có sẵn giọng “Xiaoxiao Online (Natural)” rất tự nhiên.</p>' : bad ? '<p class="small muted" style="margin:8px 0 0">Đang dùng giọng Microsoft cũ (nghe máy móc). Thử chọn giọng có dấu ★ nếu có, hoặc mở bằng Edge để có giọng Natural.</p>' : `<p class="small muted" style="margin:8px 0 0">Có ${all.length} giọng tiếng Trung trên máy; app tự chọn giọng tốt nhất, bạn đổi bằng danh sách trên.</p>`}</div>`;
+  return `<div class="vbox">${window.NV ? NV.box('zh') : ''}<div class="row"><label>${window.NV ? 'Giọng của máy (dự phòng)' : 'Giọng đọc'} <select data-act="voice">${opts || '<option value="">(máy chưa có giọng tiếng Trung)</option>'}</select></label><label>Tốc độ <select data-act="rate">${[0.6, 0.7, 0.8, 0.9, 1, 1.1].map(n => `<option value="${n}" ${n === S.settings.rate ? 'selected' : ''}>${n}x</option>`).join('')}</select></label><button class="btn" data-act="vtest">▶ Nghe thử</button><label class="small"><input type="checkbox" data-act="online" ${S.settings.online ? 'checked' : ''}> Dùng giọng online (Google)</label></div>
+  ${!all.length ? '<p class="small muted" style="margin:8px 0 0">Máy chưa có giọng tiếng Trung. Cách nhanh: bật “Dùng giọng online” (cần mạng), hoặc cài giọng: Windows → Cài đặt → Thời gian &amp; ngôn ngữ → Giọng nói → Thêm giọng → Chinese (Simplified). Dùng Microsoft Edge sẽ có sẵn giọng “Xiaoxiao Online (Natural)” rất tự nhiên.</p>' : window.NV && NV.ready() ? '' : bad ? '<p class="small muted" style="margin:8px 0 0">Đang dùng giọng Microsoft cũ (nghe máy móc). Thử chọn giọng có dấu ★ nếu có, hoặc mở bằng Edge để có giọng Natural.</p>' : `<p class="small muted" style="margin:8px 0 0">Có ${all.length} giọng tiếng Trung trên máy; app tự chọn giọng tốt nhất, bạn đổi bằng danh sách trên.</p>`}</div>`;
 }
 
 /* ---------- dữ liệu ---------- */

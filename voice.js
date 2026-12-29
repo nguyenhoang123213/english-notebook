@@ -14,10 +14,10 @@
   const list = () => speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)).sort((a, c) => voiceScore(c) - voiceScore(a));
   function draw() {
     const vs = list(), cur = pickVoice();
-    p.innerHTML = `<b>🔊 Giọng đọc tiếng Anh</b><div style="margin-top:8px">${vs.length ? `<label class="small">Giọng</label><select id="vsel"><option value="">Tự chọn giọng hay nhất</option>${vs.map(v => `<option value="${esc(v.name)}" ${S.settings.voice === v.name ? 'selected' : ''}>${voiceScore(v) >= 100 ? '★ ' : ''}${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : '<p>Trình duyệt chưa có giọng tiếng Anh. Thử tải lại trang.</p>'}
+    p.innerHTML = `<b>🔊 Giọng đọc tiếng Anh</b><div style="margin-top:8px">${window.NV ? NV.box('en') : ''}${vs.length ? `<label class="small">Giọng của máy (dự phòng)</label><select id="vsel"><option value="">Tự chọn giọng hay nhất</option>${vs.map(v => `<option value="${esc(v.name)}" ${S.settings.voice === v.name ? 'selected' : ''}>${voiceScore(v) >= 100 ? '★ ' : ''}${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : '<p>Trình duyệt chưa có giọng tiếng Anh. Thử tải lại trang.</p>'}
 <label class="small">Tốc độ</label><select id="vrate">${[0.6, 0.75, 0.85, 1, 1.15, 1.3].map(v => `<option value="${v}" ${(+S.settings.rate || 1) === v ? 'selected' : ''}>${v}x</option>`).join('')}</select>
 <div class="vr"><button class="t" id="vtest">▶ Nghe thử</button></div></div>
-<p>Đang dùng: <b>${cur ? esc(cur.name) : 'mặc định'}</b>. ★ là giọng neural, nghe tự nhiên nhất. Danh sách giọng phụ thuộc trình duyệt: <b>Microsoft Edge</b> có nhiều giọng “Natural” hay nhất; Cốc Cốc/Chrome thường chỉ có giọng Windows cơ bản. Giọng riêng cho Nghe chép chọn ngay trong mục Nghe chép.</p>`;
+<p>Giọng của máy: <b>${cur ? esc(cur.name) : 'mặc định'}</b>. ★ là giọng neural, nghe tự nhiên nhất. Danh sách giọng phụ thuộc trình duyệt: <b>Microsoft Edge</b> có nhiều giọng “Natural” hay nhất; Cốc Cốc/Chrome thường chỉ có giọng Windows cơ bản. Giọng riêng cho Nghe chép chọn ngay trong mục Nghe chép.</p>`;
   }
   b.addEventListener('click', () => { p.classList.toggle('on'); if (p.classList.contains('on')) draw(); });
   p.addEventListener('change', e => { if (e.target.id === 'vsel') S.settings.voice = e.target.value; else if (e.target.id === 'vrate') S.settings.rate = +e.target.value; else return; save(); draw(); speak('This is how I sound. Nice to meet you!'); });
