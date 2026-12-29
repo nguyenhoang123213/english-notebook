@@ -1,0 +1,235 @@
+{"format": "len-trinh-pack", "version": 1, "lessons": [{"id": "hsk2-b8", "course": "HSK 2", "no": 8, "title": "你家离公司远吗", "viTitle": "Nhà bạn cách công ty có xa không",
+"vocab": [
+{"h": "教室", "p": "jiàoshì", "m": "Lớp học, phòng học", "pos": "danh từ", "core": 1, "grp": 1, "note": "Lượng từ: 个 · 教室 là căn phòng để học, còn 班 là lớp gồm các học sinh · 在教室里 = ở trong lớp", "ex": {"h": "教室很大，也很干净。", "p": "Jiàoshì hěn dà, yě hěn gānjìng.", "vi": "Lớp học rất to, cũng rất sạch sẽ."}, "xs": [{"h": "我们在教室里学习。", "p": "Wǒmen zài jiàoshì lǐ xuéxí.", "vi": "Chúng tôi học ở trong lớp."}]},
+{"h": "机场", "p": "jīchǎng", "m": "Sân bay", "pos": "danh từ", "core": 1, "grp": 1, "note": "机 trong 飞机 (máy bay) + 场 (bãi, sân) · 去机场接 + người = ra sân bay đón ai", "ex": {"h": "爸爸去机场接我。", "p": "Bàba qù jīchǎng jiē wǒ.", "vi": "Bố ra sân bay đón tôi."}, "xs": [{"h": "你明天要去机场，现在应该准备好行李。", "p": "Nǐ míngtiān yào qù jīchǎng, xiànzài yīnggāi zhǔnbèi hǎo xíngli.", "vi": "Ngày mai bạn phải ra sân bay, bây giờ nên chuẩn bị xong hành lý."}]},
+{"h": "路", "p": "lù", "m": "Đường, đường sá", "pos": "danh từ", "core": 1, "grp": 1, "note": "Lượng từ: 条 tiáo (这条路) · 路上 = trên đường · 在去……的路上 = đang trên đường đến …", "ex": {"h": "虽然这条路很近，但是车很多，不好走。", "p": "Suīrán zhè tiáo lù hěn jìn, dànshì chē hěn duō, bù hǎo zǒu.", "vi": "Tuy con đường này rất gần nhưng nhiều xe, khó đi."}, "xs": [{"h": "我在去机场的路上。", "p": "Wǒ zài qù jīchǎng de lùshang.", "vi": "Tôi đang trên đường ra sân bay."}]},
+{"h": "离", "p": "lí", "m": "Cách (khoảng cách, thời gian)", "pos": "động từ", "core": 1, "grp": 2, "note": "Mẫu: A + 离 + B + 远 / 近 · 离 đứng giữa hai nơi, không đứng cuối câu", "ex": {"h": "我家离学校很远。", "p": "Wǒ jiā lí xuéxiào hěn yuǎn.", "vi": "Nhà tôi cách trường rất xa."}, "xs": [{"h": "离我的生日还有一个多星期呢！", "p": "Lí wǒ de shēngrì hái yǒu yí ge duō xīngqī ne!", "vi": "Còn hơn một tuần nữa mới đến sinh nhật tôi cơ!"}]},
+{"h": "公司", "p": "gōngsī", "m": "Công ty", "pos": "danh từ", "core": 1, "grp": 2, "note": "Lượng từ: 家 (一家公司) hoặc 个 · 去公司 = đến công ty · Đi làm nói chung: 上班", "ex": {"h": "你家离公司远吗？", "p": "Nǐ jiā lí gōngsī yuǎn ma?", "vi": "Nhà bạn cách công ty có xa không?"}, "xs": [{"h": "我丈夫在一家大公司工作。", "p": "Wǒ zhàngfu zài yì jiā dà gōngsī gōngzuò.", "vi": "Chồng tôi làm việc ở một công ty lớn."}]},
+{"h": "远", "p": "yuǎn", "m": "Xa", "pos": "tính từ", "core": 1, "grp": 2, "note": "Đối lập: 近 jìn (gần) · Trước 远 thường có 很, 不, 太: 很远, 不远, 太远了", "ex": {"h": "医院不远，我们走路去吧。", "p": "Yīyuàn bù yuǎn, wǒmen zǒulù qù ba.", "vi": "Bệnh viện không xa, chúng ta đi bộ đến đi."}, "xs": [{"h": "机场太远了，坐出租车去吧。", "p": "Jīchǎng tài yuǎn le, zuò chūzūchē qù ba.", "vi": "Sân bay xa quá, đi taxi đến đi."}]},
+{"h": "公共汽车", "p": "gōnggòng qìchē", "m": "Xe buýt", "pos": "danh từ", "core": 1, "grp": 2, "note": "公共 = công cộng · 汽车 = ô tô · Đi xe buýt = 坐公共汽车 (dùng 坐) · Nói gọn: 公交车", "ex": {"h": "坐公共汽车要一个多小时呢！", "p": "Zuò gōnggòng qìchē yào yí ge duō xiǎoshí ne!", "vi": "Đi xe buýt mất hơn một tiếng cơ!"}, "xs": [{"h": "我每天坐公共汽车去上班。", "p": "Wǒ měi tiān zuò gōnggòng qìchē qù shàngbān.", "vi": "Hằng ngày tôi đi làm bằng xe buýt."}]},
+{"h": "小时", "p": "xiǎoshí", "m": "Tiếng đồng hồ (khoảng thời gian)", "pos": "danh từ", "core": 1, "grp": 2, "note": "一个小时 = một tiếng, 半个小时 = nửa tiếng · Khác 点: 八点 = 8 giờ, 八个小时 = 8 tiếng", "ex": {"h": "我昨天学习了两个小时。", "p": "Wǒ zuótiān xuéxí le liǎng ge xiǎoshí.", "vi": "Hôm qua tôi học hai tiếng."}, "xs": [{"h": "我坐飞机一个半小时就到北京了。", "p": "Wǒ zuò fēijī yí ge bàn xiǎoshí jiù dào Běijīng le.", "vi": "Tôi đi máy bay một tiếng rưỡi là đến Bắc Kinh rồi."}]},
+{"h": "慢", "p": "màn", "m": "Chậm", "pos": "tính từ", "core": 1, "grp": 2, "note": "Đối lập: 快 · 慢走 = đi thong thả nhé (câu tiễn khách)", "ex": {"h": "坐公共汽车太慢了，你怎么不开车？", "p": "Zuò gōnggòng qìchē tài màn le, nǐ zěnme bù kāichē?", "vi": "Đi xe buýt chậm quá, sao bạn không lái xe?"}, "xs": [{"h": "我爷爷走路很慢。", "p": "Wǒ yéye zǒulù hěn màn.", "vi": "Ông tôi đi bộ rất chậm."}]},
+{"h": "快", "p": "kuài", "m": "Nhanh", "pos": "tính từ", "core": 1, "grp": 2, "note": "Đối lập: 慢 · 快 + động từ = mau, nhanh lên: 快进去吧！ (vào mau đi!)", "ex": {"h": "开车也不快，路上车太多了！", "p": "Kāichē yě bú kuài, lùshang chē tài duō le!", "vi": "Lái xe cũng không nhanh, trên đường nhiều xe quá!"}, "xs": [{"h": "坐飞机很快，但是很贵。", "p": "Zuò fēijī hěn kuài, dànshì hěn guì.", "vi": "Đi máy bay rất nhanh nhưng rất đắt."}]},
+{"h": "过", "p": "guò", "m": "Qua, đi qua; đón (lễ, sinh nhật)", "pos": "động từ", "core": 1, "grp": 2, "note": "过生日 = mừng sinh nhật · 过年 = ăn Tết · 给 + người + 过生日 = tổ chức sinh nhật cho ai", "ex": {"h": "今天晚上我们一起吃饭吧，给你过生日。", "p": "Jīntiān wǎnshang wǒmen yìqǐ chī fàn ba, gěi nǐ guò shēngrì.", "vi": "Tối nay chúng ta cùng ăn cơm nhé, mừng sinh nhật bạn."}, "xs": [{"h": "过了这条路就是我的公司。", "p": "Guò le zhè tiáo lù jiù shì wǒ de gōngsī.", "vi": "Qua con đường này là công ty của tôi."}]},
+{"h": "走", "p": "zǒu", "m": "Đi, đi bộ; rời đi", "pos": "động từ", "core": 1, "grp": 2, "note": "走 = bước đi, không có nơi đến theo sau. Muốn nói “đi đến đâu” dùng 去: 去学校 (không nói 走学校) · 我走了 = tôi về đây", "ex": {"h": "离这儿不远有一个中国饭馆，走几分钟就到了。", "p": "Lí zhèr bù yuǎn yǒu yí ge Zhōngguó fànguǎn, zǒu jǐ fēnzhōng jiù dào le.", "vi": "Cách đây không xa có một quán ăn Trung Quốc, đi bộ mấy phút là đến."}, "xs": [{"h": "他已经走了，你给他打电话吧。", "p": "Tā yǐjīng zǒu le, nǐ gěi tā dǎ diànhuà ba.", "vi": "Anh ấy đi rồi, bạn gọi điện cho anh ấy đi."}]},
+{"h": "到", "p": "dào", "m": "Tới, đến nơi", "pos": "động từ", "core": 1, "grp": 2, "note": "到了 = đến nơi rồi · 从 A 到 B = từ A đến B · 去 là đang đi hoặc sẽ đi, 到 là đã tới nơi", "ex": {"h": "你已经到了吗？", "p": "Nǐ yǐjīng dào le ma?", "vi": "Bạn đến nơi chưa?"}, "xs": [{"h": "我二十分钟就到。", "p": "Wǒ èrshí fēnzhōng jiù dào.", "vi": "Hai mươi phút nữa là tôi đến."}]},
+{"h": "干净", "p": "gānjìng", "m": "Sạch, sạch sẽ", "pos": "tính từ", "core": 1, "grp": 3, "note": "Đối lập: 脏 zāng (bẩn) · 不干净 = không sạch", "ex": {"h": "他的房间很干净。", "p": "Tā de fángjiān hěn gānjìng.", "vi": "Phòng của anh ấy rất sạch sẽ."}, "xs": [{"h": "这个饭馆不太干净。", "p": "Zhège fànguǎn bú tài gānjìng.", "vi": "Quán ăn này không sạch lắm."}]},
+{"h": "行李", "p": "xíngli", "m": "Hành lý", "pos": "danh từ", "core": 1, "grp": 3, "note": "Lượng từ: 件 (两件行李) · 李 đọc nhẹ: xíngli", "ex": {"h": "你的行李准备好了吗？", "p": "Nǐ de xíngli zhǔnbèi hǎo le ma?", "vi": "Hành lý của bạn chuẩn bị xong chưa?"}, "xs": [{"h": "我有两件行李。", "p": "Wǒ yǒu liǎng jiàn xíngli.", "vi": "Tôi có hai kiện hành lý."}]},
+{"h": "应该", "p": "yīnggāi", "m": "Nên, phải", "pos": "trợ động từ", "core": 1, "grp": 3, "note": "应该 + động từ · Phủ định: 不应该 (không nên)", "ex": {"h": "你生病了，应该去医院。", "p": "Nǐ shēngbìng le, yīnggāi qù yīyuàn.", "vi": "Bạn ốm rồi, nên đi bệnh viện."}, "xs": [{"h": "你应该多喝水。", "p": "Nǐ yīnggāi duō hē shuǐ.", "vi": "Bạn nên uống nhiều nước."}]},
+{"h": "走路", "p": "zǒulù", "m": "Đi bộ", "pos": "động từ", "core": 1, "grp": 3, "note": "走路去 + nơi = đi bộ đến … (không nói 走路学校) · Chạy bộ là 跑步", "ex": {"h": "他每天走路去学校。", "p": "Tā měi tiān zǒulù qù xuéxiào.", "vi": "Anh ấy mỗi ngày đi bộ tới trường."}, "xs": [{"h": "走路对身体很好。", "p": "Zǒulù duì shēntǐ hěn hǎo.", "vi": "Đi bộ rất tốt cho sức khỏe."}]},
+{"h": "虽然", "p": "suīrán", "m": "Tuy, mặc dù", "pos": "liên từ", "core": 1, "grp": 3, "note": "Đi thành cặp: 虽然……，但是…… = tuy … nhưng …", "ex": {"h": "虽然很累，但是我很高兴。", "p": "Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.", "vi": "Tuy rất mệt nhưng tôi rất vui."}, "xs": [{"h": "虽然他很忙，但是每天都运动。", "p": "Suīrán tā hěn máng, dànshì měi tiān dōu yùndòng.", "vi": "Tuy anh ấy rất bận nhưng ngày nào cũng tập thể thao."}]},
+{"h": "但是", "p": "dànshì", "m": "Nhưng, nhưng mà", "pos": "liên từ", "core": 1, "grp": 3, "note": "Mở đầu vế thứ hai, sau dấu phẩy · Dùng một mình cũng được, không cần 虽然", "ex": {"h": "我想去旅游，但是没有时间。", "p": "Wǒ xiǎng qù lǚyóu, dànshì méiyǒu shíjiān.", "vi": "Tôi muốn đi du lịch nhưng không có thời gian."}, "xs": [{"h": "这件衣服很漂亮，但是太贵了。", "p": "Zhè jiàn yīfu hěn piàoliang, dànshì tài guì le.", "vi": "Bộ quần áo này rất đẹp nhưng đắt quá."}]},
+{"h": "从", "p": "cóng", "m": "Từ (nơi nào, lúc nào)", "pos": "giới từ", "core": 1, "grp": 3, "note": "从……到…… = từ … đến …, dùng cho cả nơi chốn và thời gian", "ex": {"h": "上课的时间是从八点到九点半。", "p": "Shàngkè de shíjiān shì cóng bā diǎn dào jiǔ diǎn bàn.", "vi": "Thời gian học là từ 8 giờ đến 9 rưỡi."}, "xs": [{"h": "从我家到公司要半个小时。", "p": "Cóng wǒ jiā dào gōngsī yào bàn ge xiǎoshí.", "vi": "Từ nhà tôi đến công ty mất nửa tiếng."}]},
+{"h": "进去", "p": "jìnqù", "m": "Đi vào, tiến vào (người nói ở ngoài)", "pos": "động từ", "core": 1, "grp": 3, "note": "Người nói ở ngoài: 进去 · Người nói ở trong: 进来 (vào đây) · Đối lập: 出去, 出来", "ex": {"h": "商店八点开门，现在我们可以进去买东西了。", "p": "Shāngdiàn bā diǎn kāimén, xiànzài wǒmen kěyǐ jìnqù mǎi dōngxi le.", "vi": "Cửa hàng 8 giờ mở cửa, bây giờ chúng ta có thể vào mua đồ rồi."}, "xs": [{"h": "外面很冷，我们快进去吧。", "p": "Wàimiàn hěn lěng, wǒmen kuài jìnqù ba.", "vi": "Bên ngoài lạnh lắm, chúng ta mau vào đi."}]},
+{"h": "商店", "p": "shāngdiàn", "m": "Cửa hàng", "pos": "danh từ", "core": 1, "grp": 3, "note": "Lượng từ: 家 hoặc 个 · 商店开门 = cửa hàng mở cửa · Siêu thị là 超市", "ex": {"h": "她在商店买了很多东西。", "p": "Tā zài shāngdiàn mǎi le hěn duō dōngxi.", "vi": "Cô ấy đã mua rất nhiều đồ ở cửa hàng."}, "xs": [{"h": "这家商店几点开门？", "p": "Zhè jiā shāngdiàn jǐ diǎn kāimén?", "vi": "Cửa hàng này mấy giờ mở cửa?"}]},
+{"h": "近", "p": "jìn", "m": "Gần", "pos": "tính từ", "core": 0, "grp": 4, "note": "Đối lập: 远 · 离……很近 = cách … rất gần", "ex": {"h": "我家离公司很近。", "p": "Wǒ jiā lí gōngsī hěn jìn.", "vi": "Nhà tôi rất gần công ty."}, "xs": [{"h": "超市很近，走路五分钟就到。", "p": "Chāoshì hěn jìn, zǒulù wǔ fēnzhōng jiù dào.", "vi": "Siêu thị rất gần, đi bộ năm phút là tới."}]},
+{"h": "公里", "p": "gōnglǐ", "m": "Ki-lô-mét (km)", "pos": "lượng từ", "core": 0, "grp": 4, "note": "Đứng ngay sau số: 五公里 · Đừng nhầm với 公斤 (kg)", "ex": {"h": "学校离机场有二十多公里。", "p": "Xuéxiào lí jīchǎng yǒu èrshí duō gōnglǐ.", "vi": "Trường cách sân bay hơn hai mươi ki-lô-mét."}, "xs": [{"h": "他每天早上跑五公里。", "p": "Tā měi tiān zǎoshang pǎo wǔ gōnglǐ.", "vi": "Sáng nào anh ấy cũng chạy năm ki-lô-mét."}]},
+{"h": "分钟", "p": "fēnzhōng", "m": "Phút (khoảng thời gian)", "pos": "danh từ", "core": 0, "grp": 4, "note": "Đứng ngay sau số, không có 个: 二十分钟 · Khác 分: 八点二十分 = 8 giờ 20", "ex": {"h": "我等了他二十分钟。", "p": "Wǒ děng le tā èrshí fēnzhōng.", "vi": "Tôi đã đợi anh ấy hai mươi phút."}, "xs": [{"h": "休息十分钟吧。", "p": "Xiūxi shí fēnzhōng ba.", "vi": "Nghỉ mười phút đi."}]},
+{"h": "飞机", "p": "fēijī", "m": "Máy bay", "pos": "danh từ", "core": 0, "grp": 4, "note": "坐飞机 = đi máy bay · 下飞机 = xuống máy bay", "ex": {"h": "我下飞机了。", "p": "Wǒ xià fēijī le.", "vi": "Tôi xuống máy bay rồi."}, "xs": [{"h": "你坐飞机去还是坐火车去？", "p": "Nǐ zuò fēijī qù háishi zuò huǒchē qù?", "vi": "Bạn đi bằng máy bay hay tàu hỏa?"}]},
+{"h": "开车", "p": "kāichē", "m": "Lái xe (ô tô)", "pos": "động từ", "core": 0, "grp": 4, "note": "开车 = tự lái · 坐车 = ngồi xe người khác lái · Xe đạp thì dùng 骑", "ex": {"h": "我爸爸每天开车去公司。", "p": "Wǒ bàba měi tiān kāichē qù gōngsī.", "vi": "Bố tôi hằng ngày lái xe đến công ty."}, "xs": [{"h": "你喝酒了，不能开车。", "p": "Nǐ hē jiǔ le, bù néng kāichē.", "vi": "Bạn uống rượu rồi, không được lái xe."}]}
+],
+"groups": {
+"1": "Nhóm 1 (bài khóa 1–2): 教室 机场 路",
+"2": "Nhóm 2 (bài khóa 3–4): 离 公司 远 公共汽车 小时 慢 快 过 走 到",
+"3": "Nhóm 3 (ghi chú trên lớp): 干净 行李 应该 走路 虽然 但是 从 进去 商店",
+"4": "Mở rộng: 近 公里 分钟 飞机 开车"
+},
+"texts": [
+{"id": "t1", "title": "第一课文：大卫还在教室", "viTitle": "Bài khóa 1: David vẫn đang ở lớp học", "scene": "Ở nhà, hai người hỏi nhau xem David đã về chưa.", "lines": [
+{"s": "A", "h": "大卫回来了吗？", "p": "Dàwèi huílai le ma?", "vi": "David về chưa?"},
+{"s": "B", "h": "没有，他还在教室学习呢。", "p": "Méiyǒu, tā hái zài jiàoshì xuéxí ne.", "vi": "Chưa, cậu ấy vẫn đang học ở lớp."},
+{"s": "A", "h": "已经九点多了，他怎么还在学习？", "p": "Yǐjīng jiǔ diǎn duō le, tā zěnme hái zài xuéxí?", "vi": "Đã hơn 9 giờ rồi, sao cậu ấy vẫn còn học?"},
+{"s": "B", "h": "明天有考试，他说今天要好好准备。", "p": "Míngtiān yǒu kǎoshì, tā shuō jīntiān yào hǎohāo zhǔnbèi.", "vi": "Ngày mai có bài thi, cậu ấy nói hôm nay phải chuẩn bị thật tốt."}
+], "quiz": [
+{"q": "大卫现在在哪儿？", "o": ["在家", "在教室", "在机场"], "a": 1, "exp": "B nói 他还在教室学习呢: cậu ấy vẫn đang học ở lớp. 还在 + nơi = vẫn còn ở đó."},
+{"q": "大卫为什么还在学习？", "o": ["明天有考试", "他起晚了", "老师没下课"], "a": 0, "exp": "明天有考试，他说今天要好好准备: mai thi nên hôm nay phải chuẩn bị kỹ."}
+]},
+{"id": "t2", "title": "第二课文：在去机场的路上", "viTitle": "Bài khóa 2: Trên đường ra sân bay", "scene": "A vừa xuống máy bay, gọi điện hỏi B đang đi đón mình đến đâu rồi.", "lines": [
+{"s": "A", "h": "你现在在哪儿呢？", "p": "Nǐ xiànzài zài nǎr ne?", "vi": "Bây giờ bạn đang ở đâu đấy?"},
+{"s": "B", "h": "在去机场的路上。你已经到了吗？", "p": "Zài qù jīchǎng de lùshang. Nǐ yǐjīng dào le ma?", "vi": "Đang trên đường ra sân bay. Bạn đến rồi à?"},
+{"s": "A", "h": "我下飞机了。你还有多长时间能到这儿？", "p": "Wǒ xià fēijī le. Nǐ hái yǒu duō cháng shíjiān néng dào zhèr?", "vi": "Mình xuống máy bay rồi. Bao lâu nữa bạn mới đến đây được?"},
+{"s": "B", "h": "二十分钟就到。", "p": "Èrshí fēnzhōng jiù dào.", "vi": "Hai mươi phút nữa là đến."}
+], "quiz": [
+{"q": "B 现在在哪儿？", "o": ["在机场", "在飞机上", "在去机场的路上"], "a": 2, "exp": "在去机场的路上 = đang trên đường ra sân bay, tức là chưa tới."},
+{"q": "B 还有多长时间到机场？", "o": ["十二分钟", "二十分钟", "两个小时"], "a": 1, "exp": "二十 = 20. Đảo lại 十二 là 12, hai số này rất dễ nghe nhầm. 就到 = là đến ngay."}
+]},
+{"id": "t3", "title": "第三课文：你家离公司远吗", "viTitle": "Bài khóa 3: Nhà bạn cách công ty có xa không", "scene": "Hai đồng nghiệp nói chuyện về đường đi làm.", "lines": [
+{"s": "A", "h": "你家离公司远吗？", "p": "Nǐ jiā lí gōngsī yuǎn ma?", "vi": "Nhà bạn cách công ty có xa không?"},
+{"s": "B", "h": "很远，坐公共汽车要一个多小时呢！", "p": "Hěn yuǎn, zuò gōnggòng qìchē yào yí ge duō xiǎoshí ne!", "vi": "Rất xa, đi xe buýt mất hơn một tiếng cơ!"},
+{"s": "A", "h": "坐公共汽车太慢了，你怎么不开车？", "p": "Zuò gōnggòng qìchē tài màn le, nǐ zěnme bù kāichē?", "vi": "Đi xe buýt chậm quá, sao bạn không lái xe?"},
+{"s": "B", "h": "开车也不快，路上车太多了！", "p": "Kāichē yě bú kuài, lùshang chē tài duō le!", "vi": "Lái xe cũng không nhanh, trên đường nhiều xe quá!"}
+], "quiz": [
+{"q": "B 坐公共汽车去公司要多长时间？", "o": ["一个多小时", "一个小时", "十一个小时"], "a": 0, "exp": "一个多小时 = hơn một tiếng. 多 đứng giữa 个 và 小时, nghĩa là “hơn”."},
+{"q": "B 为什么不开车？", "o": ["他没有车", "路上车太多，开车也不快", "公司离家很近"], "a": 1, "exp": "开车也不快，路上车太多了: lái xe cũng không nhanh vì đường đông xe."}
+]},
+{"id": "t4", "title": "第四课文：给你过生日", "viTitle": "Bài khóa 4: Mừng sinh nhật bạn", "scene": "Hai người bạn vừa đi vừa bàn chuyện mừng sinh nhật.", "lines": [
+{"s": "A", "h": "今天晚上我们一起吃饭吧，给你过生日。", "p": "Jīntiān wǎnshang wǒmen yìqǐ chī fàn ba, gěi nǐ guò shēngrì.", "vi": "Tối nay chúng ta cùng ăn cơm nhé, mừng sinh nhật bạn."},
+{"s": "B", "h": "今天？离我的生日还有一个多星期呢！", "p": "Jīntiān? Lí wǒ de shēngrì hái yǒu yí ge duō xīngqī ne!", "vi": "Hôm nay á? Còn hơn một tuần nữa mới đến sinh nhật mình cơ!"},
+{"s": "A", "h": "下个星期我要去北京，今天过吧。", "p": "Xià ge xīngqī wǒ yào qù Běijīng, jīntiān guò ba.", "vi": "Tuần sau mình phải đi Bắc Kinh, mừng luôn hôm nay đi."},
+{"s": "B", "h": "好吧，离这儿不远有一个中国饭馆，走几分钟就到了。", "p": "Hǎo ba, lí zhèr bù yuǎn yǒu yí ge Zhōngguó fànguǎn, zǒu jǐ fēnzhōng jiù dào le.", "vi": "Được thôi, cách đây không xa có một quán ăn Trung Quốc, đi bộ mấy phút là đến."}
+], "quiz": [
+{"q": "B 的生日是什么时候？", "o": ["今天", "明天", "一个多星期以后"], "a": 2, "exp": "离我的生日还有一个多星期 = còn hơn một tuần nữa mới tới sinh nhật."},
+{"q": "他们怎么去饭馆？", "o": ["走路", "开车", "坐公共汽车"], "a": 0, "exp": "走几分钟就到了: đi bộ mấy phút là đến. 走 ở đây là đi bộ."}
+]}
+],
+"grammar": [
+{"id": "g1", "title": "还: vẫn, vẫn còn (还没: vẫn chưa)", "formula": "S + 还 + (在) + V + (呢)   ·   S + 还没 + V", "notes": [
+"还 nói một việc hoặc trạng thái vẫn tiếp tục, chưa thay đổi: 他还在教室学习呢 = anh ấy vẫn đang học ở lớp.",
+"Phủ định là 还没 = vẫn chưa: 她还没睡觉. Câu với 还没 không thêm 了 ở cuối: nói 还没吃, không nói 还没吃了.",
+"还 đứng sau chủ ngữ, trước 在 / 没 / động từ.",
+"Hay đi với 呢 ở cuối câu để nhấn mạnh “vẫn đang… đấy”, và với 怎么 để hỏi vẻ ngạc nhiên: 你怎么还没吃饭？ = sao bạn vẫn chưa ăn cơm?",
+"Đừng nhầm với 还可以, 还行 (cũng tạm được) đã học ở buổi 5: ở đó 还 đứng trước tính từ khen vừa phải."],
+"table": {"head": ["Mẫu", "Nghĩa", "Ví dụ"], "rows": [["还在 + V", "vẫn đang làm", "他还在睡觉。 Anh ấy vẫn đang ngủ."], ["还没 + V", "vẫn chưa làm", "他还没起床。 Anh ấy vẫn chưa dậy."], ["已经 + V + 了", "đã làm rồi", "他已经起床了。 Anh ấy dậy rồi."]]},
+"examples": [
+{"h": "十一点了，她还没睡觉。", "p": "Shíyī diǎn le, tā hái méi shuìjiào.", "vi": "11 giờ rồi, cô ấy vẫn chưa ngủ."},
+{"h": "你怎么还没吃饭？", "p": "Nǐ zěnme hái méi chī fàn?", "vi": "Sao bạn vẫn chưa ăn cơm?"},
+{"h": "他还在教室学习呢。", "p": "Tā hái zài jiàoshì xuéxí ne.", "vi": "Anh ấy vẫn đang học ở lớp."}
+]},
+{"id": "g2", "title": "就: thì đã, là đã (sớm, nhanh, suôn sẻ)", "formula": "S + thời gian / thời lượng + 就 + V + (了)", "notes": [
+"就 nhấn mạnh việc xảy ra sớm hơn dự đoán, nhanh chóng hoặc suôn sẻ. Dịch là “đã … rồi”, “là … ngay”.",
+"Thời gian luôn đứng trước 就, động từ đứng sau: 七点半就来 (không nói 就七点半来 với nghĩa này).",
+"Giờ cụ thể + 就 → sớm: 同学们七点半就来教室了 = mới 7 rưỡi mà các bạn đã đến lớp.",
+"Khoảng thời gian + 就 → nhanh: 坐飞机一个半小时就到 = đi máy bay chỉ một tiếng rưỡi là đến.",
+"Việc đã xảy ra thường có 了 ở cuối. Việc sắp xảy ra có thể không cần 了: 二十分钟就到。",
+"Buổi 5 đã học 就 với nghĩa “vậy thì” (那就买这件吧). Phân biệt: trước 就 có mốc thời gian thì là nghĩa “sớm, nhanh”."],
+"table": {"head": ["Trước 就 là", "Ý nhấn mạnh", "Ví dụ"], "rows": [["Giờ cụ thể", "sớm", "他五点就起床了。 5 giờ anh ấy đã dậy rồi."], ["Khoảng thời gian", "nhanh", "五分钟就到。 5 phút là đến."], ["Không có 就", "chỉ kể lại, không nhấn mạnh", "他五点起床。 Anh ấy dậy lúc 5 giờ."]]},
+"examples": [
+{"h": "同学们七点半就来教室了。", "p": "Tóngxuémen qī diǎn bàn jiù lái jiàoshì le.", "vi": "Mới 7 rưỡi các bạn học đã đến lớp rồi."},
+{"h": "我坐飞机一个半小时就到北京了。", "p": "Wǒ zuò fēijī yí ge bàn xiǎoshí jiù dào Běijīng le.", "vi": "Tôi đi máy bay chỉ một tiếng rưỡi là đến Bắc Kinh."},
+{"h": "二十分钟就到。", "p": "Èrshí fēnzhōng jiù dào.", "vi": "Hai mươi phút là đến."}
+]},
+{"id": "g3", "title": "离: cách (khoảng cách và thời gian)", "formula": "A + 离 + B + 远 / 近 / 有 + số + 公里   ·   离 + mốc thời gian + 还有 + thời lượng", "notes": [
+"Khoảng cách nơi chốn: đặt 离 giữa hai nơi, tính từ hoặc con số ở cuối: 我家离学校很远.",
+"Nói con số thì dùng 有: 学校离机场有二十多公里 = trường cách sân bay hơn 20 km.",
+"Khoảng cách thời gian: 离 + mốc sắp tới + 还有 + bao lâu: 离我的生日还有一个多星期 = còn hơn một tuần nữa đến sinh nhật tôi.",
+"Phủ định và hỏi đặt ở tính từ, không đặt ở 离: 不远, 远吗, 远不远. Nói 我家离公司不远, không nói 我家不离公司远.",
+"Khác tiếng Việt: ta hay nói “nhà tôi xa trường”, tiếng Trung không nói 我家很远学校.",
+"离 chỉ nêu khoảng cách. Muốn nói đi từ nơi này đến nơi kia thì dùng 从……到……."],
+"table": {"head": ["A", "离 B", "Phần cuối"], "rows": [["我家", "离学校", "很远。 (rất xa)"], ["学校", "离机场", "有二十多公里。 (hơn 20 km)"], ["(bỏ trống)", "离我的生日", "还有一个多星期呢！ (còn hơn một tuần)"]]},
+"examples": [
+{"h": "我家离学校很远。", "p": "Wǒ jiā lí xuéxiào hěn yuǎn.", "vi": "Nhà tôi cách trường rất xa."},
+{"h": "学校离机场有二十多公里。", "p": "Xuéxiào lí jīchǎng yǒu èrshí duō gōnglǐ.", "vi": "Trường cách sân bay hơn hai mươi ki-lô-mét."},
+{"h": "离考试还有三天。", "p": "Lí kǎoshì hái yǒu sān tiān.", "vi": "Còn ba ngày nữa là thi."}
+]},
+{"id": "g4", "title": "虽然……，但是……: tuy … nhưng …", "formula": "虽然 + sự thật A，但是 + ý trái ngược B", "notes": [
+"Thứ tự giống tiếng Việt “tuy … nhưng …”: vế trước nêu sự thật, vế sau nêu điều trái với dự đoán. Phần muốn nhấn mạnh nằm sau 但是.",
+"Có thể bỏ 虽然, chỉ giữ 但是: 路很近，但是车很多. Không nên chỉ giữ 虽然 mà bỏ 但是.",
+"Hai vế cùng chủ ngữ thì 虽然 đứng trước hay sau chủ ngữ đều được: 虽然他很忙 = 他虽然很忙. 但是 luôn đứng đầu vế sau.",
+"Khác 因为……所以……: 因为 / 所以 nói nguyên nhân và kết quả hợp lẽ; 虽然 / 但是 nói hai điều trái nhau.",
+"Không ghép chéo: không nói 虽然……所以…… hay 因为……但是……."],
+"table": {"head": ["Cặp từ", "Quan hệ", "Ví dụ"], "rows": [["虽然……但是……", "trái ngược", "虽然下雨，但是他去跑步了。 Tuy mưa nhưng anh ấy vẫn đi chạy."], ["因为……所以……", "nguyên nhân, kết quả", "因为下雨，所以他没去跑步。 Vì mưa nên anh ấy không đi chạy."]]},
+"examples": [
+{"h": "虽然这条路很近，但是车很多，不好走。", "p": "Suīrán zhè tiáo lù hěn jìn, dànshì chē hěn duō, bù hǎo zǒu.", "vi": "Tuy con đường này rất gần nhưng nhiều xe, khó đi."},
+{"h": "虽然房间很小，但是很干净。", "p": "Suīrán fángjiān hěn xiǎo, dànshì hěn gānjìng.", "vi": "Tuy căn phòng rất nhỏ nhưng rất sạch."},
+{"h": "他虽然很累，但是还在工作。", "p": "Tā suīrán hěn lèi, dànshì hái zài gōngzuò.", "vi": "Anh ấy tuy rất mệt nhưng vẫn đang làm việc."}
+]},
+{"id": "g5", "title": "从……到……: từ … đến … (nơi chốn và thời gian)", "formula": "从 + thời gian + 到 + thời gian   ·   从 + nơi + 到 + nơi", "notes": [
+"Thời gian: từ lúc nào đến lúc nào. 从八点到九点半 = từ 8 giờ đến 9 rưỡi.",
+"Nơi chốn: từ đâu đến đâu. 从我家到公司 = từ nhà tôi đến công ty.",
+"Cụm 从……到…… đứng trước động từ: 我从八点到十点学习, không nói 我学习从八点到十点.",
+"Muốn nói mất bao lâu thì thêm 要 + thời lượng: 从我家到公司要半个小时.",
+"Khác 离: 从 A 到 B là cả quãng đường đi, theo sau là 要多长时间; A 离 B là khoảng cách, theo sau là 远, 近. Không trộn: không nói 从我家离公司."],
+"table": {"head": ["Dùng cho", "Mẫu", "Ví dụ"], "rows": [["Thời gian", "từ lúc nào đến lúc nào", "从早上到晚上 từ sáng đến tối"], ["Nơi chốn", "từ đâu đến đâu", "从学校到机场 từ trường đến sân bay"], ["Khoảng cách", "dùng 离, không dùng 从", "学校离机场很远 trường cách sân bay rất xa"]]},
+"examples": [
+{"h": "上课的时间是从八点到九点半。", "p": "Shàngkè de shíjiān shì cóng bā diǎn dào jiǔ diǎn bàn.", "vi": "Thời gian học là từ 8 giờ đến 9 rưỡi."},
+{"h": "从我家到公司要一个多小时。", "p": "Cóng wǒ jiā dào gōngsī yào yí ge duō xiǎoshí.", "vi": "Từ nhà tôi đến công ty mất hơn một tiếng."},
+{"h": "他从星期一到星期五都很忙。", "p": "Tā cóng xīngqīyī dào xīngqīwǔ dōu hěn máng.", "vi": "Từ thứ Hai đến thứ Sáu anh ấy đều rất bận."}
+]},
+{"id": "g6", "title": "进去 và 进来: đi vào (nhìn từ chỗ người nói)", "formula": "进 / 出 / 回 + 去 (rời xa người nói)   ·   进 / 出 / 回 + 来 (lại gần người nói)", "notes": [
+"去 và 来 đứng sau động từ để chỉ hướng so với người nói. 去 = ra xa người nói, 来 = về phía người nói.",
+"Người nói ở ngoài cửa bảo “vào đi” → 进去. Người nói ở trong phòng bảo “vào đây” → 进来.",
+"Có nơi chốn thì đặt nơi chốn vào giữa: 进教室去, 回家去. Không nói 进去教室, 回去家.",
+"Sau 进去 có thể thêm việc sẽ làm: 进去买东西 = vào mua đồ.",
+"Giục ai thì thêm 快……吧: 快进去吧！ = vào mau đi!"],
+"table": {"head": ["Động từ", "+ 去 (ra xa)", "+ 来 (lại gần)"], "rows": [["进 vào", "进去 vào trong đó", "进来 vào đây"], ["出 ra", "出去 ra ngoài đó", "出来 ra đây"], ["回 về", "回去 về bên đó", "回来 về đây"]]},
+"examples": [
+{"h": "现在我们可以进去买东西了。", "p": "Xiànzài wǒmen kěyǐ jìnqù mǎi dōngxi le.", "vi": "Bây giờ chúng ta có thể vào mua đồ rồi."},
+{"h": "老师已经进教室去了。", "p": "Lǎoshī yǐjīng jìn jiàoshì qù le.", "vi": "Thầy giáo đã vào lớp rồi (người nói đang ở ngoài)."},
+{"h": "外面很冷，你快进来吧！", "p": "Wàimiàn hěn lěng, nǐ kuài jìnlái ba!", "vi": "Bên ngoài lạnh lắm, bạn mau vào đây đi! (người nói đang ở trong)"}
+]},
+{"id": "g7", "title": "应该 + V: nên làm gì", "formula": "S + (现在) + 应该 / 不应该 + V", "notes": [
+"应该 dùng để khuyên hoặc nói việc cần làm cho đúng: 你应该多喝水 = bạn nên uống nhiều nước.",
+"Đứng trước động từ, sau chủ ngữ và từ chỉ thời gian: 你现在应该准备好行李.",
+"Phủ định: 不应该 = không nên. 不 đứng trước 应该, không nói 应该不去 khi khuyên ai đừng đi.",
+"Hỏi: 应该……吗？ hoặc 应不应该……？",
+"V + 好 = làm xong xuôi, đâu vào đấy: 准备好 = chuẩn bị xong. 应该准备好行李 = nên chuẩn bị xong hành lý.",
+"Khác 要: 要 là “muốn, phải” theo ý định hay sự cần thiết; 应该 là lời khuyên, điều hợp lẽ."],
+"examples": [
+{"h": "你明天要去机场，现在应该准备好行李。", "p": "Nǐ míngtiān yào qù jīchǎng, xiànzài yīnggāi zhǔnbèi hǎo xíngli.", "vi": "Ngày mai bạn phải ra sân bay, bây giờ nên chuẩn bị xong hành lý."},
+{"h": "你感冒了，不应该去游泳。", "p": "Nǐ gǎnmào le, bù yīnggāi qù yóuyǒng.", "vi": "Bạn bị cảm rồi, không nên đi bơi."},
+{"h": "我们应该几点到机场？", "p": "Wǒmen yīnggāi jǐ diǎn dào jīchǎng?", "vi": "Chúng ta nên đến sân bay lúc mấy giờ?"}
+]},
+{"id": "g8", "title": "小时, 点, 分钟 và 多: nói bao lâu, hơn bao nhiêu", "formula": "số + 个 + 小时   ·   số + 分钟   ·   số + 个 + 多 + 小时 / 星期   ·   số chục + 多 + 分钟 / 公里", "notes": [
+"点 là giờ trên đồng hồ (lúc mấy giờ): 八点 = 8 giờ. 小时 là khoảng thời gian (mấy tiếng): 八个小时 = 8 tiếng.",
+"小时 có 个 ở trước: 两个小时. 分钟 không có 个: 十分钟, không nói 十个分钟.",
+"多 = hơn. Số dưới 10 thì 多 đứng sau 个: 一个多小时 = hơn một tiếng (không nói 一多个小时).",
+"Số tròn chục thì 多 đứng ngay sau số: 二十多分钟 = hơn 20 phút, 二十多公里 = hơn 20 km.",
+"Nói giờ thì 多 đứng sau 点: 九点多 = hơn 9 giờ.",
+"Nửa tiếng: 半个小时. Một tiếng rưỡi: 一个半小时.",
+"Hỏi: 几点？ (lúc mấy giờ) khác 多长时间？, 几个小时？ (bao lâu)."],
+"table": {"head": ["Tiếng Trung", "Nghĩa", "Loại"], "rows": [["两点", "2 giờ", "lúc nào"], ["两个小时", "2 tiếng", "bao lâu"], ["一个半小时", "một tiếng rưỡi", "bao lâu"], ["一个多小时", "hơn một tiếng", "bao lâu"], ["二十多分钟", "hơn 20 phút", "bao lâu"], ["九点多", "hơn 9 giờ", "lúc nào"]]},
+"examples": [
+{"h": "坐公共汽车要一个多小时呢！", "p": "Zuò gōnggòng qìchē yào yí ge duō xiǎoshí ne!", "vi": "Đi xe buýt mất hơn một tiếng cơ!"},
+{"h": "已经九点多了，他怎么还在学习？", "p": "Yǐjīng jiǔ diǎn duō le, tā zěnme hái zài xuéxí?", "vi": "Đã hơn 9 giờ rồi, sao cậu ấy vẫn còn học?"},
+{"h": "我每天走路二十多分钟。", "p": "Wǒ měi tiān zǒulù èrshí duō fēnzhōng.", "vi": "Mỗi ngày tôi đi bộ hơn 20 phút."}
+]}
+],
+"sentences": [
+{"h": "我们在教室里学习。", "p": "Wǒmen zài jiàoshì lǐ xuéxí.", "vi": "Chúng tôi học ở trong lớp."},
+{"h": "你明天要去机场，现在应该准备好行李。", "p": "Nǐ míngtiān yào qù jīchǎng, xiànzài yīnggāi zhǔnbèi hǎo xíngli.", "vi": "Ngày mai bạn phải ra sân bay, bây giờ nên chuẩn bị xong hành lý."},
+{"h": "他考试考得很好。", "p": "Tā kǎoshì kǎo de hěn hǎo.", "vi": "Anh ấy làm bài thi rất tốt."},
+{"h": "他考试以后就去吃饭了，现在不在教室。", "p": "Tā kǎoshì yǐhòu jiù qù chī fàn le, xiànzài bú zài jiàoshì.", "vi": "Anh ấy thi xong thì đi ăn cơm rồi, bây giờ không ở trong lớp."},
+{"h": "他每天走路去学校。", "p": "Tā měi tiān zǒulù qù xuéxiào.", "vi": "Anh ấy mỗi ngày đi bộ tới trường."},
+{"h": "虽然这条路很近，但是车很多，不好走。", "p": "Suīrán zhè tiáo lù hěn jìn, dànshì chē hěn duō, bù hǎo zǒu.", "vi": "Tuy con đường này rất gần nhưng nhiều xe, khó đi."},
+{"h": "商店八点开门，现在我们可以进去买东西了。", "p": "Shāngdiàn bā diǎn kāimén, xiànzài wǒmen kěyǐ jìnqù mǎi dōngxi le.", "vi": "Cửa hàng 8 giờ mở cửa, bây giờ chúng ta có thể vào mua đồ rồi."},
+{"h": "我每天没有很多时间做饭。", "p": "Wǒ měi tiān méiyǒu hěn duō shíjiān zuò fàn.", "vi": "Mỗi ngày tôi không có nhiều thời gian nấu ăn."},
+{"h": "上课的时间是从八点到九点半。", "p": "Shàngkè de shíjiān shì cóng bā diǎn dào jiǔ diǎn bàn.", "vi": "Thời gian học là từ 8 giờ đến 9 rưỡi."}
+],
+"exercises": [
+{"t": "mcq", "q": "十一点了，她____没睡觉。", "o": ["还", "就", "也"], "a": 0, "exp": "还没 + động từ = vẫn chưa. Đã 11 giờ mà chưa ngủ. (Ngữ pháp 1)", "w": ["", "就 nhấn mạnh việc xảy ra sớm, không đi với 没 ở đây.", "也 = cũng, phải có người khác cũng chưa ngủ được nhắc trước đó."], "x": ["十一点了，她还没睡觉。", "Shíyī diǎn le, tā hái méi shuìjiào.", "11 giờ rồi, cô ấy vẫn chưa ngủ."]},
+{"t": "mcq", "q": "A：大卫回来了吗？ B：没有，他____教室学习呢。", "o": ["还在", "已经", "离"], "a": 0, "exp": "还在 + nơi + động từ + 呢 = vẫn đang làm gì ở đâu. (Ngữ pháp 1)", "w": ["", "已经 = đã, cần 了 ở cuối và thiếu 在 trước nơi chốn.", "离 = cách, dùng để nói khoảng cách."], "x": ["A：大卫回来了吗？ B：没有，他还在教室学习呢。", "A: Dàwèi huílai le ma? B: Méiyǒu, tā hái zài jiàoshì xuéxí ne.", "A: David về chưa? B: Chưa, cậu ấy vẫn đang học ở lớp."]},
+{"t": "mcq", "q": "Câu nào ĐÚNG?", "o": ["他还没起床。", "他没还起床。", "他还没起床了。"], "a": 0, "exp": "还 đứng trước 没, và câu với 还没 không thêm 了. (Ngữ pháp 1)", "w": ["", "Sai trật tự: 还 phải đứng trước 没.", "Thừa 了: việc chưa xảy ra thì không dùng 了 ở cuối."], "x": ["他还没起床。", "Tā hái méi qǐchuáng.", "Anh ấy vẫn chưa dậy."]},
+{"t": "mcq", "q": "同学们七点半____来教室了。", "o": ["就", "还", "从"], "a": 0, "exp": "Giờ cụ thể + 就 + động từ + 了: nhấn mạnh đến sớm. (Ngữ pháp 2)", "w": ["", "还 = vẫn còn, không diễn tả ý sớm.", "从 = từ, phải đứng trước thời gian: 从七点半."], "x": ["同学们七点半就来教室了。", "Tóngxuémen qī diǎn bàn jiù lái jiàoshì le.", "Mới 7 rưỡi các bạn học đã đến lớp rồi."]},
+{"t": "mcq", "q": "超市很近，走五分钟____到了。", "o": ["就", "都", "还"], "a": 0, "exp": "Khoảng thời gian ngắn + 就到 = chừng ấy là đến ngay, ý nhanh. (Ngữ pháp 2)", "w": ["", "都 = đều, dùng khi nói về nhiều người, nhiều vật.", "还 = vẫn, còn: trái với ý đã đến."], "x": ["超市很近，走五分钟就到了。", "Chāoshì hěn jìn, zǒu wǔ fēnzhōng jiù dào le.", "Siêu thị rất gần, đi bộ năm phút là đến."]},
+{"t": "mcq", "q": "Câu nào có ý “dậy SỚM”?", "o": ["他五点就起床了。", "他五点还没起床。", "他五点在睡觉。"], "a": 0, "exp": "五点就……了 = mới 5 giờ đã…. 就 sau giờ cụ thể mang ý sớm. (Ngữ pháp 2)", "w": ["", "Nghĩa là: 5 giờ anh ấy vẫn chưa dậy.", "Nghĩa là: lúc 5 giờ anh ấy đang ngủ."], "x": ["他五点就起床了。", "Tā wǔ diǎn jiù qǐchuáng le.", "Mới 5 giờ anh ấy đã dậy rồi."]},
+{"t": "mcq", "q": "你家____公司远吗？", "o": ["离", "从", "到"], "a": 0, "exp": "A 离 B 远吗？ = A cách B có xa không? (Ngữ pháp 3)", "w": ["", "从 phải đi với 到: 从你家到公司.", "到 = đến. Không có 从 thì không nói khoảng cách được."], "x": ["你家离公司远吗？", "Nǐ jiā lí gōngsī yuǎn ma?", "Nhà bạn cách công ty có xa không?"]},
+{"t": "mcq", "q": "____我的生日还有一个多星期呢！", "o": ["离", "从", "就"], "a": 0, "exp": "离 + mốc sắp tới + 还有 + bao lâu = còn … nữa thì đến …. (Ngữ pháp 3)", "w": ["", "从 = từ, cần 到 ở phía sau.", "就 đứng trước động từ, không mở đầu câu này."], "x": ["离我的生日还有一个多星期呢！", "Lí wǒ de shēngrì hái yǒu yí ge duō xīngqī ne!", "Còn hơn một tuần nữa mới đến sinh nhật tôi cơ!"]},
+{"t": "mcq", "q": "Câu nào ĐÚNG?", "o": ["我家离学校不远。", "我家不离学校远。", "我家很远学校。"], "a": 0, "exp": "Phủ định đặt ở tính từ: 离学校 + 不远. (Ngữ pháp 3)", "w": ["", "不 phải đứng trước 远, không đứng trước 离.", "Thiếu 离. Không dịch thẳng “nhà tôi xa trường” sang tiếng Trung."], "x": ["我家离学校不远。", "Wǒ jiā lí xuéxiào bù yuǎn.", "Nhà tôi cách trường không xa."]},
+{"t": "mcq", "q": "学校离机场____二十多公里。", "o": ["有", "是", "在"], "a": 0, "exp": "Nói khoảng cách bằng con số: A 离 B 有 + số + 公里. (Ngữ pháp 3)", "w": ["", "Mẫu 离 dùng 有 trước con số, không dùng 是.", "在 = ở, theo sau phải là nơi chốn."], "x": ["学校离机场有二十多公里。", "Xuéxiào lí jīchǎng yǒu èrshí duō gōnglǐ.", "Trường cách sân bay hơn hai mươi ki-lô-mét."]},
+{"t": "mcq", "q": "____这条路很近，但是车很多。", "o": ["虽然", "因为", "所以"], "a": 0, "exp": "Vế sau có 但是 (nhưng) thì vế trước là 虽然 (tuy). (Ngữ pháp 4)", "w": ["", "因为 đi với 所以, không đi với 但是.", "所以 mở đầu vế kết quả, không đứng ở đầu câu này."], "x": ["虽然这条路很近，但是车很多。", "Suīrán zhè tiáo lù hěn jìn, dànshì chē hěn duō.", "Tuy con đường này rất gần nhưng nhiều xe."]},
+{"t": "mcq", "q": "虽然他感冒了，____还在工作。", "o": ["但是", "所以", "因为"], "a": 0, "exp": "Bị cảm mà vẫn làm việc là hai điều trái nhau → 虽然……但是……. (Ngữ pháp 4)", "w": ["", "所以 chỉ kết quả hợp lẽ. Bị cảm nên phải nghỉ mới hợp với 所以.", "因为 nêu lý do, không ghép cặp với 虽然."], "x": ["虽然他感冒了，但是还在工作。", "Suīrán tā gǎnmào le, dànshì hái zài gōngzuò.", "Tuy anh ấy bị cảm nhưng vẫn đang làm việc."]},
+{"t": "mcq", "q": "因为路上车太多，____我不开车。", "o": ["所以", "但是", "虽然"], "a": 0, "exp": "Đông xe là nguyên nhân, không lái xe là kết quả hợp lẽ → 因为……所以……. (Ngữ pháp 4)", "w": ["", "但是 chỉ dùng khi hai vế trái nhau.", "虽然 đứng ở vế đầu và đi với 但是."], "x": ["因为路上车太多，所以我不开车。", "Yīnwèi lùshang chē tài duō, suǒyǐ wǒ bù kāichē.", "Vì trên đường nhiều xe quá nên tôi không lái xe."]},
+{"t": "mcq", "q": "我每天____八点到十点学习汉语。", "o": ["从", "离", "在"], "a": 0, "exp": "从 + giờ + 到 + giờ = từ … đến …. (Ngữ pháp 5)", "w": ["", "离 nói khoảng cách hoặc còn bao lâu, không ghép với 到.", "在 không ghép với 到 để nói khoảng thời gian."], "x": ["我每天从八点到十点学习汉语。", "Wǒ měi tiān cóng bā diǎn dào shí diǎn xuéxí Hànyǔ.", "Mỗi ngày tôi học tiếng Trung từ 8 giờ đến 10 giờ."]},
+{"t": "mcq", "q": "从我家____公司要半个小时。", "o": ["到", "离", "去"], "a": 0, "exp": "从 A 到 B 要 + bao lâu = từ A đến B mất bao lâu. (Ngữ pháp 5)", "w": ["", "离 không dùng chung với 从.", "Cặp với 从 là 到."], "x": ["从我家到公司要半个小时。", "Cóng wǒ jiā dào gōngsī yào bàn ge xiǎoshí.", "Từ nhà tôi đến công ty mất nửa tiếng."]},
+{"t": "mcq", "q": "机场____我家很远，____我家到机场要两个小时。", "o": ["离……从", "从……离", "离……离"], "a": 0, "exp": "Có 很远 → 离. Có 到 và 要两个小时 → 从……到……. (Ngữ pháp 3, 5)", "w": ["", "Đảo ngược: 从 không đi với 很远, 离 không đi với 到.", "Chỗ thứ hai có 到 nên phải là 从."], "x": ["机场离我家很远，从我家到机场要两个小时。", "Jīchǎng lí wǒ jiā hěn yuǎn, cóng wǒ jiā dào jīchǎng yào liǎng ge xiǎoshí.", "Sân bay cách nhà tôi rất xa, từ nhà tôi đến sân bay mất hai tiếng."]},
+{"t": "mcq", "q": "Bạn và bạn mình đang đứng ngoài cửa hàng, muốn vào. Nói câu nào?", "o": ["我们进去吧。", "我们进来吧。", "我们出去吧。"], "a": 0, "exp": "Người nói đang ở ngoài, đi vào là rời chỗ đang đứng → 进去. (Ngữ pháp 6)", "w": ["", "进来 dùng khi người nói đã ở bên trong.", "出去 = đi ra ngoài, ngược hướng."], "x": ["我们进去吧。", "Wǒmen jìnqù ba.", "Chúng ta vào đi."]},
+{"t": "mcq", "q": "Bạn đang ở trong nhà, có khách đứng ngoài cửa. Nói câu nào?", "o": ["请进来吧！", "请进去吧！", "请出去吧！"], "a": 0, "exp": "Người nói ở bên trong, khách đi về phía mình → 进来. (Ngữ pháp 6)", "w": ["", "进去 dùng khi người nói ở bên ngoài.", "出去 là bảo khách đi ra."], "x": ["请进来吧！", "Qǐng jìnlái ba!", "Mời vào!"]},
+{"t": "mcq", "q": "Câu nào ĐÚNG?", "o": ["老师进教室去了。", "老师进去教室了。", "老师去进教室了。"], "a": 0, "exp": "Nơi chốn nằm giữa 进 và 去: 进 + 教室 + 去. (Ngữ pháp 6)", "w": ["", "教室 phải chen vào giữa 进 và 去.", "去 phải đứng sau 进教室 để chỉ hướng."], "x": ["老师进教室去了。", "Lǎoshī jìn jiàoshì qù le.", "Thầy giáo vào lớp rồi."]},
+{"t": "mcq", "q": "你明天要去机场，现在____准备好行李。", "o": ["应该", "已经", "虽然"], "a": 0, "exp": "应该 + động từ = nên làm gì, lời khuyên. (Ngữ pháp 7)", "w": ["", "已经 = đã, cần 了 ở cuối: 已经准备好行李了.", "虽然 = tuy, cần vế 但是 theo sau."], "x": ["你明天要去机场，现在应该准备好行李。", "Nǐ míngtiān yào qù jīchǎng, xiànzài yīnggāi zhǔnbèi hǎo xíngli.", "Ngày mai bạn phải ra sân bay, bây giờ nên chuẩn bị xong hành lý."]},
+{"t": "mcq", "q": "你感冒了，____去游泳。", "o": ["不应该", "应该", "就应该"], "a": 0, "exp": "Bị cảm thì không nên đi bơi. Phủ định: 不 + 应该. (Ngữ pháp 7)", "w": ["", "应该 = nên, trái với lẽ thường khi đang bị cảm.", "就应该 = đúng ra là phải, cũng khuyên đi bơi."], "x": ["你感冒了，不应该去游泳。", "Nǐ gǎnmào le, bù yīnggāi qù yóuyǒng.", "Bạn bị cảm rồi, không nên đi bơi."]},
+{"t": "mcq", "q": "坐公共汽车要一个多____。", "o": ["小时", "点", "分钟"], "a": 0, "exp": "一个多小时 = hơn một tiếng. 小时 đi với 个. (Ngữ pháp 8)", "w": ["", "点 là giờ trên đồng hồ, không có 个 ở trước.", "分钟 không đi với 个."], "x": ["坐公共汽车要一个多小时。", "Zuò gōnggòng qìchē yào yí ge duō xiǎoshí.", "Đi xe buýt mất hơn một tiếng."]},
+{"t": "mcq", "q": "Câu nào nói “tôi đợi hai TIẾNG”?", "o": ["我等了两个小时。", "我两点等你。", "我等了两分钟。"], "a": 0, "exp": "小时 = tiếng, khoảng thời gian. Đứng sau động từ. (Ngữ pháp 8)", "w": ["", "两点 = 2 giờ. Câu này nghĩa là: 2 giờ tôi đợi bạn.", "两分钟 = hai phút."], "x": ["我等了两个小时。", "Wǒ děng le liǎng ge xiǎoshí.", "Tôi đã đợi hai tiếng."]},
+{"t": "mcq", "q": "从学校到超市要____。", "o": ["二十多分钟", "二十分钟多", "二十个分钟"], "a": 0, "exp": "Số tròn chục + 多 + 分钟 = hơn 20 phút. (Ngữ pháp 8)", "w": ["", "多 phải đứng ngay sau 二十, trước 分钟.", "分钟 không dùng 个."], "x": ["从学校到超市要二十多分钟。", "Cóng xuéxiào dào chāoshì yào èrshí duō fēnzhōng.", "Từ trường đến siêu thị mất hơn 20 phút."]},
+{"t": "mcq", "q": "我每天____公共汽车去上班。", "o": ["坐", "开", "骑"], "a": 0, "exp": "Đi xe buýt là ngồi xe người khác lái → 坐. (Bài khóa 3)", "w": ["", "开 = lái. Chỉ tài xế mới 开公共汽车.", "骑 dùng cho xe đạp, xe máy."], "x": ["我每天坐公共汽车去上班。", "Wǒ měi tiān zuò gōnggòng qìchē qù shàngbān.", "Hằng ngày tôi đi làm bằng xe buýt."]},
+{"t": "mcq", "q": "今天晚上我们一起吃饭，给你____生日。", "o": ["过", "走", "到"], "a": 0, "exp": "过生日 = mừng sinh nhật. 给 + người + 过生日. (Bài khóa 4)", "w": ["", "走 = đi, không đi với 生日.", "到 = đến nơi, không đi với 生日 theo nghĩa này."], "x": ["今天晚上我们一起吃饭，给你过生日。", "Jīntiān wǎnshang wǒmen yìqǐ chī fàn, gěi nǐ guò shēngrì.", "Tối nay chúng ta cùng ăn cơm, mừng sinh nhật bạn."]},
+{"t": "mcq", "q": "A：你现在在哪儿呢？ B：在去机场的____。", "o": ["路上", "教室", "公司"], "a": 0, "exp": "在去 + nơi + 的路上 = đang trên đường đến …. (Bài khóa 2)", "w": ["", "教室 là lớp học, không ghép được với 去机场的.", "公司 là công ty, không ghép được với 去机场的."], "x": ["A：你现在在哪儿呢？ B：在去机场的路上。", "A: Nǐ xiànzài zài nǎr ne? B: Zài qù jīchǎng de lùshang.", "A: Bây giờ bạn đang ở đâu? B: Đang trên đường ra sân bay."]},
+{"t": "mcq", "q": "这个房间虽然不大，但是很____。", "o": ["干净", "行李", "走路"], "a": 0, "exp": "很 + tính từ. 干净 = sạch sẽ. (Từ vựng)", "w": ["", "行李 = hành lý, là danh từ nên không đứng sau 很.", "走路 = đi bộ, là động từ nên không hợp ở đây."], "x": ["这个房间虽然不大，但是很干净。", "Zhège fángjiān suīrán bú dà, dànshì hěn gānjìng.", "Căn phòng này tuy không to nhưng rất sạch."]},
+{"t": "order", "p": "Tā hái zài jiàoshì xuéxí ne.", "vi": "Anh ấy vẫn đang học ở lớp.", "tok": ["他", "还", "在", "教室", "学习", "呢"], "exp": "还 đứng trước 在 + nơi chốn, động từ ở sau, 呢 kết câu."},
+{"t": "order", "p": "Nǐ zěnme hái méi chī fàn?", "vi": "Sao bạn vẫn chưa ăn cơm?", "tok": ["你", "怎么", "还", "没", "吃饭"], "exp": "怎么 + 还没 + động từ: hỏi với vẻ ngạc nhiên vì vẫn chưa làm.", "alt": ["怎么你还没吃饭"]},
+{"t": "order", "p": "Tóngxuémen qī diǎn bàn jiù lái jiàoshì le.", "vi": "Mới 7 rưỡi các bạn học đã đến lớp rồi.", "tok": ["同学们", "七点半", "就", "来", "教室", "了"], "exp": "Giờ đứng trước 就, động từ đứng sau 就.", "alt": ["七点半同学们就来教室了"]},
+{"t": "order", "p": "Wǒ zuò fēijī yí ge bàn xiǎoshí jiù dào Běijīng le.", "vi": "Tôi đi máy bay chỉ một tiếng rưỡi là đến Bắc Kinh.", "tok": ["我", "坐飞机", "一个半", "小时", "就", "到", "北京", "了"], "exp": "Phương tiện + thời lượng + 就 + 到 + nơi + 了."},
+{"t": "order", "p": "Nǐ jiā lí gōngsī yuǎn ma?", "vi": "Nhà bạn cách công ty có xa không?", "tok": ["你家", "离", "公司", "远", "吗"], "exp": "A + 离 + B + 远 + 吗."},
+{"t": "order", "p": "Lí wǒ de shēngrì hái yǒu yí ge duō xīngqī.", "vi": "Còn hơn một tuần nữa mới đến sinh nhật tôi.", "tok": ["离", "我的", "生日", "还有", "一个多", "星期"], "exp": "离 + mốc thời gian + 还有 + bao lâu. 多 đứng sau 个."},
+{"t": "order", "p": "Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.", "vi": "Tuy rất mệt nhưng tôi rất vui.", "tok": ["虽然", "很累，", "但是", "我", "很高兴"], "exp": "虽然 mở đầu vế một, 但是 mở đầu vế hai, trước chủ ngữ 我."},
+{"t": "order", "p": "Shàngkè de shíjiān shì cóng bā diǎn dào jiǔ diǎn bàn.", "vi": "Thời gian học là từ 8 giờ đến 9 rưỡi.", "tok": ["上课的", "时间", "是", "从", "八点", "到", "九点半"], "exp": "从 + giờ bắt đầu + 到 + giờ kết thúc."},
+{"t": "order", "p": "Cóng wǒ jiā dào xuéxiào yào bàn ge xiǎoshí.", "vi": "Từ nhà tôi đến trường mất nửa tiếng.", "tok": ["从", "我家", "到", "学校", "要", "半个", "小时"], "exp": "从 A 到 B + 要 + thời lượng. Nửa tiếng = 半个小时."},
+{"t": "order", "p": "Xiànzài wǒmen kěyǐ jìnqù mǎi dōngxi le.", "vi": "Bây giờ chúng ta có thể vào mua đồ rồi.", "tok": ["现在", "我们", "可以", "进去", "买东西", "了"], "exp": "可以 + 进去 + việc sẽ làm. 了 cuối câu: tình hình đã thay đổi.", "alt": ["我们现在可以进去买东西了"]},
+{"t": "order", "p": "Wàimiàn hěn lěng, nǐ kuài jìnlái ba.", "vi": "Bên ngoài lạnh lắm, bạn mau vào đây đi.", "tok": ["外面", "很冷，", "你", "快", "进来", "吧"], "exp": "快 + động từ + 吧 = giục ai mau làm gì. Người nói ở trong nên dùng 进来."},
+{"t": "order", "p": "Xiànzài nǐ yīnggāi zhǔnbèi hǎo xíngli.", "vi": "Bây giờ bạn nên chuẩn bị xong hành lý.", "tok": ["现在", "你", "应该", "准备好", "行李"], "exp": "Thời gian + chủ ngữ + 应该 + động từ + 好 + tân ngữ.", "alt": ["你现在应该准备好行李"]},
+{"t": "order", "p": "Zuò gōnggòng qìchē yào yí ge duō xiǎoshí ne.", "vi": "Đi xe buýt mất hơn một tiếng cơ.", "tok": ["坐", "公共汽车", "要", "一个多", "小时", "呢"], "exp": "要 + thời lượng = mất bao lâu. 呢 nhấn mạnh là lâu."},
+{"t": "order", "p": "Wǒ zài qù jīchǎng de lùshang.", "vi": "Tôi đang trên đường ra sân bay.", "tok": ["我", "在", "去", "机场", "的", "路上"], "exp": "在 + 去 + nơi + 的 + 路上."}
+],
+"homework": [
+"Viết từ mới, mỗi từ ít nhất 3 lần (chụp hình gửi)",
+"Đọc lại 4 đoạn văn (第一～第四课文), nhớ che pinyin và quay phim"
+]}]}

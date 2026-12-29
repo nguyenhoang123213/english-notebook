@@ -565,4 +565,88 @@ M* 那来一碗鸡肉面条吧。|Vậy cho một bát mì gà đi.
 - 牛肉面|Mì bò|Hôm nay 没有牛肉了 (hết thịt bò).
 - 米饭|Cơm|Trong bài không nhắc đến cơm.
 ! 来 + món = gọi món. Món đầu tiên đã hết, 那来……吧 (vậy cho…) mới là món anh ấy chọn.
+
+# hsk2-b8
+F 大卫，你现在在哪儿呢？|David, bây giờ bạn đang ở đâu đấy?
+M* 我还在教室呢，明天有考试。|Mình vẫn đang ở lớp, mai có bài thi.
+F 已经九点多了，快回来吧。|Đã hơn 9 giờ rồi, mau về đi.
+? 男的在哪儿？|Người nam đang ở đâu?
+= 教室|Lớp học
+- 家|Ở nhà|Người nữ bảo 快回来吧 (mau về đi), tức là anh ấy chưa về nhà.
+- 公司|Công ty|Trong bài không nhắc đến công ty.
+! 还在 + nơi + 呢 = vẫn đang ở đâu đó. 我还在教室呢 là câu trả lời thẳng cho 在哪儿.
+
+M 你到机场了吗？|Bạn đến sân bay chưa?
+F 还没，我还在路上，车太多了。|Chưa, mình vẫn đang trên đường, nhiều xe quá.
+M 还要多长时间？|Còn bao lâu nữa?
+F* 二十分钟就到。|Hai mươi phút nữa là đến.
+? 女的还有多长时间到机场？|Bao lâu nữa người nữ đến sân bay?
+= 二十分钟|20 phút
+- 十二分钟|12 phút|十二 là 12. Người nữ nói 二十 (20).
+- 两个小时|2 tiếng|Người nữ nói 分钟 (phút), không nói 小时 (tiếng).
+! Số đứng trước 就到 là thời gian còn lại: 二十分钟就到. Chú ý 二十 (20) và 十二 (12) đảo nhau.
+
+F 你家离公司远吗？|Nhà anh cách công ty có xa không?
+M* 不远，我每天走路去上班。|Không xa, ngày nào tôi cũng đi bộ đi làm.
+F 真好！我坐公共汽车要一个多小时呢。|Thích thật! Tôi đi xe buýt mất hơn một tiếng cơ.
+? 男的怎么去上班？|Người nam đi làm bằng gì?
+= 走路|Đi bộ
+- 坐公共汽车|Đi xe buýt|Đây là cách người nữ đi làm.
+- 开车|Lái xe|Trong bài không ai nói lái xe.
+! Câu hỏi hỏi 男的 (người nam): 我每天走路去上班. Bẫy là 坐公共汽车, đó là lời người nữ.
+
+M 今天天气很好，我们去公园吧。|Hôm nay thời tiết đẹp, chúng ta đi công viên đi.
+F* 虽然我很想去，但是明天有考试，要准备。|Tuy mình rất muốn đi nhưng mai có bài thi, phải chuẩn bị.
+M 好吧，那我们下个星期去。|Thôi được, vậy tuần sau chúng ta đi.
+? 女的今天为什么不去公园？|Vì sao hôm nay người nữ không đi công viên?
+= 要准备考试|Phải chuẩn bị thi
+- 不想去|Không muốn đi|Cô ấy nói 我很想去 (rất muốn đi).
+- 天气不好|Thời tiết xấu|Người nam nói 天气很好 (thời tiết đẹp).
+! Ý chính nằm sau 但是: 明天有考试，要准备. Nghe thấy 虽然 thì hãy chờ vế 但是.
+
+F 这家商店几点开门？|Cửa hàng này mấy giờ mở cửa?
+M* 从早上九点到晚上八点。|Từ 9 giờ sáng đến 8 giờ tối.
+F 现在八点半，我们还不能进去。|Bây giờ 8 rưỡi, chúng ta vẫn chưa vào được.
+? 商店什么时候开门？|Cửa hàng mở cửa lúc nào?
+= 早上九点|9 giờ sáng
+- 早上八点半|8 rưỡi sáng|八点半 là giờ hiện tại.
+- 晚上八点|8 giờ tối|晚上八点 là giờ đóng cửa, đứng sau 到.
+! 从 + giờ mở + 到 + giờ đóng. Giờ mở cửa là số đứng ngay sau 从: 早上九点.
+
+M 今天晚上一起吃饭吧，给你过生日。|Tối nay cùng ăn cơm nhé, mừng sinh nhật bạn.
+F* 今天？离我的生日还有三天呢！|Hôm nay á? Còn ba ngày nữa mới đến sinh nhật mình cơ!
+M 我明天要去上海，今天过吧。|Mai mình phải đi Thượng Hải, mừng hôm nay đi.
+F 好吧，谢谢你！|Được thôi, cảm ơn bạn!
+? 女的的生日是什么时候？|Sinh nhật người nữ là khi nào?
+= 三天以后|Ba ngày nữa
+- 今天|Hôm nay|Hôm nay chỉ là ngày tổ chức sớm.
+- 明天|Ngày mai|Ngày mai là ngày người nam đi Thượng Hải.
+! 离 + mốc + 还有 + bao lâu: 离我的生日还有三天 = còn ba ngày nữa mới tới sinh nhật.
+
+F 明天早上的飞机，你的行李准备好了吗？|Sáng mai bay rồi, hành lý của anh chuẩn bị xong chưa?
+M* 还没呢，我现在就去准备。|Vẫn chưa, tôi đi chuẩn bị ngay đây.
+F 快点儿，今天应该早点儿睡觉。|Nhanh lên, hôm nay nên ngủ sớm một chút.
+? 男的现在要做什么？|Bây giờ người nam sẽ làm gì?
+= 准备行李|Chuẩn bị hành lý
+- 睡觉|Đi ngủ|Ngủ sớm là lời khuyên cho tối nay, không phải việc làm ngay.
+- 去机场|Ra sân bay|Máy bay là sáng mai.
+! 现在就去 + động từ = đi làm ngay bây giờ. 准备 ở đây là chuẩn bị 行李 vừa được nhắc tới.
+
+M 坐公共汽车太慢了，我们坐出租车吧。|Đi xe buýt chậm quá, chúng ta đi taxi đi.
+F* 不用，离这儿不远，走几分钟就到了。|Không cần, cách đây không xa, đi bộ mấy phút là đến.
+M 好，那走吧。|Được, vậy đi thôi.
+? 他们怎么去？|Họ đi bằng cách nào?
+= 走路|Đi bộ
+- 坐出租车|Đi taxi|Người nữ nói 不用 (không cần).
+- 坐公共汽车|Đi xe buýt|Người nam chê 太慢了 (chậm quá).
+! 走几分钟就到了 = đi bộ mấy phút là đến. Người nam đồng ý: 好，那走吧.
+
+F 昨天的电影怎么样？|Bộ phim hôm qua thế nào?
+M* 虽然有点儿长，但是很好看。|Tuy hơi dài nhưng rất hay.
+F 是吗？那我也想去看。|Thế à? Vậy mình cũng muốn đi xem.
+? 男的觉得电影怎么样？|Người nam thấy bộ phim thế nào?
+= 很好看|Rất hay
+- 不好看|Không hay|Anh ấy nói 很好看 (rất hay).
+- 太短了|Ngắn quá|Anh ấy nói 有点儿长 (hơi dài), ngược với ngắn.
+! 虽然 nêu điểm chê (hơi dài), 但是 nêu điều muốn nhấn mạnh: 很好看.
 `);

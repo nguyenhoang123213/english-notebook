@@ -411,5 +411,80 @@ d|7|姐姐每个星期游三次泳。|0|Mỗi tuần chị gái bơi ba lần.|T
 d|4|姐姐的身体一直不好。|0|Sức khỏe của chị gái lúc nào cũng kém.|Trong bài: 身体一直很好 (luôn rất tốt).
 d|5|姐姐不想告诉妈妈她感冒了。|1|Chị gái không muốn nói với mẹ là chị bị cảm.|Chị dặn 你别告诉妈妈 (đừng nói với mẹ).
 d|3|因为感冒了，姐姐昨天没去游泳。|1|Vì bị cảm nên hôm qua chị gái không đi bơi.|Trong bài: 因为她感冒了.
-
+# hsk2-b8
+vt|1|还|他_在_公司_工作呢_。|1|Anh ấy vẫn đang làm việc ở công ty.|还 đứng sau chủ ngữ, trước 在: 还在 = vẫn đang.
+vt|2|就|我_走路_十分钟_到学校了_。|3|Tôi đi bộ mười phút là đến trường rồi.|就 đứng sau thời lượng 十分钟 và trước động từ 到.
+vt|3|离|商店_我家_很_近_。|1|Cửa hàng rất gần nhà tôi.|离 đứng giữa hai nơi: 商店 + 离 + 我家.
+vt|4|但是|虽然_汉语很难，_我_很喜欢_。|2|Tuy tiếng Trung rất khó nhưng tôi rất thích.|但是 mở đầu vế thứ hai, đứng trước chủ ngữ 我.
+vt|5|从|我们_星期一_到_星期五_上课。|1|Chúng tôi đi học từ thứ Hai đến thứ Sáu.|从 đứng trước mốc bắt đầu 星期一, 到 đứng trước mốc kết thúc.
+vt|6|进去|老师来了，_我们_快_吧_。|3|Thầy giáo đến rồi, chúng ta mau vào thôi.|快 + động từ + 吧: 进去 đứng ngay sau 快.
+vt|7|应该|你_生病了，_现在_在家_休息。|3|Bạn ốm rồi, bây giờ nên ở nhà nghỉ ngơi.|应该 đứng sau từ chỉ thời gian 现在 và trước 在家休息.
+vt|8|多|他每天工作八_个_小时_。|2|Mỗi ngày anh ấy làm việc hơn tám tiếng.|Số dưới 10: 多 đứng sau 个 và trước 小时.
+su|1|她还没到公司了。|她还没到公司。|她没还到公司。~还 phải đứng trước 没.|她到公司还没。~还没 phải đứng trước động từ.|Cô ấy vẫn chưa đến công ty.|Việc chưa xảy ra nên bỏ 了 ở cuối.
+su|2|他就六点起床了。|他六点就起床了。|他六点起床就了。~就 phải đứng trước động từ.|就他六点起床了。~就 không đứng đầu câu theo nghĩa “sớm”.|Mới 6 giờ anh ấy đã dậy rồi.|Giờ đứng trước 就, động từ đứng sau 就.
+su|3|我家很远机场。|我家离机场很远。|我家离很远机场。~Nơi thứ hai phải đứng ngay sau 离.|我家机场离很远。~离 phải đứng giữa hai nơi.|Nhà tôi cách sân bay rất xa.|Tiếng Việt nói “xa sân bay”, tiếng Trung phải nói “A cách B rất xa”: A 离 B 很远.
+su|4|虽然下雨了，所以他去跑步了。|虽然下雨了，但是他去跑步了。|因为下雨了，但是他去跑步了。~因为 đi với 所以, không đi với 但是.|但是下雨了，虽然他去跑步了。~虽然 đứng vế trước, 但是 đứng vế sau.|Tuy trời mưa nhưng anh ấy vẫn đi chạy bộ.|Mưa mà vẫn chạy là hai điều trái nhau: 虽然……但是…….
+su|5|我工作从八点到五点。|我从八点到五点工作。|我从八点工作到五点从。~Thừa 从 ở cuối.|我八点从五点到工作。~从 và 到 phải đứng trước thời gian.|Tôi làm việc từ 8 giờ đến 5 giờ.|Cụm 从……到…… là thời gian nên đứng trước động từ 工作.
+su|6|他进去教室了。|他进教室去了。|他去教室进了。~进 đứng trước nơi chốn, 去 đứng sau.|他教室进去了。~Nơi chốn phải nằm giữa 进 và 去.|Anh ấy vào lớp học rồi.|Có nơi chốn thì đặt giữa: 进 + 教室 + 去.
+su|7|你应该不喝酒。|你不应该喝酒。|你不喝酒应该。~应该 phải đứng trước động từ.|你应该喝不酒。~不 không đứng giữa động từ và tân ngữ.|Bạn không nên uống rượu.|Khuyên ai đừng làm gì: 不应该 + động từ. 不 đứng trước 应该.
+su|8|我等了他三十个分钟。|我等了他三十分钟。|我等了他三十点。~点 là giờ trên đồng hồ, không phải thời lượng.|我等了三十分钟他。~他 phải đứng trước thời lượng.|Tôi đã đợi anh ấy ba mươi phút.|分钟 đứng ngay sau số, không có 个.
+do|1|Đổi thành “vẫn chưa”|他已经起床了。|他还没起床。|他还没起床了。~Có 还没 thì bỏ 了.|他已经没起床。~已经 không ghép với 没 để nói “vẫn chưa”.|Anh ấy vẫn chưa dậy.|已经……了 (đã … rồi) trái với 还没…… (vẫn chưa …).
+do|2|Thêm ý “sớm”|我爸爸五点半起床。|我爸爸五点半就起床。|我爸爸就五点半起床。~就 phải đứng sau thời gian.|我爸爸五点半还没起床。~Thành “5 rưỡi vẫn chưa dậy”, trái nghĩa.|Bố tôi mới 5 rưỡi đã dậy.|Giờ + 就 + động từ: nhấn mạnh sớm.
+do|3|Nói lại bằng 离|从我家到医院很远。|我家离医院很远。|我家从医院很远。~从 không đi với 很远 theo mẫu này.|我家离医院要很远。~要 đi với thời lượng, không đi với 很远.|Nhà tôi cách bệnh viện rất xa.|Nói khoảng cách giữa hai nơi: A 离 B 很远.
+do|4|Ghép hai câu trái ngược nhau|房间很小。房间很干净。|虽然房间很小，但是很干净。|因为房间很小，所以很干净。~Nhỏ không phải là nguyên nhân của sạch.|虽然房间很干净，所以很小。~虽然 không ghép với 所以.|Tuy phòng nhỏ nhưng rất sạch.|Nhỏ (chê) và sạch (khen) trái nhau → 虽然……但是…….
+do|5|Ghép hai câu bằng 从……到……|我们八点上课。我们十一点下课。|我们从八点到十一点上课。|我们上课从八点到十一点。~Cụm thời gian phải đứng trước động từ.|我们离八点到十一点上课。~离 không đi với 到.|Chúng tôi học từ 8 giờ đến 11 giờ.|Giờ bắt đầu đứng sau 从, giờ kết thúc đứng sau 到.
+do|6|Người nói đang ở TRONG phòng|你快进去吧！|你快进来吧！|你快出去吧！~出去 là đi ra ngoài.|你快回去吧！~回去 là đi về.|Bạn mau vào đây đi!|Người nói ở trong, người nghe đi về phía mình → 来.
+do|7|Đổi thành lời khuyên “không nên”|你别喝咖啡了。|你不应该喝咖啡。|你应该多喝咖啡。~Thành khuyên uống nhiều, trái nghĩa.|你喝咖啡不应该。~不应该 phải đứng trước động từ.|Bạn không nên uống cà phê.|别 = đừng, 不应该 = không nên. 不应该 đứng trước động từ 喝.
+do|8|Thêm ý “hơn”|坐火车要两个小时。|坐火车要两个多小时。|坐火车要两多个小时。~多 phải đứng sau 个.|坐火车要两个小时多。~多 không đứng cuối.|Đi tàu hỏa mất hơn hai tiếng.|Số dưới 10: số + 个 + 多 + 小时.
+di|1|妈妈 还 没 回家|了 就|Mẹ vẫn chưa về nhà.|还没 + động từ = vẫn chưa. Không thêm 了.
+di|2|我们 八点 就 到 机场 了|还 离|Mới 8 giờ chúng tôi đã đến sân bay rồi.|Giờ + 就 + động từ + 了: nhấn mạnh sớm.|八点我们就到机场了
+di|3|医院 离 这儿 有 三 公里|从 公斤|Bệnh viện cách đây ba ki-lô-mét.|A 离 B 有 + số + 公里. 公斤 là đơn vị cân nặng.
+di|4|虽然 她 很 忙， 但是 天天 做饭|所以 因为|Tuy cô ấy rất bận nhưng ngày nào cũng nấu ăn.|Bận mà vẫn nấu ăn là hai điều trái nhau: 虽然……但是…….|她虽然很忙但是天天做饭
+di|5|从 教室 到 商店 不 远|离 就|Từ lớp học đến cửa hàng không xa.|从 + nơi đi + 到 + nơi đến.
+di|6|我们 进去 喝 咖啡 吧|进来 在|Chúng ta vào uống cà phê đi (đang đứng ngoài).|Người nói ở ngoài nên dùng 进去, sau đó là việc sẽ làm.
+di|7|你 应该 早 点儿 睡觉|从 小时|Bạn nên ngủ sớm một chút.|应该 + 早点儿 + động từ = nên làm gì sớm hơn.
+di|8|我 每天 学习 一 个 半 小时|点 二|Mỗi ngày tôi học một tiếng rưỡi.|Một tiếng rưỡi = 一个半小时. 半 đứng sau 个.|每天我学习一个半小时
+no|1|已经十二点了，|他还没睡觉。|他还没睡觉了。~Có 还没 thì bỏ 了.|他还在早上。~Vô nghĩa: 12 giờ đêm không phải buổi sáng.|Đã 12 giờ rồi mà anh ấy vẫn chưa ngủ.|Muộn rồi mà việc chưa xảy ra → 还没.
+no|2|公司很近，|走五分钟就到。|走五分钟还没到。~Rất gần thì 5 phút phải tới rồi.|五分钟走就到。~Động từ 走 phải đứng trước thời lượng.|Công ty rất gần, đi bộ năm phút là đến.|Gần nên nhanh: thời lượng ngắn + 就到.
+no|3|离考试还有两天，|我要好好准备。|我已经考完了。~Còn hai ngày nữa mới thi.|我昨天考试了。~Thi chưa diễn ra nên không thể là hôm qua.|Còn hai ngày nữa là thi, tôi phải chuẩn bị thật tốt.|离 + mốc + 还有 + bao lâu: việc chưa tới.
+no|4|虽然这件衣服有点儿贵，|但是我很喜欢。|所以我很喜欢。~虽然 phải đi với 但是.|但是我不喜欢它。~Đắt và không thích thì không trái nhau, không hợp với 但是.|Tuy bộ quần áo này hơi đắt nhưng tôi rất thích.|Đắt nhưng vẫn thích: hai ý trái nhau.
+no|5|这家商店|从早上八点到晚上十点开门。|离早上八点到晚上十点开门。~离 không đi với 到.|开门从早上八点到晚上十点。~Cụm thời gian phải đứng trước 开门.|Cửa hàng này mở cửa từ 8 giờ sáng đến 10 giờ tối.|从 + giờ mở + 到 + giờ đóng, đứng trước động từ.
+no|6|商店开门了，|我们进去吧。|我们进商店来吧。~Người nói đang ở ngoài nên không dùng 来.|我们进去商店吧。~Nơi chốn phải nằm giữa: 进商店去.|Cửa hàng mở cửa rồi, chúng ta vào đi.|Đang đứng ngoài và đi vào trong → 进去.
+no|7|明天早上七点的飞机，|你今天应该早点儿睡觉。|你今天不应该睡觉。~Mai bay sớm thì càng cần ngủ.|你应该今天起晚了。~起晚 là dậy muộn, trái với việc phải đi sớm.|Sáng mai 7 giờ bay, hôm nay bạn nên ngủ sớm một chút.|应该 + 早点儿睡觉: lời khuyên hợp lẽ.
+no|8|机场离这儿有五十多公里，|开车要一个多小时。|开车要一点多。~一点多 là hơn 1 giờ (giờ trên đồng hồ).|走路五分钟就到。~Hơn 50 km không thể đi bộ 5 phút.|Sân bay cách đây hơn 50 km, lái xe mất hơn một tiếng.|Hỏi mất bao lâu dùng 小时: 一个多小时.
+da|1|你作业写完了吗？|还没，我还在写呢。|还没，我已经写完了。~还没 (vẫn chưa) và 已经写完了 (đã viết xong) mâu thuẫn.|写了，我还没写。~Hai vế mâu thuẫn nhau.|Bạn làm xong bài tập chưa? / Vẫn chưa, mình vẫn đang làm.|还没 = vẫn chưa, 还在……呢 = vẫn đang.
+da|2|你还有多长时间能到？|十分钟就到。|十点钟的飞机。~Hỏi còn bao lâu, không hỏi giờ bay.|我离你很高兴。~离 là cách, câu này vô nghĩa.|Bao lâu nữa bạn đến được? / Mười phút nữa là đến.|多长时间 hỏi bao lâu → trả lời thời lượng + 就到.
+da|3|你家离学校远吗？|不远，走路十分钟就到。|不远，坐车要三个小时。~Ba tiếng xe thì phải là rất xa.|我家很大。~Hỏi xa gần, không hỏi to nhỏ.|Nhà bạn cách trường có xa không? / Không xa, đi bộ mười phút là đến.|不远 đi với thời gian ngắn mới hợp.
+da|4|你不是感冒了吗？怎么还来上班？|虽然感冒了，但是今天工作很多。|虽然感冒了，所以来上班了。~虽然 không đi với 所以.|因为我没感冒，但是来了。~因为 không đi với 但是.|Không phải bạn bị cảm à? Sao vẫn đi làm? / Tuy bị cảm nhưng hôm nay nhiều việc.|Bị cảm mà vẫn đi làm: dùng 虽然……但是…… để giải thích.
+da|5|你们几点上课，几点下课？|从八点到十点。|从学校到公司。~Đây là nơi chốn, câu hỏi hỏi giờ.|两个小时以前。~Nghĩa là “hai tiếng trước”, không trả lời đúng câu hỏi.|Mấy giờ các bạn vào học, mấy giờ tan? / Từ 8 giờ đến 10 giờ.|Hỏi giờ bắt đầu và kết thúc → 从 + giờ + 到 + giờ.
+da|6|外面太冷了，我可以进去吗？|可以，快进来吧！|可以，快进去吧！~Người trả lời ở trong phòng nên phải nói 进来.|可以，快出去吧！~出去 là đi ra.|Ngoài này lạnh quá, tôi vào được không? / Được, mau vào đây!|Người hỏi ở ngoài nói 进去, người đáp ở trong nói 进来.
+da|7|我一直很累，怎么办？|你应该多休息。|你应该多工作。~Đang mệt mà khuyên làm nhiều thì trái lẽ.|你不应该休息。~Đang mệt thì cần nghỉ.|Tôi cứ mệt suốt, làm sao đây? / Bạn nên nghỉ ngơi nhiều hơn.|应该 + 多 + động từ = nên làm gì nhiều hơn.
+da|8|你昨天学习了几个小时？|三个多小时。|三点多。~三点多 là hơn 3 giờ, chỉ thời điểm.|三多个小时。~多 phải đứng sau 个.|Hôm qua bạn học mấy tiếng? / Hơn ba tiếng.|几个小时 hỏi thời lượng → số + 个 + 多 + 小时.
+ng|1|你怎么还没起床？|Sao bạn vẫn chưa dậy?|Bạn dậy lúc mấy giờ?|Sao bạn dậy sớm thế?|怎么 (sao lại) + 还没 (vẫn chưa) + động từ.
+ng|2|我七点就到公司了。|Mới 7 giờ tôi đã đến công ty rồi.|7 giờ tôi vẫn chưa đến công ty.|7 giờ tôi rời công ty.|Giờ + 就……了: việc xảy ra sớm.
+ng|3|离我姐姐的生日还有十天。|Còn mười ngày nữa là sinh nhật chị gái tôi.|Sinh nhật chị gái tôi qua mười ngày rồi.|Sinh nhật chị gái tôi là ngày mười.|离 + mốc + 还有 + bao lâu = còn bao lâu nữa.
+ng|4|虽然很远，但是我想走路去。|Tuy rất xa nhưng tôi muốn đi bộ đến.|Vì rất xa nên tôi không muốn đi bộ.|Vì rất gần nên tôi muốn đi bộ.|虽然 (tuy) + 远 (xa), 但是 (nhưng) + 走路去 (đi bộ đến).
+ng|5|从这儿到机场要四十分钟。|Từ đây đến sân bay mất bốn mươi phút.|Từ đây đến sân bay mất mười bốn phút.|Từ sân bay đến đây có bốn mươi ki-lô-mét.|四十 = 40, 十四 mới là 14. 分钟 = phút.
+ng|6|她已经进教室去了。|Cô ấy đã vào lớp rồi.|Cô ấy vừa ra khỏi lớp.|Cô ấy vẫn chưa vào lớp.|进……去 = đi vào, 已经……了 = đã … rồi.
+ng|7|你不应该一直看手机。|Bạn không nên xem điện thoại suốt.|Bạn nên mua điện thoại mới.|Bạn đừng gọi điện thoại cho tôi.|不应该 = không nên. 一直 = suốt.
+ng|8|我们坐了两个半小时的公共汽车。|Chúng tôi đi xe buýt hai tiếng rưỡi.|2 rưỡi chúng tôi đi xe buýt.|Chúng tôi đi xe buýt nửa tiếng.|两个半小时 = 2,5 tiếng. 两点半 mới là 2 giờ rưỡi.
+P
+p|3|小张的家{离/从/到}公司很远。|Nhà Tiểu Trương cách công ty rất xa.|Có 很远 ở cuối → A 离 B 很远.
+p|5|{从/离/就}他家到公司要一个多小时。|Từ nhà anh ấy đến công ty mất hơn một tiếng.|Có 到 và 要 + thời lượng → 从 A 到 B.
+p|2|所以他每天六点{就/还/离}起床了。|Vì vậy ngày nào anh ấy cũng mới 6 giờ đã dậy.|Giờ + 就 + động từ: nhấn mạnh dậy sớm.
+p|8|他坐四十多{分钟/点/个}的公共汽车，再走十分钟。|Anh ấy đi xe buýt hơn 40 phút, rồi đi bộ thêm 10 phút.|四十多 + 分钟 = hơn 40 phút. 点 là giờ trên đồng hồ.
+p|4|{虽然/因为/所以}有点儿累，但是他很喜欢这个工作。|Tuy hơi mệt nhưng anh ấy rất thích công việc này.|Vế sau có 但是 nên vế trước là 虽然.
+p|1|今天已经九点了，他{还/就/离}没来上班。|Hôm nay đã 9 giờ rồi mà anh ấy vẫn chưa đến làm.|还没 + động từ = vẫn chưa.
+p|7|同事说：“他感冒了，{应该/虽然/已经}在家休息。”|Đồng nghiệp nói: “Anh ấy bị cảm rồi, nên ở nhà nghỉ ngơi.”|应该 + động từ: việc nên làm.
+p|6|大家在公司外面说完话，就{进去/进来/回来}工作了。|Mọi người nói chuyện xong ở ngoài công ty thì đi vào làm việc.|Đang ở ngoài mà vào trong → 进去.
+D|今天小红要去北京旅游。飞机是下午两点的，但是她十点就准备好行李了。从她家到机场，坐出租车要一个多小时。她十一点半坐车，一点就到机场了。虽然路上车很多，但是没有晚。|Hôm nay Tiểu Hồng đi du lịch Bắc Kinh. Máy bay lúc 2 giờ chiều nhưng mới 10 giờ cô ấy đã chuẩn bị xong hành lý. Từ nhà cô ấy đến sân bay đi taxi mất hơn một tiếng. 11 rưỡi cô ấy lên xe, 1 giờ đã đến sân bay rồi. Tuy trên đường nhiều xe nhưng không bị muộn.
+d|2|小红一点到机场，飞机还没起飞。|1|Tiểu Hồng đến sân bay lúc 1 giờ, máy bay vẫn chưa cất cánh.|Trong bài: 一点就到机场了, còn 飞机是下午两点的. 1 giờ thì chưa đến 2 giờ.
+d|5|从她家到机场坐出租车要十分钟。|0|Từ nhà cô ấy đến sân bay đi taxi mất mười phút.|Trong bài: 要一个多小时 (mất hơn một tiếng).
+d|4|路上车不多，所以她没有晚。|0|Trên đường ít xe nên cô ấy không bị muộn.|Trong bài: 虽然路上车很多，但是没有晚 (tuy nhiều xe nhưng không muộn).
+d|8|她坐了一个半小时的车。|1|Cô ấy ngồi xe một tiếng rưỡi.|Lên xe 11 rưỡi, đến lúc 1 giờ: vừa đúng một tiếng rưỡi.
+D|学校离我家不远，走路十五分钟就到。昨天我七点半就到教室了，但是门还没开，我不能进去。老师说：“教室八点开门，你应该八点来。”|Trường cách nhà tôi không xa, đi bộ mười lăm phút là đến. Hôm qua mới 7 rưỡi tôi đã đến lớp, nhưng cửa vẫn chưa mở, tôi không vào được. Thầy giáo nói: “Lớp 8 giờ mở cửa, em nên đến lúc 8 giờ.”
+d|3|他家离学校很远。|0|Nhà bạn ấy cách trường rất xa.|Trong bài: 学校离我家不远 (không xa).
+d|1|七点半的时候，教室还没开门。|1|Lúc 7 rưỡi, lớp học vẫn chưa mở cửa.|Trong bài: 门还没开 (cửa vẫn chưa mở).
+d|6|他七点半进教室去了。|0|7 rưỡi bạn ấy đã vào lớp.|Trong bài: 我不能进去 (tôi không vào được).
+d|7|老师说他应该八点来。|1|Thầy giáo nói bạn ấy nên đến lúc 8 giờ.|Trong bài: 你应该八点来.
 `);

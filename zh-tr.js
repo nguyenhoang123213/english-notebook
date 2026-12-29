@@ -6,6 +6,54 @@
 window.ZHTR = (() => {
   const k = s => String(s || '').replace(/[^一-鿿]/g, ''), M = t => new Map(t.trim().split('\n').map(r => r.split('|')).filter(r => r[1]).map(r => [r[0].trim(), r[1].trim()]));
   const S = new Map([...M(`
+他五点就起床了|Mới 5 giờ anh ấy đã dậy rồi.
+他五点还没起床|5 giờ anh ấy vẫn chưa dậy.
+他五点在睡觉|Lúc 5 giờ anh ấy đang ngủ.
+我家离学校不远|Nhà tôi cách trường không xa.
+我们进去吧|Chúng ta vào đi (người nói đang ở ngoài).
+我们进来吧|Chúng ta vào đây đi (người nói đã ở bên trong).
+我们出去吧|Chúng ta ra ngoài đi.
+请进来吧|Mời vào đây!
+请进去吧|Mời vào trong đó (người nói đang ở ngoài).
+请出去吧|Mời ra ngoài!
+老师进教室去了|Thầy giáo vào lớp rồi.
+我等了两个小时|Tôi đã đợi hai tiếng.
+我两点等你|2 giờ tôi đợi bạn.
+我等了两分钟|Tôi đã đợi hai phút.
+就他六点起床了|Chỉ có mình anh ấy dậy lúc 6 giờ.
+我爸爸五点半还没起床|5 rưỡi bố tôi vẫn chưa dậy.
+因为房间很小所以很干净|Vì phòng nhỏ nên rất sạch.
+你快出去吧|Bạn mau ra ngoài đi!
+你快回去吧|Bạn mau về đi!
+你快进去吧|Bạn mau vào trong đó đi! (người nói đang ở ngoài)
+你应该多喝咖啡|Bạn nên uống nhiều cà phê.
+走五分钟还没到|Đi bộ năm phút vẫn chưa đến.
+我已经考完了|Tôi đã thi xong rồi.
+我昨天考试了|Hôm qua tôi đã thi.
+所以我很喜欢|Vì vậy tôi rất thích.
+但是我不喜欢它|Nhưng tôi không thích nó.
+我们进商店来吧|Chúng ta vào cửa hàng này đi (người nói đã ở trong cửa hàng).
+你今天不应该睡觉|Hôm nay bạn không nên ngủ.
+走路五分钟就到|Đi bộ năm phút là đến.
+还没我已经写完了|Chưa, tôi đã viết xong rồi (hai vế mâu thuẫn).
+写了我还没写|Viết rồi, tôi vẫn chưa viết (hai vế mâu thuẫn).
+十点钟的飞机|Chuyến bay lúc 10 giờ.
+不远坐车要三个小时|Không xa, đi xe mất ba tiếng.
+我家很大|Nhà tôi rất to.
+从学校到公司|Từ trường đến công ty.
+两个小时以前|Hai tiếng trước.
+可以快进去吧|Được, mau vào trong đó đi! (người nói đang ở ngoài)
+可以快出去吧|Được, mau ra ngoài đi!
+你应该多工作|Bạn nên làm việc nhiều hơn.
+你不应该休息|Bạn không nên nghỉ ngơi.
+三点多|Hơn 3 giờ (giờ trên đồng hồ).
+他已经起床了|Anh ấy đã dậy rồi.
+我爸爸五点半起床|Bố tôi dậy lúc 5 rưỡi.
+从我家到医院很远|Từ nhà tôi đến bệnh viện rất xa.
+房间很小房间很干净|Phòng nhỏ. Phòng rất sạch.
+我们八点上课我们十一点下课|Chúng tôi vào học lúc 8 giờ. Chúng tôi tan học lúc 11 giờ.
+你别喝咖啡了|Bạn đừng uống cà phê nữa.
+坐火车要两个小时|Đi tàu hỏa mất hai tiếng.
 那个小孩儿又胖又可爱|Đứa bé đó vừa mập vừa đáng yêu.
 我觉得这个菜有点儿贵|Tôi thấy món này hơi đắt.
 你要喝咖啡吗|Bạn có muốn uống cà phê không?
@@ -331,8 +379,20 @@ window.ZHTR = (() => {
 二|số hai (khi đếm, số thứ tự)
 多|nhiều; hơn (sau con số)
 吃|ăn; uống (thuốc)
+还在|vẫn đang, vẫn còn ở
+离……从|cách … / từ …
+从……离|từ … / cách …
+离……离|cách … / cách …
+不应该|không nên
+就应该|đúng ra là phải
+路上|trên đường
+进来|vào đây (người nói ở trong)
+回来|về đây
+二十多分钟|hơn 20 phút
+二十分钟多|sai trật tự, phải nói 二十多分钟
+二十个分钟|sai, 分钟 không dùng 个
 `);
   /* thêm từ còn thiếu vào từ điển tách từ (từ vựng của buổi học vẫn được ưu tiên) */
-  if (window.ZH_DICT1) `小孩儿|xiǎoháir|trẻ con, đứa bé;胖|pàng|béo, mập;可爱|kě'ài|đáng yêu;宿舍|sùshè|ký túc xá;银行|yínháng|ngân hàng;秋天|qiūtiān|mùa thu;春天|chūntiān|mùa xuân;坏|huài|hỏng, xấu;一共|yígòng|tổng cộng;王老师|Wáng lǎoshī|thầy (cô) Vương;图书馆|túshūguǎn|thư viện;后|hòu|sau;饭后|fàn hòu|sau bữa ăn;洗|xǐ|rửa, giặt;洗澡|xǐzǎo|tắm;座|zuò|lượng từ (cầu, núi, tòa nhà);桥|qiáo|cây cầu;酒|jiǔ|rượu;奶奶|nǎinai|bà nội;牛奶|niúnǎi|sữa bò;晚|wǎn|muộn, tối;路|lù|đường;走路|zǒulù|đi bộ;大卫|Dàwèi|David (tên người);今年|jīnnián|năm nay;自己|zìjǐ|tự mình;拿|ná|cầm, lấy;蓝色|lánsè|màu xanh lam;黑色|hēisè|màu đen;首|shǒu|bài (lượng từ của bài hát);歌|gē|bài hát;条|tiáo|lượng từ (cá, váy, quần, đường);杯子|bēizi|cái cốc;封|fēng|lượng từ của thư;信|xìn|thư;祝|zhù|chúc;票|piào|vé;电影票|diànyǐngpiào|vé xem phim;问题|wèntí|câu hỏi, vấn đề;美国|Měiguó|nước Mỹ;照|zhào|chụp (ảnh);车|chē|xe;开车|kāichē|lái xe;坐车|zuò chē|đi xe;出租车|chūzūchē|taxi;钢琴|gāngqín|đàn piano;蛋糕|dàngāo|bánh kem;同事|tóngshì|đồng nghiệp;飞机|fēijī|máy bay;第一|dì yī|thứ nhất;第|dì|thứ (đứng trước số thứ tự);常|cháng|thường, hay;早|zǎo|sớm;以前|yǐqián|trước đây, trước khi`.split(';').forEach(r => { const x = r.split('|'); if (!ZH_DICT1.some(y => y[0] === x[0])) ZH_DICT1.push(x); });
+  if (window.ZH_DICT1) `小孩儿|xiǎoháir|trẻ con, đứa bé;胖|pàng|béo, mập;可爱|kě'ài|đáng yêu;宿舍|sùshè|ký túc xá;银行|yínháng|ngân hàng;秋天|qiūtiān|mùa thu;春天|chūntiān|mùa xuân;坏|huài|hỏng, xấu;一共|yígòng|tổng cộng;王老师|Wáng lǎoshī|thầy (cô) Vương;图书馆|túshūguǎn|thư viện;后|hòu|sau;饭后|fàn hòu|sau bữa ăn;洗|xǐ|rửa, giặt;洗澡|xǐzǎo|tắm;座|zuò|lượng từ (cầu, núi, tòa nhà);桥|qiáo|cây cầu;酒|jiǔ|rượu;奶奶|nǎinai|bà nội;牛奶|niúnǎi|sữa bò;晚|wǎn|muộn, tối;路|lù|đường;走路|zǒulù|đi bộ;大卫|Dàwèi|David (tên người);今年|jīnnián|năm nay;自己|zìjǐ|tự mình;拿|ná|cầm, lấy;蓝色|lánsè|màu xanh lam;黑色|hēisè|màu đen;首|shǒu|bài (lượng từ của bài hát);歌|gē|bài hát;条|tiáo|lượng từ (cá, váy, quần, đường);杯子|bēizi|cái cốc;封|fēng|lượng từ của thư;信|xìn|thư;祝|zhù|chúc;票|piào|vé;电影票|diànyǐngpiào|vé xem phim;问题|wèntí|câu hỏi, vấn đề;美国|Měiguó|nước Mỹ;照|zhào|chụp (ảnh);车|chē|xe;开车|kāichē|lái xe;坐车|zuò chē|đi xe;出租车|chūzūchē|taxi;钢琴|gāngqín|đàn piano;蛋糕|dàngāo|bánh kem;同事|tóngshì|đồng nghiệp;飞机|fēijī|máy bay;第一|dì yī|thứ nhất;第|dì|thứ (đứng trước số thứ tự);常|cháng|thường, hay;早|zǎo|sớm;以前|yǐqián|trước đây, trước khi;过生日|guò shēngrì|mừng sinh nhật;二十|èrshí|hai mươi, 20;十二|shí'èr|mười hai, 12;三十|sānshí|ba mươi, 30;四十|sìshí|bốn mươi, 40;五十|wǔshí|năm mươi, 50;跑|pǎo|chạy;还是|háishi|hay là, vẫn là;喝酒|hē jiǔ|uống rượu;进|jìn|vào;考|kǎo|thi;难|nán|khó;完|wán|xong, hết;怎么办|zěnme bàn|làm thế nào đây;话|huà|lời nói;小红|Xiǎo Hóng|Tiểu Hồng (tên người);上海|Shànghǎi|Thượng Hải;短|duǎn|ngắn;起飞|qǐfēi|cất cánh`.split(';').forEach(r => { const x = r.split('|'); if (!ZH_DICT1.some(y => y[0] === x[0])) ZH_DICT1.push(x); });
   return { S, O, s: h => S.get(k(h)) || '', k };
 })();
