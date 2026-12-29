@@ -235,8 +235,8 @@
   });
 
   /* ---------- bọc VIEWS.gm ---------- */
-  var TABS = [['theory', '📖 Lý thuyết'], ['sum', '🗺 Tóm tắt sơ đồ'], ['ex', '✏️ Bài tập']];
-  function tabBar(g, cur) { return '<div class="bt gp-tabs">' + TABS.map(function (t) { return '<button class="' + (cur === t[0] ? 'on' : '') + '" data-act="gmTab" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
+  var TABS = [['theory', '📖 Lý thuyết'], ['sum', '🗺 Tóm tắt sơ đồ'], ['ex', '✏️ Bài tập'], ['game', '🎮 Trò chơi']];
+  function tabBar(g, cur) { return '<div class="bt gp-tabs">' + TABS.filter(function (t) { return t[0] !== 'game' || (window.GK && GK.gmHas && GK.gmHas(g.id)); }).map(function (t) { return '<button class="' + (cur === t[0] ? 'on' : '') + '" data-act="gmTab" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
   function topHead(g) {
     var r = res(g), tot = setsOf(g);
     return '<div class="gp-top"><button class="btn sm" data-act="gmBack">← Tất cả chủ điểm</button><span class="gp-top-p">' + r.done + '/' + tot + ' bài tập' + (r.done ? ' · TB ' + r.avg + '%' : '') + '</span></div>' +
@@ -247,6 +247,7 @@
     if (!(S.grammar || []).length) return prev();
     if (!g) return listView();
     try { localStorage.setItem(LKEY, g.id); } catch (e) { }
+    if (G.tab === 'game' && window.GK && GK.gmHub) return '<div class="gpx gpx-game">' + topHead(g) + tabBar(g, 'game') + '<div class="panel">' + GK.gmHub(g.id) + '</div></div>';
     if (G.tab !== 'sum' && G.tab !== 'ex') G.tab = 'theory';
     var h = prev();
     /* thay phần đầu cũ (nút quay lại + h1 + mô tả + thanh tab) bằng phần đầu mới */

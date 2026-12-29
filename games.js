@@ -61,13 +61,13 @@
 
   /* ---------- trang chọn trò (nằm trong trang chủ đề / buổi học) ---------- */
   const cardG = (id, g) => { const b = best(id, g); return `<button type="button" class="gk-c" data-gk="open" data-g="${g}" data-id="${H(id)}"><span class="gk-cv">${COVER[g]}</span><span class="gk-ct"><b>${GAMES[g].t}</b><small>${GAMES[g].d}</small><em>${b ? '🏆 ' + b + ' điểm' : 'Chưa chơi'}</em></span></button>`; };
-  const hub = id => { const P = pool(id); if (!P) return ''; return `<h2 style="margin-top:0">🎮 Trò chơi</h2><p>Chơi bằng chính các từ của ${ZH ? 'buổi' : 'chủ đề'} này. Từ chọn sai tự vào Sổ lỗi để ôn lại.</p><div class="gk-hub">${Object.keys(GAMES).map(g => cardG(id, g)).join('')}</div>`; };
+  const hub = id => { const P = pool(id); if (!P) return ''; return `<h2 style="margin-top:0">🎮 Trò chơi</h2><p>Chơi bằng chính các từ của ${ZH ? 'buổi' : 'chủ đề'} này. Từ chọn sai tự vào Sổ lỗi để ôn lại.</p><div class="gk-hub">${['run', 'pop', 'ice'].map(g => cardG(id, g)).join('')}</div>`; };
 
   /* ---------- khung trò chơi ---------- */
   let G = null, raf = 0, last = 0;
   const box = () => D.getElementById('gko'), $ = s => { const b = box(); return b && b.querySelector(s); };
   function open(id, g) {
-    const P = pool(id); if (!P || !P.it.length) { quit(true); return; } if (window.TG && TG.close) TG.close(); quit(true);
+    const P = (GAMES[g].pool || pool)(id); if (!P || !P.it.length) { quit(true); return; } if (window.TG && TG.close) TG.close(); quit(true);
     try { if (ZH) stopSay(); else stopSpeak(); } catch (e) { }
     G = { id, g, P, ph: 'intro', mode: +(sessionStorage.getItem('gk.mode') || 0) };
     const o = D.createElement('div'); o.id = 'gko'; o.className = 'gk'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', GAMES[g].t); D.body.appendChild(o); D.body.style.overflow = 'hidden';
@@ -80,21 +80,21 @@
   function intro() {
     cancelAnimationFrame(raf); G.ph = 'intro'; const g = GAMES[G.g], b = best(G.id, G.g, G.mode);
     box().innerHTML = `<div class="gk-in"><div class="gk-hd"><button type="button" class="gk-ib" data-gk="quit" aria-label="Quay lại">←</button><h1>${g.t}</h1></div><div class="gk-cv big">${COVER[G.g]}</div>
-    <p class="gk-tp">${H(G.P.name)} · ${G.P.it.length} từ</p><div class="gk-how"><b>Cách chơi</b><p>${G.g === 'ice' ? howIce(G.P) : g.how}</p></div>
+    <p class="gk-tp">${H(G.P.name)} · ${G.P.it.length} ${g.unit || 'từ'}</p><div class="gk-how"><b>Cách chơi</b><p>${G.g === 'ice' ? howIce(G.P) : g.how}</p></div>
     <h2>Chọn độ khó</h2><div class="gk-ms" role="radiogroup" aria-label="Độ khó">${g.m.map((m, i) => `<button type="button" role="radio" aria-checked="${i === G.mode}" data-gk="mode" data-m="${i}">${m[0]}</button>`).join('')}</div><p class="gk-md">${g.m[G.mode][1]}</p>
     <button type="button" class="gk-go" data-gk="play">▶ Chơi</button><p class="gk-md">${b ? 'Điểm cao nhất ở mức này: <b>' + b + '</b>' : 'Bạn chưa chơi mức này.'}</p></div>`;
   }
   function play() {
-    Object.assign(G, { ph: 'play', score: 0, lives: G.mode === 2 ? 1 : 3, combo: 0, right: 0, wrong: 0, miss: new Map(), okd: new Set(), pause: false, hold: 0, t: null, settled: false, after: null });
-    ({ run: runStart, pop: popStart, ice: iceStart })[G.g](); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+    Object.assign(G, { ph: 'play', score: 0, lives: (GAMES[G.g].lives || [3, 3, 1])[G.mode], combo: 0, right: 0, wrong: 0, miss: new Map(), okd: new Set(), pause: false, hold: 0, t: null, settled: false, after: null, wait: false, onTime: null, redo: null });
+    (GAMES[G.g].start || ({ run: runStart, pop: popStart, ice: iceStart })[G.g])(); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
   const pills = () => `<div class="gk-top"><button type="button" class="gk-ib" data-gk="quit" aria-label="Thoát">←</button><div class="gk-ps"><span>⭐ <b id="gkS">${G.score}</b></span><span title="${G.g === 'ice' ? 'Lượt gợi ý' : 'Khiên'}">${G.g === 'ice' ? '💡' : '🛡️'} <b id="gkL">${G.g === 'ice' ? G.hints : G.lives}</b></span>${G.t !== null ? `<span>⏱ <b id="gkT">${mm(G.t)}</b></span>` : `<span id="gkN"></span>`}</div><button type="button" class="gk-ib" data-gk="pause" aria-label="Tạm dừng">❚❚</button></div>`;
   const mm = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const setT = (id, v) => { const e = D.getElementById(id); if (e && e.textContent !== String(v)) e.textContent = v; };
   function tick(t) {
-    if (!G || G.ph !== 'play') return; raf = requestAnimationFrame(tick); const dt = Math.min(.1, (t - last) / 1000); last = t; if (G.pause) return;
+    if (!G || G.ph !== 'play') return; raf = requestAnimationFrame(tick); const dt = Math.min(.1, (t - last) / 1000); last = t; if (G.pause || G.wait) return;
     if (G.hold > 0) { G.hold -= dt; if (G.hold <= 0 && G.after) { const f = G.after; G.after = null; f(); } return; }
-    if (G.t !== null) { G.t -= dt; setT('gkT', mm(G.t)); const e = D.getElementById('gkT'); if (e) e.parentNode.classList.toggle('low', G.t < 10); if (G.t <= 0) { end('Hết giờ!'); return; } }
+    if (G.t !== null) { G.t -= dt; setT('gkT', mm(G.t)); const e = D.getElementById('gkT'); if (e) e.parentNode.classList.toggle('low', G.t < 10); if (G.t <= 0) { if (G.onTime) G.onTime(); else end('Hết giờ!'); return; } }
     if (G.g === 'run') runTick(dt);
   }
   const wait = (s, f) => { G.hold = s; G.after = f; };
@@ -108,6 +108,7 @@
   function bad(x, pick, opts) { G.combo = 0; G.wrong++; G.okd.delete(x.id); G.miss.set(x.id, x); buzz(60); log(x, false, pick, opts); }
   function hurt() { G.lives--; setT('gkL', G.lives); const e = D.getElementById('gkL'); if (e) { e.parentNode.classList.remove('hit'); void e.offsetWidth; e.parentNode.classList.add('hit'); } return G.lives <= 0; }
   function log(x, ok, pick, opts) {
+    if (GAMES[G.g].log) { GAMES[G.g].log(x, ok, pick); return; }
     try {
       if (ZH) { errWord({ it: { id: x.id } }, ok); return; }
       if (!window.IELTS || !IELTS.res) return; const meta = { id: 'gk' + hash(x.id), src: 'vx', ref: x.id, cat: 'Từ vựng', skill: 'Từ vựng' }, exp = `${x.k}${x.r ? ' ' + x.r : ''}: ${String(x.m).replace(/[.\s]+$/, '')}.${x.ex ? ' ' + x.ex + (x.exM ? ' (' + x.exM + ')' : '') : ''}`;
@@ -119,14 +120,14 @@
   /* ghi điểm cao nhất và lượt học trong ngày, mỗi ván một lần */
   function settle() {
     if (G.settled) return false; G.settled = true; const R = S.gmRes = S.gmRes || {}, id = 'gk-' + G.id, r = R[id] = R[id] || {}, k = G.g + G.mode, was = +r[k] || 0, rec = G.score > was; if (rec) r[k] = G.score;
-    if (G.right > 0) try { if (ZH) markDone('game', G.id); else bump('skill'); } catch (e) { } save(); return rec;
+    if (G.right > 0) try { if (ZH) markDone(GAMES[G.g].gm ? 'ggame' : 'game', G.id); else bump('skill'); } catch (e) { } save(); return rec;
   }
   function end(title) {
     if (!G || G.ph !== 'play') return; if (G.g === 'ice') G.W.forEach(w => { if (!w.ok && !G.miss.has(w.x.id)) bad(w.x); });
     G.ph = 'end'; cancelAnimationFrame(raf); const rec = settle(), n = G.right + G.wrong, pc = n ? Math.round(100 * G.right / n) : 0, st = !G.right ? 0 : pc >= 90 ? 3 : pc >= 70 ? 2 : 1, M = [...G.miss.values()];
     box().innerHTML = `<div class="gk-in gk-end"><div class="gk-cv">${COVER[G.g]}</div><h1>${title}</h1><div class="gk-st" role="img" aria-label="${st} trên 3 sao">${[0, 1, 2].map(i => `<i class="${i < st ? 'on' : ''}">★</i>`).join('')}</div><div class="gk-sc">${G.score}<small>điểm</small></div>${rec && G.score ? '<p class="gk-rec">🏆 Kỷ lục mới!</p>' : `<p class="gk-md">Cao nhất: ${best(G.id, G.g, G.mode)}</p>`}<p class="gk-md">Đúng ${G.right} · Sai ${G.wrong} · Chính xác ${pc}%</p>
     <button type="button" class="gk-go" data-gk="play">↻ Chơi lại</button><div class="gk-2"><button type="button" class="gk-b2" data-gk="intro">Đổi độ khó</button><button type="button" class="gk-b2" data-gk="quit">Đóng</button></div>
-    ${M.length ? `<h2>Từ cần xem lại</h2><div class="gk-ml">${M.map(x => `<div><button type="button" class="gk-ib sm" data-gk="say" data-t="${H(x.k)}" aria-label="Nghe">🔊</button><p><b class="${ZH ? 'cn' : ''}">${H(x.k)}</b> <span>${H(x.r)}</span><br>${H(x.m)}${x.ex ? `<small class="${ZH ? 'cn' : ''}">${H(x.ex)}</small>` : ''}${x.exM ? `<small>${H(x.exM)}</small>` : ''}</p></div>`).join('')}</div>` : G.right ? '<p class="gk-md">Không sai từ nào, giỏi lắm!</p>' : ''}</div>`; box().scrollTop = 0;
+    ${M.length ? `<h2>${GAMES[G.g].unit ? 'Câu' : 'Từ'} cần xem lại</h2><div class="gk-ml">${M.map(GAMES[G.g].miss || (x => `<div><button type="button" class="gk-ib sm" data-gk="say" data-t="${H(x.k)}" aria-label="Nghe">🔊</button><p><b class="${ZH ? 'cn' : ''}">${H(x.k)}</b> <span>${H(x.r)}</span><br>${H(x.m)}${x.ex ? `<small class="${ZH ? 'cn' : ''}">${H(x.ex)}</small>` : ''}${x.exM ? `<small>${H(x.exM)}</small>` : ''}</p></div>`)).join('')}</div>` : G.right ? '<p class="gk-md">Không sai ' + (GAMES[G.g].unit || 'từ') + ' nào, giỏi lắm!</p>' : ''}</div>`; box().scrollTop = 0;
   }
   /* thanh chữa bài hiện vài giây khi chọn sai */
   function fix(x, pick) { const e = $('.gk-fx'); if (!e) return; e.innerHTML = `<b class="${ZH ? 'cn' : ''}">${H(x.k)}</b> ${H(ZH ? x.r + ' · ' : '')}${H(x.m)}${pick ? `<small>Bạn chọn <b class="${ZH ? 'cn' : ''}">${H(pick.k)}</b>: ${H(pick.m)}</small>` : ''}`; e.classList.add('on'); }
@@ -251,10 +252,12 @@
     if (a === 'open') { open(b.dataset.id, b.dataset.g); return; } if (!G) return;
     if (a === 'quit') quit(); else if (a === 'mode') { G.mode = +b.dataset.m; try { sessionStorage.setItem('gk.mode', G.mode); } catch (x) { } const y = box().scrollTop; intro(); box().scrollTop = y; }
     else if (a === 'play' || a === 'again') { if (a === 'again') { pause(false); if (G.right + G.wrong) settle(); } play(); } else if (a === 'intro') intro(); else if (a === 'pause') pause(true); else if (a === 'resume') pause(false); else if (a === 'say') sayIt(b.dataset.t);
+    else if (GAMES[G.g].act) { if (G.ph === 'play' && !G.pause) GAMES[G.g].act(a, b); }
     else if (a === 'left') move(G.lane - 1); else if (a === 'right') move(G.lane + 1); else if (a === 'pop') pop(+b.dataset.i, b); else if (a === 'clear') { G.path = []; pathUI(); } else if (a === 'hint') hint();
   });
   D.addEventListener('keydown', e => {
     if (!G) return; if (e.key === 'Escape') { e.preventDefault(); if (G.ph === 'play' && !G.pause) pause(true); else quit(); return; } if (G.ph !== 'play') return;
+    if (GAMES[G.g].key) { if (!G.pause) GAMES[G.g].key(e); return; }
     if (G.g === 'run') { if (e.key === 'ArrowLeft') move(G.lane - 1); else if (e.key === 'ArrowRight') move(G.lane + 1); else if (e.key === 'ArrowUp') { if (G.skip) G.hold = .001; else G.rush = true; } else return; e.preventDefault(); }
     else if (G.g === 'pop' && /^[1-6]$/.test(e.key)) { const b = box().querySelector(`[data-gk="pop"][data-i="${e.key - 1}"]`); if (b) pop(e.key - 1, b); }
   });
@@ -308,6 +311,8 @@
 @media(min-width:640px){.gk-gd:not(:has(.w)){width:clamp(270px,calc(100vh - 420px),430px)}}
 @media(prefers-reduced-motion:reduce){.gk *{animation:none!important}.gk-ts{display:none}}`;
   D.head.appendChild(css);
-  window.GK = { hub, open, close: quit, best, on: () => !!G, _: { st: () => G, tick: dt => { last = performance.now(); if (G.g === 'run' && !(G.hold > 0)) runTick(dt); }, board, pool, icePool, start: play } };
+  /* v123: gmgames.js dùng chung khung này để thêm trò ngữ pháp */
+  const kit = { H, shuf, fresh, seen, hash, sayIt, $, box, ZH, HERO, st: () => G, pills, setT, good, bad, hurt, end, plus, sky, pfs };
+  window.GK = { kit, reg: (g, d) => { GAMES[g] = d; COVER[g] = d.cover; }, card: cardG, hub, open, close: quit, best, on: () => !!G, _: { st: () => G, tick: dt => { last = performance.now(); if (G.g === 'run' && !(G.hold > 0)) runTick(dt); }, board, pool, icePool, start: play } };
   if (ZH && typeof VIEWS !== 'undefined') VIEWS.game = () => hub(curL().id);
 })();
