@@ -60,7 +60,7 @@
     var n = t.words.length, o = fcCnt(t), due = n ? fcDue(id) : 0, tid = 'data-tid="' + H(id) + '"', p = n ? TG.pct(srsEn(t)) : 0, k = n - o.n, lc = t.words.filter(function (w) { return Object.values(w.srs || {}).some(function (s) { return s && s.lapses >= 4; }); }).length, rd = window.READ && READ.has(id);
     return head(t.name) + (n ? '<div class="tgm">' + TG.badge(p) + '<span>' + why(p) + '</span></div>' + fcLine(o) + (lc ? '<p class="small muted" style="margin:8px 0 0">⚠ ' + lc + ' từ hay quên</p>' : '') : '') + '<div class="tgb">' +
       (n ? (due ? B('pri w', 'data-fc="rev" ' + tid, '🔁 Ôn ' + due + ' từ') : '') + (o.n || t.words.some(notYet) ? B((due ? '' : 'pri ') + 'w', 'data-act="newW" ' + tid, '➕ Học từ mới') : '') + (!due && k ? B('w', 'data-fc="prac" ' + tid, '🔁 Ôn lại ' + k + ' từ đã học') : '') +
-        B('', 'data-act="openTp" ' + tid, '✏️ Bài tập') + B('', 'data-tgread="' + H(id) + '"', '📖 Bài đọc' + (rd ? '' : ' (chưa có)')) : '') +
+        B('', 'data-act="openTp" ' + tid, '✏️ Bài tập') + B('', 'data-tgread="' + H(id) + '"', '📖 Bài đọc' + (rd ? '' : ' (chưa có)')) + (window.GK && n > 3 ? B('w', 'data-tggame="' + H(id) + '"', '🎮 Trò chơi nhớ từ') : '') : '') +
       ((t.passages || []).length ? B('w' + (n ? '' : ' pri'), 'data-act="goT" data-v="shadow" ' + tid, '🗣️ Shadowing') : '') + '</div>' +
       (n ? wl(t.words.map(function (w) { return [w.w, w.vi, (w.srs || {}).r]; })) : '') +
       '<p style="margin:14px 0 0;text-align:right">' + B('sm bad', 'data-act="delTopic" ' + tid, 'Xoá chủ đề') + '</p>';
@@ -75,7 +75,7 @@
     var o = fcCnt(id), r = o.l + o.d, lid = 'data-lid="' + H(id) + '"', p = TG.pct(srsZh(l)), rd = window.READ && READ.has(id);
     return head('Buổi ' + l.no + ' · ' + (l.viTitle || l.title)) + '<div class="tgm">' + TG.badge(p) + '<span>' + why(p) + '</span></div>' + fcLine(o) + '<div class="tgb">' +
       (r ? B('pri w', 'data-act="revL" ' + lid, '🔁 Ôn ' + r + ' từ') : '') + (o.n ? B((r ? '' : 'pri ') + 'w', 'data-act="newL" ' + lid, '➕ Học từ mới') : '') + (!r && o.k ? B('w', 'data-act="prac" ' + lid, '🔁 Ôn lại ' + o.k + ' từ') : '') +
-      B('', 'data-go="vx" data-vm="mc" ' + lid, '✏️ Bài tập') + B('', 'data-go="read" ' + lid, '📖 Bài đọc' + (rd ? '' : ' (chưa có)')) + '</div>' +
+      B('', 'data-go="vx" data-vm="mc" ' + lid, '✏️ Bài tập') + B('', 'data-go="read" ' + lid, '📖 Bài đọc' + (rd ? '' : ' (chưa có)')) + (window.GK ? B('w', 'data-go="game" ' + lid, '🎮 Trò chơi nhớ từ') : '') + '</div>' +
       wl(l.vocab.map(function (w) { return [w.h + ' ' + w.p, w.m, card(cid(l, w))]; }));
   }
 
@@ -90,9 +90,10 @@
   D.addEventListener('click', function (e) {
     var t = e.target.closest('[data-tg]'); if (t) { last = t; TG.open(t.dataset.tg); return; }
     var x = e.target.closest('.tgx'); if (!x) return;
-    var b = e.target.closest('button'), rd = b && b.dataset.tgread;
+    var b = e.target.closest('button'), rd = b && b.dataset.tgread, gm = b && b.dataset.tggame;
     if (e.target === x || b) { last = b && b.dataset.tgx === undefined ? null : last; setTimeout(TG.close, 0); }
     if (rd) { ACT.openTp({ dataset: { tid: rd } }); ui.tp.sec = 'read'; render(); }
+    if (gm) { ACT.openTp({ dataset: { tid: gm } }); ui.tp.sec = 'game'; render(); }
   });
   D.addEventListener('keydown', function (e) { if (e.key === 'Escape') TG.close(); });
 })();

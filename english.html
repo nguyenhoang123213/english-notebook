@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="lux.css?v=76">
 <link rel="stylesheet" href="gx4.css?v=97">
 <link rel="stylesheet" href="toon.css?v=121">
+<link rel="stylesheet" href="winter.css?v=122">
+<script>try{var wnm=new Date().getMonth();document.documentElement.setAttribute("data-season",localStorage.getItem("eco.season")||(wnm>10||wnm<2?"winter":"garden"))}catch(e){}</script>
 <script>try{if(!localStorage.getItem("eco.toon")){localStorage.setItem("eco.toon","1");localStorage.setItem("eco.theme","light");localStorage.setItem("nguyen.theme","light")}document.documentElement.setAttribute("data-theme",localStorage.getItem("eco.theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <script>try{var kpj=JSON.parse(localStorage.getItem("keep.en")||"null");if(kpj&&Date.now()-kpj.at<432e5&&["dash","home"].indexOf(kpj.view)<0){document.documentElement.classList.add("kp");setTimeout(function(){document.documentElement.classList.remove("kp")},8000)}}catch(e){}</script>
 </head>
@@ -56,7 +58,7 @@
 <script src="gm-tap.js?v=91"></script>
 <script src="xsen.js?v=71"></script>
 <script src="nvoice.js?v=116"></script>
-<script src="tiles.js?v=117"></script>
+<script src="tiles.js?v=122"></script>
 <script src="read.js?v=120"></script>
 <script src="App.js?v=121"></script>
 <script src="collo.js?v=106"></script>
@@ -80,20 +82,22 @@
 <script src="chat.js"></script>
 <script src="talk.js"></script>
 <script src="vb.js?v=121"></script>
-<script src="topic.js?v=121"></script>
+<script src="games.js?v=122"></script>
+<script src="topic.js?v=122"></script>
 <script src="theme.js?v=121"></script>
 <script src="voice.js?v=116"></script>
 <script src="grammar-deep.js?v=65"></script>
 <script src="grammar-plus.js?v=117"></script>
-<script src="lux.js?v=121"></script>
+<script src="lux.js?v=122"></script>
 <script src="lux-fx.js?v=121"></script>
 <script src="gm-read.js?v=112"></script>
 <script src="goal-en.js?v=111"></script>
-<script src="sync.js?v=121"></script>
+<script src="sync.js?v=122"></script>
 <link rel="stylesheet" href="toon.css?v=121">
 <script src="toon.js?v=121"></script>
+<script src="winter.js?v=122"></script>
 <script src="keep.js?v=117"></script>
-<script src="back.js?v=121"></script>
+<script src="back.js?v=122"></script>
 <script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>

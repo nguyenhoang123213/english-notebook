@@ -6,7 +6,7 @@ const SEED = ['zh_pack_hsk2_b1.json', 'zh_pack_hsk2_b2.json', 'zh_pack_hsk2_b3.j
 const $ = (s, r = document) => r.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const blank = () => ({ lessons: [], cards: {}, day: {}, res: {}, hw: {}, enb: {}, seeded: {}, settings: { newPerDay: 20, py: true, rate: 0.9, voice: '', online: false } });
+const blank = () => ({ gmRes: {}, lessons: [], cards: {}, day: {}, res: {}, hw: {}, enb: {}, seeded: {}, settings: { newPerDay: 20, py: true, rate: 0.9, voice: '', online: false } });
 let S = blank();
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j) { S = Object.assign(blank(), j); S.settings = Object.assign(blank().settings, j.settings || {}); } } catch (e) { }
 Object.keys(S.cards).forEach(k => { const c = S.cards[k]; if (!c.st) { if (c.b >= 4) { c.st = 'R'; c.iv = [0, 0, 0, 0, 1, 3, 7, 30][c.b]; c.ease = 2.5; } else if (c.b > 0) { c.st = 'L'; c.iv = 0; c.ease = 2.5; } else c.st = 'N'; } });
@@ -88,7 +88,7 @@ async function seed() {
 }
 
 /* ---------- khung ---------- */
-const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '📚 Từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['enb', '📒 Sổ lỗi'], ['talk', '💬 Nói với AI'], ['ai', '🤖 Trợ lý AI']], GRP = { cards: 'cards', vx: 'cards', list: 'cards', match: 'cards', listen: 'cards', read: 'cards', grammar: 'grammar', ex: 'grammar' };
+const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '📚 Từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['enb', '📒 Sổ lỗi'], ['talk', '💬 Nói với AI'], ['ai', '🤖 Trợ lý AI']], GRP = { cards: 'cards', vx: 'cards', list: 'cards', match: 'cards', listen: 'cards', read: 'cards', game: 'cards', grammar: 'grammar', ex: 'grammar' };
 const subNav = v => { const A = GRP[v] === 'cards' ? [['cards', '🃏 Thẻ ghi nhớ'], ['vx', '✏️ Bài tập từ vựng']] : [['grammar', '📘 Bài giảng'], ['ex', '✏️ Bài tập ngữ pháp']]; return `<div class="seg" role="tablist">${A.map(x => `<button role="tab" aria-selected="${x[0] === v}" class="${x[0] === v ? 'on' : ''}" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`; };
 function go(v, lid) { stopSay(); ui.playing = false; if (lid) ui.lid = lid; ui.view = v; if (v === 'cards') ui.cs = null; if (v === 'list') { /* chỉ xem */ } if (v === 'ex') ui.ex = null; render(); window.scrollTo(0, 0); }
 function render() {
@@ -195,6 +195,7 @@ const VXN = { build: 'Xếp chữ thành từ', dictCloze: 'Nghe câu – điề
 const VM = [
   ['cards', '', '🃏', 'Flashcards', 'Ôn tập và học từ mới'],
   ['vx', 'mc', '🔘', 'Trắc nghiệm từ vựng', 'Chọn đáp án: nghĩa, chữ Hán, pinyin', ['mean', 'han', 'py', 'fromPy']],
+  ['game', '', '🎮', 'Trò chơi', '3 trò: trượt tuyết, bong bóng, nối chữ'],
   ['match', '', '🔗', 'Tìm cặp', 'Nối từ với nghĩa, pinyin hoặc âm thanh'],
   ['listen', '', '🎧', 'Nghe nhanh', 'Bingo nghe, khớp hay không, nhớ thứ tự'],
   ['vx', 'tr', '✍️', 'Gõ và xếp chữ', 'Gõ chữ Hán, xếp chữ thành từ, điền câu', ['hanType', 'build', 'clozeType']],

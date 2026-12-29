@@ -1,0 +1,56 @@
+/* winter.css (v122): giao diện "Mùa đông" cho trang chủ, web Anh và web Trung.
+   Chỉ chạy khi <html data-season="winter">. Bỏ thuộc tính đó là về nguyên giao diện "Khu vườn" (toon.css), không mất gì. Hình nằm trong thư mục winter/. */
+html[data-season=winter]{--mascot:url(winter/fox.svg);
+  --bg:#e4f0fb;--surface:#fff;--card:#fff;--surface2:#eef6fd;--text:#17395c;--muted:#4a6480;--line:#cfe1f1;--edge:#c3d9ec;
+  --pri:#1b5e94;--pri2:#2f86c5;--pri-soft:#dcedfb;--sky:#1f6fae;--brass-soft:#fff0c4;--paper:#fbfdff;
+  --zh:#b8322b;--zh2:#de5a4c;--ink:#17395c;--ink2:#2a5480;
+  --btn:#1f5c8f;--btnd:#123d63;--hero:#bfe0fa;--hero2:#fff;--herot:#17395c;
+  --t1:#e0effc;--t2:#ffefc6;--t3:#e6e6fc;--t4:#ffe2e0;--hill1:#fff;--hill2:#c6e0f5;--w-hills:url(winter/hills.svg);--w-hero:url(winter/hero.svg)}
+html[data-season=winter][data-app=zh]{--mascot:url(winter/panda.svg)}
+html[data-season=winter][data-theme=dark]{
+  --bg:#0f2036;--surface:#1a3250;--card:#1a3250;--surface2:#24415f;--text:#eef5fc;--muted:#aac3da;--line:#34526f;--edge:#081423;
+  --pri:#8fcbf7;--pri2:#5eaee8;--pri-soft:#1f4263;--sky:#8fcbf7;--zh:#ff9b8f;--zh2:#ffb5aa;--ink:#0b1828;--ink2:#15304d;
+  --btn:#2f78b4;--btnd:#143f64;--hero:#16304f;--hero2:#33587f;--herot:#f1f7fd;
+  --t1:#22405e;--t2:#4a4226;--t3:#33365f;--t4:#4d3038;--hill1:#33587f;--hill2:#1b3554;--w-hills:url(winter/hills-d.svg);--w-hero:url(winter/hero-d.svg)}
+html[data-season=winter][data-theme=dark][data-app=zh]{--ink:#eef5fc}
+
+/* nền: đồi tuyết, cây thông */
+html[data-season=winter] body::before{height:210px;background:var(--w-hills) center bottom/cover no-repeat!important}
+@media(max-width:860px){html[data-season=winter] body::before{height:170px;background-size:auto 100%!important}}
+#wnfall{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html[data-season=winter] ::selection{background:#ffd78a;color:#17395c}
+
+/* linh vật đội mũ len, quàng khăn */
+html[data-season=winter] img[src="fox.svg"]{content:url(winter/fox.svg)}
+html[data-season=winter] img[src="panda.svg"]{content:url(winter/panda.svg)}
+html[data-season=winter] img[src="badger.svg"]{content:url(winter/badger.svg)}
+
+/* khung chào: làng tuyết, dây đèn */
+html[data-season=winter] :is(.lxb-row,.big:has(.go1)){background:var(--w-hero) center bottom/cover no-repeat!important}
+html[data-season=winter] :is(.lxb-row,.big:has(.go1))::after{display:none}
+html[data-season=winter] :is(.lxb-row,.big:has(.go1),.hero,.gp-hero)::before{content:"";position:absolute;left:0;right:0;top:0;height:30px;background:url(winter/lights.svg) left top/132px 30px repeat-x;pointer-events:none;z-index:0}
+html[data-season=winter] .lxb-row{padding-top:34px}html[data-season=winter] .lxb-row .tn-fox{top:30px}
+html[data-season=winter] .lxb-row .tn-go{margin-top:62px}
+html[data-season=winter] :is(.hero,.gp-hero){padding-top:36px}
+html[data-season=winter] .big:has(.go1){padding-top:38px;min-height:300px}html[data-season=winter] .big:has(.go1) img{top:34px}
+.wn-in{position:absolute;inset:-160px 0 0 0;z-index:-1;pointer-events:none;background:radial-gradient(circle,#fff 2.6px,transparent 3px) 12px 20px/90px 80px,radial-gradient(circle,#fff 1.7px,transparent 2.1px) 50px 60px/70px 80px,radial-gradient(circle,rgba(255,255,255,.8) 3.4px,transparent 4px) 80px 10px/130px 160px;animation:wnin 9s linear infinite}
+@keyframes wnin{to{transform:translateY(160px)}}
+
+/* tuyết phủ trên nút lớn */
+html[data-season=winter] :is(.tn-go,.go1,.btn.big.pri,.fh-go,.fc-main,.vb-n,.gk-go){background:url(winter/cap.svg) left top/112px 14px repeat-x,var(--btn)!important}
+html[data-season=winter] :is(.tn-go,.go1,.btn.big.pri,.fc-main,.gk-go){padding-top:17px}
+
+/* thanh tiến độ, thông báo */
+html[data-season=winter] :is(.bar>i,.bar i,.pbar>i,.prog>i,.gpc-bar i,.gx4-pbar i,.vx-bar i,.msn-bar i){background:#4a9fdc!important}
+html[data-season=winter] :is(#toast,#ztoast,.lx-net){background:#17395c!important}
+html[data-season=winter] .chd{background:#1f5c8f!important}
+html[data-season=winter] #mbar{box-shadow:0 5px 0 var(--edge),0 10px 26px -10px rgba(20,50,90,.45)!important}
+html[data-season=winter] .tn-f{background:var(--surface);color:var(--text);box-shadow:0 3px 0 var(--edge)}
+
+/* hàng chọn giao diện */
+.wn-sw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14.5px;font-weight:700;color:var(--muted)}
+.wn-sw button{border:0;border-radius:99px;min-height:40px;padding:7px 14px;font:700 14.5px/1.2 var(--serif);cursor:pointer;background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 2px var(--line),0 3px 0 var(--line)}
+.wn-sw button[aria-pressed=true]{background:var(--btn);color:#fff;box-shadow:0 3px 0 var(--btnd)}
+@media(prefers-reduced-motion:reduce){.wn-in{animation:none}}
+/* chữ trên nút nền xanh đậm luôn là màu trắng, kể cả bản đêm */
+html[data-season=winter] :is(.hero .btn,.gp-hero .btn,.btn.primary,button.primary):not(#_){color:#fff!important}

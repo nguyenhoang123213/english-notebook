@@ -20,6 +20,7 @@
   const SECS = [
     { id: 'cards', g: 'Từ vựng', ic: '🃏', t: 'Flashcards' },
     { id: 'read', ic: '📖', t: 'Bài đọc dùng đủ từ' },
+    { id: 'game', gk: 1, g: 'Trò chơi', ic: '🎮', t: '3 trò chơi nhớ từ' },
     { id: 'mem', vb: 1, g: 'Luyện tập', ic: '🧠', t: 'Trắc nghiệm nhớ từ' },
     { id: 'build', vb: 1, ic: '🧩', t: 'Đặt câu (ghép ô từ)' },
     { id: 'part', vb: 1, on: /^pv-/, ic: '🎯', t: 'Chọn tiểu từ đúng' },
@@ -52,6 +53,7 @@
   function body(t, s) {
     const P = ui.tp;
     if (s.id === 'read') return window.READ ? READ.html(t.id) : '';
+    if (s.gk) return window.GK ? GK.hub(t.id) : '';
     if (s.vb && window.VB) return VB.body(t, s.id);
     if (s.id === 'cards') { const q = (typeof cardQueue === 'function') ? cardQueue(t.id) : null, due = q ? q.due.length : 0; const left = learnedOf(t).n - learnedOf(t).k; return `<h2 style="margin-top:0">🃏 Flashcards: ${esc(t.name)}</h2><div class="row">${left ? `<button class="btn pri big" data-act="newW" data-tid="${t.id}">Học từ mới (còn ${left})</button>` : '<p>✓ Đã học hết từ mới.</p>'}${due ? `<button class="btn big" data-fc="rev" data-tid="${t.id}">🔁 Ôn ${due} từ</button>` : learnedOf(t).k ? `<button class="btn big" data-fc="prac" data-tid="${t.id}">🔁 Ôn lại ${learnedOf(t).k} từ đã học</button>` : ''}</div>${!due && learnedOf(t).k ? '<p class="small muted">Hôm nay đã ôn hết. Ôn lại bao nhiêu lần cũng được, không ảnh hưởng lịch ôn.</p>' : ''}`; }
     if (s.id === 'match') {
@@ -82,14 +84,14 @@
     return `<h2 style="margin-top:0">${s.ic} ${s.t}</h2><p>${s.d}</p>${head(t)}<div class="row">${sel('n', P.n || 20, nOpt, 'Số từ')}<label class="small"><input type="checkbox" data-tpsel="weak" ${P.weak !== false ? 'checked' : ''}> Ưu tiên từ chưa luyện / hay sai</label><button class="btn pri big" data-act="tpStart" ${t.words.length ? '' : 'disabled'}>▶ Bắt đầu</button></div>`;
   }
   const vbN = (t, k) => { const x = VB.stat(t, k); return ' <small style="display:inline;font-weight:600;color:var(--muted)">' + x.d + '/' + x.n + ' bài</small>'; };
-  const secsOf = t => SECS.filter(x => (!x.co || /^co-/.test(t.id)) && (!x.vb || window.VB) && (!x.on || x.on.test(t.id)));
+  const secsOf = t => SECS.filter(x => (!x.co || /^co-/.test(t.id)) && (!x.vb || window.VB) && (!x.gk || window.GK && t.words.length > 3) && (!x.on || x.on.test(t.id)));
   /* điện thoại: thanh mục nằm ngang bị khuất, nên bày sẵn mọi bài tập dưới phần Flashcards */
   const allSecs = t => `<div class="tp-all"><h3>Bài tập của chủ đề này</h3>${secsOf(t).filter(x => x.id !== 'cards').map(x => `<button type="button" data-act="tpSec" data-s="${x.id}"><span>${x.ic}</span><b>${x.t}</b>${x.vb ? vbN(t, x.id) : ''}</button>`).join('')}</div>`;
   VIEWS.tp = () => {
     const t = T(); if (!t) { ui.view = 'home'; return VIEWS.home(); }
     const cur = SECS.find(x => x.id === ui.tp.sec) || SECS[0]; let lastG = '';
-    const items = secsOf(t).map(x => { const g = x.g && x.g !== lastG ? `<div class="g">${x.g}</div>` : ''; if (x.g) lastG = x.g; return g + `<button data-act="tpSec" data-s="${x.id}" class="${x.id === cur.id ? 'on' : ''}"><span>${x.ic}</span><span><b>${x.g === 'Từ vựng' ? 'Từ vựng:' : x.id === 'ai' || x.id === 'story' || x.id === 'read' ? '' : 'Luyện tập:'}</b> ${x.t}${x.vb ? vbN(t, x.id) : ''}</span></button>`; }).join('');
-    return `<div class="tpw${cur.id === "cards" ? " tp-first" : ""}"><aside class="tpnav"><h2>${esc(t.name)}<small>${t.words.length} từ</small></h2><div class="items">${items}</div><button class="back" data-act="go" data-v="home">← Quay lại các chủ đề</button></aside><section class="panel" style="margin:0">${window.enStats && !cur.vb && cur.id !== 'read' ? enStats(t.id) : ''}${body(t, cur)}${cur.id === 'cards' ? allSecs(t) : ''}</section></div>`;
+    const items = secsOf(t).map(x => { const g = x.g && x.g !== lastG ? `<div class="g">${x.g}</div>` : ''; if (x.g) lastG = x.g; return g + `<button data-act="tpSec" data-s="${x.id}" class="${x.id === cur.id ? 'on' : ''}"><span>${x.ic}</span><span><b>${x.g === 'Từ vựng' ? 'Từ vựng:' : x.id === 'ai' || x.id === 'story' || x.id === 'read' || x.gk ? '' : 'Luyện tập:'}</b> ${x.t}${x.vb ? vbN(t, x.id) : ''}</span></button>`; }).join('');
+    return `<div class="tpw${cur.id === "cards" ? " tp-first" : ""}"><aside class="tpnav"><h2>${esc(t.name)}<small>${t.words.length} từ</small></h2><div class="items">${items}</div><button class="back" data-act="go" data-v="home">← Quay lại các chủ đề</button></aside><section class="panel" style="margin:0">${window.enStats && !cur.vb && !cur.gk && cur.id !== 'read' ? enStats(t.id) : ''}${body(t, cur)}${cur.id === 'cards' ? allSecs(t) : ''}</section></div>`;
   };
   document.addEventListener('keydown', e => {
     if (e.key !== 'Enter' || !e.target || e.target.id !== 'tpSpIn') return; const Z = ui.tp && ui.tp.z; if (!Z || Z.end) return;

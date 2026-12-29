@@ -8,7 +8,7 @@
   var HOME = ZH ? 'home' : 'dash';
 
   /* ---------- màn đang mở, ghi gọn ---------- */
-  function layer() { return D.getElementById('iqo') ? 'iqo' : D.getElementById('vxo') ? 'vxo' : D.body.classList.contains('lx-lock') ? 'find' : D.body.classList.contains('navopen') ? 'menu' : ''; }
+  function layer() { return D.getElementById('gko') ? 'game' : D.getElementById('iqo') ? 'iqo' : D.getElementById('vxo') ? 'vxo' : D.body.classList.contains('lx-lock') ? 'find' : D.body.classList.contains('navopen') ? 'menu' : ''; }
   function where() {
     var s = { v: ui.view };
     if (ZH) {
@@ -44,7 +44,8 @@
 
   /* ---------- quay về mốc ---------- */
   function closeLayer(l) {
-    if (l === 'iqo') { var b = D.querySelector('#iqo [data-iq="close"]'); if (b) b.click(); }
+    if (l === 'game') { if (window.GK) GK.close(); }
+    else if (l === 'iqo') { var b = D.querySelector('#iqo [data-iq="close"]'); if (b) b.click(); }
     else if (l === 'vxo') { if (window.VX) VX.close(); }
     else if (l === 'find') { if (window.LUXFIND) LUXFIND.close(); }
     else if (l === 'menu') { var c = D.getElementById('scrim'); if (c) c.click(); }

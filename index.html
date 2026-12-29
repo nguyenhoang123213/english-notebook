@@ -16,6 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>try{if(!localStorage.getItem("eco.toon")){localStorage.setItem("eco.toon","1");localStorage.setItem("eco.theme","light");localStorage.setItem("nguyen.theme","light")}document.documentElement.setAttribute("data-theme",localStorage.getItem("eco.theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <link rel="stylesheet" href="toon.css?v=121">
+<link rel="stylesheet" href="winter.css?v=122">
+<script>try{var wnm=new Date().getMonth();document.documentElement.setAttribute("data-season",localStorage.getItem("eco.season")||(wnm>10||wnm<2?"winter":"garden"))}catch(e){}</script>
 <style>
 /* Trang chủ: phong cách "Khu vườn". Bảng màu và hình nền nằm ở toon.css */
 *{box-sizing:border-box}html,body{margin:0}
@@ -106,6 +108,7 @@ footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padd
 <footer>Mỗi ngày một chút, tiến bộ thấy rõ · © <span id="yr"></span> Hoàng Nguyên</footer>
 
 <script src="toon.js?v=121"></script>
+<script src="winter.js?v=122"></script>
 <script>
 (function(){
   var R=document.documentElement,
