@@ -1,5 +1,5 @@
 'use strict';
-/* read.js (v118): bài đọc theo chủ đề từ vựng, dùng chung cho web Anh và web Trung.
+/* read.js (v119): bài đọc theo chủ đề từ vựng, dùng chung cho web Anh và web Trung.
    Mỗi bài là một file reads/<mã chủ đề>.txt:  "# Tên chương || nghĩa" · "câu gốc || bản dịch" · dòng trống = sang đoạn · "@ từ = nghĩa" = chú thích từ khó.
    Bản tiếng Anh đánh dấu từ của chủ đề bằng {từ} hoặc {dạng trong câu|từ gốc}; bản tiếng Trung tự tách từ và tự tô.
    Chạm vào từ → nghĩa, phiên âm, câu dịch, nút tô màu. Từ đã tô và chương đã đọc nằm trong S.rd (đồng bộ giữa các máy). */
@@ -9,6 +9,9 @@
   READ.LIST = {
     'rd-arch': ['The Inn at the Bend in the River', 'Quán trọ bên khúc sông', 5096, 'Khảo cổ, lịch sử & thời đại'],
     'rd-med': ['The Last Boat to Skerra', 'Chuyến tàu cuối ra đảo Skerra', 5043, 'Y học, sức khỏe & răng miệng'],
+    'rd-nat': ['The Number Nine Bus to the Stars', 'Chuyến xe số chín đến những vì sao', 4915, 'Thiên nhiên, địa hình & vật dụng'],
+    'rd-verb': ['The Bridge of Grass', 'Cây cầu bằng cỏ', 4849, 'Động từ học thuật thường gặp'],
+    'rd-adj': ['The Clock That Lost Eleven Seconds', 'Chiếc đồng hồ chậm mười một giây', 4790, 'Tính từ, trạng từ & danh từ mở rộng'],
     'hsk2-b3': ['我们的新家', 'Ngôi nhà mới của chúng mình', 1426, 'Buổi 3']
   };
   READ.has = function (id) { return !!READ.LIST[id]; };
@@ -49,12 +52,12 @@
   };
   function load(id) {
     if (DATA[id] || DATA['_' + id]) return; DATA['_' + id] = 1; ERR[id] = 0; loadDict();
-    fetch('reads/' + id + '.txt?v=' + (READ.V || 118)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { DATA[id] = READ.parse(t); }).catch(function () { ERR[id] = 1; }).then(function () { DATA['_' + id] = 0; if (D.querySelector('.rd-wait')) render(); });
+    fetch('reads/' + id + '.txt?v=' + (READ.V || 119)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { DATA[id] = READ.parse(t); }).catch(function () { ERR[id] = 1; }).then(function () { DATA['_' + id] = 0; if (D.querySelector('.rd-wait')) render(); });
   }
   /* từ điển nhỏ Anh – Việt đi kèm (reads/en-vi.txt), dùng chung cho mọi bài: từ=nghĩa, cách nhau bằng dấu ; ngay trước từ kế tiếp */
   var EV = {};
   READ.dict = function (t) { var o = {}; t.trim().split(/;(?=[a-z][a-z' -]*=)/).forEach(function (x) { var i = x.indexOf('='); if (i > 0) o[x.slice(0, i)] = x.slice(i + 1); }); return o; };
-  function loadDict() { if (ZH || EV._) return; EV = { _: 1 }; fetch('reads/en-vi.txt?v=' + (READ.V || 118)).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { EV = READ.dict(t); EV._ = 1; }).catch(function () { EV = {}; }); }
+  function loadDict() { if (ZH || EV._) return; EV = { _: 1 }; fetch('reads/en-vi.txt?v=' + (READ.V || 119)).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { EV = READ.dict(t); EV._ = 1; }).catch(function () { EV = {}; }); }
   var plain = function (s) { return s.replace(/\{([^}|]+)(\|[^}]+)?\}/g, '$1'); };
 
   /* ---------- vẽ ---------- */
