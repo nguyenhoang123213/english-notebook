@@ -94,7 +94,7 @@ function go(v, lid) { stopSay(); ui.playing = false; if (lid) ui.lid = lid; ui.v
 function render() {
   clearTimeout(ui.wt); try { if (RZ) localStorage.setItem('zh.resume', JSON.stringify({ day: today(), view: ui.view, lid: ui.lid, cs: ui.view === 'cards' && ui.cs && ui.cs.started && !ui.cs.prac ? { kind: ui.cs.kind, lid: ui.cs.lid, ids: ui.cs.ids, pool: ui.cs.pool, n0: ui.cs.n0, done: ui.cs.done } : null })); } catch (e) { }
   document.body.classList.toggle('zkai', ['ex', 'vx', 'match', 'listen'].includes(ui.view)); /* v102: bài tập dùng chữ viết tay */
-  $('#tabs').innerHTML = TABS.map(t => `<button class="${(GRP[ui.view] || ui.view) === t[0] ? 'on' : ''}" data-go="${t[0]}">${t[1]}</button>`).join('');
+  $('#tabs').innerHTML = TABS.map(t => `<button class="${(GRP[ui.view] || (ui.view === 'trail' ? 'cards' : ui.view)) === t[0] ? 'on' : ''}" data-go="${t[0]}">${t[1]}</button>`).join('');
   /* buổi ôn tập không có từ mới: các trang từ vựng dùng buổi gần nhất có từ */
   if (GRP[ui.view] === 'cards' && curL() && !curL().vocab.length) { const v = L().filter(l => l.vocab.length && l.no < curL().no).pop() || L().find(l => l.vocab.length); if (v) ui.lid = v.id; }
   /* v117: đổi sang buổi khác thì bỏ trò chơi, bộ lọc, phạm vi của buổi cũ */

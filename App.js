@@ -226,7 +226,7 @@ async function fillIpa() {
 const VIEWS = {};
 function nav() {
   const c = counts(), G = [['IELTS Master', [['dash', '🏠', 'Tổng quan', 0], ['path', '🧭', 'Lộ trình', 0], ['mt', '🧪', 'Luyện đề tổng hợp', 0], ['enb', '📒', 'Sổ lỗi', Object.values(S.enb || {}).filter(e => !e.mastered).length]]], ['4 kỹ năng IELTS', [['il', '🎧', 'Listening', 0], ['ir', '📖', 'Reading', 0], ['iw', '✍️', 'Writing', 0], ['is', '🎤', 'Speaking', 0]]], ['Học', [['home', '📚', 'Chủ đề từ vựng', 0], ['cards', '🃏', 'Flashcards', c.cards], ['gm', '📐', 'Ngữ pháp', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện kỹ năng', [['lt', '✏️', 'Nghe chép chính tả', 0], ['talk', '💬', 'Nói với AI', 0], ['shadow', '🗣️', 'Nói nhại (Shadowing)', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['noted', '🔖', 'Từ đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]]];
-  $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
+  $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] || (ui.view === 'trail' && i[0] === 'home') ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
 const VIEW_ALIAS = { skills: 'iw', write: 'iw' };
@@ -1744,7 +1744,7 @@ function saveResume() {
   if (!RBOOT) return;
   if (!ui.view || ui.view === 'home') { localStorage.removeItem(RKEY); return; }
   const r = { day: today(), at: Date.now(), view: ui.view, tid: ui.tid, stid: ui.stid };
-  if (ui.view === 'cards' && ui.cs) { const c = ui.cs; if (c.done || c.empty) { localStorage.removeItem(RKEY); return; } r.cs = { keys: c.queue.slice(c.i).map(k => [k.tp.id, k.w.w, k.ty]), lrn: (c.lrn || []).map(l => ({ k: [l.k.tp.id, l.k.w.w, l.k.ty], due: l.due })), n: c.n, again: c.again, fresh: c.fresh, total: c.total, rev: c.rev, msn: c.msn }; }
+  if (ui.view === 'cards' && ui.cs) { const c = ui.cs; if (c.done || c.empty) { localStorage.removeItem(RKEY); return; } r.cs = { keys: c.queue.slice(c.i).map(k => [k.tp.id, k.w.w, k.ty]), lrn: (c.lrn || []).map(l => ({ k: [l.k.tp.id, l.k.w.w, l.k.ty], due: l.due })), n: c.n, again: c.again, fresh: c.fresh, total: c.total, rev: c.rev, msn: c.msn, tl: c.tl }; }
   else if (ui.view === 'cards') return;
   if (ui.view === 'sent' && ui.ss) { const c = ui.ss; if (c.done || c.empty) { localStorage.removeItem(RKEY); return; } r.ss = { keys: c.queue.slice(c.i).map(k => [k.tp.id, (k.base || k.q).vi]), n: c.n, again: c.again, fresh: c.fresh, total: c.total }; }
   else if (ui.view === 'sent') return;
@@ -1761,7 +1761,7 @@ function restoreResume() {
       r.cs.keys.forEach(k => { const c = find(k); if (c) queue.push(c); });
       const lrn = (r.cs.lrn || []).map(l => { const c = find(l.k); return c && { k: c, due: l.due }; }).filter(Boolean);
       if (!queue.length && !lrn.length) return false;
-      ui.cs = { queue, i: 0, flipped: false, res: null, val: '', n: r.cs.n || 0, again: r.cs.again || 0, fresh: r.cs.fresh || 0, total: r.cs.total, rev: r.cs.rev, msn: r.cs.msn, done: !queue.length && !lrn.length, empty: false, q: { due: [], fresh: [], totalNew: 0 }, lrn };
+      ui.cs = { queue, i: 0, flipped: false, res: null, val: '', n: r.cs.n || 0, again: r.cs.again || 0, fresh: r.cs.fresh || 0, total: r.cs.total, rev: r.cs.rev, msn: r.cs.msn, tl: r.cs.tl, done: !queue.length && !lrn.length, empty: false, q: { due: [], fresh: [], totalNew: 0 }, lrn };
       pull(ui.cs); if (!queue.length) ui.cs.done = !ui.cs.wait && !lrn.length;
     } else if (r.view === 'sent') {
       if (!r.ss) return false; const queue = [];

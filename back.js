@@ -11,6 +11,7 @@
   function layer() { return D.getElementById('gko') ? 'game' : D.getElementById('iqo') ? 'iqo' : D.getElementById('vxo') ? 'vxo' : D.body.classList.contains('lx-lock') ? 'find' : D.body.classList.contains('navopen') ? 'menu' : ''; }
   function where() {
     var s = { v: ui.view };
+    if (s.v === 'trail' && ui.tr) { s.t = ui.tr.id; s.r = ui.tr.i == null ? 'road' : ui.tr.i; }
     if (ZH) {
       s.l = ui.lid;
       if (s.v === 'vx') s.m = ui.vm || '';
@@ -52,6 +53,7 @@
   }
   function open(s) {
     try { if (ZH) stopSay(); else stopSpeak(); } catch (e) { }
+    if (s.v === 'trail') { ui.tr = { id: s.t, i: typeof s.r === 'number' ? s.r : null, hide: !!(ui.tr && ui.tr.hide) }; ui.cs = null; }
     if (ZH) {
       if (s.l && S.lessons.some(function (x) { return x.id === s.l; })) ui.lid = s.l;
       if (s.v === 'vx') ui.vm = s.m;

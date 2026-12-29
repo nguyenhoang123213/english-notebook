@@ -1,16 +1,17 @@
 'use strict';
-/* tiles.js (v117): danh sách chủ đề từ vựng dạng ô vuông, góc ô là phần trăm nhớ. Dùng chung cho web Anh và web Trung.
+/* tiles.js (v124): danh sách chủ đề từ vựng dạng ô vuông, góc ô là phần trăm nhớ. Dùng chung cho web Anh và web Trung.
    Phần trăm nhớ = trung bình của từng từ trong chủ đề (SRS.mem trong fsrs-core.js): chưa học = 0, vừa ôn xong và nhớ = 100, để lâu thì giảm dần.
-   Bấm vào ô → bảng nhỏ ở cuối màn hình, có đủ các việc làm được với chủ đề đó. */
+   v124: mỗi ô có hình riêng (topic-art.js), số bài và thanh tiến độ; bấm vào ô → con đường bài học (trail.js).
+   Bảng nhỏ ở cuối màn hình với đủ các việc làm được với chủ đề vẫn còn: nút "Tất cả chức năng" trong con đường, hoặc bấm ô không có từ. */
 (function () {
   var D = document, TG = window.TG = {}, ZH = !!D.documentElement.dataset.app && D.documentElement.dataset.app === 'zh';
   var H = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var css = D.createElement('style');
   css.textContent = '.tgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin:0 0 20px}' +
-    '.tgt{position:relative;aspect-ratio:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-width:0;text-align:left;font:inherit;color:var(--text,var(--ink));background:var(--card);border:0;border-radius:24px;padding:14px;box-shadow:0 5px 0 var(--edge);cursor:pointer;transition:transform .16s,box-shadow .16s;overflow:hidden}' +
+    '.tgt{position:relative;min-height:196px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-width:0;text-align:left;font:inherit;color:var(--text,var(--ink));background:var(--card);border:0;border-radius:24px;padding:14px;box-shadow:0 5px 0 var(--edge);cursor:pointer;transition:transform .16s,box-shadow .16s;overflow:hidden}' +
     '.tgt[hidden]{display:none!important}.tgt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--edge)}@media(hover:hover){.tgt:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--edge)}}' +
     '.tgt:focus-visible{outline:3px solid var(--jade);outline-offset:2px}' +
-    '.tgt .e{position:absolute;left:14px;top:12px;font-size:28px;line-height:1.1}' +
+    '.tgt .e{display:block;margin-bottom:auto;font-size:28px;line-height:1.1}.tart{display:block;width:100%;height:auto}.tgt .e .tart{width:74px;margin:-2px 0 6px -2px}.tgl{display:block;height:8px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}.tgl i{display:block;height:100%;border-radius:99px;background:#3fae5a}' +
     '.tgt b{font-family:var(--serif);font-size:16.5px;line-height:1.22;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}' +
     '.tgt small{font-size:12.5px;line-height:1.3;color:var(--muted);font-weight:600}.tgt small u{text-decoration:none;color:var(--jade);font-weight:800}' +
     '.tgp{position:absolute;right:10px;top:10px;font-style:normal;font-weight:800;font-size:13px;line-height:1;padding:6px 9px;border-radius:99px;background:var(--surface2,rgba(127,127,127,.15));color:var(--muted)}' +
@@ -29,7 +30,9 @@
   TG.pct = function (list) { if (!list.length) return 0; var a = 0, full = true; list.forEach(function (s) { var m = mem(s); a += m; if (m < .985) full = false; }); return pc(a / list.length, full); };
   var srsEn = function (t) { return t.words.map(function (w) { return (w.srs || {}).r; }); }, srsZh = function (l) { return words(l.id).map(function (x) { return card(x.id); }); };
   TG.badge = function (p) { return '<i class="tgp ' + (p <= 0 ? '' : p < 50 ? 'a' : p < 80 ? 'b' : 'c') + '" title="Mức độ nhớ">' + p + '%</i>'; };
-  var tile = function (id, ic, name, sub, p, q) { return '<button type="button" class="tgt" data-tg="' + H(id) + '"' + (q ? ' data-lv="0-5" data-q="' + H(q) + '"' : '') + '><span class="e" aria-hidden="true">' + ic + '</span>' + (p === null ? '' : TG.badge(p)) + '<b>' + name + '</b><small>' + sub + '</small></button>'; };
+  /* số bài của một chủ đề n từ: khoảng 10 từ một bài, chia đều nên không có bài cuối chỉ 1, 2 từ */
+  TG.nl = function (n) { return Math.max(1, Math.round(n / 10)); };
+  var tile = function (id, ic, name, sub, p, q, k, n) { if (window.TART) ic = TART.svg(id); return '<button type="button" class="tgt" data-tg="' + H(id) + '"' + (q ? ' data-lv="0-5" data-q="' + H(q) + '"' : '') + '><span class="e" aria-hidden="true">' + ic + '</span>' + (p === null ? '' : TG.badge(p)) + '<b>' + name + '</b><small>' + sub + '</small>' + (n ? '<span class="tgl" title="Đã học ' + k + '/' + n + ' từ"><i style="width:' + Math.round(100 * k / n) + '%"></i></span>' : '') + '</button>'; };
 
   /* ---------- tiếng Anh ---------- */
   TG.VG = [
@@ -44,7 +47,7 @@
   TG.en = function (t) {
     var g = TG.VG.find(function (x) { return x[0].test(String(t.id || '-')); }), n = t.words.length, due = n && window.fcDue ? fcDue(t.id) : 0;
     var nm = String(t.name || '').replace(/^(Collocation|Cụm động từ) · /, '').replace(/^🎧\s*/, '');
-    return tile(t.id, ICO[t.id] || g[1], H(nm), n ? n + ' từ' + (due ? ' · <u>ôn ' + due + '</u>' : '') : (t.passages || []).length + ' đoạn văn', n ? TG.pct(srsEn(t)) : null, (t.name + ' ' + t.words.map(function (w) { return w.w; }).join(' ')).toLowerCase());
+    return tile(t.id, ICO[t.id] || g[1], H(nm), n ? n + ' từ · ' + TG.nl(n) + ' bài' + (due ? ' · <u>ôn ' + due + '</u>' : '') : (t.passages || []).length + ' đoạn văn', n ? TG.pct(srsEn(t)) : null, (t.name + ' ' + t.words.map(function (w) { return w.w; }).join(' ')).toLowerCase(), n && window.fcCnt ? n - fcCnt(t).n : 0, n);
   };
   TG.enGroups = function (topics, wrap) {
     var b = TG.VG.map(function () { return []; });
@@ -68,7 +71,7 @@
 
   /* ---------- tiếng Trung ---------- */
   var ZI = ['📗', '🐱', '⏰', '🏠', '🎂', '🍜', '🔁', '🏸'];
-  TG.zh = function (l) { var o = fcCnt(l.id), r = o.l + o.d; return tile(l.id, ZI[l.no] || '📗', 'Buổi ' + l.no, H(l.viTitle || l.title) + '<br>' + o.t + ' từ' + (r ? ' · <u>ôn ' + r + '</u>' : ''), TG.pct(srsZh(l))); };
+  TG.zh = function (l) { var o = fcCnt(l.id), r = o.l + o.d; return tile(l.id, ZI[l.no] || '📗', 'Buổi ' + l.no, H(l.viTitle || l.title) + '<br>' + o.t + ' từ · ' + TG.nl(o.t) + ' bài' + (r ? ' · <u>ôn ' + r + '</u>' : ''), TG.pct(srsZh(l)), '', o.t - o.n, o.t); };
   TG.zhAll = function () { return '<div class="tgg">' + L().filter(function (l) { return l.vocab.length; }).map(TG.zh).join('') + '</div>'; };
   function sheetZh(id) {
     var l = S.lessons.find(function (x) { return x.id === id; }); if (!l) return '';
@@ -88,7 +91,7 @@
     var x = D.createElement('div'); x.className = 'tgx'; x.innerHTML = '<div class="tgs" role="dialog" aria-modal="true" aria-label="Chủ đề từ vựng">' + h + '</div>'; D.body.appendChild(x); D.body.style.overflow = 'hidden'; x.querySelector('.x').focus({ preventScroll: true });
   };
   D.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-tg]'); if (t) { last = t; TG.open(t.dataset.tg); return; }
+    var t = e.target.closest('[data-tg]'); if (t) { last = t; if (!(window.TRAIL && TRAIL.open(t.dataset.tg))) TG.open(t.dataset.tg); return; }
     var x = e.target.closest('.tgx'); if (!x) return;
     var b = e.target.closest('button'), rd = b && b.dataset.tgread, gm = b && b.dataset.tggame;
     if (e.target === x || b) { last = b && b.dataset.tgx === undefined ? null : last; setTimeout(TG.close, 0); }

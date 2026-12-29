@@ -7,7 +7,7 @@
   var done = function () { document.documentElement.classList.remove('kp'); };
   if (typeof ui === 'undefined' || typeof S === 'undefined' || typeof render !== 'function') { done(); return; }
   var ZH = !document.getElementById('nav'), KEY = 'keep.' + (ZH ? 'zh' : 'en');
-  var EN_K = ['tid', 'rd', 'stid', 'gm', 'tp', 'jr', 'lc', 'enb', 'sfilter', 'nfilter'], ZH_K = ['lid', 'own', 'rd', 'cs', 'ex', 'mt', 'mo', 'ln', 'wr', 'ti', 'tans', 'vm', 'grp', 'lf', 'lq', 'lo', 'vo', 'wo', 'py', 'vi', 'tpy', 'tvi', 'rpy', 'rvi'];
+  var EN_K = ['tr', 'tid', 'rd', 'stid', 'gm', 'tp', 'jr', 'lc', 'enb', 'sfilter', 'nfilter'], ZH_K = ['tr', 'lid', 'own', 'rd', 'cs', 'ex', 'mt', 'mo', 'ln', 'wr', 'ti', 'tans', 'vm', 'grp', 'lf', 'lq', 'lo', 'vo', 'wo', 'py', 'vi', 'tpy', 'tvi', 'rpy', 'rvi'];
   var day = function () { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   var cp = function (x) { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); };
   var word = function (tid, w) { var t = S.topics.find(function (x) { return x.id === tid; }), k = t && t.words.find(function (x) { return x.w === w; }); return k ? { t: t, w: k } : null; };
@@ -20,7 +20,7 @@
       if (ui.view !== 'tp') delete o.k.tp;
       if (ui.view !== 'gm') delete o.k.gm; else o.gt = gmItems().map(function (q) { return q._w || q._r ? { w: q._w, r: q._r } : 0; }); /* thứ tự ô từ đang hiện */
       if (o.k.tp) { if (o.k.tp.z && !o.k.tp.z.end) delete o.k.tp.z; if (o.k.tp.m && o.k.tp.m.rounds) o.k.tp.m.rounds.forEach(function (r) { r.bad = null; }); }
-      if (ui.view === 'cards' && ui.pr) o.pr = { tid: ui.pr.tid, n: ui.pr.n, done: ui.pr.done, miss: ui.pr.miss, flip: ui.pr.flip, pool: ui.pr.pool.map(function (x) { return [x.t.id, x.w.w]; }) };
+      if (ui.view === 'cards' && ui.pr) o.pr = { tl: ui.pr.tl, tid: ui.pr.tid, n: ui.pr.n, done: ui.pr.done, miss: ui.pr.miss, flip: ui.pr.flip, pool: ui.pr.pool.map(function (x) { return [x.t.id, x.w.w]; }) };
       o.cs = !!(ui.view === 'cards' && ui.cs);
       if (ui.lt) { var L = cp(ui.lt); if (L.ph !== 'list' && L.ph !== 'done') { L.ph = L.id ? 'ready' : 'list'; L.ans = {}; } o.k.lt = L; }
       if (ui.sh) o.k.sh = { pi: ui.sh.pi, li: ui.sh.li, res: null, rec: false, hide: ui.sh.hide };

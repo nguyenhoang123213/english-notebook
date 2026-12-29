@@ -24,17 +24,18 @@
 
   window.goalEn = st;
   /* Học từ mới: chỉ lấy từ của chủ đề được bấm. Không có chủ đề cụ thể thì mở trang Flashcards để chọn. */
-  function start(tid) {
+  function start(tid, ws) { /* v124: có ws thì chỉ lấy từ trong danh sách đó (một bài của con đường) */
     const t = S.topics.find(x => x.id === tid);
     if (!t) { ui.view = 'cards'; ui.cs = null; render(); const h = document.querySelector('.fc-h'); if (h) h.scrollIntoView({ block: 'start' }); return; }
     /* từ đang học dở (chưa nhớ) luôn ra trước, còn chỗ mới lấy từ mới */
-    const nw = newWords(tid), mid = x => midW((x.w.srs || {}).r), pick = nw.filter(mid).concat(nw.filter(x => !mid(x))).slice(0, GOAL()); if (!pick.length) { toast('Chủ đề này đã học hết từ mới rồi.'); return; }
+    const nw = newWords(tid).filter(x => !ws || ws.includes(x.w)), mid = x => midW((x.w.srs || {}).r), pick = nw.filter(mid).concat(nw.filter(x => !mid(x))).slice(0, GOAL()); if (!pick.length) { toast('Chủ đề này đã học hết từ mới rồi.'); return; }
     const queue = pick.map(x => cardsOf(x.t).find(c => c.w === x.w)).filter(Boolean);
     ui.tid = tid;
     ui.cs = { queue, i: 0, flipped: false, res: null, val: '', n: 0, again: 0, fresh: queue.length, done: !queue.length, empty: !queue.length, q: { due: [], fresh: queue, totalNew: queue.length }, msn: 1 };
     ui.view = 'cards'; render(); window.scrollTo(0, 0);
   }
   ACT.newW = el => start(el.dataset.tid);
+  window.enNew = start;
 
   /* Đếm từ mới: chỉ tính khi từ đã qua hết các bước học (nhớ rồi), không tính ở lần chấm đầu. */
   const adv = window.advance;
