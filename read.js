@@ -1,5 +1,5 @@
 'use strict';
-/* read.js (v119): bài đọc theo chủ đề từ vựng, dùng chung cho web Anh và web Trung.
+/* read.js (v120): bài đọc theo chủ đề từ vựng, dùng chung cho web Anh và web Trung.
    Mỗi bài là một file reads/<mã chủ đề>.txt:  "# Tên chương || nghĩa" · "câu gốc || bản dịch" · dòng trống = sang đoạn · "@ từ = nghĩa" = chú thích từ khó.
    Bản tiếng Anh đánh dấu từ của chủ đề bằng {từ} hoặc {dạng trong câu|từ gốc}; bản tiếng Trung tự tách từ và tự tô.
    Chạm vào từ → nghĩa, phiên âm, câu dịch, nút tô màu. Từ đã tô và chương đã đọc nằm trong S.rd (đồng bộ giữa các máy). */
@@ -12,7 +12,37 @@
     'rd-nat': ['The Number Nine Bus to the Stars', 'Chuyến xe số chín đến những vì sao', 4915, 'Thiên nhiên, địa hình & vật dụng'],
     'rd-verb': ['The Bridge of Grass', 'Cây cầu bằng cỏ', 4849, 'Động từ học thuật thường gặp'],
     'rd-adj': ['The Clock That Lost Eleven Seconds', 'Chiếc đồng hồ chậm mười một giây', 4790, 'Tính từ, trạng từ & danh từ mở rộng'],
-    'hsk2-b3': ['我们的新家', 'Ngôi nhà mới của chúng mình', 1426, 'Buổi 3']
+    'rd-bio-animal': ['The Elephant\'s Friend', 'Người bạn của voi', 4683, 'Động vật & đặc điểm sinh học'],
+    'rd-bio-plant': ['Lights on the River', 'Những đốm sáng trên sông', 4656, 'Thực vật, rau củ & trái cây'],
+    'rd-bio-env': ['The Bird That Was Not There', 'Loài chim không còn ở đó', 4490, 'Nông nghiệp, môi trường & bảo tồn'],
+    'rd-bio-acad': ['The Tenth Person', 'Người thứ mười', 4253, 'Từ học thuật: suy luận, xã hội & hành vi'],
+    'rd-space': ['The Bus Driver of the Sky', 'Người lái xe buýt trên bầu trời', 4504, 'Vũ trụ, không gian & khám phá'],
+    'pv-in-out': ['The Light in 5B', 'Ánh đèn ở phòng 5B', 4255, 'Cụm động từ · In & Out'],
+    'pv-on-off': ['One Night Only', 'Chỉ một đêm diễn', 4108, 'Cụm động từ · On & Off'],
+    'pv-up-down': ['The Kingfisher Cafe', 'Quán cà phê Chim Bói Cá', 3953, 'Cụm động từ · Up & Down'],
+    'pv-away-back': ['Fifty Years Late', 'Muộn năm mươi năm', 3926, 'Cụm động từ · Away & Back'],
+    'pv-common': ['The Other Half', 'Nửa còn lại', 3840, 'Cụm động từ · Thông dụng khác'],
+    'co-have-take': ['The Last Roll of Film', 'Cuộn phim cuối cùng', 3817, 'Collocation · Have & Take'],
+    'co-make': ['The Boy Who Fell', 'Cậu trai chuyên ngã', 3692, 'Collocation · Make'],
+    'co-do-get': ['Things to Fix', 'Những việc cần giải quyết', 3726, 'Collocation · Do & Get'],
+    'co-give-pay-save': ['Number Forty-Seven', 'Xe số bốn mươi bảy', 3615, 'Collocation · Give, Pay & Save'],
+    'co-break-catch-keep': ['The Ghost Who Liked Cheese', 'Con ma thích phô mai', 3903, 'Collocation · Break, Catch & Keep'],
+    'co-come-go': ['The Lamp on Skerra', 'Ngọn đèn trên đảo Skerra', 3728, 'Collocation · Come & Go'],
+    'co-run-set-hold': ['Table Number Seven', 'Bàn số bảy', 3427, 'Collocation · Run, Set & Hold'],
+    'co-lose-gain-miss': ['The Swans of Harrow Hill', 'Đội Thiên Nga Đồi Harrow', 3116, 'Collocation · Lose, Gain & Miss'],
+    'co-draw-raise-earn': ['A Seat in Row M', 'Một chỗ ở hàng ghế M', 3048, 'Collocation · Draw, Raise, Earn, Cause, Attract & Meet'],
+    'co-play-bear-lay-commit': ['The Woman in Green', 'Người đàn bà áo xanh', 3329, 'Collocation · Play, Bear, Lay & Commit'],
+    'co-ask-say-tell': ['The Boy Who Listened', 'Cậu bé lắng nghe', 3192, 'Collocation · Ask, Say, Tell & Turn'],
+    'co-reach-pose-exert': ['The Old Lady of Santa Rosa', 'Bà Cụ của làng Santa Rosa', 3118, 'Collocation · Reach, Pose & Exert'],
+    'hsk2-b1': ['坐火车的猫', 'Con mèo đi tàu hoả', 1726, 'Buổi 1'],
+    'hsk2-b2': ['爸爸的新医生', 'Bác sĩ mới của bố', 1572, 'Buổi 2'],
+    'co-big-great-large': ['The Biggest Loaf in the World', 'Ổ bánh mì to nhất thế giới', 3168, 'Collocation · Big, Great & Large'],
+    'co-strong-deep-all-of': ['Night Line', 'Đường dây ban đêm', 3560, 'Collocation · Strong, Deep, All & Of'],
+    'hsk2-b3': ['我们的新家', 'Ngôi nhà mới của chúng mình', 1426, 'Buổi 3'],
+    'hsk2-b4': ['最好的礼物', 'Món quà đẹp nhất', 1967, 'Buổi 4'],
+    'hsk2-b5': ['明天还来', 'Mai lại đến', 1630, 'Buổi 5'],
+    'hsk2-b7': ['你怎么不吃了', 'Sao chị không ăn nữa?', 1361, 'Buổi 7'],
+    'hsk2-b8': ['离家不远', 'Không xa nhà', 1629, 'Buổi 8']
   };
   READ.has = function (id) { return !!READ.LIST[id]; };
   var H = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -52,12 +82,12 @@
   };
   function load(id) {
     if (DATA[id] || DATA['_' + id]) return; DATA['_' + id] = 1; ERR[id] = 0; loadDict();
-    fetch('reads/' + id + '.txt?v=' + (READ.V || 119)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { DATA[id] = READ.parse(t); }).catch(function () { ERR[id] = 1; }).then(function () { DATA['_' + id] = 0; if (D.querySelector('.rd-wait')) render(); });
+    fetch('reads/' + id + '.txt?v=' + (READ.V || 120)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { DATA[id] = READ.parse(t); }).catch(function () { ERR[id] = 1; }).then(function () { DATA['_' + id] = 0; if (D.querySelector('.rd-wait')) render(); });
   }
   /* từ điển nhỏ Anh – Việt đi kèm (reads/en-vi.txt), dùng chung cho mọi bài: từ=nghĩa, cách nhau bằng dấu ; ngay trước từ kế tiếp */
   var EV = {};
   READ.dict = function (t) { var o = {}; t.trim().split(/;(?=[a-z][a-z' -]*=)/).forEach(function (x) { var i = x.indexOf('='); if (i > 0) o[x.slice(0, i)] = x.slice(i + 1); }); return o; };
-  function loadDict() { if (ZH || EV._) return; EV = { _: 1 }; fetch('reads/en-vi.txt?v=' + (READ.V || 119)).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { EV = READ.dict(t); EV._ = 1; }).catch(function () { EV = {}; }); }
+  function loadDict() { if (ZH || EV._) return; EV = { _: 1 }; fetch('reads/en-vi.txt?v=' + (READ.V || 120)).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { EV = READ.dict(t); EV._ = 1; }).catch(function () { EV = {}; }); }
   var plain = function (s) { return s.replace(/\{([^}|]+)(\|[^}]+)?\}/g, '$1'); };
 
   /* ---------- vẽ ---------- */
