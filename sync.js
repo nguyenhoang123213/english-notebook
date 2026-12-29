@@ -10,6 +10,8 @@
   let dev = rd(DEVK, ''); if (!dev) { dev = Math.random().toString(36).slice(2, 10); wr(DEVK, dev); }
   /* sh: e = { mục: [mã băm, thời điểm, cần gửi] }, od = phần học của các thiết bị khác đã cộng vào từng ngày, pend = mục chưa có chỗ để ghi */
   const sh = Object.assign({ rev: -1, e: {}, od: {}, pend: {}, at: 0, off: 0 }, rd(LK, {})), keep = () => wr(LK, sh);
+  /* v121: web Trung có thêm Sổ lỗi. Mục Sổ lỗi mà bản cũ từng tải về nhưng chưa biết ghi thì bỏ dấu, tải lại; không để bị hiểu nhầm là đã xoá. */
+  if (APP === 'zh' && !sh.enb) { Object.keys(sh.e).forEach(k => { if (k.indexOf('M|enb|') === 0) { delete sh.e[k]; sh.rev = -1; } }); sh.enb = 1; }
   const st = { busy: false, err: '', code: '' };
   const hash = s => { let h = 5381, g = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h = (h * 33) ^ c; g = (g * 31) ^ c; } return (h >>> 0).toString(36) + (g >>> 0).toString(36); };
   const pass = () => rd(PK, '') || (rd('ai.v1', {}).pass || '');
@@ -17,7 +19,7 @@
   const used = s => !!(s && (s.b > 0 || s.f || s.reps)), when = s => (s && s.f && s.f.last_review) || 1;
 
   /* ---------- đọc / ghi từng mục trong dữ liệu app ---------- */
-  const MAPS = APP === 'zh' ? ['res', 'hw', 'mp', 'match', 'wr', 'rd'] : ['enb', 'artRead', 'journal', 'dict', 'placed', 'lcRes', 'ltRes', 'spRes', 'writingSubs', 'wDraft', 'shadow', 'ipath', 'iskill', 'rd'];
+  const MAPS = APP === 'zh' ? ['res', 'hw', 'mp', 'match', 'wr', 'rd', 'enb'] : ['enb', 'artRead', 'journal', 'dict', 'placed', 'lcRes', 'ltRes', 'spRes', 'writingSubs', 'wDraft', 'shadow', 'ipath', 'iskill', 'rd'];
   const SETS = APP === 'zh' ? ['newPerDay', 'py'] : ['newPerDay', 'newSent', 'sentGoal', 'goalDays'];
   const SKIPD = { plans: 1, msn: 1 };
   /* phần của RIÊNG máy này trong một ngày = số đang hiện − phần máy khác đã cộng vào */

@@ -36,7 +36,8 @@
     try { if (typeof streak === 'function') return streak(); } catch (e) { }
     var s = st(), log = s && (s.log || s.day); if (!log) return 0;
     var n = 0, t = new Date(); function k(x) { return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
-    if (!log[k(t)]) t.setDate(t.getDate() - 1); while (log[k(t)]) { n++; t.setDate(t.getDate() - 1); } return n;
+    var did = function (d) { var v = log[k(d)]; return v > 0 || !!v && typeof v === "object" && (v.nw || 0) + (v.rv || 0) > 0; }; /* v121: chỉ mở web mà không học thì không tính */
+    if (!did(t)) t.setDate(t.getDate() - 1); while (did(t)) { n++; t.setDate(t.getDate() - 1); } return n;
   }
   var wotdShift = 0;
   function wotd() { var W = words(); if (!W.length) return null; return W[(hash(todayKey()) + wotdShift) % W.length]; }

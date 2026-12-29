@@ -48,12 +48,49 @@
     out.push({ href: IS_ZH ? 'english.html' : 'chinese.html', label: IS_ZH ? 'Chuyển sang Tiếng Anh' : 'Chuyển sang Tiếng Trung', icon: IS_ZH ? '🇬🇧' : '🇨🇳', group: 'Hệ thống', key: norm(IS_ZH ? 'tieng anh english' : 'tieng trung chinese zhongwen') });
     return out;
   }
+  /* v121: tìm cả từ vựng, chủ đề, bài ngữ pháp, buổi học. Gõ tiếng Anh, chữ Hán, pinyin không dấu hoặc nghĩa tiếng Việt đều được. */
+  function hits(raw, loose) {
+    var q = norm(raw), low = String(raw).toLowerCase().trim(), out = [], W = []; if (!q || typeof S === 'undefined') return out;
+    var tight = q.replace(/ /g, ''), marks = !loose && low !== q; /* gõ có dấu: “xương” không lẫn với “xuống” */
+    /* điểm càng nhỏ càng đứng trước; gõ có dấu thì từ khớp đúng dấu lên trước */
+    function rank(word, mean, sound) {
+      var w = norm(word), m = norm(mean), s = sound ? norm(sound).replace(/[^a-z]/g, '') : '';
+      if (w === q || (s && s === tight)) return 0; if (w.indexOf(q) === 0 || (s && tight.length > 1 && s.indexOf(tight) === 0)) return 1;
+      var i = (' ' + m.replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ').indexOf(' ' + q + ' '), exact = String(mean || '').toLowerCase().indexOf(low) >= 0;
+      if (marks && !exact) return 99; if (i >= 0) return (exact ? 2 : 5) + Math.min(i, 90) / 100; if (w.indexOf(q) > 0) return 4; return exact && low.length > 2 ? 6 : 99;
+    }
+    if (IS_ZH) S.lessons.forEach(function (l) {
+      (l.vocab || []).forEach(function (w) { var k = rank(w.h, w.m, w.p); if (k < 99) W.push({ k: k, label: w.h, sub: w.p + ' · ' + w.m, icon: '📚', group: 'Từ vựng', word: { t: w.h, r: w.p, m: w.m, ex: w.ex && w.ex.h, exVi: w.ex && w.ex.vi, from: 'Buổi ' + l.no, btn: 'Mở buổi ' + l.no }, go: function () { go('lesson', l.id); } }); });
+      if (norm(l.title + ' ' + l.viTitle + ' buoi ' + l.no).indexOf(q) >= 0) out.push({ label: 'Buổi ' + l.no + ': ' + (l.viTitle || l.title), icon: '📘', group: 'Buổi học', go: function () { go('lesson', l.id); } });
+      (l.grammar || []).forEach(function (g) { if (norm(g.title).indexOf(q) >= 0) out.push({ label: g.title, sub: 'Buổi ' + l.no, icon: '🧩', group: 'Ngữ pháp', go: function () { go('grammar', l.id); } }); });
+    });
+    else {
+      S.topics.forEach(function (t) {
+        (t.words || []).forEach(function (w) { var k = rank(w.w, w.vi); if (k < 99) W.push({ k: k, label: w.w, sub: w.vi, icon: '📚', group: 'Từ vựng', word: { t: w.w, r: w.ipa ? '/' + w.ipa + '/' : '', m: w.vi, ex: w.ex, exVi: w.exVi, from: t.name, btn: 'Mở chủ đề' }, go: function () { ACT.openTp({ dataset: { tid: t.id } }); } }); });
+        if ((t.words || []).length && norm(t.name).indexOf(q) >= 0) out.push({ label: t.name, sub: t.words.length + ' từ', icon: '🗂', group: 'Chủ đề', go: function () { ACT.openTp({ dataset: { tid: t.id } }); } });
+      });
+      S.grammar.forEach(function (g) { if (norm(g.title + ' ' + (g.vi || '')).indexOf(q) >= 0) out.push({ label: g.title, sub: g.vi, icon: '📐', group: 'Ngữ pháp', go: function () { ui.view = 'gm'; ACT.gmOpen({ dataset: { id: g.id } }); } }); });
+    }
+    W.sort(function (a, b) { return a.k - b.k || a.label.length - b.label.length; });
+    if (marks && !W.length && !out.length) return hits(raw, true);
+    return W.slice(0, 30).concat(out);
+  }
+  /* chạm vào một từ: xem nghĩa và câu ví dụ ngay tại đây */
+  function card(x) {
+    var w = x.word, cn = IS_ZH ? ' class="cn" lang="zh-Hans"' : '';
+    list.innerHTML = '<div class="lx-w"><div class="lx-wt"><b' + cn + '>' + esc(w.t) + '</b><button type="button" class="btn sm" data-lw="say">🔊 Nghe</button></div>' + (w.r ? '<i>' + esc(w.r) + '</i>' : '') + '<p>' + esc(w.m) + '</p>' + (w.ex ? '<p' + cn + '>' + esc(w.ex) + '</p>' + (w.exVi ? '<small>' + esc(w.exVi) + '</small>' : '') : '') + '<small>' + esc(w.from) + '</small><div class="row" style="margin-top:12px"><button type="button" class="btn" data-lw="back">← Kết quả</button><button type="button" class="btn pri" data-lw="go">' + esc(w.btn) + '</button></div></div>';
+    list.scrollTop = 0;
+    list.querySelector('[data-lw=say]').onclick = function () { try { IS_ZH ? say(w.t) : speak(w.t); } catch (e) { } };
+    list.querySelector('[data-lw=back]').onclick = function (e) { e.stopPropagation(); draw(); };
+    list.querySelector('[data-lw=go]').onclick = function () { close(); x.go(); scrollTo(0, 0); };
+  }
   var dlg, inp, list, data = [], idx = 0;
+
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function build() {
     if (dlg) return;
     dlg = document.createElement('div'); dlg.className = 'lx-pal'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', 'Tìm nhanh');
-    dlg.innerHTML = '<div class="lx-box"><div class="lx-row"><span aria-hidden="true">⌕</span><input type="text" placeholder="Tìm mục: thẻ, ngữ pháp, nghe…" autocomplete="off" spellcheck="false" aria-label="Tìm mục"><kbd>Esc</kbd></div><div class="lx-list" role="listbox"></div><div class="lx-foot"><span><kbd>↑</kbd><kbd>↓</kbd> chọn</span><span><kbd>Enter</kbd> mở</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> bật/tắt</span></div></div>';
+    dlg.innerHTML = '<div class="lx-box"><div class="lx-row"><span aria-hidden="true">⌕</span><input type="text" placeholder="Tìm từ, nghĩa, bài học…" autocomplete="off" spellcheck="false" aria-label="Tìm từ vựng, nghĩa, bài học"><kbd>Esc</kbd></div><div class="lx-list" role="listbox"></div><div class="lx-foot"><span><kbd>↑</kbd><kbd>↓</kbd> chọn</span><span><kbd>Enter</kbd> mở</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> bật/tắt</span></div></div>';
     document.body.appendChild(dlg);
     inp = dlg.querySelector('input'); list = dlg.querySelector('.lx-list');
     dlg.addEventListener('mousedown', function (e) { if (e.target === dlg) close(); });
@@ -69,18 +106,18 @@
   }
   function draw() {
     var q = norm(inp.value), all = items();
-    data = q ? all.filter(function (x) { return q.split(' ').every(function (w) { return x.key.indexOf(w) >= 0; }); }) : all;
-    if (!data.length) { list.innerHTML = '<div class="lx-none">Không tìm thấy mục nào</div>'; return; }
+    data = q ? all.filter(function (x) { return q.split(' ').every(function (w) { return x.key.indexOf(w) >= 0; }); }).concat(hits(inp.value)) : all;
+    if (!data.length) { list.innerHTML = '<div class="lx-none">Không tìm thấy. Thử gõ từ khác hoặc ngắn hơn.</div>'; return; }
     var g = null, h = '';
     data.forEach(function (x, i) {
       if (x.group !== g) { g = x.group; if (g) h += '<div class="lx-g">' + esc(g) + '</div>'; }
-      h += '<button type="button" role="option" data-i="' + i + '" class="' + (x.on ? 'cur ' : '') + '"><span class="lx-ic">' + esc(x.icon || '•') + '</span><span class="lx-l">' + esc(x.label) + '</span>' + (x.badge ? '<span class="lx-b">' + esc(x.badge) + '</span>' : '') + (x.on ? '<span class="lx-now">đang mở</span>' : '') + '</button>';
+      h += '<button type="button" role="option" data-i="' + i + '" class="' + (x.on ? 'cur ' : '') + '"><span class="lx-ic">' + esc(x.icon || '•') + '</span><span class="lx-l">' + esc(x.label) + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span>' + (x.badge ? '<span class="lx-b">' + esc(x.badge) + '</span>' : '') + (x.on ? '<span class="lx-now">đang mở</span>' : '') + '</button>';
     });
     list.innerHTML = h; mark();
   }
   function mark() { var bs = list.querySelectorAll('[data-i]'); bs.forEach(function (b) { var on = +b.dataset.i === idx; b.classList.toggle('sel', on); b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ block: 'nearest' }); }); }
   function run(x) {
-    if (!x) return; close();
+    if (!x) return; if (x.word) { card(x); return; } close(); if (x.go) { x.go(); scrollTo(0, 0); return; }
     if (x.href) { location.href = x.href; return; }
     if (x.act === 'theme') { var n = R.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; R.setAttribute('data-theme', n); return; }
     var el = x.el && x.el.isConnected ? x.el : null;
@@ -102,14 +139,17 @@
     if (IS_ZH) { var th = document.getElementById('th'); if (th && th.parentNode) th.parentNode.insertBefore(b, th); }
     else { var nv = document.getElementById('nav'); if (nv && nv.parentNode) nv.parentNode.insertBefore(b, nv); }
   }
-  addBtn();
+  addBtn(); window.LUXFIND = open; LUXFIND.close = close;
 
   /* ---------- 4. Lên đầu trang & trạng thái mạng ---------- */
   var up = document.createElement('button'); up.type = 'button'; up.className = 'lx-up'; up.setAttribute('aria-label', 'Lên đầu trang'); up.textContent = '↑';
   up.onclick = function () { scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   document.body.appendChild(up);
   var ticking = false;
-  addEventListener('scroll', function () { if (ticking) return; ticking = true; requestAnimationFrame(function () { up.classList.toggle('on', scrollY > 700); ticking = false; }); }, { passive: true });
+  /* v121: đang kéo xuống để đọc thì cất hai nút nổi (giọng đọc, chat) cho khỏi che chữ; kéo lên là hiện lại */
+  var y0 = scrollY;
+  addEventListener('scroll', function () { if (ticking) return; ticking = true; requestAnimationFrame(function () { var y = scrollY; up.classList.toggle('on', y > 700); if (Math.abs(y - y0) > 12) { document.body.classList.toggle('lx-dn', y > y0 && y > 80); y0 = y; } ticking = false; }); }, { passive: true });
+
 
   var net = document.createElement('div'); net.className = 'lx-net'; net.setAttribute('role', 'status'); document.body.appendChild(net);
   var nt = 0;
@@ -120,6 +160,8 @@
   /* ---------- CSS của các tiện ích ---------- */
   var css = document.createElement('style');
   css.textContent =
+    '.lx-l small{display:block;opacity:.75;font-size:13.5px;font-weight:500;white-space:normal}.lx-w{padding:16px 18px;line-height:1.55}.lx-wt{display:flex;align-items:center;justify-content:space-between;gap:12px}.lx-wt b{font-size:26px;line-height:1.3}.lx-w p{margin:8px 0 0}.lx-w small{display:block;opacity:.8;margin-top:4px}' +
+    '@media(max-width:860px){#cbub,#vbub{transition:transform .22s,opacity .22s}body.lx-dn #cbub,body.lx-dn #vbub{transform:translateX(90px);opacity:0;pointer-events:none}.lx-foot{display:none!important}}' +
     '.lx-pal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px;background:rgba(6,9,15,.55)}' +
     '.lx-pal.on{display:flex;animation:lxf .16s ease-out}' +
     '@keyframes lxf{from{opacity:0}to{opacity:1}}' +

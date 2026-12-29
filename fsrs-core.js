@@ -2,19 +2,19 @@
    Toàn bộ việc tính lịch do thư viện ts-fsrs đảm nhiệm (fsrs().repeat). File này chỉ: nạp thư viện, lưu/đọc thẻ, tạo nhãn thời gian. */
 (function () {
   'use strict';
-  const VERSION = '5.4.1', CDN = 'https://cdn.jsdelivr.net/npm/ts-fsrs@' + VERSION + '/+esm', DAY = 864e5;
+  const VERSION = '5.4.1', CDN = 'https://cdn.jsdelivr.net/npm/ts-fsrs@' + VERSION + '/+esm', CDN2 = 'https://unpkg.com/ts-fsrs@' + VERSION + '/dist/index.mjs', DAY = 864e5;
   const SRS = window.SRS = {
     ok: false, err: '', lib: null, f: null, _ok: [], _fail: [],
     params: { request_retention: 0.9, maximum_interval: 36500, enable_fuzz: true, enable_short_term: true, learning_steps: ['1m', '10m'], relearning_steps: ['10m'] },
     onReady(fn) { this.ok ? fn() : this._ok.push(fn); }, onFail(fn) { this.err ? fn() : this._fail.push(fn); }
   };
-  /* Ưu tiên file cục bộ ts-fsrs.mjs (dùng offline), nếu không có thì lấy từ CDN. */
+  /* Lấy từ jsdelivr (sw.js lưu lại để dùng khi mất mạng); jsdelivr hỏng thì lấy bản y hệt ở unpkg. */
   function start(lib) {
     try { SRS.lib = lib; SRS.f = lib.fsrs(SRS.params); SRS.ok = true; SRS._ok.splice(0).forEach(fn => { try { fn(); } catch (e) { console.error(e); } }); }
     catch (e) { fail(e); }
   }
   function fail(e) { SRS.err = 'Không nạp được thư viện ts-fsrs (' + (e && e.message || e) + '). Hãy kiểm tra kết nối mạng rồi tải lại trang.'; SRS._fail.splice(0).forEach(fn => { try { fn(); } catch (x) { } }); }
-  import('./ts-fsrs.mjs').catch(() => import(CDN)).then(start, fail);
+  import(CDN).catch(() => import(CDN2)).then(start, fail);
 
   const ms = v => v instanceof Date ? v.getTime() : v;
   /* Lưu thẻ FSRS thành JSON thuần (Date thành mili giây) và đọc lại thành Card đúng kiểu. */

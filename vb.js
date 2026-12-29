@@ -142,7 +142,24 @@
   }
   const topic = () => S.topics.find(t => t.id === (ui.tp && ui.tp.id));
   const load = v => { v.c = make(topic(), v.L[v.Q[0]], v.k); v.pk = []; v.sel = null; v.chk = false; v.ok = false; v.give = false; };
-  const grade = ok => { const v = V(), i = v.Q[0]; v.chk = true; v.ok = ok; if (!ok && !v.bad.includes(i)) v.bad.push(i); try { bump('skill'); } catch (e) { } keep(); if (ok) try { speak(v.k === 'mem' ? v.c.q.w.w : v.c.q.en); } catch (e) { } };
+  /* v121: câu sai ghi vào Sổ lỗi; làm đúng lại thì Sổ lỗi tự tính. Đặt câu: ôn bằng cách chọn câu đúng giữa câu đúng và câu mình đã ghép. */
+  function log(ok) {
+    if (!window.IELTS || !IELTS.res) return; const v = V(), c = v.c, q = c.q, w = q.w, t = topic();
+    const exp = `${w.w}${w.ipa ? ' /' + w.ipa + '/' : ''}: ${String(w.vi).replace(/[.\s]+$/, '')}.${q.en ? ' ' + q.en + (q.vi ? ' (' + q.vi + ')' : '') : ''}`;
+    let it, user = v.sel;
+    if (c.k === 'build') {
+      const mine = v.pk.map(i => c.tok[i]).join(' ');
+      if (!v.give && !ok) { const o = hash(q.en) % 2 ? [c.ans[0], mine] : [mine, c.ans[0]]; it = { t: 'mcq', q: 'Câu nào đúng với nghĩa: ' + q.vi, o, a: o.indexOf(c.ans[0]) }; user = o.indexOf(mine); }
+      else if (exact(q)) { it = { t: 'fill', q: q.en.replace(new RegExp('(^|[^a-z-])' + rx(w.w) + '(?![a-z-])', 'i'), '$1_____') + ' (' + q.vi + ')', a: [w.w] }; user = ok ? w.w : '(xem đáp án)'; }
+      else { it = { t: 'fill', q: 'Từ tiếng Anh có nghĩa: ' + w.vi, a: [w.w] }; user = ok ? w.w : '(xem đáp án)'; }
+    } else {
+      const s = c.k === 'mem' && c.r === 1 ? `“${w.w}” nghĩa là gì?` : c.k === 'mem' && (c.r === 2 || c.hear) ? 'Từ tiếng Anh nào có nghĩa: ' + w.vi : c.txt + ' (' + q.vi + ')';
+      it = { t: 'mcq', q: s, o: c.hear ? c.W.map(x => x.w) : c.o, a: c.a };
+    }
+    it.exp = exp;
+    IELTS.res({ id: 'vb' + hash([t.id, c.k, c.r || '', w.w, q.en].join('|')).toString(36), src: 'vx', ref: t.id + '|' + w.w, cat: { build: 'Đặt câu', part: 'Cụm động từ' }[c.k] || 'Từ vựng', skill: 'Từ vựng' }, it, user, ok); save();
+  }
+  const grade = ok => { const v = V(), i = v.Q[0]; v.chk = true; v.ok = ok; try { log(ok); } catch (e) { console.error(e); } if (!ok && !v.bad.includes(i)) v.bad.push(i); try { bump('skill'); } catch (e) { } keep(); if (ok) try { speak(v.k === 'mem' ? v.c.q.w.w : v.c.q.en); } catch (e) { } };
   const keep = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
   const top = () => { render(); const e = document.querySelector('.vb-top,.vb-end'); if (e) window.scrollTo(0, Math.max(0, e.getBoundingClientRect().top + window.scrollY - 90)); };
   /* vòng 1 và câu nghe: đọc từ ngay khi câu hiện ra */

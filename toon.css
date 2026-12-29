@@ -290,3 +290,8 @@ label{max-width:100%}label select{max-width:100%}.row>label:has(>select){min-wid
 .gr-b th,.gr-b td{min-width:0!important}
 /* v114: trang vừa tự tải lại, đang mở lại phần học dở (keep.js gỡ lớp này) */
 html.kp #app{visibility:hidden;max-height:70vh;overflow:hidden}html.kp #app::before{content:"Đang mở lại phần bạn học dở…";visibility:visible;display:block;padding:38vh 20px 0;text-align:center;font:700 18px/1.5 var(--serif)}
+
+/* ===== v121: nút tìm trên điện thoại, nút nhỏ đủ to để bấm bằng ngón tay ===== */
+.tn-b{margin-right:auto}.tn-s{display:none;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--text);box-shadow:0 3px 0 var(--edge);cursor:pointer}.tn-s svg{width:21px;height:21px}
+@media(max-width:860px){.shell>.tn-top .tn-s{display:grid}}@media(max-width:700px){header .tn-top .tn-s{display:grid}}
+@media(max-width:860px){.btn.sm,.vx-btn.sm,.ico,.pp-say,.wu-tabs button,.wu-chips button,.mt-tabs button,button[data-act=mtTab]{min-height:38px}.ico,.pp-say{min-width:38px}}

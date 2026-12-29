@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>try{if(!localStorage.getItem("eco.toon")){localStorage.setItem("eco.toon","1");localStorage.setItem("eco.theme","light");localStorage.setItem("nguyen.theme","light")}document.documentElement.setAttribute("data-theme",localStorage.getItem("eco.theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
-<link rel="stylesheet" href="toon.css?v=112">
+<link rel="stylesheet" href="toon.css?v=121">
 <style>
 /* Trang chủ: phong cách "Khu vườn". Bảng màu và hình nền nằm ở toon.css */
 *{box-sizing:border-box}html,body{margin:0}
@@ -105,7 +105,7 @@ footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padd
 
 <footer>Mỗi ngày một chút, tiến bộ thấy rõ · © <span id="yr"></span> Hoàng Nguyên</footer>
 
-<script src="toon.js?v=111"></script>
+<script src="toon.js?v=121"></script>
 <script>
 (function(){
   var R=document.documentElement,
@@ -137,14 +137,15 @@ footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padd
   try{var s=JSON.parse(localStorage.getItem('len-trinh.v3')||'null');if(s&&s.topics){var w=0;s.topics.forEach(function(x){w+=(x.words||[]).length});var days=s.day?Object.keys(s.day).sort():[],d=days.length&&s.day[days[days.length-1]];
     $('enStat').textContent=w?(w+' từ vựng'+(d&&d.sentOk?' · hôm nay '+d.sentOk+' câu':'')):'';
     if(w)K.push(['📚',w,'từ tiếng Anh']);
-    /* chuỗi ngày học liên tiếp */
-    if(days.length){var set={};days.forEach(function(k){set[k]=1});var streak=0,t=new Date();
-      function key(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
-      if(!set[key(t)])t.setDate(t.getDate()-1);
-      while(set[key(t)]){streak++;t.setDate(t.getDate()-1)}
-      if(streak)K.push(['🔥',streak,'ngày liên tiếp'])}
-  }}catch(e){}
+    }}catch(e){}
   try{var z=JSON.parse(localStorage.getItem('zh.v1')||'null');if(z){var k=0,c=z.cards||{};for(var id in c)if(c[id].b>0)k++;$('zhStat').textContent=k?(k+' từ đã học'):(z.lessons&&z.lessons.length?z.lessons.length+' buổi học':'');if(k)K.push(['🀄',k,'chữ Hán đã học'])}}catch(e){}
+  /* chuỗi ngày học liên tiếp (v121): chỉ tính ngày có học thật, ở web Anh hoặc web Trung */
+  try{var A=JSON.parse(localStorage.getItem("len-trinh.v3")||"{}").log||{},Z=JSON.parse(localStorage.getItem("zh.v1")||"{}").day||{},streak=0,t=new Date(),
+      key=function(x){return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")},
+      did=function(k){var q=Z[k]||{};return A[k]>0||(q.nw||0)+(q.rv||0)>0};
+    if(!did(key(t)))t.setDate(t.getDate()-1);
+    while(did(key(t))){streak++;t.setDate(t.getDate()-1)}
+    if(streak)K.splice(1,0,["🔥",streak,"ngày liên tiếp"])}catch(e){}
   if(K.length){var box=$('kpis');box.hidden=false;box.innerHTML=K.map(function(x){return '<div class="kpi"><i>'+x[0]+'</i><div><b data-n="'+x[1]+'">0</b><span>'+x[2]+'</span></div></div>'}).join('');
     box.querySelectorAll('b[data-n]').forEach(function(b){var n=+b.dataset.n;if(reduce){b.textContent=n;return}var t0=null;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('vi-VN');if(p<1)requestAnimationFrame(f)}setTimeout(function(){requestAnimationFrame(f)},700)})}
 

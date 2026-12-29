@@ -6,7 +6,7 @@ const SEED = ['zh_pack_hsk2_b1.json', 'zh_pack_hsk2_b2.json', 'zh_pack_hsk2_b3.j
 const $ = (s, r = document) => r.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-const blank = () => ({ lessons: [], cards: {}, day: {}, res: {}, hw: {}, seeded: {}, settings: { newPerDay: 20, py: true, rate: 0.9, voice: '', online: false } });
+const blank = () => ({ lessons: [], cards: {}, day: {}, res: {}, hw: {}, enb: {}, seeded: {}, settings: { newPerDay: 20, py: true, rate: 0.9, voice: '', online: false } });
 let S = blank();
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j) { S = Object.assign(blank(), j); S.settings = Object.assign(blank().settings, j.settings || {}); } } catch (e) { }
 Object.keys(S.cards).forEach(k => { const c = S.cards[k]; if (!c.st) { if (c.b >= 4) { c.st = 'R'; c.iv = [0, 0, 0, 0, 1, 3, 7, 30][c.b]; c.ease = 2.5; } else if (c.b > 0) { c.st = 'L'; c.iv = 0; c.ease = 2.5; } else c.st = 'N'; } });
@@ -88,7 +88,7 @@ async function seed() {
 }
 
 /* ---------- khung ---------- */
-const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '📚 Từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['talk', '💬 Nói với AI'], ['ai', '🤖 Trợ lý AI']], GRP = { cards: 'cards', vx: 'cards', list: 'cards', match: 'cards', listen: 'cards', read: 'cards', grammar: 'grammar', ex: 'grammar' };
+const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '📚 Từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['enb', '📒 Sổ lỗi'], ['talk', '💬 Nói với AI'], ['ai', '🤖 Trợ lý AI']], GRP = { cards: 'cards', vx: 'cards', list: 'cards', match: 'cards', listen: 'cards', read: 'cards', grammar: 'grammar', ex: 'grammar' };
 const subNav = v => { const A = GRP[v] === 'cards' ? [['cards', '🃏 Thẻ ghi nhớ'], ['vx', '✏️ Bài tập từ vựng']] : [['grammar', '📘 Bài giảng'], ['ex', '✏️ Bài tập ngữ pháp']]; return `<div class="seg" role="tablist">${A.map(x => `<button role="tab" aria-selected="${x[0] === v}" class="${x[0] === v ? 'on' : ''}" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`; };
 function go(v, lid) { stopSay(); ui.playing = false; if (lid) ui.lid = lid; ui.view = v; if (v === 'cards') ui.cs = null; if (v === 'list') { /* chỉ xem */ } if (v === 'ex') ui.ex = null; render(); window.scrollTo(0, 0); }
 function render() {
@@ -186,7 +186,7 @@ VIEWS.home = () => {
   <h2>Tiến độ</h2><div class="grid">${['n', 'l', 'd', 'k'].map(k => `<div class="stat"><b class="fqc ${k}">${A[k]}</b><small>${ST_LAB[k]}</small></div>`).join('')}</div>
   <div class="row" style="margin-top:14px"><button class="btn pri" data-go="cards" data-lid="${esc(curL() ? curL().id : '')}">🃏 Học thẻ ngay</button></div>
   <h2>Các buổi học</h2>${lessons || empty()}
-  <details class="fold"><summary>⚙️ Cài đặt và giọng đọc</summary><div class="card"><div class="row"><label>Số từ mới mỗi ngày <select data-act="npd">${[5, 10, 15, 20, 30].map(n => `<option ${n === S.settings.newPerDay ? 'selected' : ''}>${n}</option>`).join('')}</select></label><span class="sp"></span><label class="btn">📥 Nhập gói dữ liệu (.json)<input type="file" accept=".json" data-act="imp" hidden></label></div></div><h3 style="margin:16px 0 6px">Giọng đọc</h3>${voiceBox()}</div></details>`;
+  <details class="fold"><summary>⚙️ Cài đặt và giọng đọc</summary><div class="card"><div class="row"><label>Số từ mới mỗi ngày <select data-act="npd">${[5, 10, 15, 20, 30].map(n => `<option ${n === S.settings.newPerDay ? 'selected' : ''}>${n}</option>`).join('')}</select></label><span class="sp"></span><label class="btn">📥 Nhập gói dữ liệu (.json)<input type="file" accept=".json" data-act="imp" hidden></label></div><div class="row" style="margin-top:12px"><button class="btn" data-act="bkout">⬇ Xuất sao lưu</button><label class="btn">⬆ Nhập sao lưu<input type="file" accept=".json" data-act="bkin" hidden></label></div><p class="small muted" style="margin:8px 0 0">Sao lưu gồm thẻ đã học, điểm bài tập và Sổ lỗi của web tiếng Trung.</p></div><h3 style="margin:16px 0 6px">Giọng đọc</h3>${voiceBox()}</div></details>`;
 };
 
 
@@ -594,7 +594,7 @@ VIEWS.ex = bar => {
   const l = curL(); if (!l) return empty(); const E = ui.ex;
   if (!E && l.rev) return bar + `<h1>Bài tập · Buổi ${l.no}</h1><div class="card zsy-s">${secList(l)}</div>`;
   if (!E) { const P = partsOf(l), n = P.reduce((t, p) => t + secN(l, p[0]), 0); return bar + `<h1>Bài tập ngữ pháp · Buổi ${l.no}</h1><p class="muted" style="margin-top:-6px">${n} câu, ${P.length} dạng, có đủ ${(l.grammar || []).length} điểm ngữ pháp của buổi. Đã làm ${secDone(l)}/${P.length} dạng.</p><div class="card zsy-s">${secList(l, [MIX])}</div><div class="zsy xg">${XG.map((g, i) => { const ps = P.filter(p => p[4] === i); return ps.length ? `<section class="card zsy-s"><h3>${g}</h3>${secList(l, ps)}</section>` : ''; }).join('')}</div>`; }
-  if (E.i >= E.qs.length) { const pct = Math.round(100 * E.score / E.qs.length); return bar + `<div class="card" style="text-align:center"><div class="score">${pct}%</div><h2>${E.score}/${E.qs.length} câu đúng</h2><p class="muted">${pct >= 85 ? 'Rất tốt!' : pct >= 60 ? 'Khá ổn, xem lại các câu sai.' : 'Hãy ôn lại thẻ từ vựng và ngữ pháp rồi làm lại nhé.'}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="exstart">↻ Làm lại</button>${E.wrong.length ? '<button class="btn" data-act="exwrong">Làm lại câu sai (' + E.wrong.length + ')</button>' : ''}${l.rev ? '<button class="btn" data-go="lesson">Chọn phần khác</button>' : E.sec ? '<button class="btn" data-go="ex">Chọn bài khác</button>' : ''}<button class="btn" data-go="grammar">Xem ngữ pháp</button></div></div>${E.wrong.length ? `<div class="card"><b>Các câu sai</b>${E.wrong.map(q => `<div class="ex1"><div class="small muted">${esc(q.p)}</div><div class="cn"><b>${esc(q.a)}</b></div>${qTr(q)[0] && qTr(q)[0] !== q.a ? `<div class="cn">${esc(qTr(q)[0])}</div>` : ''}${qTr(q)[1] ? `<div>${esc(qTr(q)[1])}</div>` : ''}<div class="small muted">${esc(q.exp)}</div></div>`).join('')}</div>` : ''}`; }
+  if (E.i >= E.qs.length) { const pct = Math.round(100 * E.score / E.qs.length); return bar + `<div class="card" style="text-align:center"><div class="score">${pct}%</div><h2>${E.score}/${E.qs.length} câu đúng</h2><p class="muted">${pct >= 85 ? 'Rất tốt!' : pct >= 60 ? 'Khá ổn, xem lại các câu sai.' : 'Hãy ôn lại thẻ từ vựng và ngữ pháp rồi làm lại nhé.'}</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="exstart">↻ Làm lại</button>${E.wrong.length ? '<button class="btn" data-act="exwrong">Làm lại câu sai (' + E.wrong.length + ')</button>' : ''}${E.sec === 'err' ? '<button class="btn" data-go="enb">Về Sổ lỗi</button>' : l.rev ? '<button class="btn" data-go="lesson">Chọn phần khác</button>' : E.sec ? '<button class="btn" data-go="ex">Chọn bài khác</button>' : ''}<button class="btn" data-go="grammar">Xem ngữ pháp</button></div></div>${E.wrong.length ? `<div class="card"><b>Các câu sai</b>${E.wrong.map(q => `<div class="ex1"><div class="small muted">${esc(q.p)}</div><div class="cn"><b>${esc(q.a)}</b></div>${qTr(q)[0] && qTr(q)[0] !== q.a ? `<div class="cn">${esc(qTr(q)[0])}</div>` : ''}${qTr(q)[1] ? `<div>${esc(qTr(q)[1])}</div>` : ''}<div class="small muted">${esc(q.exp)}</div></div>`).join('')}</div>` : ''}`; }
   const q = E.qs[E.i], pg = `<div class="row small muted"><span>Câu ${E.i + 1}/${E.qs.length}</span><span>Đúng ${E.score}</span><span class="sp"></span>${pyBtn(q)}</div><div class="bar"><i style="width:${Math.round(100 * E.i / E.qs.length)}%"></i></div>`, T = s => pyT(s, q), pic = window.ZSCENE && ZSCENE.has(q); /* v104: lựa chọn là tranh; chú thích chỉ hiện sau khi trả lời */
   if (q.k === 'o') {
     const used = E.ord || [], shown = used.map(i => q.tok.find(x => x.i === i));
@@ -612,9 +612,23 @@ VIEWS.ex = bar => {
 };
 const pyOf = (l, h) => { const s = drillOf(l).concat(l.sentences || [], (l.grammar || []).flatMap(g => g.examples || [])).find(x => x.h.replace(/[，。？！、\s]/g, '') === h); return s ? s.p : ''; };
 function exFinish() { const E = ui.ex, l = curL(), pct = Math.round(100 * E.score / E.qs.length), rk = l.id + (E.sec ? '#' + E.sec : ''); if (E.sec && E.re) return; const r = S.res[rk] = S.res[rk] || { best: 0 }; r.last = pct; r.best = Math.max(r.best || 0, pct); r.date = today(); save(); }
-function exAnswered(ok, q) { const E = ui.ex; E.done = true; E.ok = ok; if (ok) E.score++; else E.wrong.push(q); }
-function exStart(onlyWrong, sec) { const l = curL(), old = ui.ex; sec = sec || (old && old.sec) || 'mix'; ui.ex = { sec, re: !!onlyWrong, qs: onlyWrong && old ? old.wrong.map(q => Object.assign({}, q, { tok: q.tok ? shuffle(q.tok) : q.tok })) : buildSec(l, sec), i: 0, score: 0, wrong: [], sel: null, ord: [], done: false }; render(); autoPlay(); }
+function exAnswered(ok, q) { const E = ui.ex; E.done = true; E.ok = ok; if (ok) E.score++; else E.wrong.push(q); try { errEx(q, ok); } catch (e) { console.error(e); } }
+function exStart(onlyWrong, sec) { const l = curL(), old = ui.ex; sec = sec || (old && old.sec) || 'mix'; if (sec === 'err' && !onlyWrong) return errStart(); ui.ex = { sec, re: !!onlyWrong, qs: onlyWrong && old ? old.wrong.map(q => Object.assign({}, q, { tok: q.tok ? shuffle(q.tok) : q.tok })) : buildSec(l, sec), i: 0, score: 0, wrong: [], sel: null, ord: [], done: false }; render(); autoPlay(); }
 function autoPlay() { const E = ui.ex, q = E && E.qs[E.i]; if (q && q.dlg) { setTimeout(() => { if (ui.ex === E && E.qs[E.i] === q && E.sel == null) dlgPlay(q.dlg.lines, q.p); }, 300); return; } if (q && q.auto) setTimeout(() => { if (ui.ex === E && E.qs[E.i] === q) say(q.auto); }, 200); }
+
+/* ---------- v121: sao lưu ra file và khôi phục. Bài học luôn dùng bản mới trên web, file chỉ mang tiến độ và cài đặt. ---------- */
+function zhExport() {
+  const o = Object.assign({ app: 'zh', saved: new Date().toISOString() }, S); delete o.lessons; delete o.seeded;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: 'application/json' })); a.download = 'tieng-trung-sao-luu-' + today() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+async function zhRestore(f) {
+  let j = null; try { j = JSON.parse(await f.text()); } catch (e) { }
+  const obj = x => x && typeof x === 'object' && !Array.isArray(x);
+  if (!obj(j) || j.app !== 'zh' || !obj(j.cards) || !obj(j.day)) { alert('Đây không phải file sao lưu của web tiếng Trung.'); return; }
+  if (!confirm('Thay tiến độ tiếng Trung trên máy này bằng bản sao lưu ngày ' + String(j.saved || '').slice(0, 10).split('-').reverse().join('/') + '?')) return;
+  const set = Object.assign({}, S.settings, j.settings || {}), keepL = { lessons: S.lessons, seeded: S.seeded }; delete j.app; delete j.saved;
+  S = Object.assign(blank(), j, keepL, { settings: set }); ui.cs = ui.ex = null; save(); render(); toastZ('Đã khôi phục từ file sao lưu.');
+}
 
 /* ---------- sự kiện ---------- */
 document.addEventListener('click', e => {
@@ -643,10 +657,11 @@ document.addEventListener('click', e => {
   else if (a === 'exstart') exStart(false);
   else if (a === 'exwrong') exStart(true);
   else if (a === 'exsec') { stopSay(); ui.lid = d.lid; ui.view = 'ex'; ui.ex = null; exStart(false, d.sec); window.scrollTo(0, 0); }
+  else if (a === 'bkout') { zhExport(); return; }
   else if (a === 'zdeep') { zhDeep(); return; }
   else if (a === 'dplay' || a === 'dslow') { const q = E.qs[E.i]; dlgPlay(q.dlg.lines, q.p, a === 'dslow'); }
   else if (a === 'dline') { dlgPlay([E.qs[E.i].dlg.lines[+d.i]]); }
-  else if (a === 'exnext') { stopSay(); E.i++; E.sel = null; E.deepErr = ''; E.ord = []; E.done = false; if (E.i >= E.qs.length) exFinish(); render(); autoPlay(); }
+  else if (a === 'exnext') { stopSay(); E.i++; if (E.qs[E.i] && E.qs[E.i]._l) ui.lid = E.qs[E.i]._l; E.sel = null; E.deepErr = ''; E.ord = []; E.done = false; if (E.i >= E.qs.length) exFinish(); render(); autoPlay(); }
   else if (a === 'excheck') { const q = E.qs[E.i], got = E.ord.map(i => q.tok.find(x => x.i === i).t).join(''); exAnswered(got === q.a || !!(q.alt && q.alt.includes(got)), q); render(); }
   else if (a === 'epy') { S.settings.epy = !pyOn(); save(); const y = window.scrollY; render(); window.scrollTo(0, y); }
   else if (a === 'exclear') { E.ord = []; render(); }
@@ -664,6 +679,7 @@ document.addEventListener('change', e => {
   else if (a === 'py') { S.settings.py = t.checked; save(); }
   else if (a === 'tpy') { ui.py = t.checked; render(); } else if (a === 'tvi') { ui.vi = t.checked; render(); }
   else if (a === 'imp') { const f = t.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const n = importPack(JSON.parse(r.result)); save(); render(); alert(n ? 'Đã nhập ' + n + ' buổi học.' : 'File không đúng định dạng gói tiếng Trung.'); } catch (x) { alert('Không đọc được file JSON.'); } }; r.readAsText(f); }
+  else if (a === 'bkin') { const f = t.files[0]; if (f) zhRestore(f); t.value = ''; }
   else if (t.dataset && t.dataset.hw) { S.hw[t.dataset.hw] = t.checked; save(); }
 });
 document.addEventListener('click', e => { const t = e.target.closest('#tabs [data-go]'); if (t) { /* xử lý bởi handler chung */ } });
@@ -687,7 +703,7 @@ let RZ = true; render(); seed();
 
 /* ---------- Bài tập từ vựng tự sinh (vx.js) ---------- */
 if (window.VX) {
-  VX.init({ lang: 'zh', say: t => say(t), rb: pyT, rbOn: q => askPy(q) ? null : pyOn(), rbTog: () => { S.settings.epy = !pyOn(); save(); }, rerender: () => { if (ui.view === 'vx') render(); }, onResult: (q, ok, SS) => { const k = SS.opt && SS.opt.zmode; if (!k) return; S.mp = S.mp || {}; const m = S.mp[k] = S.mp[k] || { n: 0, ok: 0 }; m.n++; if (ok) m.ok++; if (SS.i + 1 >= Math.min(10, SS.qs.length)) markDone(k); else save(); }, items: () => L().flatMap(l => l.vocab.map(w => ({ id: cid(l, w), grp: l.id, grpName: 'Buổi ' + l.no + ': ' + (l.viTitle || l.title), t: w.h, r: w.p, m: w.m, pos: w.pos || '', ex: w.xs && w.xs[0] ? w.xs[0].h : '', exR: w.xs && w.xs[0] ? w.xs[0].p : '', exM: w.xs && w.xs[0] ? w.xs[0].vi : '', thEx: w.ex ? w.ex.h : '', note: w.note || '' }))) });
+  VX.init({ lang: 'zh', say: t => say(t), rb: pyT, rbOn: q => askPy(q) ? null : pyOn(), rbTog: () => { S.settings.epy = !pyOn(); save(); }, rerender: () => { if (ui.view === 'vx') render(); }, onResult: (q, ok, SS) => { try { errWord(q, ok); } catch (e) { console.error(e); } const k = SS.opt && SS.opt.zmode; if (!k) return; S.mp = S.mp || {}; const m = S.mp[k] = S.mp[k] || { n: 0, ok: 0 }; m.n++; if (ok) m.ok++; if (SS.i + 1 >= Math.min(10, SS.qs.length)) markDone(k); else save(); }, items: () => L().flatMap(l => l.vocab.map(w => ({ id: cid(l, w), grp: l.id, grpName: 'Buổi ' + l.no + ': ' + (l.viTitle || l.title), t: w.h, r: w.p, m: w.m, pos: w.pos || '', ex: w.xs && w.xs[0] ? w.xs[0].h : '', exR: w.xs && w.xs[0] ? w.xs[0].p : '', exM: w.xs && w.xs[0] ? w.xs[0].vi : '', thEx: w.ex ? w.ex.h : '', note: w.note || '' }))) });
 }
 if (window.AI) { AI.init({ lang: 'zh', rerender: () => { if (ui.view === 'ai') { const s = window.scrollY; render(); window.scrollTo(0, s); } } }); VIEWS.ai = bar => AI.view(); }
 if (window.SRS) { SRS.onReady(() => { try { render(); } catch (e) { } }); SRS.onFail(() => { try { render(); } catch (e) { } }); }

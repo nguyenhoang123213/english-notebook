@@ -35,9 +35,10 @@
   /* ---- thanh đầu trang: cáo + chuỗi ngày ---- */
   var logo = D.querySelector('.brand .logo'); if (logo) logo.textContent = '';
   var top = D.createElement('div'); top.className = 'tn-top';
-  top.innerHTML = '<a class="tn-b" href="index.html" title="Về trang chủ"><img src="' + MAS + '" alt="" width="42" height="42"><b>' + (ZH ? 'Tiếng Trung' : 'Nguyên ơi học đi') + '</b></a><span class="tn-f" title="Số ngày học liên tiếp">' + FIRE + '<b>0</b></span>';
+  top.innerHTML = '<a class="tn-b" href="index.html" title="Về trang chủ"><img src="' + MAS + '" alt="" width="42" height="42"><b>' + (ZH ? 'Tiếng Trung' : 'Nguyên ơi học đi') + '</b></a><button type="button" class="tn-s" aria-label="Tìm nhanh" title="Tìm từ, nghĩa, bài học"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button><span class="tn-f" title="Số ngày học liên tiếp">' + FIRE + '<b>0</b></span>';
   if (ZH) { var hd = D.querySelector('header'), t = hd && hd.querySelector('b.cn'); if (t) { hd.insertBefore(top, hd.firstChild); t.remove(); } }
   else app.parentNode.insertBefore(top, app);
+  top.querySelector('.tn-s').onclick = function () { if (window.LUXFIND) LUXFIND(); };
   function fire() {
     var n = 0; try { n = typeof streak === 'function' ? streak() : 0; } catch (e) { }
     if (ZH || !n) { var m = app.querySelector('.lxb-meta b'); if (m && /\d/.test(m.textContent)) n = parseInt(m.textContent.replace(/\D/g, ''), 10) || 0; else if (!n) return; }
