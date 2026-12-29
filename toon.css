@@ -26,7 +26,9 @@
 
 /* ===== Nền: đồi cỏ ===== */
 body{background:var(--bg)!important;font-family:var(--font)!important;color:var(--text);font-weight:500}
-body::before{content:"";position:fixed;inset:auto 0 0 0;height:190px;z-index:-1;pointer-events:none;
+/* v126: đồi nằm ở cuối trang và cuộn theo nội dung (trước đây đứng im nên chữ trôi đè lên cây) */
+body{position:relative;min-height:100vh;min-height:100dvh}
+body::before{content:"";position:absolute;inset:auto 0 0 0;height:190px;z-index:-1;pointer-events:none;
   background:radial-gradient(60vw 100px at 12% 100%,var(--hill1) 99%,transparent) no-repeat,radial-gradient(70vw 135px at 88% 105%,var(--hill2) 99%,transparent) no-repeat!important}
 h1,h2,h3,.btn,button,.stat b,.word,.score,.clock,.bandbig,.chip,.tag,.vx-btn,.vx-score,.navgroup{font-family:var(--serif)}
 h1,h2,.gth .gh{font-weight:800!important;letter-spacing:0!important;line-height:1.2}h3{font-weight:700}
@@ -295,3 +297,7 @@ html.kp #app{visibility:hidden;max-height:70vh;overflow:hidden}html.kp #app::bef
 .tn-b{margin-right:auto}.tn-s{display:none;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:var(--surface);color:var(--text);box-shadow:0 3px 0 var(--edge);cursor:pointer}.tn-s svg{width:21px;height:21px}
 @media(max-width:860px){.shell>.tn-top .tn-s{display:grid}}@media(max-width:700px){header .tn-top .tn-s{display:grid}}
 @media(max-width:860px){.btn.sm,.vx-btn.sm,.ico,.pp-say,.wu-tabs button,.wu-chips button,.mt-tabs button,button[data-act=mtTab]{min-height:38px}.ico,.pp-say{min-width:38px}}
+
+/* v126: chừa chỗ cho đồi tuyết ở cuối trang tiếng Trung */
+:root[data-app=zh] #app{padding-bottom:190px!important}
+:root[data-app=en] #app{padding-bottom:200px!important}

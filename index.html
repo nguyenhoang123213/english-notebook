@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>try{if(!localStorage.getItem("eco.toon")){localStorage.setItem("eco.toon","1");localStorage.setItem("eco.theme","light");localStorage.setItem("nguyen.theme","light")}document.documentElement.setAttribute("data-theme",localStorage.getItem("eco.theme")||"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
-<link rel="stylesheet" href="toon.css?v=121">
+<link rel="stylesheet" href="toon.css?v=126">
 <link rel="stylesheet" href="winter.css?v=122">
 <script>try{var wnm=new Date().getMonth();document.documentElement.setAttribute("data-season",localStorage.getItem("eco.season")||(wnm>10||wnm<2?"winter":"garden"))}catch(e){}</script>
 <style>
@@ -55,7 +55,7 @@ h1{font:800 clamp(30px,5vw,46px)/1.15 var(--serif);margin:0 0 18px}
 .marquee{overflow:hidden;padding:10px 0;margin-top:6px}.track{display:flex;width:max-content;gap:12px;animation:scroll 70s linear infinite;white-space:nowrap}
 .track span{font:700 17px/1.4 var(--serif);border-radius:99px;padding:5px 18px;background:var(--t1);color:var(--text)}.track span:nth-child(3n+1){background:var(--t2)}.track span:nth-child(3n+2){background:var(--t3)}.track .c{font-family:KaiTi,STKaiti,'Kaiti SC',serif;font-weight:400;font-size:20px;line-height:1.2}
 .marquee.off .track{animation-play-state:paused}@keyframes scroll{to{transform:translateX(-50%)}}
-footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padding:16px 20px calc(24px + env(safe-area-inset-bottom))}
+footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padding:16px 20px calc(200px + env(safe-area-inset-bottom))}
 @media(max-width:760px){.clock{display:none}.top,.opts{grid-template-columns:minmax(0,1fr);gap:12px}.top{margin-bottom:12px}.logo b{font-size:19px}h1{margin-bottom:12px}
   .big{min-height:236px;padding:18px 18px 22px;border-radius:32px}.big img{width:150px;right:8px;top:12px}.big .h{font-size:24px}
   .kpis{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:10px}.kpi{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}.kpi i{width:38px;height:38px;font-size:20px;border-radius:13px}.kpi b{font-size:22px}.kpi span{display:block;font-size:13.5px;line-height:1.25}
