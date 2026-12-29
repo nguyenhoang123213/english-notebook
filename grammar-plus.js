@@ -77,24 +77,7 @@
   function curCat() { var c = ''; try { c = localStorage.getItem(CKEY) || ''; } catch (e) { } return PANES.some(function (p) { return p[0] === c; }) ? c : 'tense'; }
   function sec(ic, t, sub, body) { return '<section class="gpg" data-g><div class="gpg-h"><span class="gpg-ic">' + ic + '</span><div><h2>' + H(t) + '</h2><p>' + H(sub) + '</p></div></div><div class="gpg-grid">' + body + '</div></section>'; }
   function vocabGroups() {
-    var VG = [
-      [function (id) { return /^rd-bio/.test(id); }, '🌿', 'IELTS · Sinh học & môi trường', 'Động vật, thực vật, nông nghiệp, bảo tồn và từ học thuật'],
-      [function (id) { return /^rd-/.test(id); }, '📰', 'IELTS Reading', 'Từ vựng hay gặp trong bài đọc IELTS'],
-      [function (id) { return /^co-/.test(id); }, '🧲', 'Collocation', 'Các cụm từ luôn đi với nhau, chia theo từ chính'],
-      [function (id) { return /^pv-/.test(id); }, '🔀', 'Cụm động từ', 'Phrasal verbs chia theo tiểu từ'],
-      [function () { return true; }, '📚', 'Chủ đề của bạn', 'Các chủ đề bạn tự nhập']
-    ], buck = VG.map(function () { return []; }), n = 0;
-    (S.topics || []).forEach(function (t) { for (var i = 0; i < VG.length; i++) if (VG[i][0](String(t.id || ''))) { buck[i].push(t); n++; break; } });
-    var html = VG.map(function (g, i) {
-      if (!buck[i].length) return '';
-      return sec(g[1], g[2], g[3], buck[i].map(function (t) {
-        var w = (t.words || []).length, p = (t.passages || []).length;
-        return '<div class="gpc gpv" data-lv="0-5" data-q="' + H(String(t.name || '').toLowerCase() + ' ' + (t.words || []).map(function (x) { return x.w; }).join(' ').toLowerCase()) + '">' +
-          '<div class="gpc-t"><span class="gpc-band">' + w + ' từ</span>' + (p ? '<span class="gpc-deep">' + p + ' đoạn văn</span>' : '') + '</div>' + (window.fcLine && w ? fcLine(fcCnt(t)) : '') +
-          '<b class="gpc-n">' + H(t.name) + '</b><div class="gpc-in">' + H((t.words || []).slice(0, 6).map(function (x) { return x.w; }).join(' · ')) + (w > 6 ? ' …' : '') + '</div>' +
-          '<div class="gpv-b">' + (window.learnedOf ? '<button class="btn sm go" data-act="newW" data-tid="' + H(t.id) + '"' + (learnedOf(t).k < w ? '' : ' disabled') + '>➕ Học từ mới</button>' : '') + '<button class="btn sm pri" data-fc="rev" data-tid="' + H(t.id) + '">🔁 Ôn tập</button><button class="btn sm" data-act="openTp" data-tid="' + H(t.id) + '">📚 Học chủ đề</button></div></div>';
-      }).join(''));
-    }).join('');
+    var ts = S.topics || [], n = ts.length, html = TG.enGroups(ts, function (g, body) { return sec(g[1], g[2], g[3], body).replace('<div class="gpg-grid">', '<div>'); }); /* v117: ô vuông, xem tiles.js */
     return { html: html, n: n };
   }
   var flt = { q: '', lv: '' };
@@ -102,7 +85,7 @@
     var q = flt.q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'), any = false, cur = curCat();
     D.querySelectorAll('.gpx-list .gpg').forEach(function (sec) {
       var vis = 0;
-      sec.querySelectorAll('.gpc').forEach(function (c) {
+      sec.querySelectorAll('.gpc,.tgt').forEach(function (c) {
         var hay = c.dataset.q.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'), r = c.dataset.lv.split('-').map(Number);
         var ok = (!q || hay.indexOf(q) >= 0) && (flt.lv === '' || (+flt.lv >= r[0] && +flt.lv <= r[1]));
         c.hidden = !ok; if (ok) vis++;

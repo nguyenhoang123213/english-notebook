@@ -18,17 +18,12 @@
 
   window.fcHome = function () {
     var due = dueMap(), A = cnt(topics()), g = window.goalEn ? goalEn() : null;
-    var rows = topics().map(function (t) {
-      var o = cnt([t]), d = due.m[t.id] || 0, id = esc(t.id);
-      var b = (d ? '<button class="btn sm pri" data-fc="rev" data-tid="' + id + '">Ôn ' + d + ' từ</button>' : '') + (o.n ? '<button class="btn sm ' + (d ? '' : 'pri') + '" data-act="newW" data-tid="' + id + '">Học từ mới</button>' : '') + (!d && o.n < o.t ? '<button class="btn sm" data-fc="prac" data-tid="' + id + '" title="Không đổi lịch ôn">Ôn lại ' + (o.t - o.n) + ' từ</button>' : '');
-      return '<div class="fqr"><div class="fqt"><b>' + esc(t.name) + '</b>' + line(o) + bar(o) + (!d && o.k && o.next ? '<small class="fqn">✓ Đã ôn hết · ôn tiếp ' + inDays(o.next) + '</small>' : '') + '</div><div class="fqa">' + b + '</div></div>';
-    }).join('');
     return '<h1>Flashcards</h1>' +
       (due.n ? '<button class="fc-main" data-fc="rev" data-tid="all">🔁 Ôn tập ' + due.n + ' từ<small>Mọi chủ đề trộn lẫn, không có từ mới</small></button>'
         : '<div class="fc-done"><b>✓ ' + (A.k ? 'Đã ôn hết' : 'Chưa có từ nào để ôn') + '</b><span>' + (A.next ? 'Lần ôn tiếp theo: ' + inDays(A.next) + '.' : 'Chọn một chủ đề bên dưới để học từ mới.') + '</span>' + (A.k ? '<button class="btn sm" style="margin-top:10px" data-fc="prac" data-tid="all">Ôn lại từ đã học</button>' : '') + '</div>') +
       '<div class="fq4">' + KS.map(function (k) { return '<div><b class="' + k + '">' + A[k] + '</b><span>' + LAB[k] + '</span></div>'; }).join('') + '</div>' +
       (g ? '<p class="fqd">Hôm nay: thuộc ' + g.n + '/' + g.tgt + ' từ mới</p>' : '') +
-      '<h2 class="fc-h">Các chủ đề</h2><div class="fql">' + rows + '</div>' +
+      '<p class="fqd" style="text-align:left">Số ở góc ô là mức độ nhớ. Chạm vào ô để học.</p>' + TG.enAll(topics()) +
       '<p class="fqd" style="text-align:left"><b>Mới</b>: chưa gặp lần nào. <b>Đang học</b>: đã gặp nhưng chưa thuộc, hoặc vừa bấm Again. <b>Cần ôn</b>: đã thuộc, nay đến ngày ôn. <b>Đã nhớ</b>: đã thuộc, chưa đến ngày ôn.</p>';
   };
   window.fcRev = function (tid) {

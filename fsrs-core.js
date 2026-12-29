@@ -68,6 +68,15 @@
   SRS.legacy = c => { const S = SRS.lib.State; return c.state === S.New ? 0 : c.state === S.Relearning ? 1 : c.state === S.Learning ? (c.learning_steps >= 1 ? 3 : 2) : (c.scheduled_days < 3 ? 4 : c.scheduled_days < 7 ? 5 : c.scheduled_days < 30 ? 6 : 7); };
   /* Áp dụng đúng lịch của nút đã bấm (lấy từ bản tính trước p), không tính lại. */
   SRS.apply = (s, p, rating) => { const c = p.rec[rating].card; s.lv = 1; s.f = SRS.ser(c); s.due = c.due.getTime(); s.b = SRS.legacy(c); return c; };
-  SRS.isLearning = s => { if (!SRS.ok || !s.f) return false; const S = SRS.lib.State; return s.f.state === S.Learning || s.f.state === S.Relearning; };
+  /* v117: mức độ nhớ hiện tại của một từ (0 đến 1), theo đường cong quên của FSRS. Chưa học = 0. Vừa nhớ xong = 1, đến đúng ngày hẹn còn 0,9, để lâu thì giảm dần.
+     Khoảng ôn càng dài (nhớ càng chắc) thì giảm càng chậm. Từ đang học dở, chưa thuộc thì chỉ tính một nửa. */
+  SRS.mem = (s, now) => {
+    if (!s) return 0; now = now || Date.now(); const f = s.f; let last, I, half = 1;
+    if (f) { if (!f.state || !f.last_review) return 0; last = ms(f.last_review); I = f.scheduled_days || 1; if (f.state !== 2) { half = .5; I = 1; } }
+    else { if (!(s.b > 0)) return 0; I = BDAYS[s.b] || 1; last = (s.due || now) - I * DAY; if (!BDAYS[s.b]) half = .5; }
+    return half * Math.pow(1 + 19 / 81 * Math.max(0, now - last) / DAY / Math.max(1, I), -.5);
+  };
+  SRS.isLearning = s =>
+ { if (!SRS.ok || !s.f) return false; const S = SRS.lib.State; return s.f.state === S.Learning || s.f.state === S.Relearning; };
   SRS.isReview = s => !!(SRS.ok && s.f && s.f.state === SRS.lib.State.Review);
 })();
