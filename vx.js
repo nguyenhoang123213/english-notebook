@@ -134,7 +134,7 @@
   function check() {
     const S = V.S, q = S.qs[S.i]; if (S.checked) return;
     if (q.type === 'mcq' && S.sel == null) return; if (q.type === 'type' && !S.val.trim()) return; if (q.type === 'order' && S.ord.length < q.tok.length) return;
-    S.checked = true; S.ok = judge(q, S); if (S.ok) S.score++; else S.wrong.push(q); record(q, S.ok); try { if (V.cfg.onResult) V.cfg.onResult(q, S.ok, S); } catch (e) { } draw();
+    S.checked = true; S.ok = judge(q, S); if (S.ok) S.score++; else S.wrong.push(q); record(q, S.ok); try { if (V.cfg.onResult) V.cfg.onResult(q, S.ok, S); if (window.ZOO) ZOO.ans(q, S.ok); } catch (e) { } draw();
   }
   async function aiCheck() {
     const S = V.S, q = S.qs[S.i]; if (!q || !q.mk || (S.ai && S.ai.busy)) return; S.ai = { busy: true }; draw();
@@ -169,7 +169,9 @@
     }
     return h;
   }
-  function draw() {
+  /* v130: zoo.js vẽ thêm cảnh trò chơi phía trên câu hỏi, không đổi câu hỏi hay cách chấm */
+  function draw() { draw0(); try { if (window.ZOO) ZOO.vx(V.S); } catch (e) { console.error(e); } }
+  function draw0() {
     const o = document.getElementById('vxo'); if (!o || !V.S) return; const S = V.S;
     if (S.i >= S.qs.length) {
       const n = S.qs.length, pct = Math.round(100 * S.score / n), ws = uniq(S.wrong.map(q => q.it.id)).map(id => S.wrong.find(q => q.it.id === id).it);

@@ -105,7 +105,7 @@
   Object.assign(ACT, {
     openTp: el => { ui.tp = { id: el.dataset.tid, sec: 'cards', n: 20, weak: true, mn: 3, an: 10, m: null }; ui.view = 'tp'; render(); window.scrollTo(0, 0); },
     tpSec: el => { ui.tp.sec = el.dataset.s; ui.tp.m = null; ui.tp.vb = null; render(); if (innerWidth <= 860) { const b = document.querySelector('.tpnav button.on'); if (b) b.parentNode.scrollLeft = b.offsetLeft - 20; window.scrollTo(0, 0); } },
-    tpStart: () => { const t = T(), s = SECS.find(x => x.id === ui.tp.sec); if (!t || !s) return; VX.open({ mode: 'set', ids: t.sid ? t.words.map(w => t.id + '|' + w.w) : null, grp: t.id, size: String(ui.tp.n || 20), per: s.per, weak: ui.tp.weak !== false, kinds: s.kinds, title: tn(t, s) + ': ' + (t.sid ? 'Bài ' + t.sid.split('#')[1] + ' · ' : '') + t.name }); },
+    tpStart: () => { const t = T(), s = SECS.find(x => x.id === ui.tp.sec); if (!t || !s) return; VX.open({ mode: 'set', ids: t.sid ? t.words.map(w => t.id + '|' + w.w) : null, grp: t.id, size: String(ui.tp.n || 20), per: s.per, weak: ui.tp.weak !== false, kinds: s.kinds, zsec: s.id, zsid: t.sid || t.id, title: tn(t, s) + ': ' + (t.sid ? 'Bài ' + t.sid.split('#')[1] + ' · ' : '') + t.name }); },
     tpMatch: () => {
       const t = T(), pool = shuf(t.words.filter(w => w.w && w.vi)).filter((w, i, a) => a.findIndex(x => x.vi === w.vi) === i), per = 6, nr = Math.min(+ui.tp.mn || 3, Math.ceil(pool.length / 4)), rounds = []; if (pool.length < 4) return;
       for (let r = 0; r < nr; r++) { const ws = pool.slice((r * per) % pool.length, (r * per) % pool.length + per); const w2 = ws.length >= 4 ? ws : pool.slice(0, per); const ix = w2.map((_, i) => i); rounds.push({ ws: w2, L: shuf(ix), R: shuf(ix), ok: [], sl: null, bad: null }); }

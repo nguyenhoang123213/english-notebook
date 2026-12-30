@@ -73,7 +73,7 @@
       : `<button type="button" class="btn sm" data-act="openTp" ${tid}>✏️ Bài tập</button><button type="button" class="btn sm" data-tl="read">📖 Bài đọc</button>${all.length > 3 ? '<button type="button" class="btn sm" data-tl="game">🎮 Trò chơi</button>' : ''}`;
     return `<div class="tl"><button type="button" class="btn sm tlb" data-tl="out">← Tất cả ${ZH ? 'các buổi' : 'chủ đề'}</button>
       <div class="tlh">${TART.svg(t.id)}<div><small class="${ZH ? 'cn' : ''}">${H(kind(t))}</small><h1>${H(name(t))}</h1><p><span>${all.length} từ</span><span>${n} bài</span>${TG.badge(TG.pct(all.map(w => srs(t, w))))}</p></div></div>
-      ${fcLine(o)}<div class="tla">${go}${rv}</div><div class="tlq">${quick}<button type="button" class="btn sm" data-tl="sheet">☰ Tất cả chức năng</button></div>
+      ${fcLine(o)}<div class="tla">${go}${rv}</div><div class="tlq">${quick}<button type="button" class="btn sm" data-tl="sheet">☰ Tất cả chức năng</button></div>${window.ZOO ? ZOO.card(t.id) : ''}
       <div class="tlm" style="height:${hh}px"><svg class="tlr" viewBox="0 0 100 ${hh}" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 ${hh * .3}Q30 ${hh * .3 - 70} 60 ${hh * .3}T100 ${hh * .3 - 20}V${hh}H0z"/><path class="h2" d="M0 ${hh * .66}Q40 ${hh * .66 - 80} 70 ${hh * .66}T100 ${hh * .66 - 30}V${hh}H0z"/><path class="r1" d="${d}"/><path class="r2" d="${d}"/></svg>${nodes}
         <div class="tle" style="top:${hh - 62}px">${cur < 0 ? '🎉 Đã học hết ' + all.length + ' từ' : '🏁 Đích: ' + all.length + ' từ'}</div></div></div>`;
   }

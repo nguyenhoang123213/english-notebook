@@ -50,6 +50,7 @@
     : [['cards', '🃏', 'Ôn thẻ'], ['gm', '📐', 'Ngữ pháp'], ['lt', '🎧', 'Nghe chép'], ['talk', '💬', 'Nói với AI']];
   function go(v) { var b = D.querySelector(IS_ZH ? '#tabs button[data-go="' + v + '"]' : '#nav button[data-v="' + v + '"]'); if (b) { b.click(); scrollTo(0, 0); } }
 
+  function who() { try { return (JSON.parse(localStorage.getItem('eco.me') || '{}') || {}).n || 'Nguyên'; } catch (e) { return 'Nguyên'; } } /* v130: tên trong Trang cá nhân */
   function bannerHTML() {
     var h = new Date().getHours(), greet = h < 5 ? 'Khuya rồi' : h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
     var date = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -61,7 +62,7 @@
         : '<div class="lxb-w"><div class="lxb-k">Word of the day</div><div class="lxb-word">' + esc(w.w) + '</div><div class="lxb-ph">' + (w.ipa ? '/' + esc(w.ipa) + '/' : '') + (w.pos ? ' <i>' + esc(w.pos) + '</i>' : '') + '</div><div class="lxb-m">' + esc(w.vi) + '</div>' + (w.ex ? '<div class="lxb-ex"><span>' + esc(w.ex) + '</span>' + (w.exVi ? '<small>' + esc(w.exVi) + '</small>' : '') + '</div>' : '') + '<div class="lxb-wa"><button type="button" data-lxb="say">🔊 Nghe</button><button type="button" data-lxb="next">↻ Từ khác</button></div></div>';
     }
     return '<section class="lxb" aria-label="Hôm nay">' +
-      '<div class="lxb-l"><div class="lxb-k">' + esc(date) + '</div><h2 class="lxb-h">' + greet + ', <em>Nguyên</em></h2>' +
+      '<div class="lxb-l"><div class="lxb-k">' + esc(date) + '</div><h2 class="lxb-h">' + greet + ', <em>' + esc(who()) + '</em></h2>' +
       '<div class="lxb-row"><div class="lxb-ring" role="img" aria-label="Đã học ' + done + ' trên ' + goal + ' lượt hôm nay"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="bg"/><circle cx="40" cy="40" r="34" class="fg" style="stroke-dasharray:' + C.toFixed(1) + ';stroke-dashoffset:' + C.toFixed(1) + '" data-off="' + (C * (1 - pct)).toFixed(1) + '"/></svg><b>' + done + '</b><span>/' + goal + '</span></div>' +
       '<div class="lxb-meta"><div><b>' + (sk ? '🔥 ' + sk : '🌱 0') + '</b><span>' + (sk ? 'ngày liên tiếp' : 'học hôm nay để bắt đầu chuỗi') + '</span></div><div><b>' + (pct >= 1 ? 'Đạt mục tiêu ✨' : Math.round(pct * 100) + '%') + '</b><span>mục tiêu hôm nay</span></div></div></div>' +
       '<div class="lxb-q">' + QUICK.map(function (q) { return '<button type="button" data-lxgo="' + q[0] + '"><span>' + q[1] + '</span>' + q[2] + '</button>'; }).join('') + '</div></div>' +

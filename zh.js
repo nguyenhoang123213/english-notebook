@@ -88,7 +88,7 @@ async function seed() {
 }
 
 /* ---------- khung ---------- */
-const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '📚 Từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['enb', '📒 Sổ lỗi'], ['talk', '💬 Nói với AI'], ['ai', '🤖 Trợ lý AI']], GRP = { cards: 'cards', vx: 'cards', list: 'cards', match: 'cards', listen: 'cards', read: 'cards', game: 'cards', grammar: 'grammar', ex: 'grammar', ggame: 'grammar' };
+const TABS = [['home', '🏠 Tổng quan'], ['lesson', '📘 Buổi học'], ['cards', '📚 Từ vựng'], ['text', '📖 Bài khóa'], ['grammar', '🧩 Ngữ pháp'], ['enb', '📒 Sổ lỗi'], ['talk', '💬 Nói với AI'], ['ai', '🤖 Trợ lý AI'], ['zoo', '🦁 Vườn thú'], ['me', '🙂 Cá nhân']], GRP = { cards: 'cards', vx: 'cards', list: 'cards', match: 'cards', listen: 'cards', read: 'cards', game: 'cards', grammar: 'grammar', ex: 'grammar', ggame: 'grammar' };
 const subNav = v => { const A = GRP[v] === 'cards' ? [['cards', '🃏 Thẻ ghi nhớ'], ['vx', '✏️ Bài tập từ vựng']] : [['grammar', '📘 Bài giảng'], ['ex', '✏️ Bài tập ngữ pháp']].concat(window.GK && GK.gmHas && curL() && GK.gmHas(curL().id) ? [['ggame', '🎮 Trò chơi']] : []); return `<div class="seg" role="tablist">${A.map(x => `<button role="tab" aria-selected="${x[0] === v}" class="${x[0] === v ? 'on' : ''}" data-go="${x[0]}">${x[1]}</button>`).join('')}</div>`; };
 function go(v, lid) { stopSay(); ui.playing = false; if (lid) ui.lid = lid; ui.view = v; if (v === 'cards') ui.cs = null; if (v === 'list') { /* chỉ xem */ } if (v === 'ex') ui.ex = null; render(); window.scrollTo(0, 0); }
 function render() {

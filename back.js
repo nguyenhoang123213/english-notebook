@@ -8,7 +8,7 @@
   var HOME = ZH ? 'home' : 'dash';
 
   /* ---------- màn đang mở, ghi gọn ---------- */
-  function layer() { return D.getElementById('gko') ? 'game' : D.getElementById('iqo') ? 'iqo' : D.getElementById('vxo') ? 'vxo' : D.body.classList.contains('lx-lock') ? 'find' : D.body.classList.contains('navopen') ? 'menu' : ''; }
+  function layer() { return D.getElementById('zom') ? 'zoo' : D.getElementById('gko') ? 'game' : D.getElementById('iqo') ? 'iqo' : D.getElementById('vxo') ? 'vxo' : D.body.classList.contains('lx-lock') ? 'find' : D.body.classList.contains('navopen') ? 'menu' : ''; }
   function where() {
     var s = { v: ui.view };
     if (s.v === 'trail' && ui.tr) { s.t = ui.tr.id; s.r = ui.tr.i == null ? 'road' : ui.tr.i; }
@@ -46,7 +46,8 @@
 
   /* ---------- quay về mốc ---------- */
   function closeLayer(l) {
-    if (l === 'game') { if (window.GK) GK.close(); }
+    if (l === 'zoo') { if (window.ZOO) ZOO.shut(); }
+    else if (l === 'game') { if (window.GK) GK.close(); }
     else if (l === 'iqo') { var b = D.querySelector('#iqo [data-iq="close"]'); if (b) b.click(); }
     else if (l === 'vxo') { if (window.VX) VX.close(); }
     else if (l === 'find') { if (window.LUXFIND) LUXFIND.close(); }
