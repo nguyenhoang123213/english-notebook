@@ -39,7 +39,7 @@
   function html() { var w = winter(), s = get('eco.snow') !== '0'; return '<span>Giao diện</span><button type="button" data-wn="winter" aria-pressed="' + w + '">❄️ Mùa đông</button><button type="button" data-wn="garden" aria-pressed="' + !w + '">🌿 Khu vườn</button>' + (w && !reduce ? '<button type="button" data-wn="snow">' + (s ? 'Tắt tuyết rơi' : 'Bật tuyết rơi') + '</button>' : ''); }
   function place() {
     var host = D.querySelector('#app>.lxb .lxb-l') || (D.getElementById('app') ? null : D.querySelector('main')); if (!host) return;
-    var e = host.querySelector('.wn-sw'); if (!e) { e = D.createElement('div'); e.className = 'wn-sw'; host.appendChild(e); snow(); }
+    var e = D.querySelector('.wn-sw'); if (!e) { e = D.createElement('div'); e.className = 'wn-sw'; host.appendChild(e); snow(); }
     e.innerHTML = html();
   }
   function set(s) { put('eco.season', s === auto() ? null : s); R.setAttribute('data-season', s); }

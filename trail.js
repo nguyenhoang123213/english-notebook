@@ -64,7 +64,7 @@
     const nodes = L.map((x, i) => {
       const done = x.k === x.ws.length, on = i === cur, dn = done ? dueOf(t, x.ws).length : 0;
       return `<button type="button" class="tln ${done ? 'ok' : on ? 'on' : ''}" style="left:${X(i)}%;top:${Y(i)}px" data-tl="les" data-i="${i}">${won(t, i) ? '<i class="tlc" title="Đã hạ trùm">👑</i>' : ''}<i class="tli" aria-hidden="true">${done ? '✓' : on ? '▶' : i + 1}</i>${TART.svg(t.id)}<b>Bài ${i + 1}</b><small>${x.ws.length} từ${dn ? ' · <u>ôn ' + dn + '</u>' : ''}</small><span class="tlp">${done ? '★' : '☆'} ${x.k}/${x.ws.length}</span></button>` +
-        `<div class="tld${on ? ' me' : ''}" style="left:${i % 2 ? XL : XR}%;top:${Y(i) + 22}px">${on ? `<span>${x.k ? 'Học tiếp ở đây nhé!' : i ? 'Tới bài này rồi!' : 'Bắt đầu từ đây nhé!'}</span><img src="${hero()}" alt="">` : DECO[i % DECO.length]}</div>`;
+        `<div class="tld${on ? ' me' : ''}" style="left:${i % 2 ? XL : XR}%;top:${Y(i) + 22}px">${on ? `<span>${x.k ? 'Học tiếp ở đây nhé!' : i ? 'Tới bài này rồi!' : 'Bắt đầu từ đây nhé!'}</span>${window.ZART && ZART.info(t.id).tp ? ZART.svg(t.id) : `<img src="${hero()}" alt="">`}` : DECO[i % DECO.length]}</div>`;
     }).join('');
     const id = H(t.id), tid = (ZH ? 'data-lid="' : 'data-tid="') + id + '"';
     const go = cur >= 0 ? `<button type="button" class="btn pri big" data-tl="new" data-i="${cur}">▶ Học Bài ${cur + 1} (${L[cur].ws.length - L[cur].k} từ mới)</button>` : '';

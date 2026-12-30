@@ -26,7 +26,7 @@
   /* Học từ mới: chỉ lấy từ của chủ đề được bấm. Không có chủ đề cụ thể thì mở trang Flashcards để chọn. */
   function start(tid, ws) { /* v124: có ws thì chỉ lấy từ trong danh sách đó (một bài của con đường) */
     const t = S.topics.find(x => x.id === tid);
-    if (!t) { ui.view = 'cards'; ui.cs = null; render(); const h = document.querySelector('.fc-h'); if (h) h.scrollIntoView({ block: 'start' }); return; }
+    if (!t) { ui.view = 'home'; ui.cs = null; render(); window.scrollTo(0, 0); return; }
     /* từ đang học dở (chưa nhớ) luôn ra trước, còn chỗ mới lấy từ mới */
     const nw = newWords(tid).filter(x => !ws || ws.includes(x.w)), mid = x => midW((x.w.srs || {}).r), pick = nw.filter(mid).concat(nw.filter(x => !mid(x))).slice(0, GOAL()); if (!pick.length) { toast('Chủ đề này đã học hết từ mới rồi.'); return; }
     const queue = pick.map(x => cardsOf(x.t).find(c => c.w === x.w)).filter(Boolean);

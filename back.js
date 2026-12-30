@@ -106,5 +106,33 @@
   new MutationObserver(check).observe(app, { childList: true });
   new MutationObserver(check).observe(D.body, { childList: true, attributes: true, attributeFilter: ['class'] });
   addEventListener('scroll', function () { if (!quiet) pos[cur.i] = window.scrollY; }, { passive: true });
-  window.BACK = { where: where, cur: function () { return cur; } };
+  /* v131: nút quay về trên đầu trang. Luôn về màn cha (bài làm → danh sách bài → chủ đề → tất cả chủ đề → Tổng quan).
+     Nếu màn cha đúng là màn vừa rời thì lùi lịch sử, để nút Back của máy và nút này không lệch nhau. */
+  function hit(sel, txt) { var b = Array.prototype.find.call(app.querySelectorAll(sel), function (x) { return x.offsetParent && (!txt || txt.test(x.textContent.trim())); }); if (b) b.click(); return !!b; }
+  function prev() { try { return JSON.parse(cur.pk.replace(/\+[a-z]+$/, '')); } catch (e) { return null; } }
+  function to(p) { var q = prev(), ks = ['v', 't', 'r', 's', 'l']; if (cur.i > 0 && q && ks.every(function (k) { return p[k] === undefined || (q[k] || 0) === (p[k] || 0); })) { history.back(); return; } open(p); scrollTo(0, 0); }
+  function up() {
+    var s = where(), v = s.v, q = prev();
+    if (layer()) { closeLayer(layer()); return; }
+    if (v === 'cards' && s.r) { if (hit('[data-act="endSess"],[data-act="pstop"],[data-fc="stop"]', /^Dừng$/) || hit('[data-tl="ret"]')) return; return to({ v: 'cards', l: s.l }); }
+    if (v === 'trail') return to(typeof s.r === 'number' ? { v: 'trail', t: s.t, r: 'road' } : { v: ZH ? 'cards' : 'home' });
+    if (ZH) {
+      if (v === 'write' && s.r) return to({ v: 'lesson', l: s.l });
+      if (v === 'ex' && s.r) return to({ v: 'ex', l: s.l });
+      if (/^(vx|match|listen|read|game|list|write|ex|ggame|grammar|text)$/.test(v)) { if (q && q.v === 'trail' && q.t === s.l) return to(q); if (v !== 'grammar' && v !== 'text' || q && q.v === 'lesson') return to({ v: 'lesson', l: s.l }); }
+      return to({ v: HOME });
+    }
+    if (v === 'tp') {
+      if (s.r) { if (hit('[data-act="vbExit"],[data-act="tpMatchEnd"],[data-act="tpEnd"]')) return; if (ui.tp.z || ui.tp.c) { ACT.tpEnd(); return; } var n = {}; for (var k in s) n[k] = s[k]; n.r = 0; return to(n); }
+      if (s.s !== 'cards') { if (q && q.v === 'trail' && q.t === s.t) return to(q); return to({ v: 'tp', t: s.t, s: 'cards' }); }
+      return to(q && q.v === 'trail' && q.t === s.t ? q : { v: 'trail', t: s.t, r: 'road' });
+    }
+    if (v === 'gm' && s.t) return to(s.s === 'ex' && s.r ? { v: 'gm', t: s.t, s: 'ex' } : { v: 'gm' });
+    if (v === 'news' && s.t) return to({ v: 'news' });
+    if (v === 'lt' && s.r) return to({ v: 'lt' });
+    if (hit('button', /^←(?!\s*Bài \d)/)) return;
+    to({ v: HOME });
+  }
+  window.BACK = { where: where, up: up, cur: function () { return cur; } };
+
 })();

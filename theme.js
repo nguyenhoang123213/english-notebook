@@ -19,7 +19,7 @@
     open(false); const t = nav.querySelector(`[data-v="${b.dataset.go}"]`); if (t) t.click(); window.scrollTo(0, 0);
   });
   scrim.addEventListener('click', () => { open(false); build(); });
-  nav.addEventListener('click', e => { if (e.target.closest('button')) open(false); });
+  nav.addEventListener('click', e => { if (e.target.closest('button')) { open(false); build(); } });
   window.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); build(); } });
   window.addEventListener('resize', () => { if (innerWidth > 860) open(false); });
   build();
