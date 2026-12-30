@@ -17,7 +17,7 @@
   let st = '', until = 0, badPass = '';
   const blocked = () => (st === 'badpass' && badPass === pass()) || (st && st !== 'on' && st !== 'badpass' && Date.now() < until);
   const ready = () => !!(cfg.on && pass() && !blocked());
-  const fail = code => { if (/^(nosess|locked)$/.test(code)) code = 'badpass'; st = code; if (code === 'badpass') badPass = pass(); until = Date.now() + ({ busy: 2e4, net: 8e3, azure: 3e4 }[code] || 6e5); paint(); };
+  const fail = code => { if (/^nosess$/.test(code)) code = 'badpass'; st = code; if (code === 'badpass') badPass = pass(); until = Date.now() + ({ busy: 2e4, net: 8e3, azure: 3e4 }[code] || 6e5); paint(); };
   const langOf = u => { const l = (u.lang || (u.voice && u.voice.lang) || '').toLowerCase(); return /^(zh|cmn)/.test(l) ? 'zh' : /^en/.test(l) ? 'en' : ''; };
   const voiceOf = (l, who) => { const cur = V[l].find(v => v[0] === cfg[l]) || V[l][0]; if (!who || cur[2] === who) return cur[0]; return (V[l].find(v => v[2] === who && v[0].slice(0, 5) === cur[0].slice(0, 5)) || V[l].find(v => v[2] === who))[0]; };
   const hash = s => { let h = 5381, g = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h = (h * 33) ^ c; g = (g * 31) ^ c; } return (h >>> 0).toString(36) + (g >>> 0).toString(36) + s.length; };
@@ -85,8 +85,8 @@
 
   /* ---------- ô cài đặt ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const msg = () => !cfg.on ? 'Đang tắt, web dùng giọng của máy.' : !pass() ? 'Máy này chưa đăng nhập. Vào Tài khoản để đăng nhập rồi dùng.' : {
-    on: '✔ Đang dùng giọng tự nhiên. Câu đã nghe được lưu lại, nghe lại không tốn lượt.', badpass: 'Cần đăng nhập lại ở mục Tài khoản, hoặc nhập lại mã bí mật.', nokey: 'Máy chủ chưa có key Azure, web đang dùng giọng của máy.', badkey: 'Key hoặc vùng (region) của Azure chưa đúng, web đang dùng giọng của máy.',
+  const msg = () => !cfg.on ? 'Đang tắt, web dùng giọng của máy.' : !pass() ? 'Máy này chưa có mã. Vào Trang cá nhân để nhập mã đồng bộ rồi dùng.' : {
+    on: '✔ Đang dùng giọng tự nhiên. Câu đã nghe được lưu lại, nghe lại không tốn lượt.', badpass: 'Mã trên máy này chưa đúng. Vào Trang cá nhân để nhập lại mã đồng bộ.', nokey: 'Máy chủ chưa có key Azure, web đang dùng giọng của máy.', badkey: 'Key hoặc vùng (region) của Azure chưa đúng, web đang dùng giọng của máy.',
     quota: 'Azure từ chối: hết lượt miễn phí tháng này hoặc key không có quyền. Web đang dùng giọng của máy.', busy: 'Nghe hơi nhanh so với giới hạn mỗi phút của gói miễn phí. Web tạm dùng giọng của máy.', net: 'Không có mạng, web tạm dùng giọng của máy.', azure: 'Azure đang lỗi, web tạm dùng giọng của máy.' }[st] || 'Đang kiểm tra…';
   let asked = false; const check = () => { if (asked || !cfg.on || !pass()) return; asked = true; post({ check: 1 }, 9000).then(() => { if (st !== 'on') { st = 'on'; until = 0; paint(); } }, e => { asked = false; fail(e.code); }); };
   const inner = l => `<label class="nv-on"><input type="checkbox" data-nv="on" ${cfg.on ? 'checked' : ''}> <b>Giọng tự nhiên (AI)</b></label>${cfg.on ? `<select data-nv="${l}" aria-label="Chọn giọng tự nhiên">${V[l].map(v => `<option value="${v[0]}" ${v[0] === cfg[l] ? 'selected' : ''}>${esc(v[1])}</option>`).join('')}</select>` : ''}<p class="nv-m">${msg()}</p>`;

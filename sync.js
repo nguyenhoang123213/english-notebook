@@ -126,7 +126,7 @@
     if (APP === 'zh') return v === 'home' || (v === 'cards' && (!ui.cs || !ui.cs.started)) || v === 'lesson' && !ui.ex;
     const w = window.BACK ? BACK.where() : { r: 1, t: 1 }; return v === 'dash' || v === 'home' || v === 'report' || (v === 'cards' && !ui.cs && !ui.pr) || (v === 'tp' && !w.r) || (v === 'gm' && !w.t);
   };
-  let late = false;
+  let late = false, eye = false;
   function redraw() { if (!idle()) { late = true; return; } late = false; const y = window.scrollY; if (APP === 'zh' && ui.view === 'cards') ui.cs = null; render(); window.scrollTo({ top: y, behavior: 'instant' }); }
   function changed() { trimSession(); save(); redraw(); }
 
@@ -163,7 +163,7 @@
   /* App.js, zh.js gọi trước khi lưu; trả về false thì không được ghi (máy vừa đăng xuất hoặc đổi tài khoản) */
   function pre() { if (dead) return false; if (localStorage.getItem('sync.gen') !== gen) { dead = true; setTimeout(() => location.reload(), 0); return false; } try { if (adopt()) setTimeout(redraw, 0); } catch (e) { console.error(e); } return true; }
   function wrote(j) { base = j; baseOd = JSON.stringify(sh.od); mark = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { localStorage.setItem(WK, mark); } catch (e) { } }
-  window.addEventListener('storage', e => { if (e.key === WK && !dead) { try { if (adopt()) { save(); redraw(); } } catch (x) { console.error(x); } } if (e.key === 'sync.tok') { st.err = st.code = ''; sync(); } });
+  window.addEventListener('storage', e => { if (e.key === WK && !dead) { try { if (adopt()) { save(); redraw(); } } catch (x) { console.error(x); } } if (/^sync\.(tok|pass|bad)$/.test(e.key)) { st.err = st.code = ''; sync(); } });
 
   let t1 = 0, t2 = 0, again = false, dirt = true, last = 0, seen = Date.now();
   const ready = () => typeof S !== 'undefined' && typeof ui !== 'undefined';
@@ -172,12 +172,14 @@
     if (st.busy) { again = true; return; }
     if (navigator.onLine === false) { scan(); keep(); st.err = 'Đang mất mạng, sẽ tự đồng bộ khi có mạng.'; st.code = 'off'; return paint(); }
     st.busy = true; last = Date.now(); if (!quiet) { st.err = st.code = ''; paint(); } clearTimeout(t2); t2 = 0;
+    let used1 = '';
     try {
       pre(); if (dead) return; if (pending()) changed();
       const cur = dirt || sh.rev < 0 || Object.keys(sh.e).some(k => sh.e[k][2]) ? scan() : {}; dirt = false; const  set = {}, sent = {}; let size = 0, more = false;
       Object.keys(sh.e).forEach(k => { const e = sh.e[k]; if (!e[2]) return; if (size > 500000) { more = true; return; } const v = e[0] === 'x' ? null : cur[k] && cur[k][1]; if (v === undefined) return; set[k] = [e[1], v]; sent[k] = e[0]; size += JSON.stringify(v).length + k.length; });
       keep();
       const body = JSON.stringify({ app: APP, rev: sh.rev, set }), ac = new AbortController(), hd = ACC.headers(), tm = setTimeout(() => ac.abort(), 25000);
+      used1 = hd['x-passcode'] || '';
       let r, j = {}; try { r = await fetch('/api/sync', { method: 'POST', signal: ac.signal, keepalive: !!quit && new Blob([body]).size < 60000, headers: Object.assign({ 'content-type': 'application/json' }, hd), body }); } catch (e) { throw Object.assign(new Error('Không kết nối được máy chủ, sẽ tự thử lại.'), { code: 'net' }); } finally { clearTimeout(tm); }
       try { j = await r.json(); } catch (e) { }
       if (!r.ok) throw Object.assign(new Error(j.error || (r.status === 404 ? 'Máy chủ chưa có /api/sync.' : 'Lỗi ' + r.status)), { code: j.code || String(r.status) });
@@ -187,10 +189,10 @@
       sh.rev = j.rev; sh.at = Date.now(); if (j.all) scan(); keep(); st.err = st.code = '';
       if (more || Object.keys(sh.e).some(k => sh.e[k][2])) again = true;
       st.n = 0;
-    } catch (e) { st.err = e.message; st.code = e.code || 'x'; st.n = (st.n || 0) + 1; again = false; keep(); } finally { st.busy = false; }
+    } catch (e) { st.err = e.message; st.code = e.code || 'x'; st.n = (st.n || 0) + 1; again = false; if (st.code === 'badpass' && used1) ACC.wrong(used1); keep(); } finally { st.busy = false; }
     paint(); if (again) { again = false; later(400); }
   }
-  const stopped = () => /^(badpass|nostore|nosess|locked)$/.test(st.code);
+  const stopped = () => /^(badpass|nostore|nosess)$/.test(st.code);
   const later = ms => { if (!t2) t2 = setTimeout(() => { t2 = 0; sync(); }, ms); };
   /* save() của app gọi hàm này: ghi thời điểm sửa ngay (kể cả khi mất mạng), rồi gửi sau hơn một giây */
   function poke() { dirt = true; if (sh.off || dead) return; clearTimeout(t1); t1 = setTimeout(() => { if (st.busy || !ready() || dead) return; scan(); keep(); }, 800); if (pass() && !stopped()) { if (st.busy) again = true; else later(1200); } }
@@ -203,22 +205,21 @@
   const p2 = n => String(n).padStart(2, '0'), ago = t => { const d = new Date(t), n = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()) + (d.toDateString() === n.toDateString() ? '' : ' ngày ' + d.getDate() + '/' + (d.getMonth() + 1)); };
   const line = () => (st.code === 'nosess' ? 'Phiên đăng nhập đã hết, hãy đăng nhập lại.' : st.err ? st.err : sh.at ? 'Đã đồng bộ, lần cuối lúc ' + ago(sh.at) + '.' : 'Đang chuẩn bị…');
   function inner() {
-    const ask = `<details class="sy-d"><summary>Dùng mã bí mật thay cho tài khoản</summary><div class="sy-f"><input type="password" id="syPass" placeholder="Mã bí mật" aria-label="Mã bí mật" autocomplete="off"><button class="btn" data-sy="on">Bật đồng bộ</button></div></details>`;
-    const inn = '<button class="btn pri" data-ac="open" data-t="in">Đăng nhập</button>', now = `<button class="btn" data-sy="now" ${st.busy ? 'disabled' : ''}>Đồng bộ ngay</button>`, n = window.ACC ? ACC.name() : '';
+    const acc = window.ACC && ACC.ui(), enter = `<div class="sy-f"><input type="password" id="syPass" placeholder="Mã đồng bộ" aria-label="Mã đồng bộ" autocomplete="off"><button class="btn pri" data-sy="on">Bật đồng bộ</button></div>`, ask = acc ? `<details class="sy-d"><summary>Dùng mã bí mật thay cho tài khoản</summary>${enter}</details>` : enter;
+    const inn = acc ? '<button class="btn pri" data-ac="open" data-t="in">Đăng nhập</button>' : '', now = `<button class="btn" data-sy="now" ${st.busy ? 'disabled' : ''}>Đồng bộ ngay</button>`, n = window.ACC ? ACC.name() : '';
     if (sh.off) return `<div><b>☁️ Đồng bộ đang tắt trên máy này</b><small>Bật lại thì dữ liệu của máy khác sẽ được tải về.</small></div><button class="btn" data-sy="resume">Bật lại</button>`;
-    if (!pass()) return `<div><b>☁️ Máy này chưa đăng nhập</b><small>Đăng nhập cùng một tài khoản trên điện thoại và máy tính thì học ở máy nào cũng thấy ở máy kia.</small></div>${inn}<button class="btn" data-ac="open" data-t="up">Tạo tài khoản</button>${ask}`;
+    if (!pass()) return `<div><b>☁️ ${window.ACC && ACC.stale() ? 'Mã trên máy này không còn đúng' : 'Máy này chưa đồng bộ'}</b><small>Nhập mã một lần là hai máy tự đồng bộ. Trên máy đang đồng bộ được, mở Trang cá nhân rồi bấm “Xem mã” để lấy mã.</small></div>${inn}${ask}`;
     if (st.code === 'nosess') return `<div><b>☁️ Cần đăng nhập lại</b><small>Phiên đăng nhập đã hết. Tiến độ trên máy vẫn còn.</small></div>${inn}`;
-    if (st.code === 'badpass') return `<div><b>☁️ Mã bí mật chưa đúng</b><small>Đăng nhập bằng tài khoản, hoặc nhập lại mã.</small></div>${inn}${ask}`;
     if (st.code === 'nostore') return `<div><b>☁️ Chưa có kho lưu dữ liệu</b><small>Vào Vercel → Storage, tạo Upstash Redis, nối với trang này rồi Redeploy.</small></div><button class="btn" data-sy="now">Thử lại</button>`;
-    return `<div><b>${n ? '👤 ' + esc2(n) : '☁️ Đồng bộ hai máy'}</b><small>${st.busy ? 'Đang đồng bộ…' : esc2(line())}</small></div>${now}${n ? '<button class="btn" data-ac="open">Tài khoản</button>' : '<button class="btn" data-ac="open" data-t="up">Tạo tài khoản</button>'}`;
+    return `<div><b>${n ? '👤 ' + esc2(n) : '☁️ Đồng bộ hai máy'}</b><small>${st.busy ? 'Đang đồng bộ…' : esc2(line())}</small>${eye && !n ? `<small>Mã đồng bộ: <code class="sy-c">${esc2(ACC.pass())}</code></small>` : ''}</div>${now}${n ? '<button class="btn" data-ac="open">Tài khoản</button>' : `<button class="btn" data-sy="eye" aria-pressed="${eye}">${eye ? 'Ẩn mã' : 'Xem mã'}</button>`}`;
   }
-  const need = () => !sh.off && (!pass() || /^(badpass|nostore|nosess|locked)$/.test(st.code) || !!st.err && (st.n || 0) > 2);
+  const need = () => !sh.off && (!pass() || /^(nostore|nosess)$/.test(st.code) || !!st.err && (st.n || 0) > 2);
   function paint() { document.body.classList.toggle('sy-need', need()); document.querySelectorAll('.sybox').forEach(b => { if (b.contains(document.activeElement) && document.activeElement.id === 'syPass' && document.activeElement.value || b.querySelector('details[open]')) return; const h = inner(); if (b._h !== h) { b._h = h; b.innerHTML = h; } }); }
   const css = document.createElement('style');
-  css.textContent = '.sybox{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin:14px 0;padding:12px 16px;border-radius:16px;border:1px solid var(--line,#ddd);background:var(--card,var(--surface,transparent))}.sybox>div:first-child{flex:1;min-width:190px}.sy-d{flex-basis:100%;font-size:14px}.sy-d summary{cursor:pointer;padding:8px 0;min-height:28px}.sy-need .zav{position:relative;overflow:visible}.sy-need .zav::after{content:"!";position:absolute;right:-3px;top:-3px;width:19px;height:19px;border-radius:50%;background:#c8443f;color:#fff;font:800 13px/19px system-ui;text-align:center}.sybox b{display:block;font-size:15px}.sybox small{display:block;font-size:13px;opacity:.75;margin-top:2px}.sy-f{display:flex;gap:8px;flex-wrap:wrap}.sy-f input{width:150px;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;font:inherit}@media(max-width:520px){.sybox>.btn,.sy-f{width:100%}.sy-f input{flex:1;width:auto;min-width:0}}';
+  css.textContent = '.sybox{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;margin:14px 0;padding:12px 16px;border-radius:16px;border:1px solid var(--line,#ddd);background:var(--card,var(--surface,transparent))}.sybox>div:first-child{flex:1;min-width:190px}.sy-c{font:700 16px/1.4 ui-monospace,Consolas,monospace;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}.sy-d{flex-basis:100%;font-size:14px}.sy-d summary{cursor:pointer;padding:8px 0;min-height:28px}.sy-need .zav{position:relative;overflow:visible}.sy-need .zav::after{content:"!";position:absolute;right:-3px;top:-3px;width:19px;height:19px;border-radius:50%;background:#c8443f;color:#fff;font:800 13px/19px system-ui;text-align:center}.sybox b{display:block;font-size:15px}.sybox small{display:block;font-size:13px;opacity:.75;margin-top:2px}.sy-f{display:flex;gap:8px;flex-wrap:wrap}.sy-f input{width:150px;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#ccc);background:transparent;color:inherit;font:inherit}@media(max-width:520px){.sybox>.btn,.sy-f{width:100%}.sy-f input{flex:1;width:auto;min-width:0}}';
   document.head.appendChild(css);
-  function turnOn() { const i = document.getElementById('syPass'), v = i && i.value.trim(); if (!v) { if (i) i.focus(); return; } if (window.ACC && ACC.name()) return; wr(PK, v); i.value = ''; i.blur(); st.err = st.code = ''; sync(); }
-  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sy]'); if (!b) return; const a = b.dataset.sy; if (a === 'on') turnOn(); else if (a === 'resume') { sh.off = 0; sh.rev = -1; keep(); sync(); } else sync(); });
+  function turnOn() { const i = document.getElementById('syPass'), v = i && i.value.trim(); if (!v) { if (i) i.focus(); return; } if (window.ACC && ACC.name()) return; ACC.setPass(v); st.n = 0; i.value = ''; i.blur(); st.err = st.code = ''; sync(); }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sy]'); if (!b) return; const a = b.dataset.sy; if (a === 'on') turnOn(); else if (a === 'eye') { eye = !eye; paint(); } else if (a === 'resume') { sh.off = 0; sh.rev = -1; keep(); sync(); } else sync(); });
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'syPass') { e.preventDefault(); turnOn(); } });
   /* rời trang: ghi dấu phần chưa gửi rồi gửi ngay; quay lại trang: hỏi máy chủ ngay */
   const leave = () => { if (!ready() || dead || sh.off) return; clearTimeout(t1); if (dirt && !st.busy) { scan(); keep(); } if (dirt || dirty()) { dirt = true; sync(true); } }, back = () => { seen = Date.now(); if (Date.now() - last > 1500) sync(false, true); };

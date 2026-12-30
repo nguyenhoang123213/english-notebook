@@ -6,10 +6,13 @@
   const D = document, L = localStorage, TK = 'sync.tok', APPS = { en: ['len-trinh.v3', 'english.html', 'Tiếng Anh'], zh: ['zh.v1', 'chinese.html', 'Tiếng Trung'] };
   const rd = (k, d) => { try { return JSON.parse(L.getItem(k)) || d; } catch (e) { return d; } }, H = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const sl = ms => new Promise(r => setTimeout(r, ms));
-  const tok = () => rd(TK, null), pass = () => rd('sync.pass', '') || rd('ai.v1', {}).pass || '';
+  /* v134: phần đăng nhập TẠM ẨN theo ý người dùng, đổi ON thành true để hiện lại. Hai máy đồng bộ bằng một mã dùng chung.
+     sync.bad = mã mà máy chủ đã báo sai: coi như chưa có mã, không gửi lại nữa cho đến khi nhập mã khác. */
+  const ON = false;
+  const tok = () => rd(TK, null), kept = () => rd('sync.pass', '') || rd('ai.v1', {}).pass || '', pass = () => { const p = kept(); return p && p === rd('sync.bad', '') ? '' : p; };
   /* đầu thư gửi máy chủ: có phiên thì dùng phiên, không thì dùng mã bí mật */
-  const headers = p => { const t = tok(); return t && t.t ? { 'x-session': t.t } : { 'x-passcode': p || pass() }; };
-  const A = window.ACC = { headers, has: () => !!(tok() || pass()), name: () => (tok() || {}).n || '', open, logout, signedOut: false };
+  const headers = () => { const t = tok(); return t && t.t ? { 'x-session': t.t } : { 'x-passcode': pass() }; };
+  const A = window.ACC = { headers, has: () => !!(tok() || pass()), name: () => (tok() || {}).n || '', open, logout, signedOut: false, ui: () => ON || !!tok(), pass, stale: () => !!kept() && !pass(), wrong: p => L.setItem('sync.bad', JSON.stringify(p)), setPass: v => { L.setItem('sync.pass', JSON.stringify(v)); L.removeItem('sync.bad'); } };
   async function api(body, hd) {
     let r, j = {}; try { r = await fetch('/api/account', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, hd || {}), body: JSON.stringify(body) }); } catch (e) { throw Object.assign(new Error('Không kết nối được máy chủ. Hãy kiểm tra mạng.'), { code: 'net' }); }
     try { j = await r.json(); } catch (e) { }
@@ -36,7 +39,7 @@
   }
   function wipe() {
     ['en', 'zh'].forEach(strip);
-    ['sync.en', 'sync.zh', 'sync.dev', 'sync.tok', 'sync.pass', 'keep.en', 'keep.zh', 'zh.resume', 'hocdi.resume.v1', 'zoo.sum.en', 'zoo.sum.zh', 'eco.me', 'vx.v1', 'gm.read', 'gp.last', 'talk.v1', 'chat.v1'].forEach(k => L.removeItem(k));
+    ['sync.en', 'sync.zh', 'sync.dev', 'sync.tok', 'sync.pass', 'sync.bad', 'keep.en', 'keep.zh', 'zh.resume', 'hocdi.resume.v1', 'zoo.sum.en', 'zoo.sum.zh', 'eco.me', 'vx.v1', 'gm.read', 'gp.last', 'talk.v1', 'chat.v1'].forEach(k => L.removeItem(k));
     const a = rd('ai.v1', null); if (a) { a.pass = ''; L.setItem('ai.v1', JSON.stringify(a)); }
     L.setItem('sync.gen', String(Date.now()));
   }
@@ -84,7 +87,7 @@
     return head + `<form data-f="login">${NM()}${F('pass', 'Mật khẩu', 'password', 'current-password', 'required')}<p class="ac-m" role="status"></p><button class="ac-b p">Đăng nhập</button></form><button type="button" class="ac-l" data-ac="tab" data-t="re">Quên mật khẩu?</button>`;
   }
   function draw() { const c = D.querySelector('#acc .ac-c'); if (!c) return; c.innerHTML = '<button type="button" class="ac-x" data-ac="x" aria-label="Đóng">✕</button>' + body(); const i = c.querySelector('input:not([hidden])') || c.querySelector('.ac-b'); if (i) i.focus({ preventScroll: true }); }
-  function open(t) { shut(); tab = typeof t === 'string' ? t : ''; last = D.activeElement; const e = D.createElement('div'); e.id = 'acc'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', 'Tài khoản học'); e.innerHTML = '<div class="ac-c"></div>'; D.body.appendChild(e); draw(); }
+  function open(t) { if (!A.ui()) return; shut(); tab = typeof t === 'string' ? t : ''; last = D.activeElement; const e = D.createElement('div'); e.id = 'acc'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-label', 'Tài khoản học'); e.innerHTML = '<div class="ac-c"></div>'; D.body.appendChild(e); draw(); }
   let busy = false;
   function shut() { const e = D.getElementById('acc'); if (!e || busy) return; e.remove(); if (last && last.isConnected) last.focus({ preventScroll: true }); }
   A.shut = shut;

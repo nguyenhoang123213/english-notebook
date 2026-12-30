@@ -11,7 +11,7 @@
   A.init = cfg => { A.cfg = cfg; css(); };
   const vnd = u => Math.round(u * RATE).toLocaleString('vi-VN') + 'đ';
   async function call(body) {
-    if (!ACC.has()) { A.err = 'Hãy đăng nhập, hoặc nhập mã bí mật ở tab “Cài đặt” trước.'; A.tab = 'set'; A.cfg.rerender(); return null; }
+    if (!ACC.has()) { A.err = 'Hãy nhập mã bí mật ở tab “Cài đặt” trước.'; A.tab = 'set'; A.cfg.rerender(); return null; }
     A.busy = true; A.err = ''; A.cfg.rerender();
     try {
       const r = await fetch('/api/ai', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, ACC.headers(D.pass)), body: JSON.stringify(Object.assign({ lang: A.cfg.lang }, body)) });
@@ -21,7 +21,7 @@
     } catch (e) { A.err = e.message; return null; } finally { A.busy = false; }
   }
   A.api = async body => {
-    if (!ACC.has()) throw new Error('Chưa đăng nhập. Vào Menu → Tài khoản để đăng nhập.');
+    if (!ACC.has()) throw new Error('Máy này chưa có mã. Vào Trang cá nhân để nhập mã đồng bộ.');
     const r = await fetch('/api/ai', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, ACC.headers(D.pass)), body: JSON.stringify(Object.assign({ lang: 'en' }, body)) });
     let j = {}; try { j = await r.json(); } catch (e) { }
     if (!r.ok) throw new Error(j.error || ('Lỗi ' + r.status + (r.status === 404 ? ' – chưa có /api/ai (chưa deploy lên Vercel hoặc đang mở file cục bộ).' : '')));
@@ -50,7 +50,7 @@
   document.addEventListener('click', async e => {
     const el = e.target.closest('[data-ai]'); if (!el || !A.cfg) return; const a = el.dataset.ai, f = A.f;
     if (a === 'tab') { A.tab = el.dataset.t; A.err = ''; A.out = ''; A.cfg.rerender(); }
-    else if (a === 'savepass') { D.pass = (document.querySelector('[data-ain=pass]') || {}).value || ''; save(); A.err = ''; A.cfg.rerender(); }
+    else if (a === 'savepass') { D.pass = (document.querySelector('[data-ain=pass]') || {}).value || ''; if (D.pass.trim()) ACC.setPass(D.pass.trim()); save(); A.err = ''; A.cfg.rerender(); }
     else if (a === 'test') { const j = await call({ task: 'explain', text: 'Reply with the single word OK.', quality: 'fast' }); A.err = j ? '' : A.err; if (j) alert('Kết nối thành công ✔'); A.cfg.rerender(); }
     else if (a === 'grade') { if (f.text.trim().length < 10) { A.err = 'Bài quá ngắn.'; return A.cfg.rerender(); } A.out = ''; const j = await call({ task: 'grade', text: f.text, kind: f.kind, quality: f.quality }); if (j) A.out = j.text; A.cfg.rerender(); }
     else if (a === 'ask') { if (!f.ask.trim()) return; A.out = ''; const j = await call({ task: 'explain', text: f.ask, quality: 'fast' }); if (j) A.out = j.text; A.cfg.rerender(); }

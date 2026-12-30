@@ -88,7 +88,7 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Chỉ chấp nhận POST' });
   const { APP_PASSCODE, ANTHROPIC_API_KEY } = process.env;
   if (!ANTHROPIC_API_KEY || !APP_PASSCODE) return res.status(500).json({ error: 'Máy chủ chưa cấu hình ANTHROPIC_API_KEY / APP_PASSCODE trong Vercel.' });
-  const au = await require('./_auth.js').auth(req); if (!au.ok) return res.status(au.status).json({ code: au.code, error: au.code === 'badpass' ? 'Sai mã bí mật. Hãy đăng nhập, hoặc vào Cài đặt AI để nhập lại mã.' : au.error });
+  const au = await require('./_auth.js').auth(req); if (!au.ok) return res.status(au.status).json({ code: au.code, error: au.code === 'badpass' ? 'Sai mã bí mật. Vào Cài đặt AI để nhập lại mã.' : au.error });
   const ip = String(req.headers['x-forwarded-for'] || 'x').split(',')[0], now = Date.now(), arr = (hits.get(ip) || []).filter(t => now - t < 60000);
   if (arr.length >= 12) return res.status(429).json({ error: 'Bạn gọi quá nhanh, thử lại sau 1 phút.' }); arr.push(now); hits.set(ip, arr);
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } } b = b || {};

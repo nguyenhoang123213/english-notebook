@@ -105,14 +105,14 @@ footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padd
     <p class="q" id="q"></p>
     <p class="vi" id="qv"></p></div>
   </section>
-  <section class="syh" id="syh" hidden><div><b>☁️ Học trên cả điện thoại và máy tính?</b><small id="syhT">Đăng nhập cùng một tài khoản, học ở máy nào cũng thấy ở máy kia.</small></div><div class="syb"><button type="button" data-ac="open" data-t="in">Đăng nhập</button><button type="button" data-ac="open" data-t="up">Tạo tài khoản</button></div><form id="syhF" hidden><input type="password" id="syhP" placeholder="Mã bí mật" aria-label="Mã bí mật" autocomplete="off"><button type="submit">Bật đồng bộ</button></form></section>
+  <section class="syh" id="syh" hidden><div><b>☁️ Đồng bộ điện thoại và máy tính</b><small id="syhT">Nhập mã một lần trên mỗi máy, học ở máy nào cũng thấy ở máy kia.</small></div><form id="syhF"><input type="password" id="syhP" placeholder="Mã đồng bộ" aria-label="Mã đồng bộ" autocomplete="off"><button type="submit">Bật đồng bộ</button></form></section>
 </main>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <footer>Mỗi ngày một chút, tiến bộ thấy rõ · © <span id="yr"></span> Hoàng Nguyên</footer>
 
-<script src="account.js?v=133"></script>
+<script src="account.js?v=134"></script>
 <script src="toon.js?v=121"></script>
 <script src="winter.js?v=131"></script>
 <script>
@@ -161,18 +161,17 @@ footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padd
   /* v128: máy chưa bật đồng bộ thì mời nhập mã ngay ở trang chủ. Mã chỉ lưu trên máy này, dùng chung cho web Anh và Trung (sync.js) */
   (function(){
     function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
-    var pass=rd('sync.pass')||(rd('ai.v1')||{}).pass,box=$('syh'),T=$('syhT');
+    var box=$('syh'),T=$('syhT');
     function wait(){[['en','enStat','len-trinh.v3'],['zh','zhStat','zh.v1']].forEach(function(x){var s=rd('sync.'+x[0]);if(!s||!s.at)$(x[1]).textContent='Mở vào để tải tiến độ về'})}
-    window.onACC=function(){box.hidden=false;box.querySelector('.syb').innerHTML='<button type="button" data-ac="open">👤 Tài khoản</button>';T.textContent='Đang dùng tài khoản '+ACC.name()+'. Mở Tiếng Anh và Tiếng Trung, tiến độ sẽ tự tải về.';wait()};
-    if(ACC.name()){onACC();return}
-    if(pass){wait();T.textContent='Máy này đang đồng bộ bằng mã bí mật. Tạo tài khoản một lần để dễ quản lý, tiến độ vẫn giữ nguyên.';box.hidden=false;return}
-    box.hidden=false;
+    if(ACC.name()){wait();return}
+    function ask(){T.textContent=ACC.stale()?'Mã lưu trên máy này không còn đúng. Hãy nhập mã đang dùng, trên máy kia bấm “Xem mã” ở Trang cá nhân.':T.textContent;box.hidden=false}
+    if(ACC.has()){wait();var used=ACC.pass(),s0=rd('sync.en');fetch('/api/sync',{method:'POST',headers:{'content-type':'application/json','x-passcode':used},body:JSON.stringify({app:'en',rev:s0&&s0.rev>=0?s0.rev:0,set:{}})}).then(function(r){if(r.status===401){ACC.wrong(used);ask()}}).catch(function(){})}else ask();
     $('syhF').onsubmit=function(e){e.preventDefault();var v=$('syhP').value.trim(),b=this.querySelector('button');if(!v){$('syhP').focus();return}
       b.disabled=true;T.textContent='Đang kiểm tra mã…';
       var bad=function(m){b.disabled=false;T.textContent=m};
       try{fetch('/api/sync',{method:'POST',headers:{'content-type':'application/json','x-passcode':v},body:JSON.stringify({app:'en',rev:-1,set:{}})}).then(function(r){
-        if(r.status===401)return bad('Mã chưa đúng, hãy nhập lại.');if(!r.ok)return bad('Máy chủ đang bận, hãy thử lại sau.');
-        localStorage.setItem('sync.pass',JSON.stringify(v));$('syhP').value='';$('syhF').hidden=true;T.textContent='Đã bật. Mở Tiếng Anh và Tiếng Trung, tiến độ sẽ tự tải về.';wait();
+        if(r.status===429)return bad('Nhập sai nhiều mã quá, hãy đợi 15 phút.');if(r.status===401)return bad('Mã chưa đúng, hãy nhập lại.');if(!r.ok)return bad('Máy chủ đang bận, hãy thử lại sau.');
+        ACC.setPass(v);$('syhP').value='';$('syhF').hidden=true;T.textContent='Đã bật. Mở Tiếng Anh và Tiếng Trung, tiến độ sẽ tự tải về.';wait();
       }).catch(function(){bad('Không kết nối được, hãy kiểm tra mạng.')})}catch(x){bad('Mã chưa đúng, hãy nhập lại.')}};
   })();
 

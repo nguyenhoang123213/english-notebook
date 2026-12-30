@@ -55,7 +55,7 @@
       if (h) {
         const P = kids('.panel'), G = kids('.grid'), goal = P.find(x => x.querySelector('[data-ipg]')), rec = P.find(x => x.querySelector('[data-act="ipRec"]:not([data-to=path])') || /Hôm nay nên làm gì/.test(x.textContent));
         const day = el('section', 'td-day', '<h2>Hôm nay</h2>'), st = fold('st', '📊 Số liệu học tập', 'Từ đã học, ngữ pháp, 14 ngày gần đây'), se = fold('se', '⚙️ Cài đặt', 'Đồng bộ hai máy, giao diện, mục tiêu IELTS');
-        const sy = kids('.sybox'), up = window.SYNC && SYNC.need(); /* chưa đăng nhập hoặc đang lỗi thì đưa lên cho dễ thấy */
+        const sy = kids('.sybox'), up = window.SYNC && SYNC.need(); /* chưa nhập mã hoặc đang lỗi thì đưa lên cho dễ thấy */
         put(day, (up ? sy : []).concat(kids('.msn'), rec)); put(se, (up ? [] : sy).concat(goal)); put(st, [h].concat(kids('p'), G, P.filter(x => x !== goal && x !== rec)));
         app.append(day, st, se);
       }
@@ -85,7 +85,7 @@
   if (ZH) {
     const I = (window.TOON || {}).icon || {}, pen = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 16.500L15.500 5l3.500 3.500L7.500 20H4zM17 3.500l1.200-1.200a1.500 1.500 0 0 1 2.100 0l1.400 1.400a1.500 1.500 0 0 1 0 2.100L20.500 7z"/></svg>';
     const PRI = [['home', I.dash, 'Tổng quan'], ['lesson', I.home, 'Buổi học'], ['cards', I.cards, 'Từ vựng'], ['grammar', pen, 'Ngữ pháp']];
-    const GR = [['Học', [['home', '🏠', 'Tổng quan'], ['lesson', '📘', 'Buổi học'], ['cards', '📚', 'Từ vựng'], ['text', '📖', 'Bài khóa'], ['grammar', '🧩', 'Ngữ pháp']]], ['Luyện tập', [['talk', '💬', 'Nói với AI'], ['ai', '🤖', 'Trợ lý AI'], ['enb', '📒', 'Sổ lỗi']]], ['Của tôi', [['@acc', '👤', 'Tài khoản'], ['zoo', '🦁', 'Vườn thú'], ['me', '🙂', 'Trang cá nhân']]], ['Công cụ', [['@th', '🌓', 'Sáng / tối'], ['@eco', '🏡', 'Trang chủ chung']]]];
+    const GR = [['Học', [['home', '🏠', 'Tổng quan'], ['lesson', '📘', 'Buổi học'], ['cards', '📚', 'Từ vựng'], ['text', '📖', 'Bài khóa'], ['grammar', '🧩', 'Ngữ pháp']]], ['Luyện tập', [['talk', '💬', 'Nói với AI'], ['ai', '🤖', 'Trợ lý AI'], ['enb', '📒', 'Sổ lỗi']]], ['Của tôi', [...(window.ACC && ACC.ui() ? [['@acc', '👤', 'Tài khoản']] : []), ['zoo', '🦁', 'Vườn thú'], ['me', '🙂', 'Trang cá nhân']]], ['Công cụ', [['@th', '🌓', 'Sáng / tối'], ['@eco', '🏡', 'Trang chủ chung']]]];
     const bar = el('nav', 'td-bar'), sc = el('div', ''), dr = el('div', 'td-dr'); bar.id = 'mbar'; sc.id = 'scrim'; dr.id = 'tdmenu'; bar.setAttribute('aria-label', 'Điều hướng nhanh'); dr.setAttribute('aria-label', 'Menu'); B.append(sc, dr, bar);
     const tabs = D.getElementById('tabs'), open = on => { B.classList.toggle('navopen', on); draw(); };
     const draw = () => {

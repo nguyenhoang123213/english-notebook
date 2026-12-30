@@ -33,14 +33,26 @@ async function failed(keys) {
   if (hasDb()) { try { await pipe(keys.flatMap(k => [['INCR', rl(k)], ['EXPIRE', rl(k), WIN]])); } catch (e) { } }
   await wait(600);
 }
+/* v134: với mã bí mật thì đếm số mã sai KHÁC NHAU. Một máy giữ mã cũ gửi đi gửi lại chỉ tính là một lần, không làm khóa máy kia dùng chung mạng. */
+const memC = new Map(), ck = ip => 'hocdi:rc:' + ip;
+async function lockedC(ip) {
+  const m = memC.get(ip); if (m && Date.now() - m.t < WIN * 1e3 && m.s.size >= MAXF) return true;
+  if (hasDb()) { try { return +(await pipe([['SCARD', ck(ip)]]))[0] >= MAXF; } catch (e) { } }
+  return false;
+}
+async function failedC(ip, given) {
+  const h = (await sha('rc:' + given)).slice(0, 12), now = Date.now(); let m = memC.get(ip); if (!m || now - m.t > WIN * 1e3) m = { s: new Set() }; m.t = now; m.s.add(h); if (memC.size > 2000) memC.clear(); memC.set(ip, m);
+  if (hasDb()) { try { await pipe([['SADD', ck(ip), h], ['EXPIRE', ck(ip), WIN]]); } catch (e) { } }
+  await wait(600);
+}
 const LOCK = 'Sai quá nhiều lần. Hãy đợi 15 phút rồi thử lại.';
 
 /* mã bí mật APP_PASSCODE */
 async function code(req, given) {
-  const pass = process.env.APP_PASSCODE; if (!pass) return no(500, 'nopass', 'Máy chủ chưa có APP_PASSCODE.');
-  if (!given) return no(401, 'badpass', 'Sai mã bí mật.');
-  const k = ['ip:' + ipOf(req)]; if (await blocked(k)) return no(429, 'locked', LOCK);
-  if (!await same(given, pass)) { await failed(k); return no(401, 'badpass', 'Sai mã bí mật.'); }
+  const pass = String(process.env.APP_PASSCODE || '').trim(); if (!pass) return no(500, 'nopass', 'Máy chủ chưa có APP_PASSCODE.');
+  given = String(given || '').trim(); if (!given) return no(401, 'badpass', 'Sai mã bí mật.');
+  const ip = ipOf(req); if (await lockedC(ip)) return no(429, 'locked', LOCK);
+  if (!await same(given, pass)) { await failedC(ip, given); return no(401, 'badpass', 'Sai mã bí mật.'); }
   return { ok: true, user: '', pre: 'hocdi:' };
 }
 /* phiên đăng nhập (x-session) hoặc mã bí mật (x-passcode) */
