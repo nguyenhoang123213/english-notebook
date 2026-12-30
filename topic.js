@@ -20,7 +20,7 @@
   const SECS = [
     { id: 'cards', g: 'Từ vựng', ic: '🃏', t: 'Flashcards' },
     { id: 'read', ic: '📖', t: 'Bài đọc dùng đủ từ' },
-    { id: 'game', gk: 1, g: 'Trò chơi', ic: '🎮', t: '3 trò chơi nhớ từ' },
+    { id: 'game', gk: 1, g: 'Trò chơi', ic: '🎮', t: '9 trò chơi nhớ từ' },
     { id: 'mem', vb: 1, g: 'Luyện tập', ic: '🧠', t: 'Trắc nghiệm nhớ từ' },
     { id: 'build', vb: 1, ic: '🧩', t: 'Đặt câu (ghép ô từ)' },
     { id: 'part', vb: 1, on: /^pv-/, ic: '🎯', t: 'Chọn tiểu từ đúng' },

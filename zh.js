@@ -195,7 +195,7 @@ const VXN = { build: 'Xếp chữ thành từ', dictCloze: 'Nghe câu – điề
 const VM = [
   ['cards', '', '🃏', 'Flashcards', 'Ôn tập và học từ mới'],
   ['vx', 'mc', '🔘', 'Trắc nghiệm từ vựng', 'Chọn đáp án: nghĩa, chữ Hán, pinyin', ['mean', 'han', 'py', 'fromPy']],
-  ['game', '', '🎮', 'Trò chơi', '3 trò: trượt tuyết, bong bóng, nối chữ'],
+  ['game', '', '🎮', 'Trò chơi', '9 trò: ghép chữ, thám tử, đấu trùm…'],
   ['match', '', '🔗', 'Tìm cặp', 'Nối từ với nghĩa, pinyin hoặc âm thanh'],
   ['listen', '', '🎧', 'Nghe nhanh', 'Bingo nghe, khớp hay không, nhớ thứ tự'],
   ['vx', 'tr', '✍️', 'Gõ và xếp chữ', 'Gõ chữ Hán, xếp chữ thành từ, điền câu', ['hanType', 'build', 'clozeType']],
