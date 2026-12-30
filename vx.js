@@ -107,7 +107,7 @@
     const usedS = new Set();
     if (opt.mode === 'word') { const it = pool.find(x => x.id === opt.id); if (!it) return; shuffle(genFor(it, pool, null, lang)).forEach(q => { const s = SENTK.has(q.gk) ? q.it.ex : ''; if (s) { if (usedS.has(s)) return; usedS.add(s); } qs.push(q); }); }
     else {
-      let items = pool.filter(x => opt.grp === 'all' || x.grp === opt.grp);
+      let items = pool.filter(x => opt.ids ? opt.ids.includes(x.id) : opt.grp === 'all' || x.grp === opt.grp); /* v128: opt.ids = chỉ các từ của một bài */
       items = items.map(x => ({ x, s: (opt.weak ? pri(x.id) : 0) + Math.random() })).sort((a, b) => b.s - a.s).map(o => o.x);
       if (opt.size !== 'all') items = items.slice(0, +opt.size);
       items.forEach(it => { const q = shuffle(genFor(it, pool, opt.kinds || null, lang)).find(q => { const s = SENTK.has(q.gk) ? q.it.ex : ''; return !s || !usedS.has(s); }); if (!q) return; if (SENTK.has(q.gk) && q.it.ex) usedS.add(q.it.ex); qs.push(q); });

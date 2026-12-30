@@ -22,6 +22,24 @@
   const left = (t, ws) => ws.filter(w => fresh(t, w));
   const stop = () => { try { ZH ? stopSay() : stopSpeak(); } catch (e) { } };
 
+  /* ---------- v128: phạm vi luyện tập theo bài ----------
+     ui.les = { id: chủ đề, i: số bài, null = cả chủ đề }. Chưa chọn thì lấy bài xa nhất đã có từ học. */
+  const objOf = x => typeof x === 'string' ? find(x) : x;
+  const LES = window.LES = {
+    at: x => { const t = objOf(x), P = t && parts(t); if (!P || P.length < 2) return null; if (ui.les && ui.les.id === t.id) return ui.les.i != null && P[ui.les.i] ? ui.les.i : null; for (let i = P.length - 1; i > 0; i--) if (left(t, P[i]).length < P[i].length) return i; return 0; },
+    words: x => { const t = objOf(x), i = LES.at(t); return i == null ? listOf(t) : parts(t)[i]; },
+    sid: x => { const t = objOf(x), i = LES.at(t); return i == null ? t.id : t.id + '#' + (i + 1); },
+    keys: (id, i) => { const t = find(id), ws = t && parts(t)[i]; return (ws || []).map(w => ZH ? cid(t, w) : t.id + '|' + w.w); },
+    topic: t => { const i = LES.at(t); return i == null ? t : Object.assign({}, t, { words: parts(t)[i], all: t.words, sid: t.id + '#' + (i + 1) }); },
+    set: (id, i) => { ui.les = { id, i }; },
+    bar: (x, none) => { const t = objOf(x), P = t ? parts(t) : []; if (P.length < 2) return ''; const a = LES.at(t), b = (i, s, n) => `<button type="button" data-les="${i == null ? 'all' : i}" data-id="${H(t.id)}" aria-pressed="${!none && a === i}">${s}<small>${n} từ</small></button>`; return `<div class="lesb" role="group" aria-label="Luyện từ của bài nào">${P.map((ws, i) => b(i, 'Bài ' + (i + 1), ws.length)).join('')}${b(null, ZH ? 'Cả buổi' : 'Cả chủ đề', listOf(t).length)}</div>`; }
+  };
+  D.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-les]'); if (!b) return; stop(); LES.set(b.dataset.id, b.dataset.les === 'all' ? null : +b.dataset.les);
+    if (ZH) { ui.mt = ui.ln = null; [ui.vo, ui.mo, ui.lo, ui.wo].forEach(o => { if (o) o.scope = 'cur'; }); } else if (ui.tp) ui.tp.m = ui.tp.c = ui.tp.z = ui.tp.vb = null;
+    const y = window.scrollY; render(); window.scrollTo(0, y); const n = D.querySelector('.lesb [aria-pressed=true]'); if (n) n.focus({ preventScroll: true });
+  });
+
   /* ---------- hình trang trí dọc đường (tự vẽ) ---------- */
   const tree = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-3 0h6v9h-6z" fill="#8a5a3c"/><path d="M0-46l17 26H-17z" fill="#2f7f86"/><path d="M0-34l22 34H-22z" fill="#25697a"/><path class="sn" d="M0-46l10 15q-5 4-10 0-5 4-10 0z" fill="#fff"/></g>`;
   const cloud = (x, y) => `<g fill="#fff" fill-opacity=".8"><circle cx="${x}" cy="${y}" r="13"/><circle cx="${x + 16}" cy="${y - 6}" r="16"/><circle cx="${x + 33}" cy="${y}" r="12"/></g>`;
@@ -74,7 +92,7 @@
     return `<div class="tl"><button type="button" class="btn sm tlb" data-tl="road">← Con đường bài học</button>
       <div class="tlh sm">${TART.svg(t.id)}<div><small>${H(name(t))}</small><h1>Bài ${i + 1}<em>/${P.length}</em></h1><p><span>${ws.length} từ</span><span>★ Đã học ${kn}/${ws.length}</span></p></div></div>
       <div class="tla">${nw ? `<button type="button" class="btn pri big" data-tl="new" data-i="${i}">▶ Học ${nw} từ mới</button>` : ''}${due ? `<button type="button" class="btn ${nw ? '' : 'pri '}big" data-tl="rev" data-i="${i}">🔁 Ôn ${due} từ</button>` : kn ? `<button type="button" class="btn ${nw ? '' : 'pri '}big" data-tl="prac" data-i="${i}">🔁 Ôn lại ${kn} từ đã học</button>` : ''}</div>
-      <div class="tlq"><button type="button" class="btn sm" data-tl="hide" aria-pressed="${!!ui.tr.hide}">${ui.tr.hide ? '👁 Hiện nghĩa' : '🙈 Che nghĩa'}</button>${nav(i - 1, '← Bài ' + i)}${nav(i + 1, 'Bài ' + (i + 2) + ' →')}</div>
+      <div class="tlq"><button type="button" class="btn sm" data-tl="hide" aria-pressed="${!!ui.tr.hide}">${ui.tr.hide ? '👁 Hiện nghĩa' : '🙈 Che nghĩa'}</button><button type="button" class="btn sm" data-tl="ex" data-i="${i}">✏️ Bài tập Bài ${i + 1}</button><button type="button" class="btn sm" data-tl="play" data-i="${i}">🎮 Trò chơi</button>${nav(i - 1, '← Bài ' + i)}${nav(i + 1, 'Bài ' + (i + 2) + ' →')}</div>
       <div class="tll${ui.tr.hide ? ' cov' : ''}">${ws.map(w => wordCard(t, w)).join('')}</div></div>`;
   }
   const HOME = ZH ? 'cards' : 'home';
@@ -84,7 +102,7 @@
   };
 
   /* ---------- mở màn, bắt đầu học ---------- */
-  function show(id, i, keep) { stop(); ui.tr = { id, i: i == null ? null : +i, hide: !!(ui.tr && ui.tr.hide) }; ui.cs = null; if (!ZH) ui.pr = null; ui.view = 'trail'; render(); if (!keep) window.scrollTo(0, 0); }
+  function show(id, i, keep) { stop(); ui.tr = { id, i: i == null ? null : +i, hide: !!(ui.tr && ui.tr.hide) }; if (i != null) LES.set(id, +i); ui.cs = null; if (!ZH) ui.pr = null; ui.view = 'trail'; render(); if (!keep) window.scrollTo(0, 0); }
   function study(a, i) {
     const t = find(ui.tr.id), all = i == null, ws = all ? listOf(t) : parts(t)[i], tl = { id: t.id, i: all ? null : i };
     if (ZH) {
@@ -101,7 +119,7 @@
   }
   const sess = () => ui.view === 'cards' && ((ui.cs && ui.cs.tl) || (ui.pr && ui.pr.tl)) || null;
   /* học xong thì có thêm nút quay về bài vừa học */
-  const base = VIEWS.cards; VIEWS.cards = function () { const h = base.apply(this, arguments), s = sess(); return s && /🎉|🌟/.test(h) ? h + `<div class="row" style="justify-content:center;margin-top:14px"><button type="button" class="btn" data-tl="ret">🗺️ ${s.i == null ? 'Về con đường bài học' : 'Về Bài ' + (s.i + 1)}</button></div>` : h; };
+  const base = VIEWS.cards; VIEWS.cards = function () { const h = base.apply(this, arguments), s = sess(); return s && /🎉|🌟/.test(h) ? h + `<div class="row" style="justify-content:center;margin-top:14px">${s.i == null ? '' : `<button type="button" class="btn pri" data-tl="ex" data-i="${s.i}">✏️ Làm bài tập Bài ${s.i + 1}</button>`}<button type="button" class="btn" data-tl="ret">🗺️ ${s.i == null ? 'Về con đường bài học' : 'Về Bài ' + (s.i + 1)}</button></div>` : h; };
 
   D.addEventListener('click', e => {
     const x = e.target.closest && e.target.closest('[data-act="endSess"],[data-act="pstop"],[data-fc="stop"]'), s = x && x.textContent.trim() === 'Dừng' && sess();
@@ -114,6 +132,11 @@
     if (a === 'les') show(id, i); else if (a === 'road') { show(id, null); near(); }
     else if (a === 'out') { stop(); ui.view = HOME; if (ZH) ui.cs = null; render(); window.scrollTo(0, 0); }
     else if (a === 'new' || a === 'rev' || a === 'prac') study(a, i);
+    else if (a === 'ex' || a === 'play') { /* bài tập, trò chơi chỉ gồm từ của bài này */
+      stop(); LES.set(id, i); if (ZH) { [ui.vo, ui.mo, ui.lo, ui.wo].forEach(o => { if (o) o.scope = 'cur'; }); ui.cs = null; ui.mt = ui.ln = null; ui.lid = id; ui.vm = 'mc'; ui.view = a === 'ex' ? 'vx' : 'game'; render(); }
+      else { ui.cs = ui.pr = null; ACT.openTp({ dataset: { tid: id } }); ui.tp.sec = a === 'ex' ? 'mem' : 'game'; render(); }
+      window.scrollTo(0, 0);
+    }
     else if (a === 'sheet') TG.open(id);
     else if (a === 'read' || a === 'game') { ACT.openTp({ dataset: { tid: id } }); ui.tp.sec = a; render(); }
     else if (a === 'show') b.closest('.tlw').classList.add('rev');
@@ -124,6 +147,7 @@
   window.TRAIL = { open: id => { const t = find(id); if (!t || !listOf(t).length) return false; show(id, null); near(); return true; }, parts };
 
   const css = D.createElement('style'); css.textContent = `
+.lesb{display:flex;gap:9px;margin:0 0 14px;padding:2px 2px 6px;overflow-x:auto}.lesb button{flex:none;display:grid;justify-items:center;gap:1px;min-height:52px;padding:7px 18px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--text);font:700 16px/1.25 var(--serif);cursor:pointer}.lesb small{font:600 13px/1.2 var(--font);color:inherit;opacity:.85}.lesb button[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff}
 #drop input[type=file]{max-width:100%}
 .tl{max-width:680px;margin:0 auto}.tl h1{margin:0;font-size:24px;line-height:1.2;overflow-wrap:anywhere}.tl h1 em{font-style:normal;font-size:.7em;color:var(--muted)}.tlb{margin-bottom:12px}
 .tlh{display:flex;align-items:center;gap:16px;margin-bottom:10px}.tlh>.tart{width:92px;flex:none}.tlh.sm>.tart{width:72px}.tlh small{display:block;font-weight:700;color:var(--muted);font-size:14px;line-height:1.35}.tlh p{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 0}.tlh p span{background:var(--pri-soft);color:var(--text);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}.tlh .tgp{position:static}

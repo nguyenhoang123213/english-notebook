@@ -17,15 +17,15 @@
   const cur = () => { const w = W(); return w && w.queue.length ? findW(w.queue[0]) : null; };
   const sayW = () => { const f = cur(); if (f) say(f.w.h); };
   function startSet() {
-    const o = opt(), ws = shuffle(words(o.scope === 'all' ? 'all' : curL().id).filter(x => hanOf(x.w.h).length)), rank = x => (card(x.id).b > 0 ? 0 : 2) + (mem(x.id) ? 1 : 0);
+    const o = opt(), only = scL(curL()), ws = shuffle(words(o.scope === 'all' ? 'all' : curL().id).filter(x => (o.scope === 'all' || only.includes(x.w)) && hanOf(x.w.h).length)), rank = x => (card(x.id).b > 0 ? 0 : 2) + (mem(x.id) ? 1 : 0);
     start(ws.sort((a, b) => rank(a) - rank(b)).slice(0, o.n).map(x => x.id), o.mode);
   }
 
   function menu() {
-    const o = opt(), l = curL(), cnt = k => { const ws = words(k); return ws.filter(x => mem(x.id)).length + '/' + ws.length; }, seg = (k, a) => `<div class="wr-seg">${a.map(x => `<button class="${o[k] === x[0] ? 'on' : ''}" data-wr="opt" data-k="${k}" data-v="${x[0]}"><b>${x[1]}</b>${x[2] ? `<small>${x[2]}</small>` : ''}</button>`).join('')}</div>`;
+    const o = opt(), l = curL(), cnt = k => { const ws = k === 'all' ? words(k) : words(k).filter(x => scL(l).includes(x.w)); return ws.filter(x => mem(x.id)).length + '/' + ws.length; }, seg = (k, a) => `<div class="wr-seg">${a.map(x => `<button class="${o[k] === x[0] ? 'on' : ''}" data-wr="opt" data-k="${k}" data-v="${x[0]}"><b>${x[1]}</b>${x[2] ? `<small>${x[2]}</small>` : ''}</button>`).join('')}</div>`;
     return `<h1>🖌️ Viết chữ Hán</h1><div class="card"><p class="muted" style="margin-top:0">Vẽ từng nét bằng ngón tay (hoặc chuột). Đúng nét thì nét hiện ra, sai thì vẽ lại.</p>
     <h3>Cách viết</h3>${seg('mode', [['trace', 'Tô theo mẫu', 'Có chữ mờ để tô theo'], ['mem', 'Tự nhớ', 'Chỉ có pinyin và nghĩa']])}
-    <h3>Từ của</h3>${seg('scope', [['cur', 'Buổi ' + l.no, 'Viết thuộc ' + cnt(l.id)], ['all', 'Tất cả các buổi', 'Viết thuộc ' + cnt('all')]])}
+    <h3>Từ của</h3>${seg('scope', [['cur', scNm(l), 'Viết thuộc ' + cnt(l.id)], ['all', 'Tất cả các buổi', 'Viết thuộc ' + cnt('all')]])}
     <h3>Số từ</h3>${seg('n', [[5, '5'], [10, '10'], [20, '20']])}
     <button class="btn pri big" data-wr="go" style="margin-top:14px">▶ Bắt đầu viết</button><p class="muted small">Từ đã học được lấy trước. Viết đúng ở kiểu Tự nhớ thì tính là viết thuộc.</p></div>`;
   }
@@ -69,7 +69,7 @@
     w.res = { ok, miss: w.miss, tot: w.all, aid: w.aid }; S.wr = S.wr || {}; const r = S.wr[id] = Object.assign({ n: 0, ok: 0 }, S.wr[id]); r.n++; r.t = Date.now(); if (w.mode === 'mem') r.ok = ok ? 1 : 0;
     if (ok) delete w.bad[id]; else w.bad[id] = 1; save(); say(f.w.h); paint();
   }
-  function nextW(skip) { const w = W(), id = w.queue.shift(); if (!skip && w.res && !w.res.ok && !w.back && !w.again[id]) { w.again[id] = 1; w.queue.push(id); } w.i = 0; w.miss = 0; w.all = 0; w.aid = false; w.res = null; if (!w.queue.length && !w.back) markDone('write'); paint(); sayW(); }
+  function nextW(skip) { const w = W(), id = w.queue.shift(); if (!skip && w.res && !w.res.ok && !w.back && !w.again[id]) { w.again[id] = 1; w.queue.push(id); } w.i = 0; w.miss = 0; w.all = 0; w.aid = false; w.res = null; if (!w.queue.length && !w.back) markDone('write', opt().scope === 'all' ? null : scId(curL())); paint(); sayW(); }
 
   VIEWS.write = () => { queueMicrotask(mount); return `<div id="wrbox">${body()}</div>`; };
   document.addEventListener('click', e => {

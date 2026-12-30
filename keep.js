@@ -7,7 +7,7 @@
   var done = function () { document.documentElement.classList.remove('kp'); };
   if (typeof ui === 'undefined' || typeof S === 'undefined' || typeof render !== 'function') { done(); return; }
   var ZH = !document.getElementById('nav'), KEY = 'keep.' + (ZH ? 'zh' : 'en');
-  var EN_K = ['tr', 'tid', 'rd', 'stid', 'gm', 'tp', 'jr', 'lc', 'enb', 'sfilter', 'nfilter'], ZH_K = ['tr', 'lid', 'own', 'rd', 'cs', 'ex', 'mt', 'mo', 'ln', 'wr', 'ti', 'tans', 'vm', 'grp', 'lf', 'lq', 'lo', 'vo', 'wo', 'py', 'vi', 'tpy', 'tvi', 'rpy', 'rvi'];
+  var EN_K = ['tr', 'les', 'tid', 'rd', 'stid', 'gm', 'tp', 'jr', 'lc', 'enb', 'sfilter', 'nfilter'], ZH_K = ['tr', 'les', 'lid', 'own', 'rd', 'cs', 'ex', 'mt', 'mo', 'ln', 'wr', 'ti', 'tans', 'vm', 'grp', 'lf', 'lq', 'lo', 'vo', 'wo', 'py', 'vi', 'tpy', 'tvi', 'rpy', 'rvi'];
   var day = function () { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
   var cp = function (x) { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); };
   var word = function (tid, w) { var t = S.topics.find(function (x) { return x.id === tid; }), k = t && t.words.find(function (x) { return x.w === w; }); return k ? { t: t, w: k } : null; };

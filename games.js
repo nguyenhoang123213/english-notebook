@@ -20,7 +20,9 @@
   const enIt = (t, w) => ({ id: t.id + '|' + w.w, k: w.w, m: w.vi, r: w.ipa ? '/' + w.ipa + '/' : '', ex: w.ex || '', exM: w.exVi || '' });
   const zhIt = x => ({ id: x.id, k: x.w.h, m: x.w.m, r: x.w.p, ex: (x.w.ex || {}).h || '', exM: (x.w.ex || {}).vi || '' });
   const uniq = a => { const seen = new Set(); return a.filter(x => { const k = nz(x.k); if (!x.k || !x.m || seen.has(k)) return false; seen.add(k); return true; }); };
+  /* v128: id có thể là 'mã chủ đề#số bài' để chỉ chơi với từ của bài đó */
   function pool(id) {
+    const cut = String(id).split('#'); if (cut[1] && window.LES) { const P = pool(cut[0]), ks = LES.keys(cut[0], cut[1] - 1); if (!P) return null; return { id, name: 'Bài ' + cut[1] + ' · ' + P.name, it: P.it.filter(x => ks.includes(x.id)) }; }
     if (ZH) { const l = S.lessons.find(x => x.id === id); return l ? { id, name: 'Buổi ' + l.no + (l.viTitle ? ': ' + l.viTitle : ''), it: uniq(words(id).map(zhIt)) } : null; }
     const t = S.topics.find(x => x.id === id); return t ? { id, name: t.name, it: uniq(t.words.map(w => enIt(t, w))) } : null;
   }
@@ -61,7 +63,7 @@
 
   /* ---------- trang chọn trò (nằm trong trang chủ đề / buổi học) ---------- */
   const cardG = (id, g) => { const b = best(id, g); return `<button type="button" class="gk-c" data-gk="open" data-g="${g}" data-id="${H(id)}"><span class="gk-cv">${COVER[g]}</span><span class="gk-ct"><b>${GAMES[g].t}</b><small>${GAMES[g].d}</small><em>${b ? '🏆 ' + b + ' điểm' : 'Chưa chơi'}</em></span></button>`; };
-  const hub = id => { const P = pool(id); if (!P) return ''; return `<h2 style="margin-top:0">🎮 Trò chơi</h2><p>Chơi bằng chính các từ của ${ZH ? 'buổi' : 'chủ đề'} này. Từ chọn sai tự vào Sổ lỗi để ôn lại.</p><div class="gk-hub">${['run', 'pop', 'ice'].map(g => cardG(id, g)).join('')}</div>`; };
+  const hub = id => { const P = pool(id); if (!P) return ''; return `<h2 style="margin-top:0">🎮 Trò chơi</h2><p>Chơi bằng chính các từ của ${id.includes('#') ? 'Bài ' + id.split('#')[1] : (ZH ? 'buổi' : 'chủ đề') + ' này'}. Từ chọn sai tự vào Sổ lỗi để ôn lại.</p><div class="gk-hub">${['run', 'pop', 'ice'].map(g => cardG(id, g)).join('')}</div>`; };
 
   /* ---------- khung trò chơi ---------- */
   let G = null, raf = 0, last = 0;
@@ -314,5 +316,5 @@
   /* v123: gmgames.js dùng chung khung này để thêm trò ngữ pháp */
   const kit = { H, shuf, fresh, seen, hash, sayIt, $, box, ZH, HERO, st: () => G, pills, setT, good, bad, hurt, end, plus, sky, pfs };
   window.GK = { kit, reg: (g, d) => { GAMES[g] = d; COVER[g] = d.cover; }, card: cardG, hub, open, close: quit, best, on: () => !!G, _: { st: () => G, tick: dt => { last = performance.now(); if (G.g === 'run' && !(G.hold > 0)) runTick(dt); }, board, pool, icePool, start: play } };
-  if (ZH && typeof VIEWS !== 'undefined') VIEWS.game = () => hub(curL().id);
+  if (ZH && typeof VIEWS !== 'undefined') VIEWS.game = () => hub(window.LES ? LES.sid(curL()) : curL().id);
 })();

@@ -46,7 +46,7 @@
   const cnt = s => s.trim().split(/\s+/).length;
   const pool = {};
   function items(t) {
-    const key = t.id + '|' + t.words.length; if (pool[key]) return pool[key];
+    const key = (t.sid || t.id) + '|' + t.words.length; if (pool[key]) return pool[key];
     const a = [], b = [];
     t.words.forEach(w => { const x = xs(w), c = { en: w.ex, vi: w.exVi }; if (clean(x) && cnt(x.en) >= 4) a.push({ w, en: x.en, vi: x.vi, own: 1 }); if (clean(c) && cnt(c.en) >= 4 && cnt(c.en) <= 13) b.push({ w, en: c.en, vi: c.vi }); });
     const seen = {}; return pool[key] = a.concat(b).filter(q => { const k = nz(q.en); if (seen[k]) return false; seen[k] = 1; return true; });
@@ -66,12 +66,12 @@
     return out.map(ws => [1, 2, 3].flatMap(r => ws.map(w => { const x = xs(w) || {}, s = [{ w, en: x.en || '', vi: x.vi || '' }, { w, en: w.ex || '', vi: w.exVi || '' }], q = s.find(exact) || (w.ex ? s[1] : s[0]); return { w, en: q.en, vi: q.vi, r }; })));
   }
   function lessons(t, k) { if (k === 'mem') return memLessons(t); const L = kindItems(t, k), out = []; for (let i = 0; i < L.length; i += N) out.push(L.slice(i, i + N)); if (out.length > 1 && out[out.length - 1].length < 4) out[out.length - 2] = out[out.length - 2].concat(out.pop()); return out; }
-  const res = t => (S.gmRes && S.gmRes['vb-' + t.id]) || {};
+  const res = t => (S.gmRes && S.gmRes['vb-' + (t.sid || t.id)]) || {};
   const stat = (t, k) => { const n = lessons(t, k).length, r = res(t); let d = 0; for (let i = 0; i < n; i++) if (r[k[0] + i] != null) d++; return { n, d }; };
 
   /* ---------- tạo câu hỏi ---------- */
   const viClose = (a, b) => { const f = s => nz(s).replace(/\([^)]*\)/g, ' ').split(/[^\p{L}]+/u).filter(x => x.length > 1), A = f(a), B = f(b); if (!A.length || !B.length || A[0] === B[0]) return true; const g = A.slice(1).map((x, i) => A[i] + ' ' + x); return B.slice(1).some((x, i) => g.includes(B[i] + ' ' + x)); };
-  const other = (t, q, n) => { const same = t.words.filter(w => w !== q.w && !nz(q.en).includes(nz(w.w)) && !nz(w.w).includes(nz(q.w.w)) && !viClose(w.vi, q.w.vi)), P = shuf(same.filter(w => w.pos === q.w.pos)), R = shuf(same.filter(w => w.pos !== q.w.pos)); return P.concat(R).slice(0, n); };
+  const other = (t, q, n) => { const same = (t.all || t.words).filter(w => w !== q.w && !nz(q.en).includes(nz(w.w)) && !nz(w.w).includes(nz(q.w.w)) && !viClose(w.vi, q.w.vi)), P = shuf(same.filter(w => w.pos === q.w.pos)), R = shuf(same.filter(w => w.pos !== q.w.pos)); return P.concat(R).slice(0, n); };
   const badParts = q => { const no = (NO[nz(q.w.w)] || '').split(' '), p = particle(q); return p ? PARTS.filter(x => x !== p.p && !no.includes(x)) : []; };
   function answers(q) {
     const T = q.en.trim().split(/\s+/), out = [T.join(' ')], n = MOVE[nz(q.w.w) + (q.own ? '' : '*')], p = n && particle(q);
@@ -118,14 +118,14 @@
   }
   function body(t, k) {
     const M = NAME[k], v = V(), L = lessons(t, k), r = res(t);
-    if (!v || v.k !== k || v.id !== t.id) {
+    if (!v || v.k !== k || v.id !== (t.sid || t.id)) {
       if (!L.length) return `<h2 style="margin-top:0">${M[0]} ${M[1]}</h2><p>Chủ đề này chưa có câu phù hợp cho dạng bài này.</p>`;
       const nx = L.findIndex((_, i) => r[k[0] + i] == null);
-      return `<h2 style="margin-top:0">${M[0]} ${M[1]}</h2><p>${M[2]}</p><div class="vb-l">${L.map((x, i) => { const p = r[k[0] + i]; return `<button type="button" data-act="vbOpen" data-k="${k}" data-i="${i}" class="${p != null ? 'done' : i === nx ? 'next' : ''}"><b>Bài ${i + 1}</b><span>${p != null ? 'Cao nhất ' + p + '%' : (k === 'mem' ? x.length / 3 + ' từ, ' : '') + x.length + ' câu'}</span></button>`; }).join('')}</div>`;
+      return `<h2 style="margin-top:0">${M[0]} ${M[1]}</h2><p>${t.sid ? M[2].replace("Mỗi bài 8 từ, mỗi", "Mỗi") : M[2]}</p><div class="vb-l">${L.map((x, i) => { const p = r[k[0] + i]; return `<button type="button" data-act="vbOpen" data-k="${k}" data-i="${i}" class="${p != null ? 'done' : i === nx ? 'next' : ''}"><b>${t.sid ? "Lượt" : "Bài"} ${i + 1}</b><span>${p != null ? 'Cao nhất ' + p + '%' : (k === 'mem' ? x.length / 3 + ' từ, ' : '') + x.length + ' câu'}</span></button>`; }).join('')}</div>`;
     }
     const total = v.L.length;
     if (v.end) {
-      const p = v.pct; return `<h2 style="margin-top:0">${M[0]} ${M[1]}, bài ${v.i + 1}</h2><div class="vb-end"><b>${p}%</b><span>đúng ngay lần đầu ${total - v.bad.length}/${total} câu</span></div>${v.bad.length ? k === 'mem' ? `<h3>Từ cần xem lại</h3>${[...new Map(v.bad.map(i => [v.L[i].w.w, v.L[i].w])).values()].map(w => `<div class="vb-r"><div><b>${H(w.w)}</b> ${say(w.w)}</div><small>${H(w.vi)}</small></div>`).join('')}` : `<h3>Câu cần xem lại</h3>${v.bad.map(i => `<div class="vb-r"><div>${mark(v.L[i])} ${say(v.L[i].en)}</div><small>${H(v.L[i].vi)}</small></div>`).join('')}` : ''}<div class="row" style="margin-top:14px">${v.i + 1 < L.length ? `<button class="btn pri" data-act="vbOpen" data-k="${k}" data-i="${v.i + 1}">Bài tiếp theo</button>` : ''}<button class="btn" data-act="vbOpen" data-k="${k}" data-i="${v.i}">Làm lại</button><button class="btn" data-act="vbExit">Danh sách bài</button></div>`;
+      const p = v.pct; return `<h2 style="margin-top:0">${M[0]} ${M[1]}, ${t.sid ? "lượt" : "bài"} ${v.i + 1}</h2><div class="vb-end"><b>${p}%</b><span>đúng ngay lần đầu ${total - v.bad.length}/${total} câu</span></div>${v.bad.length ? k === 'mem' ? `<h3>Từ cần xem lại</h3>${[...new Map(v.bad.map(i => [v.L[i].w.w, v.L[i].w])).values()].map(w => `<div class="vb-r"><div><b>${H(w.w)}</b> ${say(w.w)}</div><small>${H(w.vi)}</small></div>`).join('')}` : `<h3>Câu cần xem lại</h3>${v.bad.map(i => `<div class="vb-r"><div>${mark(v.L[i])} ${say(v.L[i].en)}</div><small>${H(v.L[i].vi)}</small></div>`).join('')}` : ''}<div class="row" style="margin-top:14px">${v.i + 1 < L.length ? `<button class="btn pri" data-act="vbOpen" data-k="${k}" data-i="${v.i + 1}">${t.sid ? "Lượt" : "Bài"} tiếp theo</button>` : ''}<button class="btn" data-act="vbOpen" data-k="${k}" data-i="${v.i}">Làm lại</button><button class="btn" data-act="vbExit">Danh sách bài</button></div>`;
     }
     const c = v.c, q = c.q, chk = v.chk, left = v.Q.length, done = total - new Set(v.Q).size;
     let h = `<div class="vb-top"><button type="button" class="btn sm" data-act="vbExit">Thoát</button><span class="bar"><i style="width:${100 * done / total}%"></i></span><b>${done}/${total}</b></div>`;
@@ -140,7 +140,7 @@
     if (chk) h += `<div class="vb-fb ${v.ok ? 'ok' : 'bad'}"><b class="vb-v">${v.ok ? 'Đúng rồi!' : 'Chưa đúng'}</b>${explain(t, c, v.ok)}${v.ok ? '' : '<p class="vb-co">Câu này sẽ quay lại ở cuối bài.</p>'}</div><button type="button" class="btn pri big vb-n" data-act="vbNext">${v.ok && left === 1 ? 'Xem kết quả' : 'Câu tiếp theo'}</button>`;
     return h;
   }
-  const topic = () => S.topics.find(t => t.id === (ui.tp && ui.tp.id));
+  const topic = () => { const t = S.topics.find(t => t.id === (ui.tp && ui.tp.id)); return t && window.LES ? LES.topic(t) : t; };
   const load = v => { v.c = make(topic(), v.L[v.Q[0]], v.k); v.pk = []; v.sel = null; v.chk = false; v.ok = false; v.give = false; };
   /* v121: câu sai ghi vào Sổ lỗi; làm đúng lại thì Sổ lỗi tự tính. Đặt câu: ôn bằng cách chọn câu đúng giữa câu đúng và câu mình đã ghép. */
   function log(ok) {
@@ -165,7 +165,7 @@
   /* vòng 1 và câu nghe: đọc từ ngay khi câu hiện ra */
   const cue = v => { if (v.k === 'mem' && (v.c.r === 1 || v.c.hear)) try { speak(v.c.q.w.w); } catch (e) { } };
   Object.assign(ACT, {
-    vbOpen: el => { const t = topic(), k = el.dataset.k, i = +el.dataset.i, L = lessons(t, k)[i]; if (!L) return; const v = ui.tp.vb = { id: t.id, k, i, L, Q: k === 'mem' ? [1, 2, 3].flatMap(r => shuf(L.map((_, j) => j).filter(j => L[j].r === r))) : shuf(L.map((_, j) => j)), bad: [] }; load(v); top(); cue(v); },
+    vbOpen: el => { const t = topic(), k = el.dataset.k, i = +el.dataset.i, L = lessons(t, k)[i]; if (!L) return; const v = ui.tp.vb = { id: t.sid || t.id, k, i, L, Q: k === 'mem' ? [1, 2, 3].flatMap(r => shuf(L.map((_, j) => j).filter(j => L[j].r === r))) : shuf(L.map((_, j) => j)), bad: [] }; load(v); top(); cue(v); },
     vbExit: () => { ui.tp.vb = null; render(); },
     vbSay: el => { try { speak(el.dataset.t); } catch (e) { } },
     vbPick: el => { const v = V(), i = +el.dataset.i; if (!v || v.chk || v.pk.includes(i)) return; v.pk.push(i); keep(); },

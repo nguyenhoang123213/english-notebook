@@ -18,8 +18,9 @@
       if (s.v === 'ex' && ui.ex) s.r = ui.ex.sec || 'mix';
       if (s.v === 'cards' && ui.cs && ui.cs.started) s.r = 1;
       if (s.v === 'write' && ui.wr) s.r = 1;
+      if (/^(vx|match|listen|game|write)$/.test(s.v) && ui.les && ui.les.id === ui.lid) s.b = ui.les.i; /* v128: đang luyện bài nào */
     } else {
-      if (s.v === 'tp' && ui.tp) { s.t = ui.tp.id; s.s = ui.tp.sec; s.r = ui.tp.vb || ui.tp.m || ui.tp.c || ui.tp.z ? 1 : 0; }
+      if (s.v === 'tp' && ui.tp) { s.t = ui.tp.id; s.s = ui.tp.sec; s.r = ui.tp.vb || ui.tp.m || ui.tp.c || ui.tp.z ? 1 : 0;  if (s.s !== 'cards' && s.s !== 'read' && ui.les && ui.les.id === s.t) s.b = ui.les.i; }
       if (s.v === 'gm' && ui.gm && ui.gm.id) { s.t = ui.gm.id; s.s = ui.gm.tab; if (s.s === 'ex') s.r = ui.gm.set >= 0 ? 1 : 0; }
       if (s.v === 'cards') s.r = ui.cs && !ui.cs.empty ? 1 : ui.pr ? 2 : 0;
       if (s.v === 'news' && ui.nw && ui.nw.id) s.t = ui.nw.id;
@@ -54,6 +55,7 @@
   function open(s) {
     try { if (ZH) stopSay(); else stopSpeak(); } catch (e) { }
     if (s.v === 'trail') { ui.tr = { id: s.t, i: typeof s.r === 'number' ? s.r : null, hide: !!(ui.tr && ui.tr.hide) }; ui.cs = null; }
+    if (window.LES && (s.v === 'tp' || /^(vx|match|listen|game|write)$/.test(s.v))) { var lid = ZH ? s.l : s.t; if ('b' in s) ui.les = { id: lid, i: s.b }; else if (ui.les && ui.les.id === lid && s.s !== 'cards' && s.s !== 'read') ui.les = null; }
     if (ZH) {
       if (s.l && S.lessons.some(function (x) { return x.id === s.l; })) ui.lid = s.l;
       if (s.v === 'vx') ui.vm = s.m;

@@ -55,7 +55,9 @@
   var base = window.gmFixSets || function (g, s) { return s; }, cache = {};
   window.gmFixSets = function (g, sets) {
     var s = base(g, sets), c = cache[g.id]; if (c && c.src === g.sets && c.n === s.length) return c.out;
-    var out = split(g, s); cache[g.id] = { src: g.sets, n: s.length, out: out }; return out;
+    var out = split(g, s), cnt = {}, no = {}; /* v128: bài trùng tên thì đánh số để dễ nhớ đã làm bài nào */
+    out.forEach(function (x) { if (x.items && x.items.length) cnt[x.title] = (cnt[x.title] || 0) + 1; });
+    out = out.map(function (x) { if (!(cnt[x.title] > 1) || !x.items.length) return x; no[x.title] = (no[x.title] || 0) + 1; return Object.assign({}, x, { title: x.title + ' ' + no[x.title] }); }); cache[g.id] = { src: g.sets, n: s.length, out: out }; return out;
   };
   window.gmAll = function (g) { return window.gmFixSets(g, (g.sets || []).concat((window.GMX && window.GMX[g.id]) || [])); };
   window.gmKey = function (s, i) { return s.key || i; };

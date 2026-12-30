@@ -55,7 +55,8 @@ h1{font:800 clamp(30px,5vw,46px)/1.15 var(--serif);margin:0 0 18px}
 .marquee{overflow:hidden;padding:10px 0;margin-top:6px}.track{display:flex;width:max-content;gap:12px;animation:scroll 70s linear infinite;white-space:nowrap}
 .track span{font:700 17px/1.4 var(--serif);border-radius:99px;padding:5px 18px;background:var(--t1);color:var(--text)}.track span:nth-child(3n+1){background:var(--t2)}.track span:nth-child(3n+2){background:var(--t3)}.track .c{font-family:KaiTi,STKaiti,'Kaiti SC',serif;font-weight:400;font-size:20px;line-height:1.2}
 .marquee.off .track{animation-play-state:paused}@keyframes scroll{to{transform:translateX(-50%)}}
-footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padding:16px 20px 200px}@media(max-width:860px){footer{padding:8px 20px 132px}}
+footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padding:16px 20px 200px}.syh{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:22px;padding:16px 20px;border-radius:28px;background:var(--surface);box-shadow:var(--shadow)}.syh[hidden],.syh form[hidden]{display:none}.syh>div{flex:1 1 220px}.syh b{display:block;font-size:17px}.syh small{display:block;font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.4;margin-top:2px}.syh form{display:flex;flex:1 1 260px;gap:10px;flex-wrap:wrap}.syh input{flex:1 1 130px;min-width:0;min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:18px;background:transparent;color:var(--text);font:inherit;font-size:16px}.syh button{min-height:48px;padding:8px 18px;border:0;border-radius:18px;background:var(--btn);color:#fff;font:700 16px/1.2 var(--serif);cursor:pointer}
+@media(max-width:860px){footer{padding:8px 20px 132px}}
 @media(max-width:760px){.clock{display:none}.top,.opts{grid-template-columns:minmax(0,1fr);gap:12px}.top{margin-bottom:12px}.logo b{font-size:19px}h1{margin-bottom:12px}
   .big{min-height:236px;padding:18px 18px 22px;border-radius:32px}.big img{width:150px;right:8px;top:12px}.big .h{font-size:24px}
   .kpis{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:10px}.kpi{flex-direction:column;align-items:flex-start;gap:6px;padding:12px 14px}.kpi i{width:38px;height:38px;font-size:20px;border-radius:13px}.kpi b{font-size:22px}.kpi span{display:block;font-size:13.5px;line-height:1.25}
@@ -101,6 +102,7 @@ footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padd
     <p class="q" id="q"></p>
     <p class="vi" id="qv"></p></div>
   </section>
+  <section class="syh" id="syh" hidden><div><b>☁️ Đã học trên máy khác?</b><small id="syhT">Nhập mã bí mật một lần để lấy tiến độ về máy này.</small></div><form id="syhF"><input type="password" id="syhP" placeholder="Mã bí mật" aria-label="Mã bí mật" autocomplete="off"><button type="submit">Bật đồng bộ</button></form></section>
 </main>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
@@ -151,6 +153,22 @@ footer{text-align:center;color:var(--text);font-weight:600;font-size:14.5px;padd
     if(streak)K.splice(1,0,["🔥",streak,"ngày liên tiếp"])}catch(e){}
   if(K.length){var box=$('kpis');box.hidden=false;box.innerHTML=K.map(function(x){return '<div class="kpi"><i>'+x[0]+'</i><div><b data-n="'+x[1]+'">0</b><span>'+x[2]+'</span></div></div>'}).join('');
     box.querySelectorAll('b[data-n]').forEach(function(b){var n=+b.dataset.n;if(reduce){b.textContent=n;return}var t0=null;function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/1400);b.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString('vi-VN');if(p<1)requestAnimationFrame(f)}setTimeout(function(){requestAnimationFrame(f)},700)})}
+
+  /* v128: máy chưa bật đồng bộ thì mời nhập mã ngay ở trang chủ. Mã chỉ lưu trên máy này, dùng chung cho web Anh và Trung (sync.js) */
+  (function(){
+    function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+    var pass=rd('sync.pass')||(rd('ai.v1')||{}).pass,box=$('syh'),T=$('syhT');
+    function wait(){[['en','enStat','len-trinh.v3'],['zh','zhStat','zh.v1']].forEach(function(x){var s=rd('sync.'+x[0]);if(!s||!s.at)$(x[1]).textContent='Mở vào để tải tiến độ về'})}
+    if(pass){wait();return}
+    box.hidden=false;
+    $('syhF').onsubmit=function(e){e.preventDefault();var v=$('syhP').value.trim(),b=this.querySelector('button');if(!v){$('syhP').focus();return}
+      b.disabled=true;T.textContent='Đang kiểm tra mã…';
+      var bad=function(m){b.disabled=false;T.textContent=m};
+      try{fetch('/api/sync',{method:'POST',headers:{'content-type':'application/json','x-passcode':v},body:JSON.stringify({app:'en',rev:-1,set:{}})}).then(function(r){
+        if(r.status===401)return bad('Mã chưa đúng, hãy nhập lại.');if(!r.ok)return bad('Máy chủ đang bận, hãy thử lại sau.');
+        localStorage.setItem('sync.pass',JSON.stringify(v));$('syhP').value='';$('syhF').hidden=true;T.textContent='Đã bật. Mở Tiếng Anh và Tiếng Trung, tiến độ sẽ tự tải về.';wait();
+      }).catch(function(){bad('Không kết nối được, hãy kiểm tra mạng.')})}catch(x){bad('Mã chưa đúng, hãy nhập lại.')}};
+  })();
 
   /* phím tắt 1 / 2 */
   addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey||e.altKey||/input|textarea/i.test((e.target||{}).tagName))return;var c=document.querySelector('.opt[data-key="'+e.key+'"]');if(c)location.href=c.getAttribute('href')});
