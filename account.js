@@ -102,14 +102,21 @@
   D.addEventListener('submit', async e => {
     const f = e.target; if (!f.dataset || !f.dataset.f || !f.closest('#acc')) return; e.preventDefault(); if (busy) return;
     const v = Object.fromEntries(new FormData(f)), m = f.querySelector('.ac-m'), b = f.querySelector('.ac-b'), say = (x, bad) => { m.textContent = x; m.classList.toggle('bad', !!bad); };
-    const req = { do: f.dataset.f, name: v.name, pass: v.pass, old: v.old, code: v.code || pass() }, me = tok();
+    const req = { do: f.dataset.f, name: v.name, pass: v.pass, old: v.old, code: String(v.code || '').trim() || pass() }, me = tok();
     if (req.do === 'login') delete req.code; busy = true; b.disabled = true; say('Đang kiểm tra…');
     try {
       let j; try { j = await api(req, req.do === 'passwd' && me ? { 'x-session': me.t } : null); }
       catch (x) { if (x.code !== 'more' || !confirm('Web này đã có tài khoản “' + x.owner + '”.\n\nNếu bạn muốn hai máy học chung thì bấm Hủy rồi đăng nhập “' + x.owner + '”.\nChỉ bấm OK nếu đây là NGƯỜI KHÁC học, tiến độ sẽ để riêng.')) throw x; j = await api(Object.assign(req, { more: 1 })); }
       await entered(j, say); busy = false; tab = ''; if (A.signedOut) return; draw(); const k = D.querySelector('#acc .ac-m'); if (k) k.textContent = req.do === 'passwd' ? 'Đã đổi mật khẩu.' : 'Đăng nhập xong. Từ giờ tiến độ tự đồng bộ.';
       if (window.onACC) onACC();
-    } catch (x) { say(x.message, true); } finally { busy = false; b.disabled = false; }
+    } catch (x) {
+      say(x.message, true);
+      /* v133: mã bí mật lưu sẵn trên máy đã cũ: hiện ô để nhập mã đúng, giữ nguyên tên và mật khẩu vừa gõ */
+      if (x.code === 'badpass') {
+        if (!f.elements.code) { m.insertAdjacentHTML('beforebegin', F('code', 'Mã bí mật của web', 'password', 'off', 'required')); const n = f.nextElementSibling; if (n) n.textContent = 'Mã bí mật là giá trị APP_PASSCODE bạn đặt trong Vercel.'; say('Mã bí mật lưu trên máy này đã cũ. Hãy nhập mã đang dùng rồi bấm lại.', true); }
+        f.elements.code.focus();
+      }
+    } finally { busy = false; b.disabled = false; }
   });
 
   const css = D.createElement('style');
