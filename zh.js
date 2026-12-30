@@ -12,7 +12,7 @@ try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j) { S = Ob
 Object.keys(S.cards).forEach(k => { const c = S.cards[k]; if (!c.st) { if (c.b >= 4) { c.st = 'R'; c.iv = [0, 0, 0, 0, 1, 3, 7, 30][c.b]; c.ease = 2.5; } else if (c.b > 0) { c.st = 'L'; c.iv = 0; c.ease = 2.5; } else c.st = 'N'; } });
 if (!S.settings.ng20) { S.settings.ng20 = 1; if (S.settings.newPerDay < 20) S.settings.newPerDay = 20; }
 if (!S.settings.rv2) { S.settings.rv2 = 1; if (S.settings.rate === 0.8) S.settings.rate = 0.9; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); if (window.SYNC) SYNC.poke(); } catch (e) { } };
+const save = () => { try { if (window.SYNC && !SYNC.pre()) return; const j = JSON.stringify(S); localStorage.setItem(KEY, j); if (window.SYNC) { SYNC.wrote(j); SYNC.poke(); } } catch (e) { toastZ('Không lưu được: bộ nhớ trình duyệt bị chặn hoặc đầy. Hãy xuất sao lưu ở phần Cài đặt.'); } };
 const dayRec = () => (S.day[today()] = S.day[today()] || { nw: 0, rv: 0 });
 const ui = { view: 'home', lid: null, cs: null, ex: null, py: true, vi: true };
 

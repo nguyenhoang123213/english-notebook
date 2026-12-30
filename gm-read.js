@@ -4,7 +4,7 @@
   'use strict';
   var D = document, KEY = 'gm.read', open = {}; /* open: ý đang mở, nhớ trong phiên để vẽ lại trang không bị gập */
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
-  function mark(id, k, v) { var r = load(), m = r[id] = r[id] || {}; if (v) m[k] = 1; else delete m[k]; try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { } }
+  function mark(id, k, v) { var r = load(), m = r[id] = r[id] || {}; if (v) m[k] = 1; else delete m[k]; try { localStorage.setItem(KEY, JSON.stringify(r)); if (window.SYNC) SYNC.poke(); } catch (e) { } }
   function el(t, c, x) { var e = D.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function is(n, c) { return n.nodeType === 1 && n.classList.contains(c); }
   function clip(s, n) { s = s.replace(/\s+/g, ' ').trim(); if (s.length <= n) return s; s = s.slice(0, n); return s.slice(0, s.lastIndexOf(' ')) + '…'; }

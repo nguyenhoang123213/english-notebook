@@ -5,12 +5,16 @@
 (function () {
   const KEY = 'vx.v1';
   let ST = { w: {} }; try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if (j && j.w) ST = j; } catch (e) { }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { } };
+  /* v132: cửa sổ khác có thể vừa ghi thống kê mới hơn: lấy bản mới hơn của từng từ trước khi ghi đè */
+  const fresh = () => { try { const w = (JSON.parse(localStorage.getItem(KEY) || 'null') || {}).w || {}; Object.keys(w).forEach(id => { const m = ST.w[id]; if (!m || (+w[id].last || 0) > (+m.last || 0)) ST.w[id] = w[id]; }); } catch (e) { } };
+  const save = () => { fresh(); try { localStorage.setItem(KEY, JSON.stringify(ST)); if (window.SYNC) SYNC.poke(); } catch (e) { } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const uniq = a => [...new Set(a)];
   const V = { cfg: null, sel: { grp: 'all', size: '20', per: '3', weak: true }, S: null };
   window.VX = V;
+  /* v132: cho sync.js đọc và ghi thống kê từng từ */
+  V.stats = (k, v) => { fresh(); if (k === undefined) return ST.w; ST.w[k] = v; try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) { } };
 
   /* ---------- tiện ích ---------- */
   const lev = (a, b) => { const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i]); for (let j = 1; j <= n; j++) d[0][j] = j; for (let i = 1; i <= m; i++)for (let j = 1; j <= n; j++)d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; };

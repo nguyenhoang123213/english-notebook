@@ -69,3 +69,5 @@ h2.fc-h{scroll-margin-top:74px}
 @media(min-width:861px){#tdmenu,html[data-app=zh] #mbar,html[data-app=zh] #scrim{display:none}}
 /* bản đêm: nút Good giữ màu xanh lá, không trùng màu với Easy */
 html[data-theme=dark] body :is(.flash,.fc,#app) .grades button:nth-child(3):not(#_){background:#2f8045!important}
+/* v132: máy tính bảng: bốn ô lối tắt trên một hàng để hình không bị cắt, chữ không đè lên nhà và cây */
+@media(min-width:600px) and (max-width:860px){.lxb-q{grid-template-columns:repeat(4,1fr)!important}html[data-season=winter] .lxb-row .tn-go{margin-top:150px!important}}

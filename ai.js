@@ -11,18 +11,18 @@
   A.init = cfg => { A.cfg = cfg; css(); };
   const vnd = u => Math.round(u * RATE).toLocaleString('vi-VN') + 'đ';
   async function call(body) {
-    if (!D.pass) { A.err = 'Hãy nhập mã bí mật ở tab “Cài đặt” trước.'; A.tab = 'set'; A.cfg.rerender(); return null; }
+    if (!ACC.has()) { A.err = 'Hãy đăng nhập, hoặc nhập mã bí mật ở tab “Cài đặt” trước.'; A.tab = 'set'; A.cfg.rerender(); return null; }
     A.busy = true; A.err = ''; A.cfg.rerender();
     try {
-      const r = await fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json', 'x-passcode': D.pass }, body: JSON.stringify(Object.assign({ lang: A.cfg.lang }, body)) });
+      const r = await fetch('/api/ai', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, ACC.headers(D.pass)), body: JSON.stringify(Object.assign({ lang: A.cfg.lang }, body)) });
       let j = {}; try { j = await r.json(); } catch (e) { }
       if (!r.ok) throw new Error(j.error || ('Lỗi ' + r.status + (r.status === 404 ? ' – chưa có /api/ai (chưa deploy lên Vercel hoặc đang mở file cục bộ).' : '')));
       D.usd += j.usd || 0; D.n++; save(); return j;
     } catch (e) { A.err = e.message; return null; } finally { A.busy = false; }
   }
   A.api = async body => {
-    if (!D.pass) throw new Error('Chưa nhập mã bí mật. Vào “Trợ lý AI → Cài đặt” để nhập.');
-    const r = await fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json', 'x-passcode': D.pass }, body: JSON.stringify(Object.assign({ lang: 'en' }, body)) });
+    if (!ACC.has()) throw new Error('Chưa đăng nhập. Vào Menu → Tài khoản để đăng nhập.');
+    const r = await fetch('/api/ai', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, ACC.headers(D.pass)), body: JSON.stringify(Object.assign({ lang: 'en' }, body)) });
     let j = {}; try { j = await r.json(); } catch (e) { }
     if (!r.ok) throw new Error(j.error || ('Lỗi ' + r.status + (r.status === 404 ? ' – chưa có /api/ai (chưa deploy lên Vercel hoặc đang mở file cục bộ).' : '')));
     D.usd += j.usd || 0; D.n++; save(); return j;
@@ -44,7 +44,7 @@
     else if (A.tab === 'gen') {
       h += `<p class="ai-m">Nhập chủ đề hoặc điểm ngữ pháp/từ vựng cần luyện. AI sẽ soạn đề trắc nghiệm + điền từ, có giải thích chi tiết từng câu.</p><input class="ai-in" data-ain="topic" value="${esc(f.topic)}" placeholder="${z ? 'Ví dụ: 把字句, từ vựng chủ đề mua sắm HSK 2' : 'Ví dụ: Present Perfect vs Past Simple, từ vựng chủ đề du lịch'}"><div class="ai-row"><label>Số câu: <select data-ain="n">${['5', '10', '15'].map(v => `<option ${f.n === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label><label>Trình độ: <select data-ain="level">${(z ? ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4'] : ['sơ cấp (A2)', 'trung cấp (B1)', 'khá (B2)', 'nâng cao (C1)']).map(v => `<option ${f.level === v ? 'selected' : ''}>${v}</option>`).join('')}</select></label>${qual}</div>${btn('gen', '🎲 Soạn đề')}`;
       const Q = A.qz; if (Q) h += `<div class="ai-out"><b>${esc(Q.title)}</b>${Q.items.map((q, i) => { const v = Q.ans[i], ok = Q.chk && okOf(q, v); return `<div class="ai-q ${Q.chk ? (ok ? 'ok' : 'bad') : ''}"><div><b>${i + 1}.</b> ${esc(q.q)}</div>${q.t === 'mcq' ? q.o.map((o, oi) => `<label class="ai-o ${Q.chk ? (oi === q.a ? 'right' : (+v === oi ? 'wrong' : '')) : ''}"><input type="radio" name="aq${i}" data-aq="${i}" value="${oi}" ${v !== undefined && +v === oi ? 'checked' : ''} ${Q.chk ? 'disabled' : ''}> ${esc(o)}</label>`).join('') : `<input class="ai-in" data-aq="${i}" value="${esc(v || '')}" ${Q.chk ? 'disabled' : ''} placeholder="Gõ đáp án" autocomplete="off" autocapitalize="off" spellcheck="false">`}${Q.chk ? `<div class="ai-exp"><b>${ok ? '✔ Đúng.' : (v === undefined || v === '' ? '○ Bạn chưa trả lời.' : '✘ Chưa đúng.')}</b> Đáp án: <b>${esc(q.t === 'mcq' ? q.o[q.a] : q.a[0])}</b><br>${esc(q.exp)}</div>` : ''}</div>`; }).join('')}<div class="ai-row">${Q.chk ? `<b>Kết quả: ${Q.items.filter((q, i) => okOf(q, Q.ans[i])).length}/${Q.items.length}</b><button class="ai-btn" data-ai="redo">↻ Làm lại</button>` : '<button class="ai-btn pri" data-ai="chk">Kiểm tra đáp án</button>'}<button class="ai-btn" data-ai="gen" ${A.busy ? 'disabled' : ''}>🎲 Đề mới</button></div><p class="ai-m">Đề do AI soạn có thể sai sót; nếu thấy đáp án lạ, hãy hỏi lại ở tab “Hỏi đáp”.</p></div>`;
-    } else h += `<p class="ai-m">Trợ lý AI gọi qua máy chủ Vercel của bạn (<code>/api/ai</code>) nên API key không lộ trên web. Nhập <b>mã bí mật</b> bạn đặt ở biến môi trường <code>APP_PASSCODE</code>:</p><div class="ai-row"><input class="ai-in" type="password" data-ain="pass" value="${esc(D.pass)}" placeholder="Mã bí mật" style="max-width:260px"><button class="ai-btn pri" data-ai="savepass">Lưu</button><button class="ai-btn" data-ai="test">Thử kết nối</button></div><div class="ai-out"><b>Chi phí tháng ${esc(D.month)}</b><br>${D.n} lượt gọi · ≈ $${D.usd.toFixed(4)} ≈ <b>${vnd(D.usd)}</b> (tỉ giá ước tính ${RATE.toLocaleString('vi-VN')}đ/USD)<br><span class="ai-m">Số liệu tính ngay trên máy này theo lượng token API báo về; số chính thức xem tại trang Billing của Anthropic Console.</span></div>`;
+    } else h += (ACC.name() ? `<p class="ai-ok">✔ Đã đăng nhập tài khoản, không cần nhập mã bí mật.</p>` : ``) + `<p class="ai-m">Trợ lý AI gọi qua máy chủ Vercel của bạn (<code>/api/ai</code>) nên API key không lộ trên web. Nhập <b>mã bí mật</b> bạn đặt ở biến môi trường <code>APP_PASSCODE</code>:</p><div class="ai-row"><input class="ai-in" type="password" data-ain="pass" value="${esc(D.pass)}" placeholder="Mã bí mật" style="max-width:260px"><button class="ai-btn pri" data-ai="savepass">Lưu</button><button class="ai-btn" data-ai="test">Thử kết nối</button></div><div class="ai-out"><b>Chi phí tháng ${esc(D.month)}</b><br>${D.n} lượt gọi · ≈ $${D.usd.toFixed(4)} ≈ <b>${vnd(D.usd)}</b> (tỉ giá ước tính ${RATE.toLocaleString('vi-VN')}đ/USD)<br><span class="ai-m">Số liệu tính ngay trên máy này theo lượng token API báo về; số chính thức xem tại trang Billing của Anthropic Console.</span></div>`;
     return h + '</div>';
   };
   document.addEventListener('click', async e => {

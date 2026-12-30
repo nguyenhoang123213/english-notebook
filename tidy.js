@@ -55,7 +55,8 @@
       if (h) {
         const P = kids('.panel'), G = kids('.grid'), goal = P.find(x => x.querySelector('[data-ipg]')), rec = P.find(x => x.querySelector('[data-act="ipRec"]:not([data-to=path])') || /Hôm nay nên làm gì/.test(x.textContent));
         const day = el('section', 'td-day', '<h2>Hôm nay</h2>'), st = fold('st', '📊 Số liệu học tập', 'Từ đã học, ngữ pháp, 14 ngày gần đây'), se = fold('se', '⚙️ Cài đặt', 'Đồng bộ hai máy, giao diện, mục tiêu IELTS');
-        put(day, kids('.msn').concat(rec)); put(se, kids('.sybox').concat(goal)); put(st, [h].concat(kids('p'), G, P.filter(x => x !== goal && x !== rec)));
+        const sy = kids('.sybox'), up = window.SYNC && SYNC.need(); /* chưa đăng nhập hoặc đang lỗi thì đưa lên cho dễ thấy */
+        put(day, (up ? sy : []).concat(kids('.msn'), rec)); put(se, (up ? [] : sy).concat(goal)); put(st, [h].concat(kids('p'), G, P.filter(x => x !== goal && x !== rec)));
         app.append(day, st, se);
       }
     } else if (ZH && v === 'home') {
@@ -64,7 +65,7 @@
         const day = el('section', 'td-day', '<h2>Hôm nay</h2>'), st = fold('st', '📊 Tiến độ', 'Số từ mới, đang học, cần ôn, đã nhớ'), h = kids('h2')[0];
         put(day, kids('.msn')); put(st, kids('.grid').slice(0, 1).concat(kids('.row').slice(0, 1))); if (h && /Tiến độ/.test(h.textContent)) h.remove();
         const s = f.querySelector('summary'); s.innerHTML = '<b>⚙️ Cài đặt</b><small>Đồng bộ hai máy, giao diện, giọng đọc, sao lưu</small>'; f.classList.add('td-f'); f.dataset.k = 'se'; f.open = !!op.se; f.addEventListener('toggle', () => { op.se = f.open; });
-        const sy = kids('.sybox')[0]; if (sy) s.after(sy);
+        const sy = kids('.sybox')[0]; if (sy) { if (window.SYNC && SYNC.need()) day.querySelector('h2').after(sy); else s.after(sy); }
         const l = kids('h2')[0]; app.insertBefore(day, l || f); app.insertBefore(st, f);
       }
     } else if (!ZH && v === 'home') {
@@ -84,7 +85,7 @@
   if (ZH) {
     const I = (window.TOON || {}).icon || {}, pen = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 16.500L15.500 5l3.500 3.500L7.500 20H4zM17 3.500l1.200-1.200a1.500 1.500 0 0 1 2.100 0l1.400 1.400a1.500 1.500 0 0 1 0 2.100L20.500 7z"/></svg>';
     const PRI = [['home', I.dash, 'Tổng quan'], ['lesson', I.home, 'Buổi học'], ['cards', I.cards, 'Từ vựng'], ['grammar', pen, 'Ngữ pháp']];
-    const GR = [['Học', [['home', '🏠', 'Tổng quan'], ['lesson', '📘', 'Buổi học'], ['cards', '📚', 'Từ vựng'], ['text', '📖', 'Bài khóa'], ['grammar', '🧩', 'Ngữ pháp']]], ['Luyện tập', [['talk', '💬', 'Nói với AI'], ['ai', '🤖', 'Trợ lý AI'], ['enb', '📒', 'Sổ lỗi']]], ['Của tôi', [['zoo', '🦁', 'Vườn thú'], ['me', '🙂', 'Trang cá nhân']]], ['Công cụ', [['@th', '🌓', 'Sáng / tối'], ['@eco', '🏡', 'Trang chủ chung']]]];
+    const GR = [['Học', [['home', '🏠', 'Tổng quan'], ['lesson', '📘', 'Buổi học'], ['cards', '📚', 'Từ vựng'], ['text', '📖', 'Bài khóa'], ['grammar', '🧩', 'Ngữ pháp']]], ['Luyện tập', [['talk', '💬', 'Nói với AI'], ['ai', '🤖', 'Trợ lý AI'], ['enb', '📒', 'Sổ lỗi']]], ['Của tôi', [['@acc', '👤', 'Tài khoản'], ['zoo', '🦁', 'Vườn thú'], ['me', '🙂', 'Trang cá nhân']]], ['Công cụ', [['@th', '🌓', 'Sáng / tối'], ['@eco', '🏡', 'Trang chủ chung']]]];
     const bar = el('nav', 'td-bar'), sc = el('div', ''), dr = el('div', 'td-dr'); bar.id = 'mbar'; sc.id = 'scrim'; dr.id = 'tdmenu'; bar.setAttribute('aria-label', 'Điều hướng nhanh'); dr.setAttribute('aria-label', 'Menu'); B.append(sc, dr, bar);
     const tabs = D.getElementById('tabs'), open = on => { B.classList.toggle('navopen', on); draw(); };
     const draw = () => {
@@ -95,7 +96,7 @@
     const pick = e => {
       const b = e.target.closest('button'); if (!b) return; const k = b.dataset.b;
       if (!k) return open(!B.classList.contains('navopen'));
-      open(false); if (k === '@th') D.getElementById('th').click(); else if (k === '@eco') location.href = 'index.html'; else { const t = tabs.querySelector('[data-go="' + k + '"]'); if (t) t.click(); scrollTo(0, 0); }
+      open(false); if (k === '@th') D.getElementById('th').click(); else if (k === '@acc') ACC.open(); else if (k === '@eco') location.href = 'index.html'; else { const t = tabs.querySelector('[data-go="' + k + '"]'); if (t) t.click(); scrollTo(0, 0); }
     };
     bar.addEventListener('click', pick); dr.addEventListener('click', pick); sc.addEventListener('click', () => open(false));
     addEventListener('keydown', e => { if (e.key === 'Escape' && B.classList.contains('navopen')) open(false); });
@@ -106,6 +107,7 @@
     const b = e.target.closest && e.target.closest('[data-td]'); if (!b) return; const a = b.dataset.td;
     if (a === 'to') { const h = app.querySelectorAll('h2.fc-h')[+b.dataset.i]; if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     else if (a === 'voice' || a === 'chat') { const x = D.getElementById(a === 'voice' ? 'vbub' : 'cbub'); if (x) setTimeout(() => x.click(), 30); }
+    else if (a === 'acc') ACC.open();
     else if (a === 'eco') location.href = 'index.html';
   });
 

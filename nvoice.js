@@ -12,19 +12,19 @@
   };
   const rd = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const cfg = Object.assign({ on: true, en: V.en[0][0], zh: V.zh[0][0] }, rd(LS, {})), save = () => { try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch (e) { } };
-  const pass = () => rd('sync.pass', '') || rd('ai.v1', {}).pass || '';
+  const pass = () => (window.ACC && ACC.has() ? JSON.stringify(ACC.headers()) : '');
   /* st: '' chưa biết, 'on' chạy được, còn lại là mã lỗi; until: tạm nghỉ đến lúc nào */
   let st = '', until = 0, badPass = '';
   const blocked = () => (st === 'badpass' && badPass === pass()) || (st && st !== 'on' && st !== 'badpass' && Date.now() < until);
   const ready = () => !!(cfg.on && pass() && !blocked());
-  const fail = code => { st = code; if (code === 'badpass') badPass = pass(); until = Date.now() + ({ busy: 2e4, net: 8e3, azure: 3e4 }[code] || 6e5); paint(); };
+  const fail = code => { if (/^(nosess|locked)$/.test(code)) code = 'badpass'; st = code; if (code === 'badpass') badPass = pass(); until = Date.now() + ({ busy: 2e4, net: 8e3, azure: 3e4 }[code] || 6e5); paint(); };
   const langOf = u => { const l = (u.lang || (u.voice && u.voice.lang) || '').toLowerCase(); return /^(zh|cmn)/.test(l) ? 'zh' : /^en/.test(l) ? 'en' : ''; };
   const voiceOf = (l, who) => { const cur = V[l].find(v => v[0] === cfg[l]) || V[l][0]; if (!who || cur[2] === who) return cur[0]; return (V[l].find(v => v[2] === who && v[0].slice(0, 5) === cur[0].slice(0, 5)) || V[l].find(v => v[2] === who))[0]; };
   const hash = s => { let h = 5381, g = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h = (h * 33) ^ c; g = (g * 31) ^ c; } return (h >>> 0).toString(36) + (g >>> 0).toString(36) + s.length; };
   const post = async (body, ms) => {
     const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms);
     try {
-      const r = await fetch('/api/tts', { method: 'POST', signal: ac.signal, headers: { 'content-type': 'application/json', 'x-passcode': pass() }, body: JSON.stringify(body) });
+      const r = await fetch('/api/tts', { method: 'POST', signal: ac.signal, headers: Object.assign({ 'content-type': 'application/json' }, ACC.headers()), body: JSON.stringify(body) });
       if (r.ok) return body.check ? r.json() : await r.blob();
       const j = await r.json().catch(() => ({})); throw Object.assign(new Error('tts'), { code: j.code || (r.status === 404 ? 'nokey' : 'azure') });
     } catch (e) { throw e.code && typeof e.code === 'string' ? e : Object.assign(new Error('net'), { code: 'net' }); } finally { clearTimeout(tm); }
@@ -85,8 +85,8 @@
 
   /* ---------- ô cài đặt ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const msg = () => !cfg.on ? 'Đang tắt, web dùng giọng của máy.' : !pass() ? 'Chưa có mã bí mật trên máy này. Nhập mã ở ô Đồng bộ trong trang Tổng quan để dùng.' : {
-    on: '✔ Đang dùng giọng tự nhiên. Câu đã nghe được lưu lại, nghe lại không tốn lượt.', badpass: 'Mã bí mật trên máy này chưa đúng. Nhập lại ở ô Đồng bộ.', nokey: 'Máy chủ chưa có key Azure, web đang dùng giọng của máy.', badkey: 'Key hoặc vùng (region) của Azure chưa đúng, web đang dùng giọng của máy.',
+  const msg = () => !cfg.on ? 'Đang tắt, web dùng giọng của máy.' : !pass() ? 'Máy này chưa đăng nhập. Vào Tài khoản để đăng nhập rồi dùng.' : {
+    on: '✔ Đang dùng giọng tự nhiên. Câu đã nghe được lưu lại, nghe lại không tốn lượt.', badpass: 'Cần đăng nhập lại ở mục Tài khoản, hoặc nhập lại mã bí mật.', nokey: 'Máy chủ chưa có key Azure, web đang dùng giọng của máy.', badkey: 'Key hoặc vùng (region) của Azure chưa đúng, web đang dùng giọng của máy.',
     quota: 'Azure từ chối: hết lượt miễn phí tháng này hoặc key không có quyền. Web đang dùng giọng của máy.', busy: 'Nghe hơi nhanh so với giới hạn mỗi phút của gói miễn phí. Web tạm dùng giọng của máy.', net: 'Không có mạng, web tạm dùng giọng của máy.', azure: 'Azure đang lỗi, web tạm dùng giọng của máy.' }[st] || 'Đang kiểm tra…';
   let asked = false; const check = () => { if (asked || !cfg.on || !pass()) return; asked = true; post({ check: 1 }, 9000).then(() => { if (st !== 'on') { st = 'on'; until = 0; paint(); } }, e => { asked = false; fail(e.code); }); };
   const inner = l => `<label class="nv-on"><input type="checkbox" data-nv="on" ${cfg.on ? 'checked' : ''}> <b>Giọng tự nhiên (AI)</b></label>${cfg.on ? `<select data-nv="${l}" aria-label="Chọn giọng tự nhiên">${V[l].map(v => `<option value="${v[0]}" ${v[0] === cfg[l] ? 'selected' : ''}>${esc(v[1])}</option>`).join('')}</select>` : ''}<p class="nv-m">${msg()}</p>`;

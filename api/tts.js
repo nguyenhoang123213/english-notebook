@@ -12,8 +12,8 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const bad = (n, code, error) => res.status(n).json({ code, error });
   if (req.method !== 'POST') return bad(405, 'method', 'Chỉ chấp nhận POST');
-  const pass = process.env.APP_PASSCODE, key = (process.env.AZURE_SPEECH_KEY || '').trim(), region = (process.env.AZURE_SPEECH_REGION || '').trim().toLowerCase().replace(/\s+/g, '');
-  if (!pass || req.headers['x-passcode'] !== pass) { await new Promise(r => setTimeout(r, 600)); return bad(401, 'badpass', 'Sai mã bí mật.'); }
+  const key = (process.env.AZURE_SPEECH_KEY || '').trim(), region = (process.env.AZURE_SPEECH_REGION || '').trim().toLowerCase().replace(/\s+/g, '');
+  const au = await require('./_auth.js').auth(req); if (!au.ok) return bad(au.status, au.code, au.error);
   if (!key || !/^[a-z0-9]{3,30}$/.test(region)) return bad(501, 'nokey', 'Vercel chưa có AZURE_SPEECH_KEY hoặc AZURE_SPEECH_REGION.');
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = null; } } b = b || {};
   if (b.check) return res.status(200).json({ ok: true });

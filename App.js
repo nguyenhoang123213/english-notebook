@@ -21,7 +21,7 @@ function migrate(st) {
   st.topics.forEach(t => { t.words.forEach(w => Object.values(w.srs || {}).forEach(fix)); t.sentences.forEach(q => fix(q.srs)); }); st.srsV2 = 1; st.settings.sentGoal = st.settings.sentGoal || 20;
 }
 let S = load();
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); if (window.SYNC) SYNC.poke(); } catch (e) { toast('Không lưu được: bộ nhớ trình duyệt bị chặn hoặc đầy. Hãy xuất sao lưu.'); } }
+function save() { try { if (window.SYNC && !SYNC.pre()) return; const j = JSON.stringify(S); localStorage.setItem(KEY, j); if (window.SYNC) { SYNC.wrote(j); SYNC.poke(); } } catch (e) { toast('Không lưu được: bộ nhớ trình duyệt bị chặn hoặc đầy. Hãy xuất sao lưu.'); } }
 const dayRec = () => (S.day[today()] = S.day[today()] || { new: 0, reviews: 0, sent: 0, shadow: 0, ok: 0, hard: 0, miss: 0, dict: 0, journal: 0 });
 const ui = { view: 'home', tid: 'all', cs: null, ss: null, pv: { pi: 0, ipa: true, vi: true, hide: false }, sh: { pi: 0, li: 0, res: null, rec: false, hide: false }, tok: 0, msg: null, open: {}, pick: new Set(), sfilter: '', ipa: { text: '', acc: 'uk', res: null }, nfilter: '', lk: {}, dc: { src: 'p', pi: 0, aid: '', i: 0, res: null, val: '', hint: 0, done: false }, hlTok: 0, hidePlaced: false, onlyNew: false, jr: { mood: '', text: '', open: null }, rp: { off: 0 }, nw: { id: null, mode: 'all', open: {}, paste: false } };
 const selTopics = tid => tid === 'all' ? S.topics : /^mix:/.test(tid || '') ? (ids => S.topics.filter(t => ids.indexOf(t.id) >= 0))(tid.slice(4).split(',')) : S.topics.filter(t => t.id === tid);
@@ -135,13 +135,25 @@ function listen() {
     ui.rec = r; try { r.start(); } catch (e) { rej('error'); }
   });
 }
+/* v132: khôi phục sao lưu: kiểm tra file, hỏi lại, giữ cài đặt mặc định, cho hoàn tác khi còn mở trang */
+function restoreBk(txt, f) {
+  const obj = x => !!x && typeof x === 'object' && !Array.isArray(x); let j = null; try { j = JSON.parse(txt); } catch (e) { }
+  const good = obj(j) && Array.isArray(j.topics) && j.topics.length && j.topics.every(t => obj(t) && t.id && Array.isArray(t.words) && t.words.every(w => obj(w) && typeof w.w === 'string')) && ['settings', 'day', 'log', 'gmRes', 'enb'].every(k => j[k] === undefined || obj(j[k]));
+  if (!good) { ui.msg = { text: 'Đây không phải file sao lưu của web tiếng Anh. Tiến độ trên máy vẫn giữ nguyên.', kind: 'err' }; render(); return false; }
+  const cnt = s => s.topics.reduce((a, t) => a + t.words.filter(w => w.srs && w.srs.r && w.srs.r.b > 0).length, 0), ds = Object.keys(j.log || {}).sort().pop();
+  if (!confirm(`Thay tiến độ tiếng Anh trên máy này bằng file “${f.name}”?\n\nTrong file: ${cnt(j)} từ đã học${ds ? ', học lần cuối ngày ' + ds.split('-').reverse().join('/') : ''}.\nTrên máy: ${cnt(S)} từ đã học.${window.ACC && ACC.has() ? '\n\nĐang bật đồng bộ: từ nào trên tài khoản mới hơn thì vẫn giữ bản mới.' : ''}`)) return false;
+  ui.bkOld = JSON.stringify(S); const b = blank(); j.topics.forEach(t => { ['passages', 'sentences', 'writings'].forEach(k => { if (!Array.isArray(t[k])) t[k] = []; }); });
+  Object.keys(b).forEach(k => { if (Array.isArray(b[k]) && !Array.isArray(j[k]) || obj(b[k]) && !obj(j[k])) delete j[k]; });
+  S = Object.assign(b, j, { settings: Object.assign(b.settings, j.settings || {}) }); migrate(S); ui.cs = ui.ss = ui.pr = null; save();
+  ui.msg = { html: 'Đã khôi phục từ file sao lưu. <button class="btn sm" data-act="bkUndo">Hoàn tác</button>' }; return true;
+}
 function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 3200); }
 
 /* ---------- Nhập dữ liệu ---------- */
 function importText(txt) {
   txt = (txt || '').replace(/^\uFEFF/, '').trim(); if (!txt) return { err: 'Chưa có nội dung để nhập.' };
   txt = txt.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
-  if (txt[0] === '{' || txt[0] === '[') { try { return importPack(JSON.parse(txt)); } catch (e) { return { err: 'File JSON bị lỗi cú pháp: ' + e.message + '. Hãy nhờ Claude gửi lại file.' }; } }
+  if (txt[0] === '{' || txt[0] === '[') { let j; try { j = JSON.parse(txt); } catch (e) { return { err: 'File JSON bị lỗi cú pháp: ' + e.message + '. Hãy nhờ Claude gửi lại file.' }; } try { return importPack(j); } catch (e) { return { err: 'File đúng cú pháp nhưng nội dung chưa đúng mẫu: ' + e.message }; } }
   return importRaw(txt);
 }
 function importPack(j) {
@@ -165,6 +177,7 @@ function importPack(j) {
     if (i >= 0) S.articles[i] = o; else S.articles.push(o); rep.art++;
   });
   list.forEach(t => {
+    if (t && Array.isArray(t.words)) { const n = t.words.length; t.words = t.words.filter(w => w && typeof w === 'object' && String(w.w || w.word || '').trim()); if (n > t.words.length) rep.warn.push('Bỏ qua ' + (n - t.words.length) + ' dòng không có từ.'); }
     if (!t || !Array.isArray(t.words) || (!t.words.length && !(t.passages || []).length)) { rep.warn.push('Bỏ qua một chủ đề vì không có "words".'); return; }
     const name = String(t.name || 'Chủ đề').trim(), id = t.id ? slug(t.id) : slug(name);
     let tp = S.topics.find(x => x.id === id || x.name.toLowerCase() === name.toLowerCase());
@@ -225,8 +238,8 @@ async function fillIpa() {
 /* ---------- Giao diện chung ---------- */
 const VIEWS = {};
 function nav() {
-  const c = counts(), G = [['Học', [['dash', '🏠', 'Tổng quan', 0], ['home', '📚', 'Chủ đề từ vựng', 0], ['cards', '🃏', 'Flashcards', c.cards], ['gm', '📐', 'Ngữ pháp', 0]]], ['Luyện nghe, nói, đọc, viết', [['lt', '✏️', 'Nghe chép chính tả', 0], ['talk', '💬', 'Nói với AI', 0], ['shadow', '🗣️', 'Nói nhại (Shadowing)', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện thi IELTS', [['path', '🧭', 'Lộ trình', 0], ['mt', '🧪', 'Luyện đề tổng hợp', 0], ['il', '🎧', 'Listening', 0], ['ir', '📖', 'Reading', 0], ['iw', '✍️', 'Writing', 0], ['is', '🎤', 'Speaking', 0]]], ['Của tôi', [['zoo', '🦁', 'Vườn thú', window.ZOO ? ZOO.escN() : 0], ['me', '🙂', 'Trang cá nhân', 0], ['enb', '📒', 'Sổ lỗi', Object.values(S.enb || {}).filter(e => !e.mastered).length], ['noted', '🔖', 'Từ đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['@voice', '🔊', 'Giọng đọc', 0], ['@chat', '💬', 'Chat nhanh', 0], ['@eco', '🏡', 'Trang chủ chung', 0]]]];
-  $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => i[0][0] === '@' ? `<button type="button" class="td-only" data-td="${i[0].slice(1)}"><span class="ni">${i[1]}</span>${i[2]}</button>` : `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] || (/^(trail|tp)$/.test(ui.view) && i[0] === 'home') ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
+  const c = counts(), G = [['Học', [['dash', '🏠', 'Tổng quan', 0], ['home', '📚', 'Chủ đề từ vựng', 0], ['cards', '🃏', 'Flashcards', c.cards], ['gm', '📐', 'Ngữ pháp', 0]]], ['Luyện nghe, nói, đọc, viết', [['lt', '✏️', 'Nghe chép chính tả', 0], ['talk', '💬', 'Nói với AI', 0], ['shadow', '🗣️', 'Nói nhại (Shadowing)', 0], ['news', '📰', 'Đọc báo', 0], ['journal', '📔', 'Nhật ký', 0], ['ai', '🤖', 'Trợ lý AI', 0]]], ['Luyện thi IELTS', [['path', '🧭', 'Lộ trình', 0], ['mt', '🧪', 'Luyện đề tổng hợp', 0], ['il', '🎧', 'Listening', 0], ['ir', '📖', 'Reading', 0], ['iw', '✍️', 'Writing', 0], ['is', '🎤', 'Speaking', 0]]], ['Của tôi', [['@acc', '👤', 'Tài khoản', 0], ['zoo', '🦁', 'Vườn thú', window.ZOO ? ZOO.escN() : 0], ['me', '🙂', 'Trang cá nhân', 0], ['enb', '📒', 'Sổ lỗi', Object.values(S.enb || {}).filter(e => !e.mastered).length], ['noted', '🔖', 'Từ đã note', S.noted.length], ['report', '📊', 'Báo cáo tuần', 0]]], ['Công cụ', [['ipa', '🔤', 'Tra IPA', 0], ['@voice', '🔊', 'Giọng đọc', 0], ['@chat', '💬', 'Chat nhanh', 0], ['@eco', '🏡', 'Trang chủ chung', 0]]]];
+  $('#nav').innerHTML = G.map(g => `<div class="navgroup">${g[0]}</div>` + g[1].map(i => i[0][0] === '@' ? `<button type="button" class="${i[0] === '@acc' ? '' : 'td-only'}" data-td="${i[0].slice(1)}"><span class="ni">${i[1]}</span>${i[2]}</button>` : `<button data-act="go" data-v="${i[0]}" class="${ui.view === i[0] || (/^(trail|tp)$/.test(ui.view) && i[0] === 'home') ? 'on' : ''}" ${ui.view === i[0] ? 'aria-current="page"' : ''}><span class="ni">${i[1]}</span>${i[2]}${i[3] ? `<span class="badge">${i[3]}</span>` : ''}</button>`).join('')).join('');
   const sf = $('#sidefoot'); if (sf) { const st = streak(); sf.innerHTML = `<div class="streakcard"><span class="fl">${st ? '🔥' : '🌱'}</span><div><b>${st}</b><span>${st ? 'ngày học liên tiếp' : 'Học hôm nay để bắt đầu chuỗi'}</span></div></div><button class="themebtn" data-act="theme">🌓 Đổi giao diện sáng / tối</button>`; }
 }
 const VIEW_ALIAS = { skills: 'iw', write: 'iw' };
@@ -621,7 +634,7 @@ function checkTyped() {
   const ans = k.ty === 'p' ? [k.w.w] : [clozeOf(k.w).ans, k.w.w]; c.res = judgeWord(v, ans); render(); speak(k.w.w);
 }
 const ACT = {
-  go: el => { stopSpeak(); if (ui.view !== el.dataset.v) { ui.jr.init = false; ui.dc.res = null; ui.dc.val = ''; ui.dc.hint = 0; } ui.view = el.dataset.v; if (ui.view === 'cards') ui.cs = null; if (ui.view === 'sent') ui.ss = null; ui.sh.res = null; ui.sh.err = ''; render(); },
+  go: el => { stopSpeak(); if (ui.view !== el.dataset.v) { ui.jr.init = false; ui.dc.res = null; ui.dc.val = ''; ui.dc.hint = 0; } ui.view = el.dataset.v; if (ui.view === 'cards') ui.cs = null; if (ui.view === 'sent') ui.ss = null; ui.sh.res = null; ui.sh.err = ''; render(); window.scrollTo({ top: 0, behavior: 'instant' }); },
   goT: el => { ui.tid = el.dataset.tid; ACT.go(el); },
   say: el => speak(el.dataset.t),
   sample: async () => { try { const r = await fetch('sample-pack.json'); const j = await r.json(); ui.msg = repMsg(importPack(j)); } catch (e) { ui.msg = { text: 'Không nạp được gói mẫu (cần mở bằng Live Server, không mở trực tiếp file). Bạn có thể kéo thả file sample-pack.json vào ô nhập.', kind: 'warn' }; } render(); },
@@ -634,6 +647,7 @@ const ACT = {
   fillIpa, toggleOpen: el => { ui.open[el.dataset.tid] = !ui.open[el.dataset.tid]; render(); },
   delTopic: el => { const t = S.topics.find(x => x.id === el.dataset.tid); if (t && confirm(`Xoá chủ đề "${t.name}" cùng toàn bộ tiến độ học của nó?`)) { S.topics = S.topics.filter(x => x !== t); save(); render(); } },
   export: () => { const b = new Blob([JSON.stringify(S)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'len-trinh-sao-luu-' + today() + '.json'; a.click(); URL.revokeObjectURL(a.href); },
+  bkUndo: () => { if (!ui.bkOld) return; S = JSON.parse(ui.bkOld); ui.bkOld = null; ui.cs = ui.ss = ui.pr = null; save(); ui.msg = { text: 'Đã trở lại tiến độ trước khi khôi phục.' }; render(); },
   reset: () => { if (confirm('Xoá TOÀN BỘ chủ đề và tiến độ? Không thể hoàn tác.')) { S = blank(); if (window.SYNC) SYNC.stop(); save(); ui.cs = ui.ss = null; render(); } },
   /* thẻ */
   startCards: el => startCards(el.dataset.tid),
@@ -1160,7 +1174,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', async e => {
   const el = e.target; const k = el.dataset && el.dataset.chg;
-  if (el.id === 'file' || el.id === 'bk') { const f = el.files[0]; if (!f) return; const txt = await f.text(); if (el.id === 'bk') { try { const j = JSON.parse(txt); if (!Array.isArray(j.topics)) throw 0; S = Object.assign(blank(), j); save(); ui.msg = { text: 'Đã khôi phục từ file sao lưu.' }; } catch (x) { ui.msg = { text: 'File sao lưu không hợp lệ.', kind: 'err' }; } } else ui.msg = repMsg(importText(txt)); render(); return; }
+  if (el.id === 'file' || el.id === 'bk') { const f = el.files[0]; if (!f) return; const txt = await f.text(); if (el.id === 'bk') { el.value = ''; if (!restoreBk(txt, f)) return; } else ui.msg = repMsg(importText(txt)); render(); return; }
   if (!k) return;
   if (k === 'stid') { ui.stid = el.value; ui.ss = null; render(); } else if (k === 'tsel') { ui.tid = el.value; ui.cs = null; ui.ss = null; ui.sh.li = 0; ui.sh.res = null; ui.pv.pi = 0; ui.sh.pi = 0; Object.assign(ui.dc, { i: 0, pi: 0, res: null, val: '', hint: 0, done: false }); render(); }
   else if (k === 'pi') { ui.pv.pi = +el.value; render(); } else if (k === 'spi') { ui.sh.pi = +el.value; ui.sh.li = 0; ui.sh.res = null; render(); }
@@ -1588,7 +1602,7 @@ if (tts) speechSynthesis.onvoiceschanged = () => { if (ui.view === 'home') rende
   const afterCheck = async () => {
     const g = curG(), qs = itemsOf(g); if (!g) return;
     if (await viFetch(qs.map(q => fullOf(q).replace(/^B: /, '')))) keep(() => { });
-    let pass = ''; try { pass = (JSON.parse(localStorage.getItem('ai.v1') || '{}') || {}).pass || ''; } catch (e) { }
+    const pass = window.ACC && ACC.has();
     if (!pass || !window.AI || !AI.api || localStorage.getItem('gm.autoai') === '0') return;
     const id = g.id, set = ui.gm.set, wrong = qs.map((q, i) => i).filter(i => !okOf(qs[i], i) && !GDP[deepK(g, qs[i])]).slice(0, 6);
     for (const i of wrong) {

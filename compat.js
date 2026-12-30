@@ -7,8 +7,8 @@
   if (!AI.api) {
     AI.api = async body => {
       let D = {}; try { D = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { }
-      if (!D.pass) throw new Error('Chưa nhập mã bí mật. Vào “Trợ lý AI → Cài đặt” để nhập.');
-      let r; try { r = await fetch('/api/ai', { method: 'POST', headers: { 'content-type': 'application/json', 'x-passcode': D.pass }, body: JSON.stringify(Object.assign({ lang: 'en' }, body)) }); } catch (e) { throw new Error('Không kết nối được máy chủ. Kiểm tra mạng.'); }
+      if (!ACC.has()) throw new Error('Chưa đăng nhập. Vào Menu → Tài khoản để đăng nhập.');
+      let r; try { r = await fetch('/api/ai', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, ACC.headers(D.pass)), body: JSON.stringify(Object.assign({ lang: 'en' }, body)) }); } catch (e) { throw new Error('Không kết nối được máy chủ. Kiểm tra mạng.'); }
       let j = {}; try { j = await r.json(); } catch (e) { }
       if (r.status === 404 || r.status === 405) throw new Error('Máy chủ chưa có /api/ai (lỗi ' + r.status + '). File api/ai.js phải nằm trong thư mục api/ rồi push lại.');
       if (!r.ok) throw new Error(j.error || 'Lỗi máy chủ ' + r.status);
