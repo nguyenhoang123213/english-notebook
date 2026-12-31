@@ -1,0 +1,141 @@
+{"format": "len-trinh-pack", "version": 1, "grammar": [{"id": "gm-linking", "title": "Linking Ideas", "vi": "Liên kết ý", "band": "B1–C1",
+"intro": "Cách nối ý trong câu và giữa các câu: liên từ (but, because), trạng từ và trạng ngữ (however, as a result), giới từ (despite, because of). Từ nối chia theo năm ý: bổ sung, trình tự, nguyên nhân và kết quả, tương phản, ví dụ. Kèm dấu câu, vị trí, và từ nào dùng khi nói, từ nào dùng khi viết.",
+"theory": [
+{"t": "h", "x": "1. Ba cách liên kết ý"},
+{"t": "p", "x": "<b>Từ nối</b> cho người đọc biết hai ý liên quan với nhau thế nào: thêm vào, trái ngược, nguyên nhân hay kết quả. Có ba loại từ nối. Chúng có thể <b>cùng nghĩa</b> nhưng <b>ngữ pháp khác nhau</b>, nên phải nhìn xem <b>phía sau là gì</b> rồi mới chọn."},
+{"t": "tbl", "head": ["Loại", "Nối cái gì", "Theo sau là", "Ví dụ"], "rows": [
+["Liên từ (conjunction)", "hai mệnh đề trong MỘT câu", "S + V", "We stayed in because it was cold. (Chúng tôi ở trong nhà vì trời lạnh.)"],
+["Trạng từ, trạng ngữ (adverb)", "ý của HAI câu riêng", "dấu phẩy, rồi S + V", "It was cold. Therefore, we stayed in. (Trời lạnh. Vì vậy, chúng tôi ở trong nhà.)"],
+["Giới từ (preposition)", "một mệnh đề với một cụm danh từ", "danh từ hoặc V-ing", "We stayed in because of the cold. (Chúng tôi ở trong nhà vì cái lạnh.)"]]},
+
+{"t": "h3", "x": "1.1. Liên từ: nối hai mệnh đề trong một câu"},
+{"t": "form", "lines": ["Mệnh đề 1, + and / but / so / yet + mệnh đề 2", "Mệnh đề chính + because / although / if + mệnh đề phụ", "Because / Although / If + mệnh đề phụ, + mệnh đề chính"], "ex": [["The museum is free, but few tourists visit it.", "Bảo tàng miễn phí nhưng ít du khách ghé thăm."], ["Many shops closed because rents had doubled.", "Nhiều cửa hàng đóng cửa vì giá thuê đã tăng gấp đôi."], ["Although the flat is small, it gets plenty of light.", "Mặc dù căn hộ nhỏ, nó có rất nhiều ánh sáng."]]},
+{"t": "rule", "tag": "Dấu phẩy với liên từ", "x": "Mệnh đề because, although, if đứng <b>đầu câu</b> → có dấu phẩy ở giữa. Đứng <b>sau</b> mệnh đề chính → thường không cần phẩy. Trước but, so nối hai mệnh đề đầy đủ → có dấu phẩy.", "ex": [["Because the road was icy, the bus was late.", "Vì đường đóng băng, xe buýt đến muộn. → because đứng đầu: có phẩy"], ["The bus was late because the road was icy.", "Xe buýt đến muộn vì đường đóng băng. → because đứng giữa: không phẩy"]]},
+{"t": "note", "k": "warn", "x": "Tiếng Việt nói “<b>Mặc dù… nhưng…</b>”, “<b>Vì… nên…</b>”. Tiếng Anh chỉ dùng <b>MỘT</b> từ nối: ✘ <i>Although he was ill, but he went to work.</i> → ✔ <i>Although he was ill, he went to work.</i> (Mặc dù bị ốm, anh ấy vẫn đi làm.) ✘ <i>Because it rained, so we left.</i> → ✔ <i>Because it rained, we left.</i> (Vì trời mưa, chúng tôi ra về.)"},
+
+{"t": "h3", "x": "1.2. Trạng từ, trạng ngữ: nối ý giữa hai câu riêng"},
+{"t": "p", "x": "However, therefore, consequently, in addition… <b>không dán được hai mệnh đề thành một câu</b>. Câu trước phải kết thúc bằng <b>dấu chấm</b> hoặc <b>dấu chấm phẩy</b>, rồi mới tới trạng từ và dấu phẩy."},
+{"t": "form", "lines": ["Câu 1. + However / Therefore / In addition, + câu 2.", "Câu 1; + however / therefore, + câu 2."], "ex": [["The first test failed. However, the engineers did not give up.", "Lần thử đầu thất bại. Tuy nhiên, các kỹ sư không bỏ cuộc."], ["Demand fell sharply; therefore, the factory cut its prices.", "Nhu cầu giảm mạnh; vì vậy, nhà máy hạ giá."]]},
+{"t": "note", "k": "warn", "x": "Lỗi hay gặp nhất: nối hai câu chỉ bằng dấu phẩy. ✘ <i>The hotel was cheap, however it was far from the beach.</i> → ✔ <i>The hotel was cheap<b>. However,</b> it was far from the beach.</i> (Khách sạn rẻ. Tuy nhiên, nó xa bãi biển.) Hoặc dùng liên từ: ✔ <i>The hotel was cheap<b>, but</b> it was far from the beach.</i>"},
+{"t": "p", "x": "Một số trạng từ như <b>therefore, however, also</b> đứng được ở nhiều chỗ. Nghĩa không đổi, chỉ khác nhịp câu. Ví dụ với câu “Vì vậy, cư dân không muốn chuyển đi”:"},
+{"t": "tbl", "head": ["Vị trí", "Câu"], "rows": [
+["Đầu câu, có dấu phẩy", "Therefore, residents are unwilling to move."],
+["Trước động từ be hoặc động từ chính", "Residents therefore are unwilling to move."],
+["Sau be (hay gặp nhất trong bài viết)", "Residents are therefore unwilling to move."],
+["However chen giữa câu: hai dấu phẩy", "Residents, however, are unwilling to move. (Tuy nhiên, cư dân không muốn chuyển đi.)"],
+["However ở cuối câu: một dấu phẩy", "Residents are unwilling to move, however. (Tuy nhiên, cư dân không muốn chuyển đi.)"]]},
+{"t": "rule", "tag": "Vị trí của also", "x": "also thường đứng <b>trước động từ thường</b>, <b>sau be</b> và <b>sau trợ động từ đầu tiên</b>. Đứng đầu câu cũng được, khi đó thêm dấu phẩy.", "ex": [["The app also counts your steps.", "Ứng dụng còn đếm số bước chân của bạn. → trước động từ thường"], ["The park is also a home for rare birds.", "Công viên cũng là nơi ở của nhiều loài chim hiếm. → sau be"], ["Visitors can also rent bikes.", "Du khách cũng có thể thuê xe đạp. → sau can"]]},
+
+{"t": "h3", "x": "1.3. Giới từ: đi với danh từ hoặc V-ing"},
+{"t": "form", "lines": ["because of / due to / despite / in spite of + danh từ, cụm danh từ", "despite / in spite of / because of + V-ing", "due to / owing to / despite / in spite of + the fact that + S + V"], "ex": [["The ferry was cancelled because of strong winds.", "Chuyến phà bị hủy vì gió mạnh."], ["Despite living near the sea, she cannot swim.", "Dù sống gần biển, cô ấy không biết bơi."], ["The bridge closed due to the fact that its cables were damaged.", "Cây cầu đóng cửa do dây cáp của nó bị hỏng."]]},
+{"t": "note", "k": "warn", "x": "Sau giới từ <b>không được</b> đặt thẳng S + V: ✘ <i>Despite it was late, we kept working.</i> → ✔ <i>Despite <b>the late hour</b>, we kept working.</i> hoặc <i><b>Although</b> it was late, we kept working.</i> (Dù đã muộn, chúng tôi vẫn làm tiếp.) Cũng không có <i>despite of</i>: chỉ có <b>despite</b> hoặc <b>in spite of</b>."},
+
+{"t": "h3", "x": "1.4. Một ý, ba cách nối"},
+{"t": "tbl", "head": ["Loại từ nối", "Tương phản: giá cao, vẫn đông khách", "Kết quả: tuyết rơi, trường đóng cửa"], "rows": [
+["Liên từ", "Although prices are high, the café is always full. (Mặc dù giá cao, quán luôn đông.)", "It snowed heavily, so the school closed. (Tuyết rơi dày nên trường đóng cửa.)"],
+["Trạng từ", "Prices are high. Nevertheless, the café is always full. (Giá cao. Dù vậy, quán luôn đông.)", "It snowed heavily. As a result, the school closed. (Tuyết rơi dày. Kết quả là trường đóng cửa.)"],
+["Giới từ", "Despite high prices, the café is always full. (Bất chấp giá cao, quán luôn đông.)", "The school closed because of heavy snow. (Trường đóng cửa vì tuyết dày.)"]]},
+{"t": "note", "k": "tip", "x": "Trong một đoạn văn IELTS, hãy <b>trộn cả ba loại</b>. Nếu câu nào cũng mở đầu bằng However, Therefore, Moreover thì đoạn văn nghe máy móc và bị trừ điểm mạch lạc."},
+
+{"t": "h", "x": "2. Từ nối chia theo ý nghĩa"},
+{"t": "h3", "x": "2.1. Bổ sung thông tin"},
+{"t": "tbl", "head": ["Từ nối", "Loại", "Nghĩa", "Ghi chú"], "rows": [
+["and", "liên từ", "và", "nối từ, cụm từ, mệnh đề"],
+["as well as", "đi với danh từ / V-ing", "cũng như, ngoài… còn", "ở đầu câu thì động từ sau nó là V-ing"],
+["also", "trạng từ", "cũng, còn", "hay đứng giữa câu"],
+["besides", "trạng từ hoặc giới từ", "hơn nữa; ngoài…", "Besides, + câu; besides + N / V-ing"],
+["in addition", "trạng ngữ", "thêm vào đó", "in addition to + N / V-ing"],
+["furthermore, moreover", "trạng từ", "hơn nữa", "trang trọng, thêm một ý mạnh hơn"],
+["similarly, likewise", "trạng từ", "tương tự như vậy", "ý sau giống ý trước"]]},
+{"t": "ex", "en": "Working from home cuts travel costs. Furthermore, it allows parents to spend more time with their children.", "vi": "Làm việc tại nhà cắt giảm chi phí đi lại. Hơn nữa, nó cho phép cha mẹ dành nhiều thời gian hơn cho con."},
+{"t": "ex", "en": "In Japan, sales of printed newspapers have fallen. Similarly, fewer Koreans now buy a daily paper.", "vi": "Ở Nhật, doanh số báo in đã giảm. Tương tự như vậy, ngày càng ít người Hàn Quốc mua báo hằng ngày."},
+{"t": "ex", "en": "As well as teaching maths, Mr Long coaches the chess team.", "vi": "Ngoài dạy toán, thầy Long còn huấn luyện đội cờ vua. → as well as + V-ing"},
+{"t": "note", "k": "warn", "x": "<b>Anyway</b> hay bị xếp vào nhóm này nhưng nghĩa của nó là <b>“dù sao thì”</b>, dùng để đổi chủ đề hoặc kết chuyện khi <b>nói</b>. Đừng dùng anyway để thêm ý trong bài luận."},
+
+{"t": "h3", "x": "2.2. Đưa thông tin theo trình tự"},
+{"t": "tbl", "head": ["Dùng để", "Từ nối", "Hay gặp ở"], "rows": [
+["Liệt kê các luận điểm", "firstly, secondly, thirdly, finally", "IELTS Writing Task 2 (bài luận)"],
+["Kể các bước của một quy trình", "first, next, then, after that, finally", "IELTS Writing Task 1 (mô tả quy trình)"]]},
+{"t": "ex", "en": "There are two reasons why cities should plant more trees. Firstly, trees lower the temperature in summer. Secondly, they absorb the noise of traffic.", "vi": "Có hai lý do vì sao thành phố nên trồng thêm cây. Thứ nhất, cây làm giảm nhiệt độ vào mùa hè. Thứ hai, chúng hấp thụ tiếng ồn giao thông. → liệt kê luận điểm"},
+{"t": "ex", "en": "First, the olives are picked by hand. Next, they are washed in cold water. After that, a machine presses them, and the oil is then stored in dark bottles.", "vi": "Đầu tiên, ô liu được hái bằng tay. Tiếp theo, chúng được rửa trong nước lạnh. Sau đó, máy ép chúng, rồi dầu được cất trong chai tối màu. → các bước của quy trình"},
+{"t": "note", "k": "tip", "x": "<b>then</b> hay đứng giữa <b>be</b> và <b>VP2</b> trong câu bị động: <i>The oil is <b>then</b> stored…</i> (Dầu sau đó được cất…) Không cần dấu phẩy quanh then. Cũng đừng nhầm <b>finally</b> (cuối cùng trong danh sách) với <b>at last</b> (cuối cùng cũng, sau khi chờ lâu)."},
+
+{"t": "h3", "x": "2.3. Nguyên nhân, lý do và kết quả"},
+{"t": "tbl", "head": ["", "Nêu nguyên nhân, lý do", "Nêu kết quả"], "rows": [
+["Liên từ + S + V", "because", "so"],
+["Trạng từ (câu mới)", "không có", "therefore, consequently, thus, as a result"],
+["Giới từ + N / V-ing", "because of, due to, owing to, on account of", "không có"]]},
+{"t": "rule", "tag": "because và so: hai chiều của cùng một ý", "x": "<b>because + nguyên nhân</b>. <b>so + kết quả</b>. Đổi từ nối thì phải đổi chỗ hai ý.", "ex": [["The streets were empty because everyone was watching the final.", "Đường phố vắng tanh vì ai cũng đang xem trận chung kết. → sau because là nguyên nhân"], ["Everyone was watching the final, so the streets were empty.", "Ai cũng đang xem trận chung kết nên đường phố vắng tanh. → sau so là kết quả"]]},
+{"t": "rule", "tag": "Therefore, consequently, thus, as a result + kết quả", "x": "Mở đầu câu mới để nói kết quả của cả câu trước.", "ex": [["The company stopped training its staff. Consequently, customer complaints rose.", "Công ty ngừng đào tạo nhân viên. Hậu quả là số khiếu nại của khách tăng."], ["Batteries have become much cheaper. As a result, more families can afford electric cars.", "Pin đã rẻ hơn nhiều. Nhờ đó, nhiều gia đình có thể mua ô tô điện hơn."]]},
+{"t": "rule", "tag": "…, thus + V-ing: kết quả trong cùng một câu", "x": "Cách viết gọn, trang trọng, rất hợp IELTS Writing: dấu phẩy + <b>thus</b> + <b>V-ing</b> = nhờ đó / từ đó mà…", "ex": [["The new line links the two districts, thus reducing traffic in the centre.", "Tuyến mới nối hai quận, nhờ đó giảm xe cộ ở trung tâm."]]},
+{"t": "rule", "tag": "because of, due to, owing to, on account of + danh từ", "x": "Bốn cụm nghĩa như nhau: “vì, do”. <b>because of</b> dùng ở đâu cũng được. <b>due to, owing to, on account of</b> trang trọng hơn. Sau động từ <b>be</b> thì dùng <b>due to</b>.", "ex": [["The match was postponed on account of the bad weather.", "Trận đấu bị hoãn do thời tiết xấu."], ["The delay was due to a technical fault.", "Sự chậm trễ là do lỗi kỹ thuật. → sau was dùng due to"]]},
+{"t": "note", "k": "tip", "x": "Muốn đặt S + V sau due to, owing to, on account of thì chèn <b>the fact that</b>: <i>The shop is popular <b>owing to the fact that</b> it opens until midnight.</i> (Cửa hàng được ưa chuộng do mở tới nửa đêm.) Nhưng nếu dùng được <b>because</b> thì because gọn hơn: <i>The shop is popular <b>because</b> it opens until midnight.</i>"},
+{"t": "note", "k": "tip", "x": "<b>Nguyên nhân</b> là <i>cause</i> (cái gây ra: khói gây bệnh), <b>lý do</b> là <i>reason</i> (điều giải thích vì sao ai đó làm gì). Từ nối ở trên dùng được cho cả hai."},
+
+{"t": "h3", "x": "2.4. Nhấn mạnh sự tương phản"},
+{"t": "tbl", "head": ["Từ nối", "Loại", "Nghĩa", "Dùng khi"], "rows": [
+["but, yet", "liên từ", "nhưng, vậy mà", "nối hai mệnh đề trái ý; yet mang vẻ bất ngờ"],
+["although, though", "liên từ", "mặc dù", "+ S + V; though thân mật hơn"],
+["however", "trạng từ", "tuy nhiên", "dùng rộng nhất, giữa hai câu"],
+["nevertheless", "trạng từ", "dù vậy, tuy thế vẫn", "điều đó đúng, nhưng kết quả vẫn ngược lại"],
+["in contrast", "trạng ngữ", "ngược lại, trái với đó", "so sánh hai đối tượng khác nhau"],
+["on the other hand", "trạng ngữ", "mặt khác", "nêu mặt kia của cùng một vấn đề"],
+["on the contrary", "trạng ngữ", "trái lại, không hề", "bác bỏ câu vừa nói"],
+["despite, in spite of", "giới từ", "bất chấp, mặc dù", "+ N / V-ing"]]},
+{"t": "ex", "en": "Online courses are flexible, but they require strong self-discipline.", "vi": "Các khóa học trực tuyến linh hoạt nhưng đòi hỏi tính tự giác cao. → but đứng giữa hai ý trái nhau"},
+{"t": "ex", "en": "Although online courses are flexible, they require strong self-discipline.", "vi": "Mặc dù các khóa học trực tuyến linh hoạt, chúng đòi hỏi tính tự giác cao. → although đứng đầu, có dấu phẩy ở giữa"},
+{"t": "ex", "en": "The team trained in spite of the freezing rain.", "vi": "Đội vẫn tập luyện bất chấp mưa lạnh buốt. → in spite of đứng giữa câu"},
+{"t": "ex", "en": "She passed the test despite the fact that she had missed several lessons.", "vi": "Cô ấy thi đỗ mặc dù đã nghỉ vài buổi học. → despite the fact that + S + V"},
+{"t": "h3", "x": "Phân biệt bốn trạng ngữ dễ nhầm"},
+{"t": "tbl", "head": ["Từ nối", "Ví dụ", "Vì sao dùng từ này"], "rows": [
+["nevertheless", "The climb was dangerous. Nevertheless, they reached the top. (Chuyến leo nguy hiểm. Dù vậy, họ vẫn lên tới đỉnh.)", "nguy hiểm là thật, nhưng vẫn thành công"],
+["in contrast", "Men spent 10 hours a week on sport. In contrast, women spent only four. (Nam giới dành 10 giờ mỗi tuần cho thể thao. Ngược lại, nữ giới chỉ dành bốn giờ.)", "so sánh hai nhóm, rất hay dùng ở Task 1"],
+["on the other hand", "City life is exciting. On the other hand, it can be lonely. (Cuộc sống thành phố thú vị. Mặt khác, nó có thể cô đơn.)", "hai mặt của cùng một việc"],
+["on the contrary", "The film was not boring. On the contrary, I loved every minute. (Bộ phim không chán. Trái lại, tôi thích từng phút một.)", "bác bỏ hẳn ý boring"]]},
+{"t": "note", "k": "warn", "x": "<b>Alternatively</b> hay bị xếp chung nhóm tương phản, nhưng nghĩa của nó là <b>“hoặc là, một lựa chọn khác là”</b>: <i>You can take the train. <b>Alternatively</b>, you can fly.</i> (Bạn có thể đi tàu. Hoặc bạn có thể đi máy bay.)"},
+
+{"t": "h3", "x": "2.5. Nói lại cho rõ và đưa ra ví dụ"},
+{"t": "tbl", "head": ["Từ nối", "Nghĩa", "Dùng để"], "rows": [
+["for example, for instance", "ví dụ", "đưa ra một trường hợp cụ thể"],
+["such as + danh từ", "như là", "liệt kê ví dụ ngay trong câu"],
+["in other words", "nói cách khác", "nói lại cùng ý bằng lời dễ hiểu hơn"],
+["that is to say", "nghĩa là", "giải thích chính xác ý vừa nói"],
+["that is (i.e.)", "tức là", "giải thích ngắn, i.e. hay nằm trong ngoặc"]]},
+{"t": "ex", "en": "Small changes can save a lot of water. For example, a shorter shower uses about 40 litres less.", "vi": "Những thay đổi nhỏ có thể tiết kiệm nhiều nước. Ví dụ, tắm nhanh hơn dùng ít đi khoảng 40 lít. → ví dụ cụ thể"},
+{"t": "ex", "en": "The service is non-profit. In other words, nobody makes money from it.", "vi": "Dịch vụ này phi lợi nhuận. Nói cách khác, không ai kiếm tiền từ nó. → nói lại cho dễ hiểu"},
+{"t": "note", "k": "warn", "x": "<b>i.e.</b> = tức là (nói lại đúng ý đó). <b>e.g.</b> = ví dụ (chỉ nêu vài trường hợp). <i>minors, <b>i.e.</b> people under 18</i> (trẻ vị thành niên, tức là người dưới 18 tuổi). <i>pets, <b>e.g.</b> cats and rabbits</i> (thú cưng, ví dụ mèo và thỏ). Một lỗi nữa: sau <b>such as</b> là danh từ, không phải cả câu."},
+
+{"t": "h", "x": "3. Văn nói và văn viết"},
+{"t": "p", "x": "Cùng một ý nhưng khi nói và khi viết chọn từ nối khác nhau. Dùng moreover, hence khi trò chuyện thì nghe cứng. Dùng so, anyway ở đầu câu trong bài luận thì quá suồng sã."},
+{"t": "tbl", "head": ["Ý muốn nói", "Khi nói", "Khi viết trang trọng"], "rows": [
+["vì vậy", "so", "therefore, thus, hence, consequently"],
+["thêm nữa", "and, also, plus", "furthermore, moreover, in addition"],
+["nhưng", "but, though (cuối câu)", "however, nevertheless"],
+["rồi, sau đó", "then", "firstly, secondly, finally"],
+["dù sao thì", "anyway", "không dùng trong bài luận"]]},
+{"t": "ex", "en": "The bus was late, so I walked. Anyway, how was your day?", "vi": "Xe buýt đến muộn nên tớ đi bộ. Mà thôi, hôm nay của cậu thế nào? → văn nói"},
+{"t": "ex", "en": "Public transport in the area is unreliable. Consequently, most residents depend on private cars.", "vi": "Giao thông công cộng trong khu vực không ổn định. Do đó, phần lớn cư dân phụ thuộc vào ô tô riêng. → văn viết"},
+{"t": "note", "k": "tip", "x": "<b>so</b> nối hai mệnh đề ở <b>giữa câu</b> thì vẫn dùng được trong bài viết. Chỉ nên tránh <b>So</b> đứng <b>đầu câu</b>. But, And đầu câu cũng vậy: thay bằng However, In addition."},
+
+{"t": "h", "x": "4. Xem từ nối trong một đoạn văn"},
+{"t": "ex", "en": "Many towns are closing their small libraries because of rising costs. However, this decision may be a mistake. Firstly, libraries offer a quiet place to study. For example, students who share a bedroom often have nowhere else to work. Secondly, although most books are now available online, many older people do not own a computer. As a result, they lose their only source of free information, thus becoming more isolated.", "vi": "Nhiều thị trấn đang đóng cửa các thư viện nhỏ vì chi phí tăng. Tuy nhiên, quyết định này có thể là sai lầm. Thứ nhất, thư viện là nơi yên tĩnh để học. Ví dụ, học sinh phải ở chung phòng ngủ thường không có chỗ nào khác để học. Thứ hai, mặc dù phần lớn sách nay có trên mạng, nhiều người lớn tuổi không có máy tính. Kết quả là họ mất nguồn thông tin miễn phí duy nhất, từ đó càng bị cô lập hơn."},
+{"t": "tbl", "head": ["Từ nối trong đoạn", "Loại", "Việc nó làm"], "rows": [
+["because of + rising costs", "giới từ", "nêu nguyên nhân, sau nó là cụm danh từ"],
+["However,", "trạng từ", "báo ý trái với câu trước"],
+["Firstly, … Secondly,", "trạng từ", "đánh số hai luận điểm"],
+["For example,", "trạng ngữ", "đưa trường hợp cụ thể cho câu ngay trước"],
+["although + S + V", "liên từ", "nhượng bộ một ý rồi nêu ý chính"],
+["As a result,", "trạng ngữ", "nêu kết quả của câu trước"],
+["thus becoming", "trạng từ + V-ing", "nêu tiếp kết quả trong cùng câu"]]},
+{"t": "note", "k": "tip", "x": "Để ý: không phải câu nào cũng có từ nối ở đầu. Trước khi viết từ nối, tự hỏi: <b>hai ý này thật sự liên quan thế nào?</b> Nếu người đọc tự hiểu được thì không cần thêm."},
+
+{"t": "h", "x": "5. Bảng tổng kết"},
+{"t": "tbl", "head": ["Ý", "Liên từ (+ S + V)", "Trạng từ (câu mới)", "Giới từ (+ N / V-ing)"], "rows": [
+["Bổ sung", "and", "also, besides, furthermore, moreover, in addition, similarly, likewise", "besides, in addition to, as well as"],
+["Trình tự", "", "first, next, then, after that; firstly, secondly, finally", ""],
+["Nguyên nhân", "because", "", "because of, due to, owing to, on account of"],
+["Kết quả", "so", "therefore, consequently, thus, as a result", ""],
+["Tương phản", "but, yet, although, though", "however, nevertheless, in contrast, on the other hand, on the contrary", "despite, in spite of"],
+["Ví dụ, nói lại", "", "for example, for instance, in other words, that is to say, that is (i.e.)", "such as"]]}
+],
+"sets": []}]}
