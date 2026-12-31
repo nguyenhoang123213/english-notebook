@@ -487,4 +487,81 @@ d|3|他家离学校很远。|0|Nhà bạn ấy cách trường rất xa.|Trong b
 d|1|七点半的时候，教室还没开门。|1|Lúc 7 rưỡi, lớp học vẫn chưa mở cửa.|Trong bài: 门还没开 (cửa vẫn chưa mở).
 d|6|他七点半进教室去了。|0|7 rưỡi bạn ấy đã vào lớp.|Trong bài: 我不能进去 (tôi không vào được).
 d|7|老师说他应该八点来。|1|Thầy giáo nói bạn ấy nên đến lúc 8 giờ.|Trong bài: 你应该八点来.
+# hsk2-b9
+vt|1|好吗|我们_明天_一起_吃饭，_？|4|Mai chúng ta cùng ăn cơm nhé, được không?|好吗 đứng ở cuối câu, sau dấu phẩy.
+vt|2|再|你_明天_给我_打电话_吧。|2|Mai bạn hẵng gọi điện cho tôi nhé.|再 đứng sau thời gian 明天 và trước 给我打电话.
+vt|3|让|王老师_我_给大卫_打_电话。|1|Thầy Vương bảo tôi gọi điện cho David.|S + 让 + người + động từ: 让 đứng ngay trước 我.
+vt|4|一|你_看_看_这件_衣服。|2|Bạn xem thử bộ đồ này đi.|Mẫu A一A: 一 nằm giữa hai chữ 看.
+vt|5|运动运动|我们_周末_一起_出去_吧。|4|Cuối tuần chúng ta cùng ra ngoài vận động một chút đi.|出去 + động từ lặp lại + 吧.
+vt|6|的|这件_白_有点儿_长_。|2|Cái màu trắng này hơi dài.|Tính từ + 的 = cái …. 的 đứng ngay sau 白.
+vt|7|不|房间_的_门_打_开了。|4|Cửa phòng mở không được nữa rồi.|不 nằm giữa 打 và 开: 打不开.
+vt|8|看起来|这个_菜_很_好吃_。|2|Món này trông rất ngon.|看起来 đứng trước 很 + tính từ.
+su|1|好吗我们一起去吃饭？|我们一起去吃饭，好吗？|我们好吗一起去吃饭？~好吗 không chen vào giữa câu.|我们一起好吗去吃饭？~好吗 không chen vào giữa câu.|Chúng ta cùng đi ăn cơm nhé, được không?|好吗 luôn đứng ở cuối.
+su|2|你再明天来吧。|你明天再来吧。|你明天来再吧。~再 phải đứng trước động từ 来.|再你明天来吧。~再 không đứng đầu câu.|Mai bạn hẵng đến nhé.|Thời gian + 再 + động từ.
+su|3|妈妈让给我早点儿回家。|妈妈让我早点儿回家。|妈妈我让早点儿回家。~我 phải đứng sau 让.|妈妈让早点儿我回家。~Người phải đứng ngay sau 让.|Mẹ bảo tôi về nhà sớm một chút.|Sau 让 là người, không thêm 给.
+su|4|我在看看书呢。|我在看书呢。|我在看一看书呢。~Đang làm thì không lặp động từ.|我看看在书呢。~在 phải đứng trước động từ.|Tôi đang đọc sách.|Có 在 (đang) thì không dùng động từ lặp lại.
+su|5|我们学学习习吧。|我们学习学习吧。|我们学习一学习吧。~Không chen 一 vào động từ hai chữ.|我们学一学习习吧。~Phải giữ nguyên cả từ 学习.|Chúng ta học một chút đi.|Động từ hai chữ lặp theo mẫu ABAB.
+su|6|我要那个黑。|我要那个黑的。|我要那个的黑。~的 phải đứng sau 黑.|我要黑那个。~那个 phải đứng trước.|Tôi lấy cái màu đen kia.|Đã bỏ danh từ thì phải giữ 的.
+su|7|这个箱子打开不了。|这个箱子打不开了。|这个箱子不打开得。~得 không đứng cuối như vậy.|这个箱子开不打了。~打 phải đứng trước, 开 đứng sau.|Cái va li này mở không được nữa.|Chen 不 vào giữa: 打 + 不 + 开.
+su|8|这个菜不看起来好吃。|这个菜看起来不好吃。|这个菜看不起来好吃。~不 không chen vào giữa 看起来.|这个菜好吃看起来不。~看起来 phải đứng trước tính từ.|Món này trông không ngon.|不 đứng trước tính từ, sau 看起来.
+do|1|Đổi thành câu hỏi ý kiến|我们去看电影吧。|我们去看电影，好吗？|我们去好吗看电影？~好吗 phải đứng cuối câu.|我们去看电影怎么？~怎么 không đứng cuối để hỏi ý kiến.|Chúng ta đi xem phim nhé, được không?|Bỏ 吧, thêm ，好吗？ vào cuối câu.
+do|2|Thêm ý “mai hẵng làm”|我们今天去超市。|我们明天再去超市。|我们再明天去超市。~再 phải đứng sau 明天.|我们明天又去超市。~又 dùng cho việc đã lặp lại.|Mai chúng ta hẵng đi siêu thị.|明天 + 再 + động từ = mai hẵng làm.
+do|3|Thêm ý “mẹ bảo”|我去买水果。|妈妈让我去买水果。|妈妈让去我买水果。~我 phải đứng ngay sau 让.|我让妈妈去买水果。~Nghĩa đảo ngược: tôi bảo mẹ đi mua.|Mẹ bảo tôi đi mua hoa quả.|Người bảo + 让 + người làm + việc.
+do|4|Nói nhẹ nhàng: “xem một chút”|你看这本书。|你看看这本书。|你看这本书看。~Hai chữ 看 phải đứng liền nhau.|你看看一下这本书。~Đã lặp thì không thêm 一下.|Bạn xem quyển sách này một chút đi.|看 → 看看, tân ngữ đứng sau.
+do|5|Nói nhẹ nhàng: “chuẩn bị một chút”|我要准备行李。|我要准备准备行李。|我要准准备备行李。~Phải lặp cả từ, không lặp từng chữ.|我要准备一准备行李。~Không chen 一 vào động từ hai chữ.|Tôi phải chuẩn bị hành lý một chút.|准备 → 准备准备.
+do|6|Bỏ từ “quần áo” mà vẫn rõ nghĩa|我喜欢红的衣服。|我喜欢红的。|我喜欢红。~Thiếu 的, chưa rõ là cái gì.|我喜欢的红。~的 phải đứng sau 红.|Tôi thích cái màu đỏ.|Bỏ danh từ, giữ lại tính từ + 的.
+do|7|Đổi thành “mở không được”|我打开门了。|我打不开门。|我不打开门。~Nghĩa là tôi không mở cửa (vì không muốn).|我打开不门。~不 phải nằm giữa 打 và 开.|Tôi mở cửa không được.|打开 → 打不开: muốn mở mà không được.
+do|8|Thêm ý “trông có vẻ”|她很高兴。|她看起来很高兴。|看她起来很高兴。~看起来 là một cụm, không tách ra.|她很看起来高兴。~很 phải đứng sau 看起来.|Cô ấy trông rất vui.|S + 看起来 + 很 + tính từ.
+di|1|你 等等 我 好吗|什么 再|Bạn đợi mình một chút nhé?|Câu nhờ + 好吗 ở cuối.
+di|2|我 明天 再 告诉 你|又 在|Mai tôi hẵng nói cho bạn.|Thời gian + 再 + động từ + người.|明天我再告诉你
+di|3|我 陪 你 去 医院|让给 洗|Tôi đi bệnh viện cùng bạn.|陪 + người + 去 + nơi.
+di|4|让 我 想一想|一下 在|Để tôi nghĩ một chút.|让我 + động từ lặp lại.
+di|5|我们 休息 休息 吧|一 的|Chúng ta nghỉ một chút đi.|休息 → 休息休息.
+di|6|这件 白的 有点儿 长|白 吗|Cái màu trắng này hơi dài.|这件 + màu + 的 + 有点儿 + tính từ.
+di|7|我 房间的 门 打不开 了|不打开 再|Cửa phòng tôi mở không được nữa rồi.|打不开 + 了: giờ không mở được nữa.
+di|8|你 今天 看起来 很 累|看见 看看|Hôm nay trông bạn rất mệt.|看起来 + 很 + tính từ.|今天你看起来很累
+no|1|外面下雨了，|你等等我，好吗？|你好吗等等我？~好吗 phải ở cuối câu.|天气真好。~Đang mưa thì không nói trời đẹp.|Ngoài trời mưa rồi, bạn đợi mình một chút nhé?|Câu nhờ lịch sự kết bằng 好吗.
+no|2|今天太晚了，|我们明天再去吧。|我们明天又去吧。~Việc chưa xảy ra thì dùng 再.|我们再昨天去吧。~昨天 đã qua, và 再 phải đứng sau thời gian.|Hôm nay muộn quá rồi, mai chúng ta hẵng đi nhé.|Dời việc sang lúc sau → thời gian + 再.
+no|3|服务员，灯坏了，|请叫人来看看。|请人叫来看看。~Người phải đứng sau 叫.|请叫来人看看我。~Sai trật tự và sai ý.|Em ơi, đèn hỏng rồi, làm ơn gọi người đến xem.|叫 + 人 + 来 + động từ.
+no|4|这个菜很好吃，|你尝尝吧。|你尝一下尝吧。~Hai chữ 尝 phải liền nhau hoặc dùng 尝一下.|你在尝尝吧。~Có 在 thì không lặp động từ.|Món này ngon lắm, bạn nếm thử đi.|尝 → 尝尝 = nếm thử một chút.
+no|5|明天有考试，|我要学习学习。|我要学学习习。~Phải lặp cả từ 学习.|我要去玩儿玩儿。~Trái lẽ: mai thi mà lại đi chơi.|Mai có bài thi, tôi phải học một chút.|Động từ hai chữ lặp ABAB.
+no|6|这个黑手提包太贵了，|我要那个白的。|我要那个白。~Thiếu 的.|我要那个贵的。~Đang chê đắt thì không chọn cái đắt.|Cái túi xách đen này đắt quá, tôi lấy cái trắng kia.|那个 + 白的 = cái màu trắng kia.
+no|7|他说得太快，|我听不懂。|我不听懂。~不 phải nằm giữa 听 và 懂.|我听得懂。~Nghe hiểu được thì trái với ý nói quá nhanh.|Anh ấy nói nhanh quá, tôi nghe không hiểu.|V + 不 + kết quả = làm không được.
+no|8|你看起来很累，|早点儿睡觉吧。|去跑步吧。~Đang mệt mà bảo đi chạy thì trái lẽ.|你很看起来。~Câu này thiếu tính từ, vô nghĩa.|Trông bạn rất mệt, ngủ sớm đi.|看起来 nêu nhận xét, vế sau là lời khuyên hợp lẽ.
+da|1|我们周末去游泳，好吗？|好啊，几点去？|好吗，几点去？~Trả lời đồng ý thì nói 好, không hỏi lại 好吗.|我去年游泳了。~Người ta rủ cuối tuần này, không hỏi năm ngoái.|Cuối tuần mình đi bơi nhé? / Được, mấy giờ đi?|Đồng ý với 好吗 → 好啊, 好的, 可以.
+da|2|你什么时候告诉我？|我想想再告诉你。|我想想又告诉你。~Việc chưa xảy ra thì dùng 再.|我告诉你再想想。~Sai trật tự: nghĩ trước, nói sau.|Khi nào bạn nói cho tôi? / Để tôi nghĩ rồi nói cho bạn.|Việc trước + 再 + việc sau.
+da|3|你怎么不喝咖啡？|医生不让我喝。|医生让我喝。~Bác sĩ bảo uống thì không giải thích được vì sao không uống.|医生我不让喝。~我 phải đứng sau 让.|Sao bạn không uống cà phê? / Bác sĩ không cho tôi uống.|不让 + người + động từ = không cho ai làm gì.
+da|4|这件衣服怎么样？|很漂亮，我可以穿穿吗？|很漂亮，我可以穿一下穿吗？~Hai chữ 穿 phải liền nhau.|很漂亮，我在穿穿。~Đang làm thì không lặp động từ.|Cái áo này thế nào? / Rất đẹp, tôi mặc thử được không?|穿穿 = mặc thử một chút.
+da|5|你在家做什么？|我想休息休息。|我想休休息息。~Phải lặp cả từ 休息.|我想休息一休息。~Không chen 一 vào động từ hai chữ.|Bạn làm gì ở nhà? / Tôi muốn nghỉ một chút.|休息 → 休息休息.
+da|6|你要哪条裙子？|我要红的。|我要红。~Thiếu 的.|我要的红。~的 phải đứng sau 红.|Bạn lấy cái váy nào? / Tôi lấy cái màu đỏ.|Đã biết là nói về váy thì bỏ danh từ, giữ 的.
+da|7|你怎么不进去？|门打不开了。|我不打开门。~Nghe như bạn cố tình không mở.|门打得开。~Mở được thì đã vào rồi.|Sao bạn không vào? / Cửa mở không được nữa.|Muốn mở mà không được → 打不开.
+da|8|大卫怎么了？|他看起来不舒服。|他不看起来舒服。~不 phải đứng trước tính từ.|他看看舒服。~看看 là xem một chút, không phải nhận xét.|David sao thế? / Trông cậu ấy không khỏe.|看起来 + 不 + tính từ.
+ng|1|你陪我去买手套，好吗？|Bạn đi mua găng tay cùng mình nhé?|Bạn mua găng tay cho mình nhé?|Bạn đã mua găng tay chưa?|陪我去 = đi cùng tôi, 好吗 = được không.
+ng|2|我们吃完饭再去吧。|Chúng ta ăn cơm xong hẵng đi.|Chúng ta đi rồi hẵng ăn cơm.|Chúng ta lại ăn cơm nữa đi.|Việc trước (吃完饭) + 再 + việc sau (去).
+ng|3|姐姐让我洗衣服。|Chị bảo tôi giặt quần áo.|Tôi bảo chị giặt quần áo.|Chị giặt quần áo cho tôi.|Người đứng trước 让 là người bảo, người đứng sau 让 là người làm.
+ng|4|你听听这是谁的声音。|Bạn nghe thử xem đây là giọng của ai.|Bạn đang nghe nhạc của ai?|Bạn nói thử xem đây là ai.|听听 = nghe thử một chút.
+ng|5|我们出去运动运动吧。|Chúng ta ra ngoài vận động một chút đi.|Chúng ta vừa vận động về.|Chúng ta đi ký gửi hành lý đi.|运动运动 = vận động một chút. 托运 mới là ký gửi.
+ng|6|我要那个大的，不要小的。|Tôi lấy cái to kia, không lấy cái nhỏ.|Tôi lấy cái nhỏ kia, không lấy cái to.|Tôi lấy cả cái to và cái nhỏ.|大的 = cái to, 小的 = cái nhỏ. 要 = lấy, 不要 = không lấy.
+ng|7|我的手机打不开了。|Điện thoại của tôi mở không lên nữa.|Tôi không muốn mở điện thoại.|Tôi mở được điện thoại rồi.|打不开 = mở không được.
+ng|8|这个房间看起来很干净。|Căn phòng này trông rất sạch.|Tôi đang nhìn căn phòng sạch.|Căn phòng này không sạch lắm.|看起来 + 很 + tính từ = trông rất ….
+P
+p|8|小红今天穿了一条白裙子，{看起来/看看/看见}很漂亮。|Hôm nay Tiểu Hồng mặc một chiếc váy trắng, trông rất đẹp.|Trước 很漂亮 là lời nhận xét → 看起来.
+p|1|她问小月：“你陪我去买鞋，{好吗/怎么/什么}？”|Cô ấy hỏi Tiểu Nguyệt: “Bạn đi mua giày cùng mình, được không?”|Rủ rê lịch sự → 好吗 ở cuối câu.
+p|2|小月说：“现在下雨呢，雨停了{再/又/还}去吧。”|Tiểu Nguyệt nói: “Bây giờ đang mưa, mưa tạnh hẵng đi.”|Việc trước (雨停了) + 再 + việc sau.
+p|4|在商店里，小红说：“让我{看看/在看/看看一下}这几双鞋。”|Trong cửa hàng, Tiểu Hồng nói: “Để tôi xem mấy đôi giày này.”|让我 + động từ lặp lại. Đã lặp thì không thêm 一下.
+p|6|服务员说：“这双黑{的/了/吗}是今天新来的。”|Nhân viên nói: “Đôi màu đen này là hàng mới về hôm nay.”|Màu + 的 = cái / đôi màu ….
+p|3|小红说：“我想想。妈妈不{让/找/等}我买太贵的鞋。”|Tiểu Hồng nói: “Để tôi nghĩ đã. Mẹ không cho tôi mua giày đắt quá.”|不让 + người + động từ = không cho ai làm gì.
+p|7|她想买，但是她的手提包{打不开/不打开/打开不}了。|Cô ấy muốn mua nhưng túi xách của cô ấy mở không được nữa.|Muốn mở mà không được → 打不开.
+p|5|小月说：“你别买了，我们去喝咖啡，{休息休息/休休息息/休息一休息}吧。”|Tiểu Nguyệt nói: “Bạn đừng mua nữa, chúng ta đi uống cà phê, nghỉ một chút đi.”|Động từ hai chữ lặp ABAB.
+D|星期六下午，小王想请小李去看电影。小李说：“我妈妈病了，我要陪她去医院，明天再看吧。”小王说：“你去吧，我等你电话。”晚上小李给他打电话：“妈妈好多了，明天下午看电影，好吗？”|Chiều thứ Bảy, Tiểu Vương muốn mời Tiểu Lý đi xem phim. Tiểu Lý nói: “Mẹ mình ốm rồi, mình phải đưa mẹ đi bệnh viện, mai hẵng xem nhé.” Tiểu Vương nói: “Bạn đi đi, mình đợi điện thoại của bạn.” Buổi tối Tiểu Lý gọi điện cho cậu ấy: “Mẹ mình đỡ nhiều rồi, chiều mai xem phim nhé?”
+d|3|小李请小王去看电影。|0|Tiểu Lý mời Tiểu Vương đi xem phim.|Trong bài: 小王想请小李 (Tiểu Vương muốn mời Tiểu Lý), ngược lại.
+d|2|他们星期六没去看电影。|1|Thứ Bảy họ không đi xem phim.|Trong bài: 明天再看吧 (mai hẵng xem).
+d|1|小李想星期天下午看电影。|1|Tiểu Lý muốn xem phim vào chiều Chủ nhật.|Hôm nay là thứ Bảy, 明天下午看电影，好吗 → chiều Chủ nhật.
+D|我在商店看到两件衣服。白的很漂亮，但是有点儿长。黑的不长，看起来也很好，但是太贵了。服务员说：“您穿穿看看吧。”我说：“谢谢，让我再想想。”|Tôi nhìn thấy hai bộ quần áo ở cửa hàng. Cái trắng rất đẹp nhưng hơi dài. Cái đen không dài, trông cũng rất được nhưng đắt quá. Nhân viên nói: “Chị mặc thử xem đi.” Tôi nói: “Cảm ơn, để tôi nghĩ thêm đã.”
+d|6|白的有点儿长。|1|Cái màu trắng hơi dài.|Trong bài: 白的很漂亮，但是有点儿长.
+d|8|黑的看起来不好。|0|Cái màu đen trông không đẹp.|Trong bài: 看起来也很好 (trông cũng rất được).
+d|4|服务员让“我”穿穿那两件衣服。|1|Nhân viên bảo “tôi” mặc thử hai bộ đồ đó.|Trong bài: 您穿穿看看吧 (chị mặc thử xem đi).
+D|早上八点，我要去机场，但是我的行李箱打不开了。爸爸看了看，说：“别怕，让我想想。”五分钟以后，他打开了。爸爸说：“你休息休息，我开车送你去。”到了机场，我托运了行李，跟爸爸说再见。|8 giờ sáng, tôi phải ra sân bay nhưng va li của tôi mở không được. Bố xem một chút rồi nói: “Đừng sợ, để bố nghĩ xem.” Năm phút sau bố mở được. Bố nói: “Con nghỉ một chút đi, bố lái xe đưa con đi.” Đến sân bay, tôi ký gửi hành lý, tạm biệt bố.
+d|7|爸爸也打不开行李箱。|0|Bố cũng không mở được va li.|Trong bài: 五分钟以后，他打开了 (năm phút sau bố mở được).
+d|5|爸爸让“我”休息休息。|1|Bố bảo “tôi” nghỉ một chút.|Trong bài: 你休息休息，我开车送你去.
 `);

@@ -1,0 +1,237 @@
+{"format": "len-trinh-pack", "version": 1, "lessons": [{"id": "hsk2-b9", "course": "HSK 2", "no": 9, "title": "让我想想再告诉你", "viTitle": "Để tôi nghĩ một chút rồi nói cho bạn biết",
+"vocab": [
+{"h": "再", "p": "zài", "m": "Lại, thêm lần nữa; rồi hẵng", "pos": "phó từ", "core": 1, "grp": 1, "note": "Đứng ngay trước động từ · 再看看 = xem thêm lần nữa · 明天再去 = mai hẵng đi · Cùng âm với 在 (ở) nhưng khác chữ", "ex": {"h": "今天太晚了，我们明天再去吧。", "p": "Jīntiān tài wǎn le, wǒmen míngtiān zài qù ba.", "vi": "Hôm nay muộn quá rồi, mai chúng ta hẵng đi nhé."}, "xs": [{"h": "我没听懂，请再说一次。", "p": "Wǒ méi tīngdǒng, qǐng zài shuō yí cì.", "vi": "Tôi nghe không hiểu, xin nói lại một lần nữa."}]},
+{"h": "让", "p": "ràng", "m": "Để, hãy để; bảo, khiến", "pos": "động từ", "core": 1, "grp": 1, "note": "Mẫu: 让 + người + động từ · 让我想想 = để tôi nghĩ một chút · 妈妈让我…… = mẹ bảo tôi …", "ex": {"h": "妈妈让我早点儿回家。", "p": "Māma ràng wǒ zǎo diǎnr huí jiā.", "vi": "Mẹ bảo tôi về nhà sớm một chút."}, "xs": [{"h": "让我看看你的手机，好吗？", "p": "Ràng wǒ kànkan nǐ de shǒujī, hǎo ma?", "vi": "Cho tôi xem điện thoại của bạn một chút được không?"}]},
+{"h": "告诉", "p": "gàosu", "m": "Nói cho, báo cho (ai biết)", "pos": "động từ", "core": 1, "grp": 1, "note": "Mẫu: 告诉 + người + điều muốn nói · Người đứng ngay sau 告诉, không cần 给 hay 对 · Đã gặp ở buổi 7", "ex": {"h": "你告诉我，他住在哪儿？", "p": "Nǐ gàosu wǒ, tā zhù zài nǎr?", "vi": "Bạn nói cho tôi biết, anh ấy sống ở đâu?"}, "xs": [{"h": "服务员告诉我们，今天有很多好吃的菜。", "p": "Fúwùyuán gàosu wǒmen, jīntiān yǒu hěn duō hǎochī de cài.", "vi": "Nhân viên phục vụ báo cho chúng tôi hôm nay có rất nhiều món ngon."}]},
+{"h": "找", "p": "zhǎo", "m": "Tìm, tìm kiếm", "pos": "động từ", "core": 1, "grp": 1, "note": "找 + người / đồ vật · 找时间 = tìm lúc rảnh, thu xếp thời gian", "ex": {"h": "我在找我的钱包。", "p": "Wǒ zài zhǎo wǒ de qiánbāo.", "vi": "Tôi đang tìm ví tiền của tôi."}, "xs": [{"h": "我想找时间去看看他。", "p": "Wǒ xiǎng zhǎo shíjiān qù kànkan tā.", "vi": "Tôi muốn thu xếp thời gian đi thăm anh ấy."}]},
+{"h": "事情", "p": "shìqing", "m": "Chuyện, công việc", "pos": "danh từ", "core": 1, "grp": 1, "note": "Lượng từ: 件 (一件事情) · Nói ngắn là 事: 有事 = có việc", "ex": {"h": "你找我有什么事情吗？", "p": "Nǐ zhǎo wǒ yǒu shénme shìqing ma?", "vi": "Bạn tìm tôi có chuyện gì không?"}, "xs": [{"h": "我今天有很多事情要做。", "p": "Wǒ jīntiān yǒu hěn duō shìqing yào zuò.", "vi": "Hôm nay tôi có rất nhiều việc phải làm."}]},
+{"h": "等", "p": "děng", "m": "Đợi, chờ", "pos": "động từ", "core": 1, "grp": 1, "note": "等 + người / việc · 等等我 = đợi tôi một chút · 等雨停 = đợi mưa tạnh", "ex": {"h": "他在学校门口等我。", "p": "Tā zài xuéxiào ménkǒu děng wǒ.", "vi": "Anh ấy đợi tôi ở cổng trường."}, "xs": [{"h": "下雨了，我们在商店里等雨停。", "p": "Xiàyǔ le, wǒmen zài shāngdiàn lǐ děng yǔ tíng.", "vi": "Trời mưa rồi, chúng tôi đợi mưa tạnh trong cửa hàng."}]},
+{"h": "服务员", "p": "fúwùyuán", "m": "Nhân viên phục vụ", "pos": "danh từ", "core": 1, "grp": 2, "note": "Dùng để gọi nhân viên ở quán ăn, khách sạn, cửa hàng · 服务 = phục vụ, 员 = người làm nghề", "ex": {"h": "请叫服务员来一下。", "p": "Qǐng jiào fúwùyuán lái yíxià.", "vi": "Làm ơn gọi nhân viên phục vụ đến một chút."}, "xs": [{"h": "这个饭馆的服务员都很好。", "p": "Zhège fànguǎn de fúwùyuán dōu hěn hǎo.", "vi": "Nhân viên của quán ăn này đều rất tốt."}]},
+{"h": "打开", "p": "dǎkāi", "m": "Mở, mở ra", "pos": "động từ", "core": 1, "grp": 2, "note": "打开 + cửa / sách / máy tính · 打不开 = mở không được", "ex": {"h": "请打开书，我们开始上课。", "p": "Qǐng dǎkāi shū, wǒmen kāishǐ shàngkè.", "vi": "Mời các em mở sách ra, chúng ta bắt đầu học."}, "xs": [{"h": "我房间的门打不开了。", "p": "Wǒ fángjiān de mén dǎ bu kāi le.", "vi": "Cửa phòng tôi mở không được nữa rồi."}]},
+{"h": "白", "p": "bái", "m": "Trắng", "pos": "tính từ", "core": 1, "grp": 2, "note": "白 + danh từ: 白衣服 · 白色 = màu trắng · 白的 = cái màu trắng · Trái nghĩa: 黑", "ex": {"h": "虽然这件白衣服很漂亮，但是不容易洗。", "p": "Suīrán zhè jiàn bái yīfu hěn piàoliang, dànshì bù róngyì xǐ.", "vi": "Tuy bộ đồ trắng này rất đẹp nhưng không dễ giặt."}, "xs": [{"h": "我喜欢白色的衣服。", "p": "Wǒ xǐhuan báisè de yīfu.", "vi": "Tôi thích quần áo màu trắng."}]},
+{"h": "黑", "p": "hēi", "m": "Đen; tối (trời)", "pos": "tính từ", "core": 1, "grp": 2, "note": "黑 + danh từ: 黑衣服 · 天黑了 = trời tối rồi · Trái nghĩa: 白", "ex": {"h": "天黑了，我们回家吧。", "p": "Tiān hēi le, wǒmen huí jiā ba.", "vi": "Trời tối rồi, chúng ta về nhà thôi."}, "xs": [{"h": "他穿了一件黑衣服，看起来很帅。", "p": "Tā chuān le yí jiàn hēi yīfu, kàn qǐlai hěn shuài.", "vi": "Anh ấy mặc một chiếc áo đen, trông rất đẹp trai."}]},
+{"h": "贵", "p": "guì", "m": "Đắt", "pos": "tính từ", "core": 1, "grp": 2, "note": "Trái nghĩa: 便宜 (rẻ) · 有点儿贵 = hơi đắt · 太贵了！ = đắt quá!", "ex": {"h": "这条裙子太贵了，我不买。", "p": "Zhè tiáo qúnzi tài guì le, wǒ bù mǎi.", "vi": "Cái váy này đắt quá, tôi không mua."}, "xs": [{"h": "那件黑的有点儿贵。", "p": "Nà jiàn hēi de yǒudiǎnr guì.", "vi": "Cái màu đen kia hơi đắt."}]},
+{"h": "长", "p": "cháng", "m": "Dài", "pos": "tính từ", "core": 1, "grp": 2, "note": "Trái nghĩa: 短 (ngắn) · 有点儿长 = hơi dài · Chữ này còn đọc zhǎng = lớn lên", "ex": {"h": "这件白的有点儿长。", "p": "Zhè jiàn bái de yǒudiǎnr cháng.", "vi": "Cái màu trắng này hơi dài."}, "xs": [{"h": "她的头发很长，也很漂亮。", "p": "Tā de tóufa hěn cháng, yě hěn piàoliang.", "vi": "Tóc cô ấy rất dài, cũng rất đẹp."}]},
+{"h": "停", "p": "tíng", "m": "Dừng, ngừng", "pos": "động từ", "core": 1, "grp": 3, "note": "雨停了 = mưa tạnh rồi · 停车 = dừng xe, đỗ xe", "ex": {"h": "雨停了，我们走吧。", "p": "Yǔ tíng le, wǒmen zǒu ba.", "vi": "Mưa tạnh rồi, chúng ta đi thôi."}, "xs": [{"h": "公共汽车在学校门口停。", "p": "Gōnggòng qìchē zài xuéxiào ménkǒu tíng.", "vi": "Xe buýt dừng ở cổng trường."}]},
+{"h": "看起来", "p": "kàn qǐlai", "m": "Trông có vẻ, có vẻ như", "pos": "cụm động từ", "core": 1, "grp": 3, "note": "Mẫu: S + 看起来 + (很) + tính từ · Nói cảm nhận qua vẻ ngoài, chưa chắc đúng", "ex": {"h": "你看起来很累，早点儿休息吧。", "p": "Nǐ kàn qǐlai hěn lèi, zǎo diǎnr xiūxi ba.", "vi": "Trông bạn rất mệt, nghỉ sớm đi."}, "xs": [{"h": "这个菜看起来很好吃。", "p": "Zhège cài kàn qǐlai hěn hǎochī.", "vi": "Món này trông rất ngon."}]},
+{"h": "穿", "p": "chuān", "m": "Mặc (quần áo), đi (giày)", "pos": "động từ", "core": 1, "grp": 3, "note": "穿 dùng cho áo, quần, váy, giày · Mũ, găng tay, khăn quàng thì dùng 戴 dài, không dùng 穿", "ex": {"h": "天气冷的时候，他常常穿很多衣服。", "p": "Tiānqì lěng de shíhou, tā chángcháng chuān hěn duō yīfu.", "vi": "Lúc trời lạnh, anh ấy thường mặc rất nhiều quần áo."}, "xs": [{"h": "你今天穿的裙子真漂亮。", "p": "Nǐ jīntiān chuān de qúnzi zhēn piàoliang.", "vi": "Cái váy bạn mặc hôm nay đẹp thật."}]},
+{"h": "洗", "p": "xǐ", "m": "Giặt, rửa", "pos": "động từ", "core": 1, "grp": 3, "note": "洗衣服 = giặt quần áo · 洗手 = rửa tay · 洗澡 = tắm", "ex": {"h": "我周末在家洗衣服。", "p": "Wǒ zhōumò zài jiā xǐ yīfu.", "vi": "Cuối tuần tôi giặt quần áo ở nhà."}, "xs": [{"h": "吃饭以前要洗手。", "p": "Chī fàn yǐqián yào xǐ shǒu.", "vi": "Trước khi ăn cơm phải rửa tay."}]},
+{"h": "托运", "p": "tuōyùn", "m": "Ký gửi (hành lý)", "pos": "động từ", "core": 1, "grp": 3, "note": "托运行李 = ký gửi hành lý · Dùng ở sân bay, ga tàu", "ex": {"h": "您要托运行李吗？", "p": "Nín yào tuōyùn xíngli ma?", "vi": "Anh / chị có muốn ký gửi hành lý không?"}, "xs": [{"h": "这个箱子太大了，要托运。", "p": "Zhège xiāngzi tài dà le, yào tuōyùn.", "vi": "Cái va li này to quá, phải ký gửi."}]},
+{"h": "陪", "p": "péi", "m": "Đi cùng, ở bên (ai)", "pos": "động từ", "core": 1, "grp": 3, "note": "Mẫu: 陪 + người + động từ · 陪我去医院 = đi bệnh viện cùng tôi", "ex": {"h": "你陪我去买衣服，好吗？", "p": "Nǐ péi wǒ qù mǎi yīfu, hǎo ma?", "vi": "Bạn đi mua quần áo cùng mình nhé, được không?"}, "xs": [{"h": "周末我在家陪爸爸妈妈。", "p": "Zhōumò wǒ zài jiā péi bàba māma.", "vi": "Cuối tuần tôi ở nhà với bố mẹ."}]},
+{"h": "围巾", "p": "wéijīn", "m": "Khăn quàng cổ", "pos": "danh từ", "core": 0, "grp": 4, "note": "Lượng từ: 条 (一条围巾) · Quàng khăn = 戴围巾", "ex": {"h": "妈妈送给我一条红围巾。", "p": "Māma sòng gěi wǒ yì tiáo hóng wéijīn.", "vi": "Mẹ tặng tôi một chiếc khăn quàng cổ màu đỏ."}, "xs": []},
+{"h": "帽子", "p": "màozi", "m": "Mũ, nón", "pos": "danh từ", "core": 0, "grp": 4, "note": "Lượng từ: 个 hoặc 顶 dǐng · Đội mũ = 戴帽子", "ex": {"h": "这个黑帽子多少钱？", "p": "Zhège hēi màozi duōshao qián?", "vi": "Cái mũ đen này bao nhiêu tiền?"}, "xs": []},
+{"h": "牛仔裤", "p": "niúzǎikù", "m": "Quần bò, quần jean", "pos": "danh từ", "core": 0, "grp": 4, "note": "Lượng từ: 条 · Mặc quần bò = 穿牛仔裤", "ex": {"h": "他天天都穿牛仔裤。", "p": "Tā tiāntiān dōu chuān niúzǎikù.", "vi": "Ngày nào anh ấy cũng mặc quần bò."}, "xs": []},
+{"h": "裙子", "p": "qúnzi", "m": "Váy", "pos": "danh từ", "core": 0, "grp": 4, "note": "Lượng từ: 条 (一条裙子) · Mặc váy = 穿裙子", "ex": {"h": "这条白裙子很漂亮。", "p": "Zhè tiáo bái qúnzi hěn piàoliang.", "vi": "Cái váy trắng này rất đẹp."}, "xs": []},
+{"h": "高跟鞋", "p": "gāogēnxié", "m": "Giày cao gót", "pos": "danh từ", "core": 0, "grp": 4, "note": "高 cao + 跟 gót + 鞋 giày · Lượng từ: 双 shuāng (đôi)", "ex": {"h": "姐姐上班的时候穿高跟鞋。", "p": "Jiějie shàngbān de shíhou chuān gāogēnxié.", "vi": "Lúc đi làm chị tôi đi giày cao gót."}, "xs": []},
+{"h": "凉鞋", "p": "liángxié", "m": "Dép xăng đan", "pos": "danh từ", "core": 0, "grp": 4, "note": "凉 mát + 鞋 giày · Dép lê, dép tông là 拖鞋 tuōxié", "ex": {"h": "天气热的时候，我喜欢穿凉鞋。", "p": "Tiānqì rè de shíhou, wǒ xǐhuan chuān liángxié.", "vi": "Lúc trời nóng, tôi thích đi xăng đan."}, "xs": []},
+{"h": "睡衣", "p": "shuìyī", "m": "Đồ ngủ", "pos": "danh từ", "core": 0, "grp": 4, "note": "睡 ngủ + 衣 áo · Lượng từ: 件", "ex": {"h": "他穿着睡衣看电视。", "p": "Tā chuānzhe shuìyī kàn diànshì.", "vi": "Anh ấy mặc đồ ngủ xem ti vi."}, "xs": []},
+{"h": "雨衣", "p": "yǔyī", "m": "Áo mưa", "pos": "danh từ", "core": 0, "grp": 4, "note": "雨 mưa + 衣 áo · Lượng từ: 件 · Cái ô là 雨伞", "ex": {"h": "外面下雨了，你穿雨衣吧。", "p": "Wàimiàn xiàyǔ le, nǐ chuān yǔyī ba.", "vi": "Ngoài trời mưa rồi, bạn mặc áo mưa vào đi."}, "xs": []},
+{"h": "背包", "p": "bēibāo", "m": "Ba lô", "pos": "danh từ", "core": 0, "grp": 4, "note": "背 đeo trên lưng + 包 túi · Lượng từ: 个", "ex": {"h": "我的书在背包里。", "p": "Wǒ de shū zài bēibāo lǐ.", "vi": "Sách của tôi ở trong ba lô."}, "xs": []},
+{"h": "手提包", "p": "shǒutíbāo", "m": "Túi xách", "pos": "danh từ", "core": 0, "grp": 4, "note": "手 tay + 提 xách + 包 túi · Lượng từ: 个", "ex": {"h": "这个手提包是新来的，有点儿贵。", "p": "Zhège shǒutíbāo shì xīn lái de, yǒudiǎnr guì.", "vi": "Cái túi xách này là hàng mới về, hơi đắt."}, "xs": []},
+{"h": "钱包", "p": "qiánbāo", "m": "Ví tiền", "pos": "danh từ", "core": 0, "grp": 4, "note": "钱 tiền + 包 túi · Lượng từ: 个", "ex": {"h": "请帮我找找我的钱包。", "p": "Qǐng bāng wǒ zhǎozhao wǒ de qiánbāo.", "vi": "Làm ơn tìm giúp tôi cái ví tiền."}, "xs": []},
+{"h": "手套", "p": "shǒutào", "m": "Găng tay", "pos": "danh từ", "core": 0, "grp": 4, "note": "手 tay + 套 bao · Lượng từ: 双 shuāng (đôi) · Đeo găng = 戴手套", "ex": {"h": "天气冷了，我想买手套。", "p": "Tiānqì lěng le, wǒ xiǎng mǎi shǒutào.", "vi": "Trời lạnh rồi, tôi muốn mua găng tay."}, "xs": []}
+],
+"groups": {
+"1": "Nhóm 1 (bài khóa 1–2): 再 让 告诉 找 事情 等",
+"2": "Nhóm 2 (bài khóa 3–4): 服务员 打开 白 黑 贵 长",
+"3": "Nhóm 3 (ghi chú trên lớp): 停 看起来 穿 洗 托运 陪",
+"4": "Mở rộng (quần áo, túi, phụ kiện): 围巾 帽子 牛仔裤 裙子 高跟鞋 凉鞋 睡衣 雨衣 背包 手提包 钱包 手套"
+},
+"texts": [
+{"id": "t1", "title": "第一课文：下午去看电影，好吗", "viTitle": "Bài khóa 1: Chiều đi xem phim nhé", "scene": "Hai người bạn hẹn nhau đi xem phim.", "lines": [
+{"s": "A", "h": "我们下午去看电影，好吗？", "p": "Wǒmen xiàwǔ qù kàn diànyǐng, hǎo ma?", "vi": "Chiều nay chúng ta đi xem phim nhé, được không?"},
+{"s": "B", "h": "今天下午我没有时间，明天下午再去吧。", "p": "Jīntiān xiàwǔ wǒ méiyǒu shíjiān, míngtiān xiàwǔ zài qù ba.", "vi": "Chiều nay mình không có thời gian, chiều mai hẵng đi nhé."},
+{"s": "A", "h": "你想看什么电影？", "p": "Nǐ xiǎng kàn shénme diànyǐng?", "vi": "Bạn muốn xem phim gì?"},
+{"s": "B", "h": "让我想想再告诉你。", "p": "Ràng wǒ xiǎngxiang zài gàosu nǐ.", "vi": "Để mình nghĩ một chút rồi nói cho bạn biết."}
+], "quiz": [
+{"q": "他们什么时候去看电影？", "o": ["今天下午", "明天下午", "明天上午"], "a": 1, "exp": "B nói 明天下午再去吧: chiều mai hẵng đi. 再 ở đây nghĩa là dời việc sang lúc sau."},
+{"q": "B 想看什么电影？", "o": ["B 还没想好", "B 不想看电影", "B 已经告诉 A 了"], "a": 0, "exp": "让我想想再告诉你: để mình nghĩ rồi nói cho bạn biết, tức là chưa nghĩ ra."}
+]},
+{"id": "t2", "title": "第二课文：我们出去运动运动吧", "viTitle": "Bài khóa 2: Chúng ta ra ngoài vận động một chút đi", "scene": "Hai đồng nghiệp trong văn phòng, một người rủ người kia ra ngoài.", "lines": [
+{"s": "A", "h": "外边天气很好，我们出去运动运动吧！", "p": "Wàibian tiānqì hěn hǎo, wǒmen chūqu yùndòng yùndòng ba!", "vi": "Bên ngoài thời tiết rất đẹp, chúng ta ra ngoài vận động một chút đi!"},
+{"s": "B", "h": "你等等我，好吗？王老师让我给大卫打个电话。", "p": "Nǐ děngdeng wǒ, hǎo ma? Wáng lǎoshī ràng wǒ gěi Dàwèi dǎ ge diànhuà.", "vi": "Bạn đợi mình một chút được không? Thầy Vương bảo mình gọi điện cho David."},
+{"s": "A", "h": "回来再打吧。找大卫有什么事情吗？", "p": "Huílai zài dǎ ba. Zhǎo Dàwèi yǒu shénme shìqing ma?", "vi": "Về rồi hẵng gọi. Tìm David có chuyện gì à?"},
+{"s": "B", "h": "听说大卫病了，我想找时间去看看他。", "p": "Tīngshuō Dàwèi bìng le, wǒ xiǎng zhǎo shíjiān qù kànkan tā.", "vi": "Nghe nói David ốm rồi, mình muốn thu xếp thời gian đi thăm cậu ấy."}
+], "quiz": [
+{"q": "谁让 B 给大卫打电话？", "o": ["王老师", "大卫", "A"], "a": 0, "exp": "王老师让我给大卫打个电话: thầy Vương bảo mình gọi cho David. Người đứng trước 让 là người đưa ra yêu cầu."},
+{"q": "B 为什么想去看大卫？", "o": ["大卫过生日", "大卫病了", "大卫要去旅游"], "a": 1, "exp": "听说大卫病了，我想找时间去看看他: nghe nói David ốm nên muốn đi thăm."}
+]},
+{"id": "t3", "title": "第三课文：我房间的门打不开了", "viTitle": "Bài khóa 3: Cửa phòng tôi mở không được", "scene": "Ở khách sạn, khách gọi nhân viên vì cửa phòng mở không được.", "lines": [
+{"s": "A", "h": "服务员，我房间的门打不开了。", "p": "Fúwùyuán, wǒ fángjiān de mén dǎ bu kāi le.", "vi": "Em ơi, cửa phòng tôi mở không được nữa rồi."},
+{"s": "B", "h": "您住哪个房间？", "p": "Nín zhù nǎge fángjiān?", "vi": "Anh ở phòng nào ạ?"},
+{"s": "A", "h": "三幺七。", "p": "Sān yāo qī.", "vi": "Phòng 317. (Số phòng đọc từng số, số 1 đọc là yāo.)"},
+{"s": "B", "h": "好的，我叫人去看看。", "p": "Hǎo de, wǒ jiào rén qù kànkan.", "vi": "Vâng, để tôi gọi người đến xem."}
+], "quiz": [
+{"q": "A 房间的门怎么了？", "o": ["打不开了", "太小了", "很干净"], "a": 0, "exp": "打不开 = mở không được. 不 nằm giữa 打 và 开."},
+{"q": "B 要做什么？", "o": ["叫人去看看", "给 A 打电话", "让 A 等明天"], "a": 0, "exp": "我叫人去看看: tôi gọi người đi xem. 人 vừa là người được gọi, vừa là người sẽ đi xem."}
+]},
+{"id": "t4", "title": "第四课文：让我再看看", "viTitle": "Bài khóa 4: Để tôi xem thêm đã", "scene": "Hai người đang chọn quần áo trong cửa hàng.", "lines": [
+{"s": "A", "h": "你看看这几件衣服怎么样？", "p": "Nǐ kànkan zhè jǐ jiàn yīfu zěnmeyàng?", "vi": "Bạn xem mấy bộ quần áo này thế nào?"},
+{"s": "B", "h": "这件白的有点儿长，那件黑的有点儿贵。", "p": "Zhè jiàn bái de yǒudiǎnr cháng, nà jiàn hēi de yǒudiǎnr guì.", "vi": "Cái màu trắng này hơi dài, cái màu đen kia hơi đắt."},
+{"s": "A", "h": "这件红的呢？这是今天新来的。", "p": "Zhè jiàn hóng de ne? Zhè shì jīntiān xīn lái de.", "vi": "Thế còn cái màu đỏ này? Đây là hàng mới về hôm nay."},
+{"s": "B", "h": "让我再看看。", "p": "Ràng wǒ zài kànkan.", "vi": "Để tôi xem thêm đã."}
+], "quiz": [
+{"q": "那件黑的怎么样？", "o": ["有点儿长", "有点儿贵", "有点儿小"], "a": 1, "exp": "那件黑的有点儿贵: cái đen hơi đắt. 有点儿长 là nói cái trắng."},
+{"q": "哪件衣服是今天新来的？", "o": ["白的", "黑的", "红的"], "a": 2, "exp": "这件红的呢？这是今天新来的: cái đỏ là hàng mới về hôm nay."}
+]}
+],
+"grammar": [
+{"id": "g1", "title": "……，好吗？: … nhé, được không?", "formula": "Câu đề nghị + ，好吗？", "notes": [
+"Dùng để hỏi ý kiến, rủ rê hoặc nhờ ai một cách lịch sự: 我们一起去吃饭，好吗？ = chúng ta cùng đi ăn nhé?",
+"好吗 luôn đứng ở cuối câu, sau dấu phẩy. Phần trước là câu nói bình thường, không đổi trật tự.",
+"Đồng ý: 好, 好的, 好啊, 可以. Từ chối khéo: 对不起，我没有时间 hoặc 明天再……吧.",
+"So với 吧: 我们走吧 là rủ, người nói gần như đã quyết. 我们走，好吗？ hỏi ý người nghe nên lịch sự hơn.",
+"Không dùng cả 吧 và 好吗 dính liền nhau: không nói 我们走吧好吗 khi mới học, hãy chọn một."],
+"table": {"head": ["Mẫu", "Sắc thái", "Ví dụ"], "rows": [["……，好吗？", "hỏi ý kiến, lịch sự", "你等等我，好吗？ Bạn đợi mình một chút nhé?"], ["……吧", "rủ, đề nghị", "我们走吧。 Chúng ta đi thôi."], ["……吗？", "chỉ hỏi có hay không", "你去吗？ Bạn có đi không?"]]},
+"examples": [
+{"h": "我们一起去吃饭，好吗？", "p": "Wǒmen yìqǐ qù chī fàn, hǎo ma?", "vi": "Chúng ta cùng đi ăn cơm nhé, được không?"},
+{"h": "你明天下午给我打电话，好吗？", "p": "Nǐ míngtiān xiàwǔ gěi wǒ dǎ diànhuà, hǎo ma?", "vi": "Chiều mai bạn gọi điện cho tôi nhé, được không?"},
+{"h": "我们下午去看电影，好吗？", "p": "Wǒmen xiàwǔ qù kàn diànyǐng, hǎo ma?", "vi": "Chiều nay chúng ta đi xem phim nhé, được không?"}
+]},
+{"id": "g2", "title": "再 + V: thêm lần nữa / rồi hẵng", "formula": "S + 再 + V   ·   thời gian hoặc việc trước + 再 + V", "notes": [
+"Nghĩa 1, lặp lại: làm thêm lần nữa, việc CHƯA xảy ra. 你再看看这本书吧 = bạn xem lại quyển sách này đi.",
+"Nghĩa 2, dời lại: để lúc sau hẵng làm. 明天下午再去吧 = chiều mai hẵng đi. Trước 再 là mốc thời gian.",
+"Nghĩa 2 cũng dùng với việc làm trước: 让我想想再告诉你 = để tôi nghĩ xong rồi mới nói cho bạn.",
+"再 đứng sau chủ ngữ và thời gian, ngay trước động từ (hoặc trước 给 + người): 你明天再给我打电话吧.",
+"Khác 又: việc lặp lại ĐÃ xảy ra thì dùng 又. 他昨天又来了 = hôm qua anh ấy lại đến. 他明天再来 = mai anh ấy lại đến.",
+"Dễ viết nhầm với 在 (ở, đang) vì đọc giống hệt nhau."],
+"table": {"head": ["Từ", "Dùng khi", "Ví dụ"], "rows": [["再 (lặp lại)", "sẽ làm thêm lần nữa", "请再说一次。 Xin nói lại một lần nữa."], ["再 (dời lại)", "để sau hẵng làm", "回来再打吧。 Về rồi hẵng gọi."], ["又", "đã lặp lại rồi", "他又来了。 Anh ấy lại đến rồi."]]},
+"examples": [
+{"h": "你再看看这本书吧。", "p": "Nǐ zài kànkan zhè běn shū ba.", "vi": "Bạn xem lại quyển sách này đi."},
+{"h": "你明天再给我打电话吧。", "p": "Nǐ míngtiān zài gěi wǒ dǎ diànhuà ba.", "vi": "Mai bạn hẵng gọi điện cho tôi nhé."},
+{"h": "让我想想再告诉你。", "p": "Ràng wǒ xiǎngxiang zài gàosu nǐ.", "vi": "Để tôi nghĩ một chút rồi nói cho bạn biết."}
+]},
+{"id": "g3", "title": "Câu kiêm ngữ: 请, 让, 叫, 陪 + người + V", "formula": "S + 请 / 让 / 叫 / 陪 + người + V2 + (O)", "notes": [
+"Câu có hai động từ. Người đứng ở giữa vừa là tân ngữ của động từ trước, vừa là chủ ngữ của động từ sau: 我 请 你 吃饭 = tôi mời, bạn ăn.",
+"请 = mời: 我请你吃饭. 让 = bảo, để: 妈妈让我早点儿回家. 叫 = gọi, bảo: 我叫人去看看. 陪 = cùng ai: 你陪我去医院吧 (với 陪, cả hai cùng làm).",
+"Người đứng ngay sau động từ thứ nhất, không thêm 给 hay 对: nói 让我去, không nói 让给我去.",
+"Phủ định thường đặt 不 / 没 / 别 trước động từ thứ nhất: 妈妈不让我喝酒 = mẹ không cho tôi uống rượu.",
+"让我 + động từ lặp lại là cách nói rất hay dùng: 让我想想, 让我看看 = để tôi nghĩ, để tôi xem."],
+"table": {"head": ["Động từ 1", "Nghĩa", "Ví dụ"], "rows": [["请", "mời", "我请你吃饭。 Tôi mời bạn ăn cơm."], ["让", "bảo, để cho", "你让我再想想。 Bạn để tôi nghĩ thêm đã."], ["叫", "gọi, bảo", "我叫人去看看。 Tôi gọi người đi xem."], ["陪", "đi cùng, ở cùng", "你陪我去吧。 Bạn đi cùng tôi đi."]]},
+"examples": [
+{"h": "我请你吃饭。", "p": "Wǒ qǐng nǐ chī fàn.", "vi": "Tôi mời bạn ăn cơm."},
+{"h": "王老师让我给大卫打个电话。", "p": "Wáng lǎoshī ràng wǒ gěi Dàwèi dǎ ge diànhuà.", "vi": "Thầy Vương bảo tôi gọi điện cho David."},
+{"h": "妈妈不让我喝咖啡。", "p": "Māma bú ràng wǒ hē kāfēi.", "vi": "Mẹ không cho tôi uống cà phê."}
+]},
+{"id": "g4", "title": "Động từ một chữ lặp lại: AA và A一A", "formula": "A → AA hoặc A一A   (看 → 看看, 看一看)", "notes": [
+"Lặp động từ để nói làm một chút, làm thử, giọng nhẹ nhàng: 看看 = xem một chút, 想想 = nghĩ một chút.",
+"Chữ thứ hai đọc nhẹ: kànkan, xiǎngxiang, děngdeng. Trong A一A thì 一 cũng đọc nhẹ.",
+"Tân ngữ đứng sau cả cụm: 看看书, 等等我. Không nói 看书看.",
+"Động từ có sẵn tân ngữ chỉ lặp phần động từ: 打个电话, 洗洗手, 睡睡觉, không nói 洗手洗手.",
+"Đang làm (在, 正在) thì không lặp: nói 我在看书, không nói 我在看看书.",
+"Đã lặp thì không thêm 一下 hay số lượng nữa: 看看 hoặc 看一下, không nói 看看一下."],
+"table": {"head": ["A", "AA", "A一A"], "rows": [["说 nói", "说说", "说一说"], ["听 nghe", "听听", "听一听"], ["看 xem", "看看", "看一看"], ["等 đợi", "等等", "等一等"]]},
+"examples": [
+{"h": "你听听这首歌怎么样。", "p": "Nǐ tīngting zhè shǒu gē zěnmeyàng.", "vi": "Bạn nghe thử bài hát này xem thế nào."},
+{"h": "你等等我，好吗？", "p": "Nǐ děngdeng wǒ, hǎo ma?", "vi": "Bạn đợi mình một chút được không?"},
+{"h": "这件衣服很漂亮，你看一看。", "p": "Zhè jiàn yīfu hěn piàoliang, nǐ kàn yi kàn.", "vi": "Bộ đồ này đẹp lắm, bạn xem thử đi."}
+]},
+{"id": "g5", "title": "Động từ hai chữ lặp lại: ABAB", "formula": "AB → ABAB   (学习 → 学习学习)", "notes": [
+"Động từ hai chữ thì lặp cả từ: 运动运动 = vận động một chút, 准备准备 = chuẩn bị một chút.",
+"Không lặp từng chữ kiểu AABB: không nói 运运动动.",
+"Không chen 一 vào giữa: không nói 学习一学习. Mẫu A一A chỉ dành cho động từ một chữ.",
+"Cẩn thận với từ có sẵn tân ngữ như 睡觉, 跑步, 见面, 游泳: chỉ lặp chữ đầu, 跑跑步, 游游泳.",
+"Nghĩa giống AA: làm một chút, giọng nhẹ nhàng, hay đi với 吧."],
+"table": {"head": ["AB", "ABAB", "Nghĩa"], "rows": [["学习", "学习学习", "học một chút"], ["准备", "准备准备", "chuẩn bị một chút"], ["运动", "运动运动", "vận động một chút"], ["休息", "休息休息", "nghỉ một chút"], ["介绍", "介绍介绍", "giới thiệu qua một chút"]]},
+"examples": [
+{"h": "我们出去运动运动吧！", "p": "Wǒmen chūqu yùndòng yùndòng ba!", "vi": "Chúng ta ra ngoài vận động một chút đi!"},
+{"h": "你太累了，休息休息吧。", "p": "Nǐ tài lèi le, xiūxi xiūxi ba.", "vi": "Bạn mệt quá rồi, nghỉ một chút đi."},
+{"h": "明天有考试，我要准备准备。", "p": "Míngtiān yǒu kǎoshì, wǒ yào zhǔnbèi zhǔnbèi.", "vi": "Mai có bài thi, tôi phải chuẩn bị một chút."}
+]},
+{"id": "g6", "title": "Tính từ + 的: cái màu trắng, cái mới", "formula": "这 / 那 + 件 + màu sắc / tính từ + 的", "notes": [
+"Khi đã rõ đang nói đến vật gì thì bỏ danh từ, giữ lại 的: 白的 = cái màu trắng, 黑的 = cái màu đen, 大的 = cái to.",
+"Có thể thêm 这件, 那件 ở trước: 这件白的 = cái màu trắng này. Lượng từ 件 cho biết đang nói về quần áo.",
+"Động từ cũng dùng được: 新来的 = cái mới về, người mới đến; 我买的 = cái tôi mua.",
+"Không được bỏ 的 khi đã bỏ danh từ: nói 我要白的, không nói 我要白.",
+"Trong bài hay đi với 有点儿 + tính từ để chê nhẹ: 这件白的有点儿长 = cái trắng này hơi dài (đã học ở buổi 5)."],
+"table": {"head": ["Đầy đủ", "Rút gọn", "Nghĩa"], "rows": [["白的衣服", "白的", "cái màu trắng"], ["大的苹果", "大的", "quả to"], ["新来的老师", "新来的", "người mới đến"], ["我买的书", "我买的", "quyển tôi mua"]]},
+"examples": [
+{"h": "这件白的有点儿长，那件黑的有点儿贵。", "p": "Zhè jiàn bái de yǒudiǎnr cháng, nà jiàn hēi de yǒudiǎnr guì.", "vi": "Cái màu trắng này hơi dài, cái màu đen kia hơi đắt."},
+{"h": "我喜欢红的，不喜欢黑的。", "p": "Wǒ xǐhuan hóng de, bù xǐhuan hēi de.", "vi": "Tôi thích cái màu đỏ, không thích cái màu đen."},
+{"h": "这是今天新来的。", "p": "Zhè shì jīntiān xīn lái de.", "vi": "Đây là hàng mới về hôm nay."}
+]},
+{"id": "g7", "title": "打开, 打得开, 打不开: mở, mở được, mở không được", "formula": "V + 得 / 不 + kết quả   (打得开 / 打不开)", "notes": [
+"打开 = mở ra. Muốn nói mở được hay không thì chen 得 hoặc 不 vào giữa: 打得开 = mở được, 打不开 = mở không được.",
+"打不开 khác 不打开: 打不开 là muốn mở mà không mở nổi, 不打开 là không mở (vì không muốn).",
+"Các từ quen dùng cùng mẫu: 看不见 = nhìn không thấy, 听不懂 = nghe không hiểu, 起不了床 = không dậy nổi.",
+"Tân ngữ hay đứng lên đầu câu: 门打不开了 = cửa mở không được nữa. 了 cho biết trước đây vẫn mở được.",
+"Hỏi: 门打得开吗？ hoặc 门打得开打不开？"],
+"table": {"head": ["Động từ", "Làm được", "Làm không được"], "rows": [["打开 mở ra", "打得开", "打不开"], ["看见 nhìn thấy", "看得见", "看不见"], ["听懂 nghe hiểu", "听得懂", "听不懂"]]},
+"examples": [
+{"h": "服务员，我房间的门打不开了。", "p": "Fúwùyuán, wǒ fángjiān de mén dǎ bu kāi le.", "vi": "Em ơi, cửa phòng tôi mở không được nữa rồi."},
+{"h": "这个箱子你打得开吗？", "p": "Zhège xiāngzi nǐ dǎ de kāi ma?", "vi": "Cái va li này bạn mở được không?"},
+{"h": "他说得太快，我听不懂。", "p": "Tā shuō de tài kuài, wǒ tīng bu dǒng.", "vi": "Anh ấy nói nhanh quá, tôi nghe không hiểu."}
+]},
+{"id": "g8", "title": "看起来 + tính từ: trông có vẻ …", "formula": "S + 看起来 + (很 / 有点儿 / 不) + tính từ", "notes": [
+"Nói cảm nhận khi nhìn bề ngoài: 他看起来很帅 = anh ấy trông rất đẹp trai.",
+"看起来 đứng sau chủ ngữ, trước tính từ. Tính từ vẫn cần 很, 有点儿, 不太…… ở trước.",
+"Phủ định đặt ở tính từ: 她看起来不高兴 = cô ấy trông không vui. Không nói 不看起来.",
+"Là đoán qua vẻ ngoài nên có thể sai: 这个菜看起来好吃，但是有点儿咸 = món này trông ngon nhưng hơi mặn.",
+"Khác 看: 看 là hành động nhìn, 看起来 là nhận xét. Không thêm người nhìn bằng 看 lần nữa."],
+"table": {"head": ["Mẫu", "Nghĩa", "Ví dụ"], "rows": [["看起来很 + tính từ", "trông rất …", "你看起来很累。 Trông bạn rất mệt."], ["看起来有点儿 + tính từ", "trông hơi …", "他看起来有点儿难受。 Trông anh ấy hơi khó chịu."], ["看起来不 + tính từ", "trông không …", "她看起来不高兴。 Trông cô ấy không vui."]]},
+"examples": [
+{"h": "他穿了一件黑衣服，看起来很帅。", "p": "Tā chuān le yí jiàn hēi yīfu, kàn qǐlai hěn shuài.", "vi": "Anh ấy mặc một chiếc áo đen, trông rất đẹp trai."},
+{"h": "你看起来有点儿累，怎么了？", "p": "Nǐ kàn qǐlai yǒudiǎnr lèi, zěnme le?", "vi": "Trông bạn hơi mệt, sao thế?"},
+{"h": "她今天看起来不高兴。", "p": "Tā jīntiān kàn qǐlai bù gāoxìng.", "vi": "Hôm nay trông cô ấy không vui."}
+]}
+],
+"sentences": [
+{"h": "运动对身体非常好。", "p": "Yùndòng duì shēntǐ fēicháng hǎo.", "vi": "Vận động rất tốt cho sức khỏe."},
+{"h": "我觉得运动以后，身体更好。", "p": "Wǒ juéde yùndòng yǐhòu, shēntǐ gèng hǎo.", "vi": "Tôi thấy sau khi vận động, cơ thể khỏe hơn."},
+{"h": "他在学校门口等我。", "p": "Tā zài xuéxiào ménkǒu děng wǒ.", "vi": "Anh ấy đợi tôi ở cổng trường."},
+{"h": "下雨了，我们在商店里等雨停。", "p": "Xiàyǔ le, wǒmen zài shāngdiàn lǐ děng yǔ tíng.", "vi": "Trời mưa rồi, chúng tôi đợi mưa tạnh trong cửa hàng."},
+{"h": "天黑了，我们回家吧。", "p": "Tiān hēi le, wǒmen huí jiā ba.", "vi": "Trời tối rồi, chúng ta về nhà thôi."},
+{"h": "他穿了一件黑衣服，看起来很帅。", "p": "Tā chuān le yí jiàn hēi yīfu, kàn qǐlai hěn shuài.", "vi": "Anh ấy mặc một chiếc áo đen, trông rất đẹp trai."},
+{"h": "我不喜欢热的天气。", "p": "Wǒ bù xǐhuan rè de tiānqì.", "vi": "Tôi không thích thời tiết nóng."},
+{"h": "天气冷的时候，他常常穿很多衣服。", "p": "Tiānqì lěng de shíhou, tā chángcháng chuān hěn duō yīfu.", "vi": "Lúc trời lạnh, anh ấy thường mặc rất nhiều quần áo."},
+{"h": "我喜欢白色的衣服。", "p": "Wǒ xǐhuan báisè de yīfu.", "vi": "Tôi thích quần áo màu trắng."},
+{"h": "虽然这件白衣服很漂亮，但是不容易洗。", "p": "Suīrán zhè jiàn bái yīfu hěn piàoliang, dànshì bù róngyì xǐ.", "vi": "Tuy bộ đồ trắng này rất đẹp nhưng không dễ giặt."},
+{"h": "请叫服务员来一下。", "p": "Qǐng jiào fúwùyuán lái yíxià.", "vi": "Làm ơn gọi nhân viên phục vụ đến một chút."},
+{"h": "服务员告诉我们，今天有很多好吃的菜。", "p": "Fúwùyuán gàosu wǒmen, jīntiān yǒu hěn duō hǎochī de cài.", "vi": "Nhân viên phục vụ báo cho chúng tôi hôm nay có rất nhiều món ngon."}
+],
+"exercises": [
+{"t": "mcq", "q": "我们下午去看电影，____？", "o": ["好吗", "什么", "怎么"], "a": 0, "exp": "Câu rủ rê + ，好吗？ = … nhé, được không? (Ngữ pháp 1)", "w": ["", "什么 = cái gì, không đứng riêng ở cuối câu rủ.", "怎么 = thế nào, sao lại, phải đứng trước động từ."], "x": ["我们下午去看电影，好吗？", "Wǒmen xiàwǔ qù kàn diànyǐng, hǎo ma?", "Chiều nay chúng ta đi xem phim nhé, được không?"]},
+{"t": "mcq", "q": "Muốn nhờ lịch sự “bạn đợi mình một chút nhé, được không”, nói câu nào?", "o": ["你等等我，好吗？", "你好吗等等我？", "你等我了吗？"], "a": 0, "exp": "好吗 đứng ở cuối câu, sau dấu phẩy. (Ngữ pháp 1)", "w": ["", "好吗 không chen vào giữa câu.", "Nghĩa là: Bạn đã đợi tôi chưa? Đây là câu hỏi, không phải lời nhờ."], "x": ["你等等我，好吗？", "Nǐ děngdeng wǒ, hǎo ma?", "Bạn đợi mình một chút được không?"]},
+{"t": "mcq", "q": "今天下午我没有时间，明天下午____去吧。", "o": ["再", "在", "还"], "a": 0, "exp": "Thời gian + 再 + động từ = lúc đó hẵng làm. (Ngữ pháp 2)", "w": ["", "在 đọc giống hệt nhưng nghĩa là ở, đang.", "还 = vẫn, còn, không diễn tả ý dời lại."], "x": ["今天下午我没有时间，明天下午再去吧。", "Jīntiān xiàwǔ wǒ méiyǒu shíjiān, míngtiān xiàwǔ zài qù ba.", "Chiều nay mình không có thời gian, chiều mai hẵng đi nhé."]},
+{"t": "mcq", "q": "我没听懂，请你____说一次。", "o": ["再", "又", "就"], "a": 0, "exp": "Nhờ làm lại việc chưa xảy ra → 再. (Ngữ pháp 2)", "w": ["", "又 dùng khi việc lặp lại đã xảy ra rồi.", "就 nhấn mạnh sớm, nhanh, không có nghĩa lặp lại."], "x": ["我没听懂，请你再说一次。", "Wǒ méi tīngdǒng, qǐng nǐ zài shuō yí cì.", "Tôi nghe không hiểu, bạn nói lại một lần nữa đi."]},
+{"t": "mcq", "q": "Câu nào ĐÚNG?", "o": ["你明天再给我打电话吧。", "你再明天给我打电话吧。", "你明天给我打电话再吧。"], "a": 0, "exp": "Thời gian + 再 + 给 + người + động từ. (Ngữ pháp 2)", "w": ["", "再 phải đứng sau từ chỉ thời gian 明天.", "再 phải đứng trước động từ, không đứng cuối câu."], "x": ["你明天再给我打电话吧。", "Nǐ míngtiān zài gěi wǒ dǎ diànhuà ba.", "Mai bạn hẵng gọi điện cho tôi nhé."]},
+{"t": "mcq", "q": "王老师____我给大卫打个电话。", "o": ["让", "再", "找"], "a": 0, "exp": "让 + người + động từ = bảo ai làm gì. (Ngữ pháp 3)", "w": ["", "再 = lại, hẵng, là phó từ nên không đứng trước 我.", "找我 = tìm tôi, không diễn tả ý bảo làm."], "x": ["王老师让我给大卫打个电话。", "Wáng lǎoshī ràng wǒ gěi Dàwèi dǎ ge diànhuà.", "Thầy Vương bảo tôi gọi điện cho David."]},
+{"t": "mcq", "q": "今天是我的生日，我____你们吃饭。", "o": ["请", "等", "找"], "a": 0, "exp": "请 + người + 吃饭 = mời ai ăn cơm. (Ngữ pháp 3)", "w": ["", "等你们吃饭 = đợi các bạn ăn cơm, không phải lời mời.", "找 = tìm, không hợp nghĩa mừng sinh nhật."], "x": ["今天是我的生日，我请你们吃饭。", "Jīntiān shì wǒ de shēngrì, wǒ qǐng nǐmen chī fàn.", "Hôm nay là sinh nhật tôi, tôi mời các bạn ăn cơm."]},
+{"t": "mcq", "q": "我不想一个人去医院，你____我去，好吗？", "o": ["陪", "洗", "穿"], "a": 0, "exp": "陪 + người + động từ = làm gì cùng ai. (Ngữ pháp 3, từ vựng)", "w": ["", "洗 = giặt, rửa.", "穿 = mặc."], "x": ["我不想一个人去医院，你陪我去，好吗？", "Wǒ bù xiǎng yí ge rén qù yīyuàn, nǐ péi wǒ qù, hǎo ma?", "Mình không muốn đi bệnh viện một mình, bạn đi cùng mình nhé?"]},
+{"t": "mcq", "q": "Câu nào nói “mẹ KHÔNG CHO tôi uống rượu”?", "o": ["妈妈不让我喝酒。", "妈妈让我喝酒。", "妈妈我不让喝酒。"], "a": 0, "exp": "不 đứng trước 让, người đứng ngay sau 让. (Ngữ pháp 3)", "w": ["", "Nghĩa là: Mẹ bảo tôi uống rượu, ngược hẳn lại.", "我 phải đứng sau 让."], "x": ["妈妈不让我喝酒。", "Māma bú ràng wǒ hē jiǔ.", "Mẹ không cho tôi uống rượu."]},
+{"t": "mcq", "q": "让我____再告诉你。", "o": ["想想", "想一想一下", "在想想"], "a": 0, "exp": "想 → 想想: nghĩ một chút. (Ngữ pháp 4)", "w": ["", "Đã lặp 想一想 thì không thêm 一下.", "Đang làm (在) thì không lặp động từ."], "x": ["让我想想再告诉你。", "Ràng wǒ xiǎngxiang zài gàosu nǐ.", "Để tôi nghĩ một chút rồi nói cho bạn biết."]},
+{"t": "mcq", "q": "Dạng lặp nào ĐÚNG của 听?", "o": ["听一听", "听听一", "一听听"], "a": 0, "exp": "Động từ một chữ: AA (听听) hoặc A一A (听一听). (Ngữ pháp 4)", "w": ["", "一 phải nằm ở giữa.", "一 không đứng đầu."], "x": ["你听一听。", "Nǐ tīng yi tīng.", "Bạn nghe thử đi."]},
+{"t": "mcq", "q": "Câu nào ĐÚNG?", "o": ["吃饭以前要洗洗手。", "吃饭以前要洗手洗手。", "吃饭以前要洗手洗。"], "a": 0, "exp": "洗手 = 洗 + 手. Chỉ lặp động từ 洗: 洗洗手. (Ngữ pháp 4)", "w": ["", "手 là tân ngữ nên không lặp theo.", "Tân ngữ 手 phải đứng sau cả cụm 洗洗."], "x": ["吃饭以前要洗洗手。", "Chī fàn yǐqián yào xǐxi shǒu.", "Trước khi ăn cơm phải rửa tay một chút."]},
+{"t": "mcq", "q": "外边天气很好，我们出去____吧！", "o": ["运动运动", "运运动动", "运动一运动"], "a": 0, "exp": "Động từ hai chữ lặp theo mẫu ABAB. (Ngữ pháp 5)", "w": ["", "AABB không dùng cho động từ này.", "一 chỉ chen vào động từ một chữ."], "x": ["外边天气很好，我们出去运动运动吧！", "Wàibian tiānqì hěn hǎo, wǒmen chūqu yùndòng yùndòng ba!", "Bên ngoài thời tiết rất đẹp, chúng ta ra ngoài vận động một chút đi!"]},
+{"t": "mcq", "q": "你太累了，应该____。", "o": ["休息休息", "休休息息", "休息一休息"], "a": 0, "exp": "休息 → 休息休息 = nghỉ một chút. (Ngữ pháp 5)", "w": ["", "Phải lặp cả từ, không lặp từng chữ.", "Không chen 一 vào động từ hai chữ."], "x": ["你太累了，应该休息休息。", "Nǐ tài lèi le, yīnggāi xiūxi xiūxi.", "Bạn mệt quá rồi, nên nghỉ một chút."]},
+{"t": "mcq", "q": "这件____有点儿长，那件黑的有点儿贵。", "o": ["白的", "白", "的白"], "a": 0, "exp": "Bỏ danh từ thì phải giữ 的: 白的 = cái màu trắng. (Ngữ pháp 6)", "w": ["", "Thiếu 的 nên chưa thành “cái màu trắng”.", "的 phải đứng sau tính từ."], "x": ["这件白的有点儿长，那件黑的有点儿贵。", "Zhè jiàn bái de yǒudiǎnr cháng, nà jiàn hēi de yǒudiǎnr guì.", "Cái màu trắng này hơi dài, cái màu đen kia hơi đắt."]},
+{"t": "mcq", "q": "A：你要哪个帽子？ B：我要____。", "o": ["黑的", "黑", "很黑"], "a": 0, "exp": "黑的 = cái màu đen, đã rõ là nói về mũ. (Ngữ pháp 6)", "w": ["", "Sau 要 cần một vật, 黑 một mình chỉ là tính chất.", "很黑 = rất đen, là lời tả, không phải vật được chọn."], "x": ["A：你要哪个帽子？ B：我要黑的。", "Nǐ yào nǎge màozi? Wǒ yào hēi de.", "A: Bạn lấy cái mũ nào? B: Tôi lấy cái màu đen."]},
+{"t": "mcq", "q": "服务员，我房间的门____了。", "o": ["打不开", "不打开", "打开不"], "a": 0, "exp": "打不开 = muốn mở mà không mở được. (Ngữ pháp 7)", "w": ["", "不打开 = không mở (vì không muốn), trái ý câu này.", "不 phải nằm giữa 打 và 开."], "x": ["服务员，我房间的门打不开了。", "Fúwùyuán, wǒ fángjiān de mén dǎ bu kāi le.", "Em ơi, cửa phòng tôi mở không được nữa rồi."]},
+{"t": "mcq", "q": "老师说得太快，我____。", "o": ["听不懂", "不听懂", "听懂不"], "a": 0, "exp": "V + 不 + kết quả = làm không được: 听不懂 = nghe không hiểu. (Ngữ pháp 7)", "w": ["", "不 phải nằm giữa 听 và 懂.", "不 không đứng cuối."], "x": ["老师说得太快，我听不懂。", "Lǎoshī shuō de tài kuài, wǒ tīng bu dǒng.", "Thầy giáo nói nhanh quá, tôi nghe không hiểu."]},
+{"t": "mcq", "q": "你____很累，早点儿休息吧。", "o": ["看起来", "看看", "看见"], "a": 0, "exp": "看起来 + 很 + tính từ = trông có vẻ …. (Ngữ pháp 8)", "w": ["", "看看 = xem một chút, là hành động.", "看见 = nhìn thấy, cần vật hoặc người ở sau."], "x": ["你看起来很累，早点儿休息吧。", "Nǐ kàn qǐlai hěn lèi, zǎo diǎnr xiūxi ba.", "Trông bạn rất mệt, nghỉ sớm đi."]},
+{"t": "mcq", "q": "Câu nào ĐÚNG?", "o": ["她看起来不高兴。", "她不看起来高兴。", "她看不起来高兴。"], "a": 0, "exp": "Phủ định đặt trước tính từ, 看起来 giữ nguyên. (Ngữ pháp 8)", "w": ["", "不 không đứng trước 看起来.", "不 không chen vào giữa 看起来."], "x": ["她看起来不高兴。", "Tā kàn qǐlai bù gāoxìng.", "Trông cô ấy không vui."]},
+{"t": "mcq", "q": "你____大卫有什么事情吗？", "o": ["找", "停", "穿"], "a": 0, "exp": "找 + người = tìm ai. (Từ vựng, bài khóa 2)", "w": ["", "停 = dừng.", "穿 = mặc."], "x": ["你找大卫有什么事情吗？", "Nǐ zhǎo Dàwèi yǒu shénme shìqing ma?", "Bạn tìm David có chuyện gì không?"]},
+{"t": "mcq", "q": "天____了，我们回家吧。", "o": ["黑", "白", "长"], "a": 0, "exp": "天黑了 = trời tối rồi. (Từ vựng)", "w": ["", "白 = trắng, không nói 天白了 để chỉ trời tối.", "长 = dài."], "x": ["天黑了，我们回家吧。", "Tiān hēi le, wǒmen huí jiā ba.", "Trời tối rồi, chúng ta về nhà thôi."]},
+{"t": "mcq", "q": "雨____了，我们可以走了。", "o": ["停", "等", "洗"], "a": 0, "exp": "雨停了 = mưa tạnh rồi. (Từ vựng)", "w": ["", "等 = đợi. 等雨停 mới là đợi mưa tạnh.", "洗 = giặt, rửa."], "x": ["雨停了，我们可以走了。", "Yǔ tíng le, wǒmen kěyǐ zǒu le.", "Mưa tạnh rồi, chúng ta đi được rồi."]},
+{"t": "mcq", "q": "这个箱子很大，在机场要____。", "o": ["托运", "运动", "打开"], "a": 0, "exp": "托运行李 = ký gửi hành lý. Va li to thì phải ký gửi. (Từ vựng)", "w": ["", "运动 = vận động, có chung chữ 运 nên dễ nhầm.", "打开 = mở ra, không liên quan đến việc va li to."], "x": ["这个箱子很大，在机场要托运。", "Zhège xiāngzi hěn dà, zài jīchǎng yào tuōyùn.", "Cái va li này rất to, ở sân bay phải ký gửi."]},
+{"t": "mcq", "q": "外面下雨了，你穿____出去吧。", "o": ["雨衣", "睡衣", "钱包"], "a": 0, "exp": "雨 mưa + 衣 áo = áo mưa. (Từ vựng)", "w": ["", "睡衣 = đồ ngủ, mặc ở nhà lúc đi ngủ.", "钱包 = ví tiền, không mặc được."], "x": ["外面下雨了，你穿雨衣出去吧。", "Wàimiàn xiàyǔ le, nǐ chuān yǔyī chūqu ba.", "Ngoài trời mưa rồi, bạn mặc áo mưa mà ra ngoài."]},
+{"t": "mcq", "q": "我的钱在____里。", "o": ["钱包", "手套", "凉鞋"], "a": 0, "exp": "钱 tiền + 包 túi = ví tiền. (Từ vựng)", "w": ["", "手套 = găng tay.", "凉鞋 = dép xăng đan."], "x": ["我的钱在钱包里。", "Wǒ de qián zài qiánbāo lǐ.", "Tiền của tôi ở trong ví."]},
+{"t": "order", "p": "Wǒmen xiàwǔ qù kàn diànyǐng, hǎo ma?", "vi": "Chiều nay chúng ta đi xem phim nhé, được không?", "tok": ["我们", "下午", "去", "看", "电影，", "好吗"], "exp": "Câu đề nghị đầy đủ ở trước, 好吗 đứng cuối.", "alt": ["下午我们去看电影好吗"]},
+{"t": "order", "p": "Míngtiān xiàwǔ zài qù ba.", "vi": "Chiều mai hẵng đi nhé.", "tok": ["明天", "下午", "再", "去", "吧"], "exp": "Thời gian + 再 + động từ + 吧."},
+{"t": "order", "p": "Ràng wǒ xiǎngxiang zài gàosu nǐ.", "vi": "Để tôi nghĩ một chút rồi nói cho bạn biết.", "tok": ["让", "我", "想想", "再", "告诉", "你"], "exp": "Việc trước (想想) + 再 + việc sau (告诉你)."},
+{"t": "order", "p": "Wáng lǎoshī ràng wǒ gěi Dàwèi dǎ ge diànhuà.", "vi": "Thầy Vương bảo tôi gọi điện cho David.", "tok": ["王老师", "让", "我", "给", "大卫", "打个", "电话"], "exp": "S + 让 + người + 给 + người nhận + 打个电话."},
+{"t": "order", "p": "Wǒ xiǎng zhǎo shíjiān qù kànkan tā.", "vi": "Tôi muốn thu xếp thời gian đi thăm anh ấy.", "tok": ["我", "想", "找", "时间", "去", "看看", "他"], "exp": "找时间 + 去 + động từ = tìm lúc rảnh để đi làm gì."},
+{"t": "order", "p": "Wǒmen chūqu yùndòng yùndòng ba.", "vi": "Chúng ta ra ngoài vận động một chút đi.", "tok": ["我们", "出去", "运动", "运动", "吧"], "exp": "Động từ hai chữ lặp ABAB, 吧 kết câu."},
+{"t": "order", "p": "Wǒ fángjiān de mén dǎ bu kāi le.", "vi": "Cửa phòng tôi mở không được nữa rồi.", "tok": ["我", "房间", "的", "门", "打不开", "了"], "exp": "Vật + 打不开 + 了: giờ không mở được nữa."},
+{"t": "order", "p": "Nà jiàn hēi de yǒudiǎnr guì.", "vi": "Cái màu đen kia hơi đắt.", "tok": ["那件", "黑", "的", "有点儿", "贵"], "exp": "那件 + màu + 的 + 有点儿 + tính từ."},
+{"t": "order", "p": "Ràng wǒ zài kànkan.", "vi": "Để tôi xem thêm đã.", "tok": ["让", "我", "再", "看看"], "exp": "再 đứng ngay trước động từ, sau người 我."},
+{"t": "order", "p": "Nǐ péi wǒ qù mǎi yīfu, hǎo ma?", "vi": "Bạn đi mua quần áo cùng mình nhé?", "tok": ["你", "陪", "我", "去", "买", "衣服，", "好吗"], "exp": "陪 + người + 去 + việc, 好吗 đứng cuối."},
+{"t": "order", "p": "Tā jīntiān kàn qǐlai yǒudiǎnr lèi.", "vi": "Hôm nay trông anh ấy hơi mệt.", "tok": ["他", "今天", "看起来", "有点儿", "累"], "exp": "S + thời gian + 看起来 + 有点儿 + tính từ.", "alt": ["今天他看起来有点儿累"]},
+{"t": "order", "p": "Nín yào tuōyùn xíngli ma?", "vi": "Anh / chị có muốn ký gửi hành lý không?", "tok": ["您", "要", "托运", "行李", "吗"], "exp": "要 + 托运 + 行李 + 吗."},
+{"t": "order", "p": "Xiàyǔ le, wǒmen zài shāngdiàn lǐ děng yǔ tíng.", "vi": "Trời mưa rồi, chúng tôi đợi mưa tạnh trong cửa hàng.", "tok": ["下雨了，", "我们", "在", "商店里", "等", "雨停"], "exp": "在 + nơi + 等 + việc đang đợi: 等雨停 = đợi mưa tạnh."},
+{"t": "order", "p": "Tā zài xuéxiào ménkǒu děng wǒ.", "vi": "Anh ấy đợi tôi ở cổng trường.", "tok": ["他", "在", "学校", "门口", "等", "我"], "exp": "S + 在 + nơi + động từ + người."}
+],
+"homework": [
+"Viết từ mới, mỗi từ ít nhất 3 lần (chụp hình gửi)",
+"Đọc lại 4 đoạn văn (第一～第四课文), nhớ che pinyin và quay phim"
+]}]}

@@ -42,7 +42,8 @@
     'hsk2-b4': ['最好的礼物', 'Món quà đẹp nhất', 1967, 'Buổi 4'],
     'hsk2-b5': ['明天还来', 'Mai lại đến', 1630, 'Buổi 5'],
     'hsk2-b7': ['你怎么不吃了', 'Sao chị không ăn nữa?', 1361, 'Buổi 7'],
-    'hsk2-b8': ['离家不远', 'Không xa nhà', 1629, 'Buổi 8']
+    'hsk2-b8': ['离家不远', 'Không xa nhà', 1629, 'Buổi 8'],
+    'hsk2-b9': ['小月的洗衣店', 'Tiệm giặt của Tiểu Nguyệt', 1319, 'Buổi 9']
   };
   READ.has = function (id) { return !!READ.LIST[id]; };
   var H = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };

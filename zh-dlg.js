@@ -649,4 +649,88 @@ F 是吗？那我也想去看。|Thế à? Vậy mình cũng muốn đi xem.
 - 不好看|Không hay|Anh ấy nói 很好看 (rất hay).
 - 太短了|Ngắn quá|Anh ấy nói 有点儿长 (hơi dài), ngược với ngắn.
 ! 虽然 nêu điểm chê (hơi dài), 但是 nêu điều muốn nhấn mạnh: 很好看.
+
+# hsk2-b9
+F 今天下午去看电影，好吗？|Chiều nay đi xem phim nhé, được không?
+M* 今天我很忙，星期天再去吧。|Hôm nay mình bận lắm, Chủ nhật hẵng đi nhé.
+F 好的，那我等你电话。|Được, vậy mình đợi điện thoại của bạn.
+? 他们什么时候去看电影？|Khi nào họ đi xem phim?
+= 星期天|Chủ nhật
+- 今天下午|Chiều nay|Người nam nói 今天我很忙 (hôm nay bận lắm).
+- 明天晚上|Tối mai|Trong bài không ai nhắc đến tối mai.
+! Thời gian + 再 + động từ = lúc đó hẵng làm: 星期天再去吧.
+
+M 你在找什么？|Bạn đang tìm gì thế?
+F* 我的钱包，刚才还在桌子上呢。|Ví tiền của mình, vừa nãy còn ở trên bàn mà.
+M 你看看，是不是在背包里？|Bạn xem xem, có phải ở trong ba lô không?
+F 啊，在这儿！谢谢你！|A, ở đây rồi! Cảm ơn bạn!
+? 女的在找什么？|Người nữ đang tìm gì?
+= 钱包|Ví tiền
+- 背包|Ba lô|背包 là chỗ tìm thấy ví, không phải thứ đang tìm.
+- 桌子|Cái bàn|桌子上 là chỗ lúc nãy còn thấy ví.
+! 找 = tìm. Câu trả lời đi ngay sau câu hỏi 你在找什么: 我的钱包.
+
+F 服务员，这条裙子有白的吗？|Em ơi, cái váy này có màu trắng không?
+M* 对不起，白的没有了，只有黑的和红的。|Xin lỗi chị, màu trắng hết rồi, chỉ có màu đen và màu đỏ.
+F 那我看看红的吧。|Vậy tôi xem cái màu đỏ.
+? 商店里没有什么颜色的裙子？|Cửa hàng không có váy màu gì?
+= 白色|Màu trắng
+- 黑色|Màu đen|Người nam nói 只有黑的和红的 (chỉ có đen và đỏ).
+- 红色|Màu đỏ|Màu đỏ có, và người nữ muốn xem cái đó.
+! 白的没有了 = cái màu trắng hết rồi. Câu hỏi hỏi 没有 (không có), nghe kỹ kẻo chọn nhầm màu còn hàng.
+
+M 您好，您要托运行李吗？|Xin chào, chị có ký gửi hành lý không ạ?
+F* 要，这个大箱子托运，小的我自己拿。|Có, cái va li to này ký gửi, cái nhỏ tôi tự cầm.
+M 好的，请等一下。|Vâng, chị đợi một chút ạ.
+? 他们可能在哪儿？|Có thể họ đang ở đâu?
+= 机场|Sân bay
+- 饭馆|Quán ăn|Ở quán ăn không ai hỏi 托运行李.
+- 教室|Lớp học|Ở lớp học không ký gửi hành lý.
+! 托运行李 = ký gửi hành lý, việc làm ở sân bay.
+
+F 你看起来不高兴，怎么了？|Trông bạn không vui, sao thế?
+M* 我妈妈病了，我想回家看看她。|Mẹ mình ốm rồi, mình muốn về nhà thăm mẹ.
+F 那你快回去吧，工作我帮你做。|Vậy bạn mau về đi, việc để mình làm giúp.
+? 男的为什么不高兴？|Vì sao người nam không vui?
+= 妈妈病了|Mẹ ốm
+- 工作太多|Nhiều việc quá|Người nữ nói sẽ làm giúp, nhưng đó không phải lý do anh ấy buồn.
+- 他感冒了|Anh ấy bị cảm|Người ốm là mẹ, không phải anh ấy.
+! 怎么了 hỏi lý do, câu đáp ngay sau là 我妈妈病了.
+
+M 外面还在下雨吗？|Bên ngoài vẫn đang mưa à?
+F* 雨已经停了，但是有点儿冷，你多穿点儿。|Mưa tạnh rồi, nhưng hơi lạnh, bạn mặc thêm vào.
+M 好，我穿那件黑的。|Được, mình mặc cái màu đen kia.
+? 现在外面天气怎么样？|Bây giờ thời tiết bên ngoài thế nào?
+= 有点儿冷|Hơi lạnh
+- 在下雨|Đang mưa|Người nữ nói 雨已经停了 (mưa tạnh rồi).
+- 很热|Rất nóng|Ngược lại: 有点儿冷 và phải mặc thêm.
+! 雨停了 = mưa tạnh. Ý chính nằm sau 但是: 有点儿冷.
+
+F 喂，你好，我房间的门打不开了。|A lô, chào anh, cửa phòng tôi mở không được nữa.
+M 您住哪个房间？|Chị ở phòng nào ạ?
+F* 二零三。|Phòng 203.
+M 好的，我现在就叫人去看看。|Vâng, tôi gọi người đến xem ngay.
+? 女的住哪个房间？|Người nữ ở phòng nào?
+= 二零三|Phòng 203
+- 三零二|Phòng 302|Đảo số: người nữ nói 二零三.
+- 二三零|Phòng 230|Người nữ nói 二零三: 零 nằm ở giữa.
+! Số phòng đọc từng chữ số: 二零三 = 203. Riêng số 1 thường đọc là 幺 yāo.
+
+M 小红，你陪我去商店，好吗？|Tiểu Hồng, bạn đi cửa hàng cùng mình nhé?
+F 你想买什么？|Bạn muốn mua gì?
+M* 天冷了，我想给妈妈买一条围巾。|Trời lạnh rồi, mình muốn mua cho mẹ một chiếc khăn quàng cổ.
+? 男的想给妈妈买什么？|Người nam muốn mua gì cho mẹ?
+= 围巾|Khăn quàng cổ
+- 手套|Găng tay|Trong bài chỉ nói 一条围巾.
+- 帽子|Mũ|Trong bài không nhắc đến mũ.
+! 给 + người + 买 + đồ: 给妈妈买一条围巾. Lượng từ 条 cũng gợi ý đó là khăn.
+
+F 王老师让你给他打个电话。|Thầy Vương bảo bạn gọi điện cho thầy đấy.
+M 有什么事情吗？|Có chuyện gì à?
+F* 他没告诉我，你打电话问问吧。|Thầy không nói cho mình, bạn gọi điện hỏi thử đi.
+? 谁要打电话？|Ai phải gọi điện?
+= 男的|Người nam
+- 女的|Người nữ|Người nữ chỉ chuyển lời: 你打电话问问吧.
+- 王老师|Thầy Vương|Thầy Vương là người nhận cuộc gọi.
+! 王老师让你给他打个电话: 你 (người nam) là người gọi, 他 (thầy Vương) là người nhận.
 `);

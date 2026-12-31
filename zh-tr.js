@@ -303,6 +303,54 @@ window.ZHTR = (() => {
 因为我没去上班所以感冒了|Vì tôi không đi làm nên bị cảm.
 三公斤是六公斤|3 kg là 6 kg.
 六斤是十二公斤|6 cân Trung Quốc là 12 kg.
+你等等我好吗|Bạn đợi mình một chút được không?
+你等我了吗|Bạn đã đợi mình chưa?
+她看起来不高兴|Trông cô ấy không vui.
+妈妈让我喝酒|Mẹ bảo tôi uống rượu.
+妈妈不让我喝酒|Mẹ không cho tôi uống rượu.
+吃饭以前要洗洗手|Trước khi ăn cơm phải rửa tay một chút.
+你明天再给我打电话吧|Mai bạn hẵng gọi điện cho tôi nhé.
+我在看书呢|Tôi đang đọc sách.
+我要那个黑的|Tôi lấy cái màu đen kia.
+你明天再来吧|Mai bạn hẵng đến nhé.
+我们一起去吃饭好吗|Chúng ta cùng đi ăn cơm nhé, được không?
+妈妈让我早点儿回家|Mẹ bảo tôi về nhà sớm một chút.
+这个菜看起来不好吃|Món này trông không ngon.
+我们学习学习吧|Chúng ta học một chút đi.
+这个箱子打不开了|Cái va li này mở không được nữa.
+我要准备准备行李|Tôi phải chuẩn bị hành lý một chút.
+我打不开门|Tôi mở cửa không được.
+我不打开门|Tôi không mở cửa (vì không muốn mở).
+妈妈让我去买水果|Mẹ bảo tôi đi mua hoa quả.
+我让妈妈去买水果|Tôi bảo mẹ đi mua hoa quả.
+我喜欢红的|Tôi thích cái màu đỏ.
+我们明天再去超市|Mai chúng ta hẵng đi siêu thị.
+她看起来很高兴|Cô ấy trông rất vui.
+你看看这本书|Bạn xem quyển sách này một chút đi.
+我们去看电影好吗|Chúng ta đi xem phim nhé, được không?
+我们明天再去吧|Mai chúng ta hẵng đi nhé.
+我听不懂|Tôi nghe không hiểu.
+我听得懂|Tôi nghe hiểu được.
+请叫人来看看|Làm ơn gọi người đến xem.
+我要那个白的|Tôi lấy cái màu trắng kia.
+我要那个贵的|Tôi lấy cái đắt kia.
+早点儿睡觉吧|Ngủ sớm đi.
+去跑步吧|Đi chạy bộ đi.
+天气真好|Thời tiết đẹp thật.
+你尝尝吧|Bạn nếm thử đi.
+我要去玩儿玩儿|Tôi phải đi chơi một chút.
+我要学习学习|Tôi phải học một chút.
+我要红的|Tôi lấy cái màu đỏ.
+很漂亮我可以穿穿吗|Rất đẹp, tôi mặc thử được không?
+我想休息休息|Tôi muốn nghỉ một chút.
+我想想再告诉你|Để tôi nghĩ một chút rồi nói cho bạn.
+门打得开|Cửa mở được.
+门打不开了|Cửa mở không được nữa.
+医生让我喝|Bác sĩ bảo tôi uống.
+医生不让我喝|Bác sĩ không cho tôi uống.
+他看起来不舒服|Trông anh ấy không khỏe.
+好啊几点去|Được, mấy giờ đi?
+我去年游泳了|Năm ngoái tôi đã đi bơi.
 `)]);
   const O = M(`
 坐在|ngồi ở (đâu)
@@ -391,8 +439,44 @@ window.ZHTR = (() => {
 二十多分钟|hơn 20 phút
 二十分钟多|sai trật tự, phải nói 二十多分钟
 二十个分钟|sai, 分钟 không dùng 个
+好吗|được không?
+想想|nghĩ một chút
+想一想一下|sai, đã lặp thì không thêm 一下
+在想想|sai, đang làm thì không lặp động từ
+听一听|nghe thử một chút
+听听一|sai trật tự, phải nói 听一听
+一听听|sai trật tự, phải nói 听一听
+看看一下|sai, đã lặp thì không thêm 一下
+在看|đang xem
+听不懂|nghe không hiểu
+不听懂|sai trật tự, phải nói 听不懂
+听懂不|sai trật tự, phải nói 听不懂
+打不开|mở không được
+不打开|không mở (vì không muốn)
+打开不|sai trật tự, phải nói 打不开
+白的|cái màu trắng
+的白|sai trật tự, phải nói 白的
+黑的|cái màu đen
+很黑|rất đen
+休息休息|nghỉ một chút
+休休息息|sai, phải lặp cả từ: 休息休息
+休息一休息|sai, không chen 一 vào động từ hai chữ
+运动运动|vận động một chút
+运运动动|sai, phải lặp cả từ: 运动运动
+运动一运动|sai, không chen 一 vào động từ hai chữ
+今天下午|chiều nay
+明天晚上|tối mai
+他感冒了|anh ấy bị cảm
+妈妈病了|mẹ ốm
+工作太多|nhiều việc quá
+在下雨|đang mưa
+有点儿冷|hơi lạnh
+很热|rất nóng
+二零三|phòng 203
+三零二|phòng 302
+二三零|phòng 230
 `);
   /* thêm từ còn thiếu vào từ điển tách từ (từ vựng của buổi học vẫn được ưu tiên) */
-  if (window.ZH_DICT1) `小孩儿|xiǎoháir|trẻ con, đứa bé;胖|pàng|béo, mập;可爱|kě'ài|đáng yêu;宿舍|sùshè|ký túc xá;银行|yínháng|ngân hàng;秋天|qiūtiān|mùa thu;春天|chūntiān|mùa xuân;坏|huài|hỏng, xấu;一共|yígòng|tổng cộng;王老师|Wáng lǎoshī|thầy (cô) Vương;图书馆|túshūguǎn|thư viện;后|hòu|sau;饭后|fàn hòu|sau bữa ăn;洗|xǐ|rửa, giặt;洗澡|xǐzǎo|tắm;座|zuò|lượng từ (cầu, núi, tòa nhà);桥|qiáo|cây cầu;酒|jiǔ|rượu;奶奶|nǎinai|bà nội;牛奶|niúnǎi|sữa bò;晚|wǎn|muộn, tối;路|lù|đường;走路|zǒulù|đi bộ;大卫|Dàwèi|David (tên người);今年|jīnnián|năm nay;自己|zìjǐ|tự mình;拿|ná|cầm, lấy;蓝色|lánsè|màu xanh lam;黑色|hēisè|màu đen;首|shǒu|bài (lượng từ của bài hát);歌|gē|bài hát;条|tiáo|lượng từ (cá, váy, quần, đường);杯子|bēizi|cái cốc;封|fēng|lượng từ của thư;信|xìn|thư;祝|zhù|chúc;票|piào|vé;电影票|diànyǐngpiào|vé xem phim;问题|wèntí|câu hỏi, vấn đề;美国|Měiguó|nước Mỹ;照|zhào|chụp (ảnh);车|chē|xe;开车|kāichē|lái xe;坐车|zuò chē|đi xe;出租车|chūzūchē|taxi;钢琴|gāngqín|đàn piano;蛋糕|dàngāo|bánh kem;同事|tóngshì|đồng nghiệp;飞机|fēijī|máy bay;第一|dì yī|thứ nhất;第|dì|thứ (đứng trước số thứ tự);常|cháng|thường, hay;早|zǎo|sớm;以前|yǐqián|trước đây, trước khi;过生日|guò shēngrì|mừng sinh nhật;二十|èrshí|hai mươi, 20;十二|shí'èr|mười hai, 12;三十|sānshí|ba mươi, 30;四十|sìshí|bốn mươi, 40;五十|wǔshí|năm mươi, 50;跑|pǎo|chạy;还是|háishi|hay là, vẫn là;喝酒|hē jiǔ|uống rượu;进|jìn|vào;考|kǎo|thi;难|nán|khó;完|wán|xong, hết;怎么办|zěnme bàn|làm thế nào đây;话|huà|lời nói;小红|Xiǎo Hóng|Tiểu Hồng (tên người);上海|Shànghǎi|Thượng Hải;短|duǎn|ngắn;起飞|qǐfēi|cất cánh`.split(';').forEach(r => { const x = r.split('|'); if (!ZH_DICT1.some(y => y[0] === x[0])) ZH_DICT1.push(x); });
+  if (window.ZH_DICT1) `小孩儿|xiǎoháir|trẻ con, đứa bé;胖|pàng|béo, mập;可爱|kě'ài|đáng yêu;宿舍|sùshè|ký túc xá;银行|yínháng|ngân hàng;秋天|qiūtiān|mùa thu;春天|chūntiān|mùa xuân;坏|huài|hỏng, xấu;一共|yígòng|tổng cộng;王老师|Wáng lǎoshī|thầy (cô) Vương;图书馆|túshūguǎn|thư viện;后|hòu|sau;饭后|fàn hòu|sau bữa ăn;洗|xǐ|rửa, giặt;洗澡|xǐzǎo|tắm;座|zuò|lượng từ (cầu, núi, tòa nhà);桥|qiáo|cây cầu;酒|jiǔ|rượu;奶奶|nǎinai|bà nội;牛奶|niúnǎi|sữa bò;晚|wǎn|muộn, tối;路|lù|đường;走路|zǒulù|đi bộ;大卫|Dàwèi|David (tên người);今年|jīnnián|năm nay;自己|zìjǐ|tự mình;拿|ná|cầm, lấy;蓝色|lánsè|màu xanh lam;黑色|hēisè|màu đen;首|shǒu|bài (lượng từ của bài hát);歌|gē|bài hát;条|tiáo|lượng từ (cá, váy, quần, đường);杯子|bēizi|cái cốc;封|fēng|lượng từ của thư;信|xìn|thư;祝|zhù|chúc;票|piào|vé;电影票|diànyǐngpiào|vé xem phim;问题|wèntí|câu hỏi, vấn đề;美国|Měiguó|nước Mỹ;照|zhào|chụp (ảnh);车|chē|xe;开车|kāichē|lái xe;坐车|zuò chē|đi xe;出租车|chūzūchē|taxi;钢琴|gāngqín|đàn piano;蛋糕|dàngāo|bánh kem;同事|tóngshì|đồng nghiệp;飞机|fēijī|máy bay;第一|dì yī|thứ nhất;第|dì|thứ (đứng trước số thứ tự);常|cháng|thường, hay;早|zǎo|sớm;以前|yǐqián|trước đây, trước khi;过生日|guò shēngrì|mừng sinh nhật;二十|èrshí|hai mươi, 20;十二|shí'èr|mười hai, 12;三十|sānshí|ba mươi, 30;四十|sìshí|bốn mươi, 40;五十|wǔshí|năm mươi, 50;跑|pǎo|chạy;还是|háishi|hay là, vẫn là;喝酒|hē jiǔ|uống rượu;进|jìn|vào;考|kǎo|thi;难|nán|khó;完|wán|xong, hết;怎么办|zěnme bàn|làm thế nào đây;话|huà|lời nói;小红|Xiǎo Hóng|Tiểu Hồng (tên người);上海|Shànghǎi|Thượng Hải;短|duǎn|ngắn;起飞|qǐfēi|cất cánh;容易|róngyì|dễ, dễ dàng;幺|yāo|số 1 (khi đọc số phòng, số điện thoại);灯|dēng|đèn;双|shuāng|đôi (lượng từ của giày, găng tay);尝|cháng|nếm;刚才|gāngcái|vừa nãy;人们|rénmen|mọi người;听懂|tīngdǒng|nghe hiểu;休|xiū|nghỉ (休息 tách ra);息|xi|nghỉ (休息 tách ra);运|yùn|vận động (运动 tách ra);习|xí|học (学习 tách ra);准|zhǔn|chuẩn bị (准备 tách ra);备|bèi|chuẩn bị (准备 tách ra);打不开|dǎ bu kāi|mở không được;打得开|dǎ de kāi|mở được;听不懂|tīng bu dǒng|nghe không hiểu;听得懂|tīng de dǒng|nghe hiểu được;想想|xiǎngxiang|nghĩ một chút;想一想|xiǎng yi xiǎng|nghĩ một chút;等等|děngdeng|đợi một chút;听听|tīngting|nghe thử;听一听|tīng yi tīng|nghe thử;看一看|kàn yi kàn|xem một chút;找找|zhǎozhao|tìm thử;洗洗|xǐxi|rửa, giặt một chút;穿穿|chuānchuan|mặc thử;问问|wènwen|hỏi thử;洗衣店|xǐyīdiàn|tiệm giặt;高兴地|gāoxìng de|(làm gì) một cách vui vẻ`.split(';').forEach(r => { const x = r.split('|'); if (!ZH_DICT1.some(y => y[0] === x[0])) ZH_DICT1.push(x); });
   return { S, O, s: h => S.get(k(h)) || '', k };
 })();

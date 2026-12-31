@@ -73,6 +73,7 @@
     dog: () => mk({ b: '#e8b979', l: '#fff4e0', d: '#b98143', ear: 'flop', back: L('M84 102q18-2 20-18', '#e8b979', 8), pat: two(P('M30 28C12 26 8 48 14 68c10 4 18-8 20-20z', '#a8703a')) + E(77, 50, 13, 14, '#a8703a'), mouth: L('M52 72q4 5 8 0 4 5 8 0', M, 2.4) + P('M56 76h8v6q-4 5-8 0z', '#f27a8a'), bp: P('M40 80q20 9 40 0l1 7q-21 10-42 0z', '#2f7fd0') + C(60, 91, 4.5, '#ffc94d') }),
     kangaroo: () => mk({ b: '#c98a58', l: '#f5dcbd', d: '#99623a', i: '#f3bcae', ear: 'long', rx: 31, ry: 28, back: P('M80 98q22 2 30 16-22 6-38-4z', '#b57747'), bp: P('M44 94h32q0 16-16 17-16-1-16-17z', '#e7bd91', 'stroke="#99623a" stroke-width="2"') + C(60, 92, 7, '#c98a58') + two(E(56, 84, 2.4, 6, '#c98a58') + C(57.500, 91, 1.2, K)) }),
     raccoon: () => mk({ b: '#8f98a3', l: '#f3f5f7', d: '#4a525c', i: '#f3f5f7', ear: 'point', back: L('M84 104q26 4 24-22', '#8f98a3', 12) + L('M104 100l6 4M107 88l7 1', '#4a525c', 5), pat: two(P('M26 44q14-8 28 6-2 14-16 14-12-4-12-20z', '#4a525c')) + E(60, 36, 5, 10, '#f3f5f7'), muz: E(60, 68, 17, 12, '#f3f5f7') + two(C(43, 52, 7.4, W)) }),
+    penguin: () => mk({ b: '#2f3a50', l: '#fff', d: '#f0a63a', ear: 'none', back: two(E(29, 92, 8, 19, '#243044', 'transform="rotate(20 29 92)"')), pat: two(E(45, 54, 15, 18, W)) + E(60, 66, 20, 14, W), muz: '', nose: beak('#f0a63a', 8), mouth: '', bp: P('M34 78q26 13 52 0l1 9q-27 13-54 0z', '#d8443c') + P('M70 86l12-3 5 20-11 3z', '#d8443c') + L('M79 99l2 6M84 98l2 6', '#fff3df', 2) }),
     tiger: () => mk({ b: '#f59a3c', l: '#fff3df', d: '#c96f1c', i: '#fff3df', ear: 'round', pat: strip('#3a2d23') + two(E(43, 40, 6, 3.4, '#fff3df')), n: '#e2607a', back: L('M84 104q26 2 24-24', '#f59a3c', 9) + L('M102 100l7 3M106 89l7 0', '#3a2d23', 5) })
   };
   const mon = h => mk({ b: `hsl(${h} 55% 62%)`, l: `hsl(${h} 70% 88%)`, d: `hsl(${h} 45% 45%)`, ear: 'round', top: horn(`hsl(${(h + 60) % 360} 80% 68%)`), pat: spots(`hsl(${h} 65% 75%)`, [[60, 30, 4], [46, 34, 3], [74, 34, 3]]) });
@@ -89,7 +90,8 @@
     'co-reach-pose-exert': ['Hươu cao cổ', 'Với Tới', 'Collocation reach, pose, exert', 'giraffe'], 'co-play-bear-lay-commit': ['Hải cẩu', 'Tung Bóng', 'Collocation play, bear, lay', 'seal'], 'co-ask-say-tell': ['Ếch', 'Ộp Ộp', 'Collocation ask, say, tell', 'frog'],
     'co-big-great-large': ['Hà mã', 'To Đùng', 'Collocation big, great, large', 'hippo'], 'co-strong-deep-all-of': ['Tê giác', 'Húc Mạnh', 'Collocation strong, deep', 'rhino'],
     'hsk2-b1': ['Lạc đà', 'Đường Xa', 'Buổi 1', 'camel', 1], 'hsk2-b2': ['Chuột hamster', 'Đúng Giờ', 'Buổi 2', 'hamster', 1], 'hsk2-b3': ['Cừu', 'Bông Xù', 'Buổi 3', 'sheep', 1], 'hsk2-b4': ['Chó', 'Trung Thành', 'Buổi 4', 'dog', 1],
-    'hsk2-b5': ['Chuột túi', 'Túi Đầy', 'Buổi 5', 'kangaroo', 1], 'hsk2-b7': ['Gấu mèo', 'Ăn Vụng', 'Buổi 7', 'raccoon', 1], 'hsk2-b8': ['Hổ', 'Chúa Phố', 'Buổi 8', 'tiger', 1]
+    'hsk2-b5': ['Chuột túi', 'Túi Đầy', 'Buổi 5', 'kangaroo', 1], 'hsk2-b7': ['Gấu mèo', 'Ăn Vụng', 'Buổi 7', 'raccoon', 1], 'hsk2-b8': ['Hổ', 'Chúa Phố', 'Buổi 8', 'tiger', 1],
+    'hsk2-b9': ['Chim cánh cụt', 'Khăn Đỏ', 'Buổi 9', 'penguin', 1]
   };
   const cache = {}, hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
   const wrap = x => `<svg class="zoa" viewBox="-5 -8 130 130" aria-hidden="true">${x}</svg>`;
