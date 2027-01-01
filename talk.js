@@ -131,7 +131,7 @@ ${S.err ? `<p class="tk-err">${esc(S.err)}</p>` : ''}
 <div class="small muted" style="margin-top:6px">Mẹo: bấm 🎤, nói một câu rồi bấm lại để dừng. Câu của bạn sẽ được sửa ngay bên dưới. Muốn nói không ngập ngừng, đọc to thật cả câu mẫu gợi ý.</div></div>`;
     }
     const lv = [[1, 'Cấp 1 – dễ'], [2, 'Cấp 2 – vừa'], [3, 'Cấp 3 – khó']];
-    return `<div class="tk-wrap"><h1>🗣️ Nói chuyện với AI</h1><div class="panel"><p>Chọn một tình huống, AI nhập vai và trò chuyện với bạn bằng ${L === 'zh' ? 'tiếng Trung' : 'tiếng Anh'}. Bạn có thể <b>nói bằng micro</b> hoặc gõ. Mỗi câu của bạn được sửa ngay (kèm giải thích tiếng Việt), kết thúc có bảng điểm và lỗi cần sửa.</p>
+    return `<div class="tk-wrap"><h1>🗣️ Nói chuyện với AI</h1>${S.kept ? `<button class="btn pri" data-tk="keep" style="margin-bottom:12px">▶ Nói tiếp: ${esc(S.kept.scn.t)}</button>` : ''}<div class="panel"><p>Chọn một tình huống, AI nhập vai và trò chuyện với bạn bằng ${L === 'zh' ? 'tiếng Trung' : 'tiếng Anh'}. Bạn có thể <b>nói bằng micro</b> hoặc gõ. Mỗi câu của bạn được sửa ngay (kèm giải thích tiếng Việt), kết thúc có bảng điểm và lỗi cần sửa.</p>
 <div class="row" style="margin:8px 0"><b>Mức độ:</b> ${lv.map(x => `<button class="btn sm ${P.lv === x[0] ? 'primary tk-lvon' : ''}" data-tk="lv" data-v="${x[0]}">${x[1]}</button>`).join('')}</div></div>
 <div class="tk-grid">${list.map((s, i) => `<button class="card tk-sc" data-tk="go" data-i="${i}"><span class="tk-ic2">${s.ic}</span><b>${esc(s.t)}</b><span class="small muted">Gợi ý cấp ${s.lv}</span></button>`).join('')}</div>
 <div class="panel" style="margin-top:12px"><b>✍️ Chủ đề riêng</b><div class="row" style="margin-top:6px"><input id="tk-cus" type="text" data-tkcus="1" placeholder="${L === 'zh' ? 'Ví dụ: kể về chuyến đi chơi cuối tuần' : 'Ví dụ: bàn về việc làm việc từ xa'}" value="${esc(S.custom)}" style="flex:1;min-width:200px"><button class="btn primary" data-tk="cus">Bắt đầu</button></div></div>
@@ -146,6 +146,7 @@ ${S.err ? `<p class="tk-err">${esc(S.err)}</p>` : ''}</div>`;
     else if (k === 'go') start(SC[lang()][i]);
     else if (k === 'cus') { const v = (document.getElementById('tk-cus').value || '').trim(); if (!v) { S.err = 'Hãy nhập chủ đề muốn nói.'; paint(); return; } S.custom = v; start({ id: 'custom', ic: '✍️', t: v.slice(0, 40), lv: P.lv, custom: 1, d: v.slice(0, 300) }); }
     else if (k === 'menu') { S.scn = null; S.msgs = []; S.rep = null; S.err = ''; paint(); }
+    else if (k === 'keep') { const o = S.kept; if (o) { S.kept = null; S.scn = o.scn; S.msgs = o.msgs; S.draft = o.draft; S.rep = null; S.err = ''; paint(); } }
     else if (k === 'again') start(S.scn);
     else if (k === 'retry') finish();
     else if (k === 'end') { if (confirm('Kết thúc và nhận đánh giá?')) finish(); }
@@ -186,6 +187,8 @@ ${S.err ? `<p class="tk-err">${esc(S.err)}</p>` : ''}</div>`;
     T.init({ lang: zh ? 'zh' : 'en', speak: (t, r) => zh ? say(t, r) : speak(t, r), stop: () => { try { zh ? stopSay() : stopSpeak(); } catch (e) { } } });
     VIEWS.talk = () => T.view();
   })();
+  /* v137: bấm lại menu “Nói với AI” thì về trang chọn tình huống; cuộc trò chuyện dở được cất lại để mở tiếp */
+  T.home = () => { if (!S.scn || S.busy || S.repBusy) return; stopRec(); if (S.rep === null && S.msgs.some(m => m.r === 'u')) S.kept = { scn: S.scn, msgs: S.msgs, draft: S.draft }; S.scn = null; S.msgs = []; S.rep = null; S.err = ''; S.draft = ''; };
   T.view = () => `<div id="tk-root">${html()}</div>`;
   T.stop = () => { stopRec(); };
 })();

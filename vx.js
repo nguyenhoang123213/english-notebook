@@ -99,7 +99,7 @@
   const segs = m => String(m).split(/[,;(]/).map(x => x.trim().toLowerCase()).filter(Boolean), tailW = t => String(t).split(' ').filter(x => !/^(to|for|on|of|in|with)$/.test(x)).pop();
   const coPool = (it, pool) => { const s = new Set(segs(it.m)), l = tailW(it.t); return pool.filter(x => x.id === it.id || (x.grp === it.grp && tailW(x.t) !== l && !segs(x.m).some(y => s.has(y)))); };
   const SENTK = new Set(['clozeMcq', 'clozeType', 'trans', 'exListen', 'dictCloze', 'dictOrder', 'tfCtx', 'order']);
-  function genFor(it, pool, kinds, lang) { const out = []; if (/^co-/.test(it.grp || '')) pool = coPool(it, pool); const G = T[lang]; (kinds || Object.keys(G)).forEach(k => { let q = null; try { q = G[k](it, pool); } catch (e) { q = null; } if (q) { q.gk = k; out.push(q); } }); return out; }
+  function genFor(it, pool, kinds, lang) { const out = []; if (/^co-/.test(it.grp || '')) pool = coPool(it, pool); if (window.LK && LK.of(it.t)) pool = pool.filter(x => x.id === it.id || !LK.same(x.t, it.t)); const G = T[lang]; (kinds || Object.keys(G)).forEach(k => { let q = null; try { q = G[k](it, pool); } catch (e) { q = null; } if (q) { q.gk = k; out.push(q); } }); return out; }
   const pri = id => { const w = ST.w[id]; if (!w || !w.n) return 2; return (w.ok / w.n < .7 ? 1.5 : 0) + (w.n < 3 ? .5 : 0); };
 
   /* ---------- phiên làm bài ---------- */

@@ -28,7 +28,7 @@
   }
   const others = id => shuf(ZH ? words('all').filter(x => x.l.id !== id).map(zhIt) : S.topics.filter(t => t.id !== id).flatMap(t => t.words.map(w => enIt(t, w)))).slice(0, 60);
   /* hai nghĩa gần nhau thì không đặt cạnh nhau, tránh câu có hai đáp án đúng */
-  const close = (a, b) => { if (nz(a.k) === nz(b.k) || nz(a.m) === nz(b.m)) return true; const f = s => nz(s).replace(/\([^)]*\)/g, ' ').split(/[^\p{L}]+/u).filter(x => x.length > 1), A = f(a.m), B = f(b.m); if (!A.length || !B.length || A[0] === B[0]) return true; const g = A.slice(1).map((x, i) => A[i] + ' ' + x); return B.slice(1).some((x, i) => g.includes(B[i] + ' ' + x)); };
+  const close = (a, b) => { if (nz(a.k) === nz(b.k) || nz(a.m) === nz(b.m) || window.LK && LK.same(a.k, b.k)) return true; const f = s => nz(s).replace(/\([^)]*\)/g, ' ').split(/[^\p{L}]+/u).filter(x => x.length > 1), A = f(a.m), B = f(b.m); if (!A.length || !B.length || A[0] === B[0]) return true; const g = A.slice(1).map((x, i) => A[i] + ' ' + x); return B.slice(1).some((x, i) => g.includes(B[i] + ' ' + x)); };
   /* thêm n từ vào nhóm sao cho không từ nào gần nghĩa nhau; thiếu thì lấy từ chủ đề khác */
   function fill(base, n, P) {
     const out = base.slice(); shuf(P.it).concat(P.it.length < n * 2 ? others(P.id) : []).forEach(x => { if (out.length < n && !out.some(y => close(x, y))) out.push(x); });

@@ -1,0 +1,54 @@
+/* scene.css (v137): các cảnh xuân, hè, thu, bầu trời sao, đại dương. Dùng chung cách làm với winter.css.
+   Chỉ chạy khi <html data-season="tên cảnh">. Chọn "Khu vườn" hoặc "Mùa đông" thì file này không đổi gì. Hình nằm trong thư mục scene/. */
+/* Mùa xuân */
+html[data-season=spring]{--bg:#fdf1f4;--surface:#fff;--surface2:#fdeef3;--text:#5a2540;--muted:#7c5266;--line:#f3d3de;--edge:#ecc3d1;--pri:#b02a62;--pri2:#d9487f;--pri-soft:#ffe1eb;--sky:#2872a8;--brass-soft:#fff0c4;--btn:#b8336a;--btnd:#85204a;--hero:#ffdfe9;--hero2:#fff;--herot:#5a2540;--t1:#e4f3cf;--t2:#ffefc6;--t3:#dcf0f4;--t4:#ffdce7;--hill1:#cfeab5;--hill2:#a9d98b;--card:#fff;--ink:#5a2540;--ink2:#7c5266;--zh:#b02a62;--zh2:#d9487f;--s-hills:url(scene/spring.svg);--s-hero:url(scene/spring-h.svg)}
+html[data-season=spring][data-theme=dark]{--bg:#2a1620;--surface:#42243a;--surface2:#543049;--text:#fceef4;--muted:#d9b3c6;--line:#684059;--edge:#190c13;--pri:#ff9cc2;--pri2:#ff7fae;--pri-soft:#5a2c45;--sky:#8cc8f0;--brass-soft:#463a1b;--btn:#b8336a;--btnd:#7a1d45;--hero:#4a2438;--hero2:#6a3853;--herot:#fceef4;--t1:#2f4a30;--t2:#4d4220;--t3:#254555;--t4:#5c2f45;--hill1:#33502f;--hill2:#28401f;--card:#42243a;--ink:#190c13;--ink2:#543049;--zh:#ff9cc2;--zh2:#ff7fae}
+html[data-season=spring][data-theme=dark][data-app=zh]{--ink:#fceef4}
+html[data-season=spring]:not([data-theme=dark]) .tlm{--a1:#ffdfe9;--a2:#e4f3cf;--a3:#ffefc6;--gd:#cfeab5}
+/* Mùa hè */
+html[data-season=summer]{--bg:#eafafd;--surface:#fff;--surface2:#e2f6fa;--text:#0d4257;--muted:#3b6878;--line:#c5e6ef;--edge:#b3dbe7;--pri:#a8480a;--pri2:#d9661c;--pri-soft:#ffeadb;--sky:#0f6f96;--brass-soft:#fff0c4;--btn:#0b7596;--btnd:#075169;--hero:#bdeaf8;--hero2:#fff;--herot:#0d4257;--t1:#d6f2e4;--t2:#ffefb0;--t3:#cfeef8;--t4:#ffe0cc;--hill1:#f7dfa0;--hill2:#a9e2f2;--card:#fff;--ink:#0d4257;--ink2:#3b6878;--zh:#a8480a;--zh2:#d9661c;--s-hills:url(scene/summer.svg);--s-hero:url(scene/summer-h.svg)}
+html[data-season=summer][data-theme=dark]{--bg:#0a2732;--surface:#143d4d;--surface2:#1d5062;--text:#ecfafd;--muted:#a6cbd6;--line:#2c6073;--edge:#051820;--pri:#ffb672;--pri2:#ff9a4a;--pri-soft:#4a3524;--sky:#83d3ee;--brass-soft:#463a1b;--btn:#0e7b9d;--btnd:#064c62;--hero:#114457;--hero2:#1f6178;--herot:#ecfafd;--t1:#1f4c41;--t2:#4d4220;--t3:#1c4d62;--t4:#553a2a;--hill1:#4b4629;--hill2:#16485a;--card:#143d4d;--ink:#051820;--ink2:#1d5062;--zh:#ffb672;--zh2:#ff9a4a}
+html[data-season=summer][data-theme=dark][data-app=zh]{--ink:#ecfafd}
+html[data-season=summer]:not([data-theme=dark]) .tlm{--a1:#bdeaf8;--a2:#d6f2e4;--a3:#ffefb0;--gd:#f7dfa0}
+/* Mùa thu */
+html[data-season=autumn]{--bg:#fdf4e6;--surface:#fff;--surface2:#faecd6;--text:#54301a;--muted:#775541;--line:#efd9b8;--edge:#e6cba3;--pri:#a93f10;--pri2:#d4601f;--pri-soft:#ffe6d3;--sky:#2f6f96;--brass-soft:#fff0c4;--btn:#b0480f;--btnd:#7c3008;--hero:#ffe6bf;--hero2:#fff;--herot:#54301a;--t1:#eef0c8;--t2:#ffe6a6;--t3:#e2ecea;--t4:#ffd9c2;--hill1:#f6d59a;--hill2:#e6ad62;--card:#fff;--ink:#54301a;--ink2:#775541;--zh:#a93f10;--zh2:#d4601f;--s-hills:url(scene/autumn.svg);--s-hero:url(scene/autumn-h.svg)}
+html[data-season=autumn][data-theme=dark]{--bg:#281a10;--surface:#40291a;--surface2:#533824;--text:#fdf1e2;--muted:#d8bb9e;--line:#684930;--edge:#170e07;--pri:#ffb06f;--pri2:#ff914a;--pri-soft:#55351f;--sky:#8cc8f0;--brass-soft:#463a1b;--btn:#b84d12;--btnd:#772d07;--hero:#4a2f1a;--hero2:#6c472a;--herot:#fdf1e2;--t1:#444824;--t2:#55421c;--t3:#2c474b;--t4:#5c3423;--hill1:#5a3b1e;--hill2:#472c15;--card:#40291a;--ink:#170e07;--ink2:#533824;--zh:#ffb06f;--zh2:#ff914a}
+html[data-season=autumn][data-theme=dark][data-app=zh]{--ink:#fdf1e2}
+html[data-season=autumn]:not([data-theme=dark]) .tlm{--a1:#ffe6bf;--a2:#eef0c8;--a3:#ffe6a6;--gd:#f6d59a}
+/* Bầu trời sao */
+html[data-season=night]{--bg:#eeeefb;--surface:#fff;--surface2:#e6e6f8;--text:#2c2b63;--muted:#58578a;--line:#d3d2ef;--edge:#c4c3e6;--pri:#4f46b0;--pri2:#6d64d0;--pri-soft:#e4e2fb;--sky:#2f6aa6;--brass-soft:#fff0c4;--btn:#4a44a6;--btnd:#312c78;--hero:#4a4a96;--hero2:#fff;--herot:#fff;--t1:#e3e6fb;--t2:#fff0c6;--t3:#dbeaf8;--t4:#f1dff6;--hill1:#a9a8dd;--hill2:#8785c7;--card:#fff;--ink:#2c2b63;--ink2:#58578a;--zh:#4f46b0;--zh2:#6d64d0;--s-hills:url(scene/night.svg);--s-hero:url(scene/night-h.svg)}
+html[data-season=night][data-theme=dark]{--bg:#0e0f2b;--surface:#1d1f49;--surface2:#2a2c5f;--text:#f1f1ff;--muted:#b5b5de;--line:#3b3d78;--edge:#06071a;--pri:#b9b2ff;--pri2:#978eff;--pri-soft:#35346e;--sky:#9fcbf5;--brass-soft:#463a1b;--btn:#5a52c0;--btnd:#332d80;--hero:#22245a;--hero2:#3c3e86;--herot:#f1f1ff;--t1:#2a2f66;--t2:#4a4226;--t3:#24406a;--t4:#472f5e;--hill1:#2c2d68;--hill2:#20214f;--card:#1d1f49;--ink:#06071a;--ink2:#2a2c5f;--zh:#b9b2ff;--zh2:#978eff}
+html[data-season=night][data-theme=dark][data-app=zh]{--ink:#f1f1ff}
+html[data-season=night]:not([data-theme=dark]) .tlm{--a1:#c9c8f0;--a2:#dcdcf7;--a3:#f1e6fb;--gd:#a9a8dd}
+/* Đại dương */
+html[data-season=sea]{--bg:#e6f8f8;--surface:#fff;--surface2:#dbf2f2;--text:#0c4449;--muted:#3c696d;--line:#bfe3e3;--edge:#abd6d6;--pri:#0b6a70;--pri2:#17908f;--pri-soft:#d3f1ef;--sky:#1c6da0;--brass-soft:#fff0c4;--btn:#0c6f76;--btnd:#074a50;--hero:#a8e3ee;--hero2:#fff;--herot:#0c4449;--t1:#d4f0e2;--t2:#ffefc0;--t3:#d0ebf8;--t4:#ffe0da;--hill1:#f3dfae;--hill2:#9bdcd9;--card:#fff;--ink:#0c4449;--ink2:#3c696d;--zh:#0b6a70;--zh2:#17908f;--s-hills:url(scene/sea.svg);--s-hero:url(scene/sea-h.svg)}
+html[data-season=sea][data-theme=dark]{--bg:#06262b;--surface:#0f3c43;--surface2:#174f57;--text:#e9fafa;--muted:#9fcbcb;--line:#25616a;--edge:#03161a;--pri:#7fe0da;--pri2:#4cc8c2;--pri-soft:#184f52;--sky:#8fcdf2;--brass-soft:#463a1b;--btn:#0f7f86;--btnd:#064a50;--hero:#0d424b;--hero2:#1c6570;--herot:#e9fafa;--t1:#184d42;--t2:#4a4426;--t3:#174a66;--t4:#533833;--hill1:#3d4a35;--hill2:#0f4a4f;--card:#0f3c43;--ink:#03161a;--ink2:#174f57;--zh:#7fe0da;--zh2:#4cc8c2}
+html[data-season=sea][data-theme=dark][data-app=zh]{--ink:#e9fafa}
+html[data-season=sea]:not([data-theme=dark]) .tlm{--a1:#a8e3ee;--a2:#d4f0e2;--a3:#ffefc0;--gd:#f3dfae}
+
+/* nền cuối trang */
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) body::before{height:210px;background:var(--s-hills) center bottom/cover no-repeat!important}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea])[data-theme=dark] body::before{filter:brightness(.42) saturate(.85)}
+@media(max-width:860px){html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) body::before{height:170px;background-size:auto 100%!important}}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) ::selection{background:#ffd78a;color:#2b2b2b}
+#scfall{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* khung chào */
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) :is(.lxb-row,.big:has(.go1)){background:var(--s-hero) center bottom/cover no-repeat!important}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea])[data-theme=dark] :is(.lxb-row,.big:has(.go1)){background:linear-gradient(color-mix(in srgb,var(--hero) 74%,transparent),color-mix(in srgb,var(--hero) 74%,transparent)),var(--s-hero) center bottom/cover no-repeat!important}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) :is(.lxb-row,.big:has(.go1))::after{display:none}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) .lxb-row .tn-go{margin-top:46px}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) .big:has(.go1){min-height:300px}
+@media(min-width:600px) and (max-width:860px){html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) .lxb-row .tn-go{margin-top:150px!important}}
+
+/* thanh tiến độ, thông báo, thanh dưới, chữ trên nút */
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) :is(.bar>i,.bar i,.pbar>i,.prog>i,.gpc-bar i,.gx4-pbar i,.vx-bar i,.msn-bar i){background:var(--pri2)!important}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) :is(#toast,#ztoast,.lx-net,.chd){background:var(--btnd)!important}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) #mbar{box-shadow:0 5px 0 var(--edge),0 10px 26px -10px rgba(20,30,60,.4)!important}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) .tn-f{background:var(--surface);color:var(--text);box-shadow:0 3px 0 var(--edge)}
+html:is([data-season=spring],[data-season=summer],[data-season=autumn],[data-season=night],[data-season=sea]) :is(.hero .btn,.gp-hero .btn,.btn.primary,button.primary):not(#_){color:#fff!important}
+
+/* ===== bảng chọn cảnh (dùng ở mọi cảnh) ===== */
+.sc-l{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:2px}
+.sc-l button{display:flex;flex-direction:column;gap:7px;align-items:stretch;padding:7px 7px 10px!important;border-radius:20px!important;text-align:center}
+.sc-l i{display:block;height:58px;border-radius:14px;background:center bottom/cover no-repeat}

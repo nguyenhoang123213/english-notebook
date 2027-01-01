@@ -38,6 +38,7 @@
     'hsk2-b2': ['爸爸的新医生', 'Bác sĩ mới của bố', 1572, 'Buổi 2'],
     'co-big-great-large': ['The Biggest Loaf in the World', 'Ổ bánh mì to nhất thế giới', 3168, 'Collocation · Big, Great & Large'],
     'co-strong-deep-all-of': ['Night Line', 'Đường dây ban đêm', 3560, 'Collocation · Strong, Deep, All & Of'],
+    'lk-linking': ['The Man Who Mended Letters', 'Người sửa thư', 2862, 'Từ liên kết câu'],
     'hsk2-b3': ['我们的新家', 'Ngôi nhà mới của chúng mình', 1426, 'Buổi 3'],
     'hsk2-b4': ['最好的礼物', 'Món quà đẹp nhất', 1967, 'Buổi 4'],
     'hsk2-b5': ['明天还来', 'Mai lại đến', 1630, 'Buổi 5'],

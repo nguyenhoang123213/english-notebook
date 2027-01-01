@@ -71,7 +71,7 @@
 
   /* ---------- tạo câu hỏi ---------- */
   const viClose = (a, b) => { const f = s => nz(s).replace(/\([^)]*\)/g, ' ').split(/[^\p{L}]+/u).filter(x => x.length > 1), A = f(a), B = f(b); if (!A.length || !B.length || A[0] === B[0]) return true; const g = A.slice(1).map((x, i) => A[i] + ' ' + x); return B.slice(1).some((x, i) => g.includes(B[i] + ' ' + x)); };
-  const other = (t, q, n) => { const same = (t.all || t.words).filter(w => w !== q.w && !nz(q.en).includes(nz(w.w)) && !nz(w.w).includes(nz(q.w.w)) && !viClose(w.vi, q.w.vi)), P = shuf(same.filter(w => w.pos === q.w.pos)), R = shuf(same.filter(w => w.pos !== q.w.pos)); return P.concat(R).slice(0, n); };
+  const other = (t, q, n) => { const same = (t.all || t.words).filter(w => w !== q.w && !nz(q.en).includes(nz(w.w)) && !nz(w.w).includes(nz(q.w.w)) && !viClose(w.vi, q.w.vi) && !(window.LK && LK.same(w.w, q.w.w))), P = shuf(same.filter(w => w.pos === q.w.pos)), R = shuf(same.filter(w => w.pos !== q.w.pos)); return P.concat(R).slice(0, n); };
   const badParts = q => { const no = (NO[nz(q.w.w)] || '').split(' '), p = particle(q); return p ? PARTS.filter(x => x !== p.p && !no.includes(x)) : []; };
   function answers(q) {
     const T = q.en.trim().split(/\s+/), out = [T.join(' ')], n = MOVE[nz(q.w.w) + (q.own ? '' : '*')], p = n && particle(q);

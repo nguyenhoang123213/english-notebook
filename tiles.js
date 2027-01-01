@@ -39,6 +39,7 @@
     [/^rd-bio/, '🌿', 'IELTS · Sinh học & môi trường', 'Động vật, thực vật, nông nghiệp, bảo tồn và từ học thuật'],
     [/^rd-/, '📰', 'IELTS Reading', 'Từ vựng hay gặp trong bài đọc IELTS'],
     [/^co-/, '🧲', 'Collocation', 'Các cụm từ luôn đi với nhau, chia theo từ chính'],
+    [/^lk-/, '🔗', 'Từ liên kết câu', 'Từ nối ý: thêm ý, nguyên nhân, tương phản, ví dụ, kết luận'],
     [/^pv-/, '🔀', 'Cụm động từ', 'Phrasal verbs chia theo tiểu từ'],
     [/^band-/, '🎧', 'Bài nghe theo trình độ', 'Mỗi ô là một đoạn để nghe và nhại lại, không có thẻ từ'],
     [/./, '📚', 'Chủ đề của bạn', 'Các chủ đề bạn tự nhập']

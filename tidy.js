@@ -43,6 +43,23 @@
   }
   function head() { const sub = ui.view !== HOME; B.classList.toggle('td-sub', sub); B.classList.toggle('td-list', ui.view === 'cards' && !(ui.cs && ui.cs.started)); if (ttl) { const t = sub ? title() : ''; if (ttl.textContent !== t) ttl.textContent = t; } }
 
+  /* ---------- 2b. v137: bấm một chức năng trên menu thì luôn về trang chính của chức năng đó ----------
+     Chỉ đóng màn con đang mở, không xóa tiến độ đã lưu. Bài Writing, Speaking đang làm dở thì giữ nguyên bài. Thanh dưới trên điện thoại bấm hộ nút menu nên cũng theo luật này. */
+  const quiet = a => { if (typeof ACT !== 'undefined' && ACT[a]) ACT[a](); };
+  const ROOT = {
+    gm: () => { if (ui.gm) Object.assign(ui.gm, { id: null, tab: 'theory', set: -1, ans: {}, chk: false, mix: null, pk: {}, hn: {}, aiX: {} }); },
+    cards: () => { ui.cs = null; ui.pr = null; },
+    news: () => { if (ui.nw) { ui.nw.id = null; ui.nw.paste = false; } },
+    lt: () => { if (ui.lt && ui.lt.id) quiet('ltBack'); },
+    shadow: () => { if (ui.sp && ui.sp.id) quiet('spBack'); },
+    talk: () => { if (window.TALK && TALK.home) TALK.home(); },
+    journal: () => { if (ui.jr) ui.jr.open = null; },
+    mt: () => { const m = window.MT; if (m && m.sess && m.sess.done) m.sess = null; },
+    iw: () => { const w = window.WUI, k = window.IKS && IKS.w, on = window.MT && MT.sess && !MT.sess.done; if (w) { w.tab = 'do'; w.pane = 'main'; w.side = false; } if (k && !on && !k.busy && (k.res || !String(k.text || '').trim())) Object.assign(k, { title: '', prompt: '', img: '', data: '', sample: null, text: '', t0: 0, res: null, err: '' }); },
+    is: () => { const s = window.IKS && IKS.s; if (s && !s.busy && !s.rec && (s.res || !(s.ans || []).some(x => String(x || '').trim()))) Object.assign(s, { set: null, i: 0, ans: [], res: null, err: '' }); }
+  };
+  D.addEventListener('click', e => { const b = e.target.closest && e.target.closest(ZH ? '#tabs [data-go]' : '#nav [data-act="go"]'); if (!b) return; const f = ROOT[b.dataset.go || b.dataset.v]; if (f && !(ZH && /^(gm|news|lt|shadow|iw|is|mt|journal)$/.test(b.dataset.go))) try { f(); } catch (x) { console.error(x); } }, true);
+
   /* ---------- 3. chia khối ---------- */
   const op = ui.tdo = ui.tdo || {};
   const fold = (k, t, note) => { const d = el('details', 'td-f', '<summary><b>' + t + '</b><small>' + note + '</small></summary>'); d.dataset.k = k; d.open = !!op[k]; d.addEventListener('toggle', () => { op[k] = d.open; }); return d; };
@@ -85,7 +102,7 @@
   if (ZH) {
     const I = (window.TOON || {}).icon || {}, pen = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 16.500L15.500 5l3.500 3.500L7.500 20H4zM17 3.500l1.200-1.200a1.500 1.500 0 0 1 2.100 0l1.400 1.400a1.500 1.500 0 0 1 0 2.100L20.500 7z"/></svg>';
     const PRI = [['home', I.dash, 'Tổng quan'], ['lesson', I.home, 'Buổi học'], ['cards', I.cards, 'Từ vựng'], ['grammar', pen, 'Ngữ pháp']];
-    const GR = [['Học', [['home', '🏠', 'Tổng quan'], ['lesson', '📘', 'Buổi học'], ['cards', '📚', 'Từ vựng'], ['text', '📖', 'Bài khóa'], ['grammar', '🧩', 'Ngữ pháp']]], ['Luyện tập', [['talk', '💬', 'Nói với AI'], ['ai', '🤖', 'Trợ lý AI'], ['enb', '📒', 'Sổ lỗi']]], ['Của tôi', [...(window.ACC && ACC.ui() ? [['@acc', '👤', 'Tài khoản']] : []), ['zoo', '🦁', 'Vườn thú'], ['me', '🙂', 'Trang cá nhân']]], ['Công cụ', [['@th', '🌓', 'Sáng / tối'], ['@eco', '🏡', 'Trang chủ chung']]]];
+    const GR = [['Học', [['home', '🏠', 'Tổng quan'], ['lesson', '📘', 'Buổi học'], ['cards', '📚', 'Từ vựng'], ['text', '📖', 'Bài khóa'], ['grammar', '🧩', 'Ngữ pháp']]], ['Luyện tập', [['talk', '💬', 'Nói với AI'], ['ai', '🤖', 'Trợ lý AI'], ['enb', '📒', 'Sổ lỗi']]], ['Của tôi', [...(window.ACC && ACC.ui() ? [['@acc', '👤', 'Tài khoản']] : []), ['zoo', '🦁', 'Vườn thú'], ['me', '🙂', 'Trang cá nhân']]], ['Công cụ', [['@sc', '🎨', 'Đổi cảnh'], ['@th', '🌓', 'Sáng / tối'], ['@eco', '🏡', 'Trang chủ chung']]]];
     const bar = el('nav', 'td-bar'), sc = el('div', ''), dr = el('div', 'td-dr'); bar.id = 'mbar'; sc.id = 'scrim'; dr.id = 'tdmenu'; bar.setAttribute('aria-label', 'Điều hướng nhanh'); dr.setAttribute('aria-label', 'Menu'); B.append(sc, dr, bar);
     const tabs = D.getElementById('tabs'), open = on => { B.classList.toggle('navopen', on); draw(); };
     const draw = () => {
@@ -96,7 +113,7 @@
     const pick = e => {
       const b = e.target.closest('button'); if (!b) return; const k = b.dataset.b;
       if (!k) return open(!B.classList.contains('navopen'));
-      open(false); if (k === '@th') D.getElementById('th').click(); else if (k === '@acc') ACC.open(); else if (k === '@eco') location.href = 'index.html'; else { const t = tabs.querySelector('[data-go="' + k + '"]'); if (t) t.click(); scrollTo(0, 0); }
+      open(false); if (k === '@th') D.getElementById('th').click(); else if (k === '@sc') WINTER.pick(); else if (k === '@acc') ACC.open(); else if (k === '@eco') location.href = 'index.html'; else { const t = tabs.querySelector('[data-go="' + k + '"]'); if (t) t.click(); scrollTo(0, 0); }
     };
     bar.addEventListener('click', pick); dr.addEventListener('click', pick); sc.addEventListener('click', () => open(false));
     addEventListener('keydown', e => { if (e.key === 'Escape' && B.classList.contains('navopen')) open(false); });
@@ -107,6 +124,7 @@
     const b = e.target.closest && e.target.closest('[data-td]'); if (!b) return; const a = b.dataset.td;
     if (a === 'to') { const h = app.querySelectorAll('h2.fc-h')[+b.dataset.i]; if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     else if (a === 'voice' || a === 'chat') { const x = D.getElementById(a === 'voice' ? 'vbub' : 'cbub'); if (x) setTimeout(() => x.click(), 30); }
+    else if (a === 'sc') { const s = D.getElementById('scrim'); if (B.classList.contains('navopen') && s) s.click(); WINTER.pick(); }
     else if (a === 'acc') ACC.open();
     else if (a === 'eco') location.href = 'index.html';
   });
