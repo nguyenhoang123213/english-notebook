@@ -14,6 +14,7 @@
     return t.charAt(0).toUpperCase() + t.slice(1);
   }
   function kindOf(q, s) {
+    if (s.kd) return s.kd; /* v140: bài soạn trong gm-add*.js ghi sẵn dạng */
     var t = bare(s.title), many = (s.items || []).length;
     if (q.ls || q.au || q.t === 'dict') return 'nghe';
     if (/^Đọc và điền/i.test(t)) return 'doan';
