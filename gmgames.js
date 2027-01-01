@@ -34,7 +34,7 @@
         w = tk(q.s); const L = q.a.map(a => { const y = tk(a), d = diff(w, y, (p, r) => nw(p) === nw(r)); return Object.assign(d, { good: y.slice(d.A, d.E).join(' '), full: a }); }).sort((p, r) => p.B - p.A - r.B + r.A), d = L[0]; A = d.A; B = d.B; good = d.good; full = d.full;
       } else if (q.t === 'fx' && q.a[0] !== '-') { const p = q.pre ? tk(q.pre) : [], b = tk(q.bad); w = p.concat(b, q.post ? tk(q.post) : []); A = p.length; B = A + b.length; good = q.a[0]; full = w.slice(0, A).concat(good, w.slice(B)).join(' ').replace(/\s+([,.?!])/g, '$1'); } else return;
       if (!good || B - A > 5 || w.length < 4 || B - A >= w.length) return; good = trimP(good); const bad = trimP(w.slice(A, B).join(' ')), key = nw(bad) + '>' + nw(good).toLowerCase(), near = window.GM_NEAR[key];
-      let o = near ? near.map(s => cap(s, good)) : c && c.t === 'mcq' && /reported|passive|conditionals|gm-order|gm-linking/.test(g.id) ? c.o.filter((s, i) => i !== c.a && nw(s) !== nw(bad)).slice(0, 2) : []; o = o.filter(s => nw(s) !== nw(good)); if (o.length < 2) return;
+      let o = near ? near.map(s => cap(s, good)) : c && c.t === 'mcq' && /reported|passive|conditionals|gm-order|gm-linking|gm-stance/.test(g.id) ? c.o.filter((s, i) => i !== c.a && nw(s) !== nw(bad)).slice(0, 2) : []; o = o.filter(s => nw(s) !== nw(good)); if (o.length < 2) return;
       if (SKIP.test(w.join(' '))) return; w = w.map((s, i) => s === '.' ? '' : s).filter(Boolean); out.push({ id: 'h' + hash(q.s || w.join(' ')), w, A, B, bad, good, o, full, s: w.join(' '), exp: q.exp, vi: q.vi });
     }); return out;
   }

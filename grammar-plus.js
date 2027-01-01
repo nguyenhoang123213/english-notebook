@@ -18,7 +18,7 @@
     ['Mô tả & so sánh', '🎨', 'Tính từ và các cấu trúc so sánh', ['gm-adjectives', 'gm-comparison'], 'pos'],
     ['Giới từ & liên từ', '🔗', 'Giới từ chỉ thời gian, nơi chốn và liên từ nối ý', ['gm-prepositions', 'gm-conj'], 'pos'],
     ['Mệnh đề & câu', '🧬', 'Thành phần câu, mệnh đề độc lập và phụ thuộc, câu đơn, ghép, phức, 4 loại câu theo mục đích, mệnh đề quan hệ, câu điều kiện, câu gián tiếp và câu bị động', ['gm-clauses', 'gm-relative', 'gm-conditionals', 'gm-reported', 'gm-passive'], 'clause'],
-    ['Văn viết', '✍️', 'Sắp xếp thông tin trong câu và đoạn, liên kết ý bằng liên từ, trạng từ và giới từ', ['gm-order', 'gm-linking'], 'write']
+    ['Văn viết', '✍️', 'Sắp xếp thông tin trong câu và đoạn, liên kết ý bằng liên từ, trạng từ và giới từ, thể hiện quan điểm của người viết', ['gm-order', 'gm-linking', 'gm-stance'], 'write']
   ];
   var LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
@@ -73,7 +73,7 @@
     ['pos', 'Grammar', 'Parts of speech - Từ loại', '🧩', 'Động từ, danh từ và từ hạn định, đại từ, tính từ, so sánh, giới từ, liên từ.'],
     ['tense', 'Grammar', 'Tenses - Thì', '⏳', 'Các thì hiện tại, quá khứ và tương lai: cách dùng, dấu hiệu và cách chọn thì.'],
     ['clause', 'Grammar', 'Clauses - Mệnh đề', '🔗', 'Thành phần câu, mệnh đề độc lập và phụ thuộc, các loại câu và cách nối câu.'],
-    ['write', 'Grammar', 'in Writing - Văn viết', '✍️', 'Cách sắp xếp thông tin và liên kết ý để bài viết mạch lạc, rất cần cho IELTS Writing.']
+    ['write', 'Grammar', 'in Writing - Văn viết', '✍️', 'Cách sắp xếp thông tin, liên kết ý và thể hiện quan điểm để bài viết mạch lạc, rất cần cho IELTS Writing.']
   ];
   var CKEY = 'gp.cat';
   function curCat() { var c = ''; try { c = localStorage.getItem(CKEY) || ''; } catch (e) { } return PANES.some(function (p) { return p[0] === c; }) ? c : 'tense'; }
