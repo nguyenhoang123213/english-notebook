@@ -64,7 +64,11 @@
   /* ---------- trang chọn trò (nằm trong trang chủ đề / buổi học) ---------- */
   const WG = []; /* v129: các trò trong wgames.js */
   const cardG = (id, g) => { const b = best(id, g); return `<button type="button" class="gk-c" data-gk="open" data-g="${g}" data-id="${H(id)}"><span class="gk-cv">${COVER[g]}</span><span class="gk-ct"><b>${GAMES[g].t}</b><small>${GAMES[g].d}</small><em>${b ? '🏆 ' + b + ' điểm' : 'Chưa chơi'}</em></span></button>`; };
-  const hub = id => { const P = pool(id); if (!P) return ''; return `<h2 style="margin-top:0">🎮 Trò chơi</h2><p>Chơi bằng chính các từ của ${id.includes('#') ? 'Bài ' + id.split('#')[1] : (ZH ? 'buổi' : 'chủ đề') + ' này'}. Từ chọn sai tự vào Sổ lỗi để ôn lại.</p>${WG.length ? '<h3 class="gk-h3">🧠 Nhớ kỹ: tự nhớ ra từ</h3><div class="gk-hub">' + WG.map(g => cardG(id, g)).join('') + '</div><h3 class="gk-h3">⚡ Phản xạ nhanh</h3>' : ''}<div class="gk-hub">${['run', 'pop', 'ice'].map(g => cardG(id, g)).join('')}</div>`; };
+  const hub = (id, ex) => { /* v139: trang Luyện tập gộp bài tập (ex = [[nhóm, [[thuộc tính, biểu tượng, tên, ghi chú]]]]) và trò chơi, dùng từ của cả chủ đề */
+    const P = pool(id), nm = ZH ? 'buổi' : 'chủ đề', g = window.LES && LES.prog ? LES.prog(id) : null;
+    const E = (ex || []).filter(x => x[1].length).map(x => `<h4>${x[0]}</h4><div class="pr-g">${x[1].map(b => `<button type="button" ${b[0]}><i>${b[1]}</i><span><b>${b[2]}</b>${b[3] ? `<small>${b[3]}</small>` : ''}</span></button>`).join('')}</div>`).join('');
+    return `<h2 style="margin-top:0">🎯 Luyện tập cả ${nm}</h2><p>Bài tập và trò chơi đều dùng ${g ? g.n + ' từ' : 'các từ'} của ${nm} này. Từ làm sai tự vào Sổ lỗi để ôn lại.</p>${g && g.k < g.n ? `<p class="pr-n">📚 Bạn đã học ${g.k}/${g.n} từ. Học hết thẻ từ rồi luyện sẽ dễ nhớ hơn.</p>` : ''}${E ? '<h3 class="gk-h3">✏️ Bài tập</h3>' + E : ''}${P ? '<h3 class="gk-h3">🎮 Trò chơi</h3>' + games(id) : ''}`; };
+  const games = id => { return `${WG.length ? '<h4>🧠 Nhớ kỹ: tự nhớ ra từ</h4><div class="gk-hub">' + WG.map(g => cardG(id, g)).join('') + '</div><h4>⚡ Phản xạ nhanh</h4>' : ''}<div class="gk-hub">${['run', 'pop', 'ice'].map(g => cardG(id, g)).join('')}</div>`; };
 
   /* ---------- khung trò chơi ---------- */
   let G = null, raf = 0, last = 0;
@@ -283,6 +287,7 @@
 .gk-hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin:14px 0 4px}
 .gk-c{display:flex;flex-direction:column;padding:0;border:0;border-radius:26px;overflow:hidden;text-align:left;font:inherit;color:var(--text);background:var(--surface2);box-shadow:0 5px 0 var(--line);cursor:pointer;transition:transform .12s,box-shadow .12s}.gk-c:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
 .gk-cv{position:relative;display:block;width:100%;aspect-ratio:9/5;overflow:hidden}.gk-cm{position:absolute;right:9%;bottom:4%;width:42%;max-width:190px}.gk-cm img{display:block;width:100%}.gk-cm.sled{right:7%;bottom:5%}.gk-cm.sled img{margin-bottom:-9%}.gk-sl{display:block;width:100%}
+.pr-n{background:var(--pri-soft);border-radius:16px;padding:11px 15px;font-weight:600}.pr-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.pr-g button{display:flex;align-items:center;gap:12px;min-height:58px;padding:11px 15px;border:0;border-radius:18px;background:var(--surface2,var(--card));color:var(--text);font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--line)}.pr-g i{font-style:normal;font-size:22px}.pr-g span{min-width:0}.pr-g b{display:block;font-size:16.5px;line-height:1.3}.pr-g small{display:block;color:var(--muted);font-size:14px;line-height:1.35}
 .gk-ct{display:grid;gap:3px;padding:12px 16px 15px}.gk-ct b{font:800 19px/1.25 var(--serif)}.gk-ct small{font-size:14.5px;font-weight:600;color:var(--muted)}.gk-ct em{font-style:normal;font-weight:700;font-size:14px;color:var(--pri)}
 @media(max-width:560px){.gk-hub{gap:12px}.gk-hub .gk-c{flex-direction:row;align-items:stretch}.gk-hub .gk-cv{width:42%;flex:none;aspect-ratio:auto;min-height:104px}.gk-hub .gk-cm{width:58%;right:3%}.gk-hub .gk-ct{align-content:center;min-width:0}}
 .gk{--gb:#e4f0fb;--gs:#fff;--gt:#17395c;--gm:#46617d;--gl:#bcd8ee;--gp:#1f5c8f;--gd:#123d63;position:fixed;inset:0;z-index:9995;background:var(--gb);color:var(--gt);overflow:auto;overscroll-behavior:contain;font-family:var(--font,'Nunito',system-ui,sans-serif);font-weight:600;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -327,5 +332,5 @@
   /* v123: gmgames.js dùng chung khung này để thêm trò ngữ pháp */
   const kit = { H, shuf, fresh, seen, hash, sayIt, $, box, ZH, HERO, st: () => G, pills, setT, good, bad, hurt, end, plus, sky, pfs, cap, close, fill, others, pool, wait };
   window.GK = { kit, reg: (g, d) => { GAMES[g] = d; COVER[g] = d.cover; if (d.wg) WG.push(g); }, guides: GUIDES, card: cardG, hub, open, close: quit, best, on: () => !!G, _: { st: () => G, tick: dt => { last = performance.now(); if (G.g === 'run' && !(G.hold > 0)) runTick(dt); }, board, pool, icePool, start: play } };
-  if (ZH && typeof VIEWS !== 'undefined') VIEWS.game = () => hub(window.LES ? LES.sid(curL()) : curL().id);
+  if (ZH && typeof VIEWS !== 'undefined') VIEWS.game = () => hub(curL().id, window.ZPR ? ZPR() : []);
 })();

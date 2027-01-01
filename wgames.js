@@ -4,7 +4,7 @@
    - cave "Hang tối": từ hiện vài giây rồi tắt đèn, ghép lại theo trí nhớ, mỗi tầng nhiều từ hơn.
    - spy  "Thám tử từ vựng": mở từng manh mối, đoán càng sớm càng nhiều điểm.
    - fish "Câu cá trên băng": nghe từ, câu con cá mang nghĩa đúng, có cá mồi nhử là từ nhìn hoặc nghe na ná.
-   - boss "Đấu trùm": mỗi từ phải đúng 3 kiểu (nghĩa, nghe, tự ghép). Thắng thì Bài có vương miện: S.gmRes['gk-' + mã]['win'] = 1.
+   - boss "Đấu trùm": mỗi từ phải đúng 3 kiểu (nghĩa, nghe, tự ghép). Thắng đủ từ thì chủ đề có vương miện: S.gmRes['gk-' + mã]['win'] = 1.
    - lad  "Leo thang trí nhớ": mỗi từ leo một bậc rồi nghỉ 1, 3, 7, 14, 30 ngày. Bậc lưu ở S.gmRes['gk-lad-' + chủ đề][mã từ]
           = (số phút * 10 + bậc). Đồng bộ giữ số lớn nhất, tức là lần chơi mới nhất. Không đụng lịch ôn thẻ.
    Mỗi trò (kể cả 6 trò cũ) có ô hướng dẫn GK.guides, games.js hiện ô này trước khi vào chơi.
@@ -189,7 +189,7 @@
   const YETI = `<svg viewBox="0 0 200 180" aria-hidden="true"><path d="M30 176q-22-70 14-112Q58 14 100 14t56 50q36 42 14 112z" fill="#eaf4fd" stroke="#8db8dc" stroke-width="4"/><path d="M52 52L30 18l34 16zM148 52l22-34-34 16z" fill="#7a5a9a"/><path d="M58 82q0-34 42-34t42 34q0 44-42 44T58 82z" fill="#a9cdec"/><circle cx="82" cy="78" r="10" fill="#fff"/><circle cx="118" cy="78" r="10" fill="#fff"/><circle cx="84" cy="80" r="5" fill="#17395c"/><circle cx="116" cy="80" r="5" fill="#17395c"/><path d="M68 64l22 7M132 64l-22 7" stroke="#17395c" stroke-width="5" stroke-linecap="round"/><path d="M78 100h44q-3 17-22 17t-22-17z" fill="#8f1f18"/><path d="M84 100l5 9 5-9zM106 100l5 9 5-9z" fill="#fff"/><path d="M34 120q-26 6-24 34 16 6 28-8zM166 120q26 6 24 34-16 6-28-8z" fill="#eaf4fd" stroke="#8db8dc" stroke-width="4"/></svg>`;
   const R3 = [['📖', 'Hiệp 1: nhớ nghĩa'], ['👂', 'Hiệp 2: nghe'], ['✍️', 'Hiệp 3: tự ghép từ']];
   function bossStart() {
-    const G = st(), L = pick(12); G.N = L.length; G.L = [0, 1, 2].flatMap(k => shuf(L).map(x => ({ x, k }))); G.hp = G.top = G.L.length; if (G.mode === 2) G.t = 25; G.onTime = () => { G.B = G.op = null; bossMiss('Hết giờ, trùm tung đòn!'); };
+    const G = st(), nb = shuf(G.P.it.filter(x => !beat(x))).slice(0, 12); nb.forEach(see); const L = shuf(nb.concat(nb.length < 12 ? K.fresh(G.P.it).filter(x => !nb.includes(x)).slice(0, 12 - nb.length) : [])); G.N = L.length; G.B0 = L; G.L = [0, 1, 2].flatMap(k => shuf(L).map(x => ({ x, k }))); G.hp = G.top = G.L.length; if (G.mode === 2) G.t = 25; G.onTime = () => { G.B = G.op = null; bossMiss('Hết giờ, trùm tung đòn!'); };
     box().innerHTML = frame('boss', `<div class="gk-ar0">${K.sky('')}<div class="gk-hp"><b>Trùm Tuyết</b><span><i></i></span><em></em></div><div class="gk-ye">${YETI}</div><img class="gk-hr0" src="${HERO}" alt=""></div><p class="gk-rd"></p><div class="gk-qs"><div class="gk-q" aria-live="polite"></div></div><p class="gk-ins"></p>${BUILD}`); hp(); bossAsk();
   }
   function hp() { const G = st(); $('.gk-hp i').style.width = 100 * G.hp / G.top + '%'; $('.gk-hp em').textContent = G.hp + '/' + G.top; }
@@ -202,10 +202,12 @@
   }
   function bossHit(el) { const G = st(), x = G.cur; G.hp--; hp(); jolt('.gk-ye'); good(x, [10, 13, 16][G.mode], el); if (G.C.k !== 1) sayIt(x.k); ins(`<b>✓ <span class="${cn}">${H(x.k)}</span></b> ${H(x.r)}: ${H(x.m)}`); flash(bossAsk, 1.1); }
   function bossMiss(t, y, o) { const G = st(); G.L.splice(Math.min(3, G.L.length), 0, G.C); jolt('.gk-hr0'); lose(G.cur, t + ' Từ này sẽ quay lại.', bossAsk, y, o); }
-  const covers = G => G.N === G.P.it.length;
+  /* v139: trùm của cả chủ đề. Mỗi trận tối đa 12 từ, ưu tiên từ chưa thắng; thắng đủ mọi từ qua nhiều trận thì có vương miện. Vương miện cũ của từng Bài vẫn được tính. */
+  const bkey = () => 'gk-boss-' + String(st().id).split('#')[0];
+  const beat = x => { if (((S.gmRes || {})[bkey()] || {})[hash(x.id)]) return true; const id = String(st().id).split('#')[0], R = S.gmRes || {}; return !!window.LES && Object.keys(R).some(k => k.indexOf('gk-' + id + '#') === 0 && R[k].win && LES.keys(id, k.split('#')[1] - 1).includes(x.id)); };
   function bossWin() {
-    const G = st(); if (covers(G)) { const R = S.gmRes = S.gmRes || {}, r = R['gk-' + G.id] = R['gk-' + G.id] || {}; r.win = 1; G.endX = `<p class="gk-rec">👑 ${G.id.includes('#') ? 'Bài ' + G.id.split('#')[1] : ZH ? 'Buổi này' : 'Chủ đề này'} đã có vương miện!</p>`; }
-    else G.endX = '<p class="gk-md">Muốn có vương miện 👑, hãy đấu trùm ở từng Bài để gặp đủ mọi từ.</p>'; K.end('Hạ trùm rồi!');
+    const G = st(), RR = S.gmRes = S.gmRes || {}, bb = RR[bkey()] = RR[bkey()] || {}; G.B0.forEach(x => { bb[hash(x.id)] = 1; }); const nl = G.P.it.filter(x => !beat(x)).length; if (!nl) { const R = S.gmRes = S.gmRes || {}, r = R['gk-' + G.id] = R['gk-' + G.id] || {}; r.win = 1; G.endX = `<p class="gk-rec">👑 ${G.id.includes('#') ? 'Bài ' + G.id.split('#')[1] : ZH ? 'Buổi này' : 'Chủ đề này'} đã có vương miện!</p>`; }
+    else G.endX = `<p class="gk-md">Đã thắng ${G.P.it.length - nl}/${G.P.it.length} từ. Đấu tiếp để thắng nốt ${nl} từ còn lại và nhận vương miện 👑.</p>`; K.end('Hạ trùm rồi!');
   }
   GK.won = id => !!((S.gmRes || {})['gk-' + id] || {}).win;
 
@@ -268,7 +270,7 @@
   reg('cave', { t: 'Hang tối', d: 'Nhìn nhanh, tắt đèn rồi ghép lại', start: caveStart, lives: [3, 3, 2], how: 'Từ hiện vài giây rồi đèn tắt. Ghép lại từ theo trí nhớ. Càng vào sâu càng nhiều từ.', m: [['Dễ', '3 khiên · khoảng 3 giây mỗi từ'], ['Vừa', '3 khiên · khoảng 2 giây mỗi từ'], ['Khó', '2 khiên · hơn 1 giây mỗi từ']] });
   reg('spy', { t: 'Thám tử từ vựng', d: 'Lần theo manh mối để tìm ra từ', start: spyStart, lives: [3, 3, 2], how: 'Mở từng manh mối rồi chọn đúng từ trong 6 từ nghi vấn. Đoán càng sớm càng nhiều điểm.', m: [['Dễ', '3 khiên · được đoán nhầm một lần mỗi vụ'], ['Vừa', '3 khiên · 45 giây mỗi vụ'], ['Khó', '2 khiên · đoán nhầm là mất khiên']] });
   reg('fish', { t: 'Câu cá trên băng', d: 'Nghe từ rồi câu đúng nghĩa', start: fishStart, lives: [3, 3, 1], how: 'Nghe từ rồi chạm con cá mang nghĩa đúng. Coi chừng cá mồi nhử: từ nghe hoặc nhìn na ná.', m: [['Dễ', '3 khiên · 4 con cá'], ['Vừa', '3 khiên · 5 con cá · 15 giây mỗi từ'], ['Khó', '1 khiên · 5 con cá']] });
-  reg('boss', { t: 'Đấu trùm', d: 'Mỗi từ phải đúng 3 kiểu để thắng', start: bossStart, lives: [6, 4, 3], how: 'Ba hiệp: nhớ nghĩa, nghe, tự ghép từ. Hạ trùm với đủ mọi từ của Bài thì được vương miện 👑.', m: [['Dễ', '6 khiên'], ['Vừa', '4 khiên'], ['Khó', '3 khiên · 25 giây mỗi câu']] });
+  reg('boss', { t: 'Đấu trùm', d: 'Mỗi từ phải đúng 3 kiểu để thắng', start: bossStart, lives: [6, 4, 3], how: 'Ba hiệp: nhớ nghĩa, nghe, tự ghép từ. Thắng đủ mọi từ của chủ đề (có thể qua nhiều trận) thì được vương miện 👑.', m: [['Dễ', '6 khiên'], ['Vừa', '4 khiên'], ['Khó', '3 khiên · 25 giây mỗi câu']] });
   reg('lad', { t: 'Leo thang trí nhớ', d: 'Mỗi từ leo dần 5 bậc theo ngày', start: ladStart, nolife: 1, how: 'Đúng thì từ lên một bậc rồi nghỉ vài ngày mới leo tiếp. Sai thì tụt một bậc. Vào chơi mỗi ngày một chút.', m: [['Ít', 'Tối đa 6 từ một lần'], ['Vừa', 'Tối đa 12 từ một lần'], ['Nhiều', 'Tối đa 24 từ một lần']] });
 
   const word = ZH ? 'từ tiếng Trung' : 'từ tiếng Anh', sh = '🛡️ Khiên là số lần được sai. Hết khiên thì ván kết thúc.', qa = 'Từ sai sẽ vào Sổ lỗi để ôn lại.';
@@ -283,7 +285,7 @@
     cave: { s: [['🔦', 'Từ hiện ra vài giây. Nhìn thật kỹ cách viết.'], ['🌑', 'Đèn tắt. Đọc nghĩa rồi ghép lại đúng từ đó.'], ['⬇️', 'Mỗi tầng nhiều từ hơn: 1, 2, rồi 3 từ một lúc.']], e: `Thấy ${eg[0]}, ghép ${eg[1]}`, n: 'Chạm nhầm 3 lần ở một từ thì mất một khiên.' },
     spy: { s: [['🏷️', 'Đọc manh mối đầu tiên: loại từ và số ' + (ZH ? 'chữ' : 'chữ cái') + '.'], ['🕵️', 'Đoán được thì chạm ngay vào từ đó trong 6 từ nghi vấn.'], ['🔎', 'Chưa đoán được thì mở thêm manh mối: câu ví dụ, nghĩa, cách đọc.']], n: 'Mở càng ít manh mối càng nhiều điểm. ' + sh },
     fish: { s: [['👂', 'Nghe ' + word + ' được đọc lên. Bấm 🔊 để nghe lại.'], ['🎣', 'Chạm con cá mang nghĩa đúng.'], ['⚠️', 'Có cá mồi nhử: nghĩa của từ nghe hoặc nhìn na ná.']], e: ZH ? 'Nghe <b>mǎi</b> (<span class="cn">买</span>, mua), đừng câu nhầm <b>mài</b> (<span class="cn">卖</span>, bán)' : 'Nghe <b>adapt</b> (thích nghi), đừng câu nhầm <b>adopt</b> (nhận nuôi)', n: 'Không nghe được thì bấm 👁 Hiện phiên âm. ' + sh },
-    boss: { s: [['📖', 'Hiệp 1: chọn đúng nghĩa hoặc đúng từ.'], ['👂', 'Hiệp 2: nghe từ rồi chọn nghĩa.'], ['✍️', 'Hiệp 3: tự ghép lại từ.'], ['👑', 'Trùm hết máu là thắng. Thắng ở một Bài thì Bài đó có vương miện trên con đường bài học.']], n: 'Mỗi lần sai mất một khiên và từ đó quay lại.' },
+    boss: { s: [['📖', 'Hiệp 1: chọn đúng nghĩa hoặc đúng từ.'], ['👂', 'Hiệp 2: nghe từ rồi chọn nghĩa.'], ['✍️', 'Hiệp 3: tự ghép lại từ.'], ['👑', 'Trùm hết máu là thắng. Mỗi trận 12 từ. Thắng đủ mọi từ của chủ đề thì được vương miện.']], n: 'Mỗi lần sai mất một khiên và từ đó quay lại.' },
     lad: { s: [['🧗', 'Mỗi từ bắt đầu ở chân núi.'], ['⬆️', 'Đúng thì lên một bậc, rồi nghỉ 1, 3, 7 hoặc 14 ngày mới leo tiếp.'], ['⬇️', 'Sai thì tụt một bậc.'], ['📅', 'Càng lên cao càng khó: chọn nghĩa, chọn từ, nghe, rồi tự ghép.']], n: 'Trò này không mất khiên. Bậc của từng từ được lưu lại.' }
   });
   Object.keys(GK.guides).forEach(k => { if (k !== 'lad' && !/^(hunt|train|climb)$/.test(k)) GK.guides[k].q = qa; });

@@ -31,8 +31,8 @@
     ttl = el('b', 'td-tt'); top.insertBefore(ttl, top.firstChild); top.insertBefore(bk, ttl);
     bk.onclick = () => { if (window.BACK && BACK.up) BACK.up(); };
   }
-  const NM = ZH ? { trail: 'Con đường bài học', vx: 'Bài tập từ vựng', match: 'Tìm cặp', listen: 'Nghe nhanh', read: 'Bài đọc', game: 'Trò chơi', list: 'Danh sách từ', write: 'Viết chữ Hán', ex: 'Bài tập ngữ pháp', ggame: 'Trò chơi ngữ pháp', cards: 'Flashcards', me: 'Trang cá nhân' } : { trail: 'Con đường bài học', me: 'Trang cá nhân' };
-  const SEC = { cards: 'Bài tập', read: 'Bài đọc', game: 'Trò chơi' };
+  const NM = ZH ? { trail: 'Con đường bài học', vx: 'Luyện tập', match: 'Tìm cặp', listen: 'Nghe nhanh', read: 'Bài đọc', game: 'Luyện tập', list: 'Danh sách từ', write: 'Viết chữ Hán', ex: 'Bài tập ngữ pháp', ggame: 'Trò chơi ngữ pháp', cards: 'Flashcards', me: 'Trang cá nhân' } : { trail: 'Con đường bài học', me: 'Trang cá nhân' };
+  const SEC = { cards: 'Flashcards', read: 'Bài đọc', game: 'Luyện tập' };
   function title() {
     if (ui.view === 'trail' && ui.tr && ui.tr.i != null) return 'Bài ' + (ui.tr.i + 1);
     if (ui.view === 'tp' && ui.tp) return SEC[ui.tp.sec] || 'Luyện tập';

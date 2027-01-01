@@ -1,7 +1,7 @@
 'use strict';
 /* zoo.js (v130): bài tập kiểu trò chơi, linh vật của từng chủ đề, vườn thú và trang cá nhân. Dùng chung cho web Anh và web Trung.
    - Không đổi câu hỏi hay cách chấm: chỉ vẽ thêm cảnh trò chơi phía trên câu hỏi và hiện ô hướng dẫn trước khi bắt đầu.
-   - Học hết từ + làm đủ các dạng bài của mọi Bài = nhốt được linh vật. Để 7 ngày không học tới (và có từ 3 từ đến hạn), hoặc sai đủ số khóa thì nó xổng.
+   - Học hết từ + làm đủ các dạng bài (mỗi dạng một lần cho cả chủ đề) = nhốt được linh vật. Để 7 ngày không học tới (và có từ 3 từ đến hạn), hoặc sai đủ số khóa thì nó xổng.
    Dữ liệu nằm trong S.gmRes nên tự đồng bộ. Kho này luôn giữ số LỚN hơn, nên mọi trạng thái được ghi là phút*10 + trạng thái:
      zoo[chủ đề] 1 nhốt, 2 xổng vì trả lời sai, 3 xổng vì bỏ lâu · zb-<chủ đề>[từ] 1 đang bẻ khóa, 0 đã sửa · zq-<chủ đề>[dạng@bài] = 1 đã làm · zt[chủ đề] phút học gần nhất
    Hồ sơ cá nhân: localStorage 'eco.me' (chung hai web) và S.me.p (để đồng bộ). Nạp SAU trail.js, TRƯỚC sync.js và keep.js. */
@@ -37,11 +37,11 @@
     kindsOf(t.id).forEach(k => {
       const vb = !ZH && KD[k][3] === 1; let whole = !!q[k + '@a'];
       if (vb) { if (!window.VB) return; const s = VB.stat(t, k); if (!s.n) return; whole = s.d >= s.n; }
-      for (let i = 0; i < n; i++) {
-        let d = whole || !!q[k + '@' + (i + 1)], part = null;
-        if (vb && !d && n > 1) { const s = VB.stat(Object.assign({}, t, { words: P[i], all: t.words, sid: t.id + '#' + (i + 1) }), k); if (!s.n) continue; d = s.d >= s.n; part = s; }
-        out.push({ k, i, d, part });
-      }
+      /* v139: mỗi dạng chỉ cần làm một lần cho cả chủ đề. Ai đã làm đủ dạng đó ở mọi bài nhỏ (bản cũ) vẫn được tính. */
+      let d = whole, part = null;
+      if (!d && n > 1) d = P.every((ws, i) => { if (q[k + '@' + (i + 1)]) return true; if (!vb) return false; const s = VB.stat(Object.assign({}, t, { words: ws, all: t.words, sid: t.id + '#' + (i + 1) }), k); return !s.n || s.d >= s.n; });
+      if (vb && !d) part = VB.stat(t, k);
+      out.push({ k, i: null, d, part });
     });
     return out;
   }
@@ -143,7 +143,7 @@
   }
   function after() {
     ended(); homeCard(); chip(); if (!skin()) return;
-    app.querySelectorAll(ZH ? '.zvnav button[data-go]' : '.tpnav button[data-s],.tp-all button[data-s]').forEach(b => {
+    app.querySelectorAll(ZH ? '.zvnav button[data-go],.pr-g button[data-go]' : '.tpnav button[data-s],.pr-g button[data-s]').forEach(b => {
       const k = ZH ? b.dataset.go + (b.dataset.vm ? ':' + b.dataset.vm : '') : b.dataset.s, x = KD[k]; if (!x || b.querySelector('.zq-t')) return; const p = ZH ? b.querySelector('span') : b.querySelector('span + span') || b.querySelector('b'); if (p) p.insertAdjacentHTML('beforeend', `<em class="zq-t">${SC[x[0]][0]} ${SC[x[0]][1]}</em>`);
     });
     const c = live(); if (!c || !c.at || $('.zsg')) return; const sc = KD[c.k][0]; let o;
@@ -221,16 +221,16 @@
     <h2>${ZH ? 'Tiếng Trung' : 'Tiếng Anh'}</h2>${yard(mine, true)}<h2>${ZH ? 'Tiếng Anh' : 'Tiếng Trung'}</h2>${oth ? yard(oth, false) : `<p class="zy-e">Mở web ${ZH ? 'tiếng Anh' : 'tiếng Trung'} một lần trên máy này để thấy các con vật bên đó. <a href="${ZH ? 'english' : 'chinese'}.html#zoo">Mở ngay</a></p>`}</div>`;
   };
   function rules() {
-    dlg(`${X}<h2>📖 Luật vườn thú</h2><ol class="zm-l"><li><i>1</i><span><b>Nhốt.</b> Học hết từ của chủ đề và làm đủ các dạng bài tập của mọi Bài. Chọn “${ZH ? 'Cả buổi' : 'Cả chủ đề'}” khi làm bài thì tính cho tất cả các Bài.</span></li><li><i>2</i><span><b>Giữ khóa.</b> Chuồng có ${locks()} khóa. Khi ôn thẻ, làm bài hay chơi trò chơi, mỗi từ sai làm hỏng 1 khóa. Trả lời đúng lại từ đó thì khóa được gắn lại.</span></li><li><i>3</i><span><b>Xổng chuồng.</b> Hỏng hết khóa, hoặc ${IDLE} ngày không học tới chủ đề trong khi có từ ${DUE} từ đến hạn ôn.</span></li><li><i>4</i><span><b>Bắt lại.</b> Bấm vào con vật rồi bấm “Bắt lại”. Làm 10 đến 15 câu, sai ít hơn ${locks()} từ là được.</span></li></ol><p class="zm-n">${ZH ? 'Chọn nhầm ở “Tìm cặp” và “Nghe nhanh” không làm hỏng khóa.' : 'Nối nhầm ở “Tìm cặp” và bỏ qua ở “Nước rút” không làm hỏng khóa. “Điền đoạn văn” và “Nước rút” không bắt buộc.'} Số khóa đổi được ở Trang cá nhân.</p><button type="button" class="zb p" data-zo="shut">Đã hiểu</button>`);
+    dlg(`${X}<h2>📖 Luật vườn thú</h2><ol class="zm-l"><li><i>1</i><span><b>Nhốt.</b> Học hết từ của chủ đề và làm đủ các dạng bài tập trong mục Luyện tập.</span></li><li><i>2</i><span><b>Giữ khóa.</b> Chuồng có ${locks()} khóa. Khi ôn thẻ, làm bài hay chơi trò chơi, mỗi từ sai làm hỏng 1 khóa. Trả lời đúng lại từ đó thì khóa được gắn lại.</span></li><li><i>3</i><span><b>Xổng chuồng.</b> Hỏng hết khóa, hoặc ${IDLE} ngày không học tới chủ đề trong khi có từ ${DUE} từ đến hạn ôn.</span></li><li><i>4</i><span><b>Bắt lại.</b> Bấm vào con vật rồi bấm “Bắt lại”. Làm 10 đến 15 câu, sai ít hơn ${locks()} từ là được.</span></li></ol><p class="zm-n">${ZH ? 'Chọn nhầm ở “Tìm cặp” và “Nghe nhanh” không làm hỏng khóa.' : 'Nối nhầm ở “Tìm cặp” và bỏ qua ở “Nước rút” không làm hỏng khóa. “Điền đoạn văn” và “Nước rút” không bắt buộc.'} Số khóa đổi được ở Trang cá nhân.</p><button type="button" class="zb p" data-zo="shut">Đã hiểu</button>`);
   }
-  const chk = (id, p) => { const K = kindsOf(id), t = find(id), n = TRAIL.parts(t).length; return `<ul class="zd-l"><li><span>📚 Học từ</span><span class="zd-c"><b class="${p.w === p.wn ? 'y' : ''}">${p.w === p.wn ? '✓ ' : ''}${p.w}/${p.wn} từ</b></span></li>${K.map(k => { const U = p.U.filter(u => u.k === k); return U.length ? `<li><span>${KD[k][1]} ${KD[k][2]}</span><span class="zd-c">${U.map(u => `<button type="button" class="${u.d ? 'y' : ''}" data-zo="go" data-id="${H(id)}" data-k="${k}" data-i="${u.i}">${u.d ? '✓ ' : ''}${n > 1 ? 'Bài ' + (u.i + 1) : 'Làm bài'}${u.part && u.part.d && !u.d ? ` ${u.part.d}/${u.part.n}` : ''}</button>`).join('')}</span></li>` : ''; }).join('')}</ul>`; };
+  const chk = (id, p) => { const K = kindsOf(id), t = find(id), _ = 0; return `<ul class="zd-l"><li><span>📚 Học từ</span><span class="zd-c"><b class="${p.w === p.wn ? 'y' : ''}">${p.w === p.wn ? '✓ ' : ''}${p.w}/${p.wn} từ</b></span></li>${K.map(k => { const U = p.U.filter(u => u.k === k); return U.length ? `<li><span>${KD[k][1]} ${KD[k][2]}</span><span class="zd-c">${U.map(u => `<button type="button" class="${u.d ? 'y' : ''}" data-zo="go" data-id="${H(id)}" data-k="${k}" data-i="0">${u.d ? '✓ ' : ''}${u.d ? 'Đã xong' : 'Làm bài'}${u.part && u.part.d && !u.d ? ` ${u.part.d}/${u.part.n}` : ''}</button>`).join('')}</span></li>` : ''; }).join('')}</ul>`; };
   function see(id) {
     const t = find(id), z = Info(id); if (!t) { const o = other(), x = o && o.z[id] || [0, 0]; dlg(`${X}<div class="zd-p">${x[0] === 1 ? cage(id) : ZART.svg(id)}</div><h2>${H(full(id))}</h2><p class="zm-s">${H(z.tp)}</p><p class="zm-n">${x[0] === 1 ? 'Đang ở trong chuồng.' : x[0] > 1 ? 'Đang xổng chuồng.' : 'Còn ' + (100 - x[1]) + '% sức.'}</p><a class="zb p" href="${ZH ? 'english' : 'chinese'}.html#zoo=${encodeURIComponent(id)}">Mở web ${ZH ? 'tiếng Anh' : 'tiếng Trung'}</a>`); return; }
     forget(); const s = st(id).s, p = prog(id), B = broken(id), d = dueW(t).length;
     dlg(`${X}<div class="zd-p">${s === 1 ? cage(id) : ZART.svg(id)}</div><h2>${H(full(id))}</h2><p class="zm-s">${H(nameT(t))}</p>${s === 1 ? `<p class="zm-n">${lockS(id)}<br>${B.length ? 'Từ đang làm hỏng khóa: <b>' + B.map(H).join(', ') + '</b>. Trả lời đúng lại để gắn khóa.' : 'Chuồng còn nguyên khóa.'}${d ? ` Có ${d} từ đến hạn ôn.` : ''}</p>` : s > 1 ? `<p class="zm-n wa">${s === 3 ? 'Nó xổng ra vì chủ đề này bị bỏ lâu không ôn.' : 'Nó xổng ra vì bạn trả lời sai: <b>' + B.map(H).join(', ') + '</b>.'}</p>` : `<div class="zd-h">${hp(p.p)}<small>Còn ${100 - p.p}% sức. Làm hết các ô dưới đây để nhốt nó.</small></div>`}${s > 1 ? `<button type="button" class="zb p" data-zo="hunt" data-id="${H(id)}">🎯 Bắt lại</button>` : ''}<button type="button" class="zb${s > 1 ? '' : ' p'}" data-zo="road" data-id="${H(id)}">🗺️ ${s === 1 ? 'Vào ôn' : 'Vào học'}</button>${s ? '' : chk(id, p)}`, 'dt');
   }
   function goUnit(id, k, i) {
-    shut(); if (ZH) stopSay(); else stopSpeak(); LES.set(id, TRAIL.parts(find(id)).length > 1 ? i : null); ui.cs = null;
+    shut(); if (ZH) stopSay(); else stopSpeak(); ui.cs = null;
     if (ZH) { [ui.vo, ui.mo, ui.lo].forEach(o => { if (o) o.scope = 'cur'; }); ui.lid = id; ui.mt = ui.ln = null; const x = k.split(':'); if (x[1]) ui.vm = x[1]; ui.view = x[0]; } else { ui.pr = null; ACT.openTp({ dataset: { tid: id } }); ui.tp.sec = k; }
     render(); scrollTo(0, 0);
   }

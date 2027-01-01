@@ -195,15 +195,16 @@ const VXN = { build: 'Xếp chữ thành từ', dictCloze: 'Nghe câu – điề
 const VM = [
   ['cards', '', '🃏', 'Flashcards', 'Ôn tập và học từ mới'],
   ['vx', 'mc', '🔘', 'Trắc nghiệm từ vựng', 'Chọn đáp án: nghĩa, chữ Hán, pinyin', ['mean', 'han', 'py', 'fromPy']],
-  ['game', '', '🎮', 'Trò chơi', '9 trò: ghép chữ, thám tử, đấu trùm…'],
   ['match', '', '🔗', 'Tìm cặp', 'Nối từ với nghĩa, pinyin hoặc âm thanh'],
   ['listen', '', '🎧', 'Nghe nhanh', 'Bingo nghe, khớp hay không, nhớ thứ tự'],
   ['vx', 'tr', '✍️', 'Gõ và xếp chữ', 'Gõ chữ Hán, xếp chữ thành từ, điền câu', ['hanType', 'build', 'clozeType']],
   ['vx', 'dt', '⌨️', 'Nghe chính tả', 'Nghe từ hoặc cả câu rồi gõ, xếp lại', ['listenHan', 'dictCloze', 'dictOrder']],
   ['vx', 'cx', '💬', 'Câu và ngữ cảnh', 'Xếp câu, bản dịch đúng/sai, đặt câu', ['order', 'tfCtx', 'tf', 'make']],
-  ['read', '', '📖', 'Bài đọc', 'Truyện dùng đủ từ của buổi, chạm để tra'],
-  ['list', '', '📋', 'Danh sách từ', 'Toàn bộ từ, ví dụ và trạng thái']
 ];
+/* v139: mục Luyện tập gộp bài tập và trò chơi; phần Từ vựng đứng trước, mọi bài luyện đứng sau */
+VM.splice(1, 0, ['list', '', '📋', 'Danh sách từ', 'Toàn bộ từ, ví dụ và trạng thái'], ['read', '', '📖', 'Bài đọc', 'Truyện dùng đủ từ của buổi, chạm để tra'], ['game', '', '🎯', 'Tất cả bài luyện', 'Bài tập và 9 trò chơi của cả buổi']);
+const VMH = { cards: 'Từ vựng', game: 'Luyện tập' }, MC = VM.find(x => x[1] === 'mc');
+window.ZPR = () => { const l = curL(), b = k => VM.filter(m => k.includes(vmKey(m))).map(m => [`data-go="${m[0]}"${m[1] ? ` data-vm="${m[1]}"` : ''}`, m[2], m[3], m[4] + (doneToday(vmKey(m), l) ? ' · ✓ hôm nay' : '')]); return [['Nhớ nghĩa', b(['vx:mc', 'match'])], ['Nghe', b(['listen', 'vx:dt'])], ['Viết và dùng từ', b(['vx:tr', 'vx:cx'])]]; };
 const vmKey = m => m[0] + (m[1] ? ':' + m[1] : ''), curKey = () => ui.view === 'vx' ? 'vx:' + (ui.vm || 'mc') : ui.view;
 /* v117: dấu ✓ và số câu đã làm lưu RIÊNG từng buổi (khoá 'mục@mã buổi'; làm bài ở phạm vi tất cả các buổi thì là 'mục@all') */
 const byL = (k, lid) => k.indexOf('@') > 0 ? k : k + '@' + (lid || (curL() || {}).id);
@@ -220,14 +221,14 @@ function zStats() {
 }
 function hub(inner, bar) {
   const l = curL(), key = curKey();
-  const nav = VM.map(m => { const k = vmKey(m), dn = doneToday(k, l); return `<button class="${k === key ? 'on' : ''}" data-go="${m[0]}" ${m[1] ? `data-vm="${m[1]}"` : ''}><i class="zk ${dn ? 'ok' : ''}">${dn ? '✓' : m[2]}</i><span><b>${m[3]}</b><small>${m[4]}</small></span></button>`; }).join('');
+  const nav = VM.map(m => { const k = vmKey(m), dn = doneToday(k, l); return (VMH[m[0]] ? `<div class="zvg">${VMH[m[0]]}</div>` : '') + `<button class="${k === key ? 'on' : ''}" data-go="${m[0]}" ${m[1] ? `data-vm="${m[1]}"` : ''}><i class="zk ${dn ? 'ok' : ''}">${dn ? '✓' : m[2]}</i><span><b>${m[3]}</b><small>${m[4]}</small></span></button>`; }).join('');
   /* ôn tổng thì ghi là ôn mọi buổi, chỉ ghi tên buổi khi đang học hoặc ôn đúng buổi đó */
   const C = ui.view === 'cards' ? ui.cs : null, on = C && C.started, sl = on ? (C.prac ? C.plid : C.lid) : '', all = ui.view === 'cards' && (!on || !sl || sl === 'all'), hl = (sl && S.lessons.find(x => x.id === sl)) || l;
   const head = all ? (on ? 'Ôn tập tổng hợp' : 'Từ vựng') + '<small>Tất cả các buổi</small>' : `Buổi ${hl.no}<small>${esc(hl.viTitle || hl.title)}</small>`;
   return (ui.wr ? '' : bar) + `<div class="zv${ui.wr ? ' wr-on' : ''}"><aside class="zvnav"><div class="zvh">${head}</div>${nav}${all ? '' : `<button class="zvback" data-go="lesson" data-lid="${esc(hl.id)}">← Về buổi học</button>`}</aside><div class="zvmain">${window.LES && SCV[ui.view] && !ui.wr && !(ui.view === 'match' && ui.mt) && !(ui.view === 'listen' && ui.ln) ? LES.bar(l, ({ vx: ui.vo, match: ui.mo, listen: ui.lo, write: ui.wo }[ui.view] || {}).scope === 'all') : ''}${ui.view === 'cards' || ui.wr ? '' : zStats()}${inner}</div></div>`;
 }
 VIEWS.vx = bar => {
-  const m = VM.find(x => x[1] === (ui.vm || 'mc')) || VM[1], o = ui.vo = ui.vo || { scope: 'cur', size: '20', weak: true }, l = curL(), pr = (S.mp || {})[byL(vmKey(m), o.scope === 'all' ? 'all' : scId(l))] || { n: 0, ok: 0 }, tot = o.scope === 'all' ? words('all').length : scL(l).length;
+  const m = VM.find(x => x[1] === (ui.vm || 'mc')) || MC, o = ui.vo = ui.vo || { scope: 'cur', size: '20', weak: true }, l = curL(), pr = (S.mp || {})[byL(vmKey(m), o.scope === 'all' ? 'all' : scId(l))] || { n: 0, ok: 0 }, tot = o.scope === 'all' ? words('all').length : scL(l).length;
   return `<h1>${m[2]} ${m[3]}</h1><div class="card"><p class="muted" style="margin-top:0">${m[4]}. Mỗi từ được hỏi bằng nhiều dạng khác nhau, chấm ngay và kèm đáp án, ví dụ, nghĩa.</p><div class="zkinds">${m[5].map(k => `<span class="tag">${VXN[k]}</span>`).join('')}</div>
   <div class="row" style="margin:12px 0"><label class="small">Phạm vi <select data-zvo="scope"><option value="cur" ${o.scope === 'cur' ? 'selected' : ''}>${scNm(l)} (${scL(l).length} từ)</option><option value="all" ${o.scope === 'all' ? 'selected' : ''}>Tất cả các buổi (${words('all').length} từ)</option></select></label><label class="small">Số từ <select data-zvo="size">${['10', '20', '30', 'all'].map(v => `<option value="${v}" ${o.size === v ? 'selected' : ''}>${v === 'all' ? 'Tất cả (' + tot + ')' : v + ' từ'}</option>`).join('')}</select></label><label class="small"><input type="checkbox" data-zvo="weak" ${o.weak ? 'checked' : ''}> Ưu tiên từ chưa luyện / hay sai</label></div>
   <button class="btn pri" data-zv="vxgo">▶ Bắt đầu luyện</button>${pr.n ? `<p class="small muted" style="margin:12px 0 0">${o.scope === 'all' ? 'Tất cả các buổi' : scNm(l)}: đã làm ${pr.n} câu ở mục này · đúng ${Math.round(100 * pr.ok / pr.n)}%.</p>` : ''}</div>`;
@@ -324,7 +325,7 @@ document.addEventListener('click', e => {
   if (d.mt === 'tile') { mtClick(d.s, d.id); return; }
   if (d.mt === 'start' || d.mt === 'again') { mtStart(); render(); return; }
   if (d.mt === 'menu') { ui.mt = null; render(); return; }
-  if (d.zv === 'vxgo') { const m = VM.find(x => x[1] === (ui.vm || 'mc')) || VM[1], o = ui.vo, l = curL(), k = byL(vmKey(m), o.scope === 'all' ? 'all' : scId(l)); if (window.VX) VX.open({ mode: 'set', ids: o.scope !== 'all' && scId(l) !== l.id ? scL(l).map(w => cid(l, w)) : null, grp: o.scope === 'all' ? 'all' : l.id, size: o.size, per: '2', weak: o.weak, kinds: m[5], title: m[3] + (o.scope === 'all' ? '' : ' · ' + scNm(l)), zmode: k }); return; }
+  if (d.zv === 'vxgo') { const m = VM.find(x => x[1] === (ui.vm || 'mc')) || MC, o = ui.vo, l = curL(), k = byL(vmKey(m), o.scope === 'all' ? 'all' : scId(l)); if (window.VX) VX.open({ mode: 'set', ids: o.scope !== 'all' && scId(l) !== l.id ? scL(l).map(w => cid(l, w)) : null, grp: o.scope === 'all' ? 'all' : l.id, size: o.size, per: '2', weak: o.weak, kinds: m[5], title: m[3] + (o.scope === 'all' ? '' : ' · ' + scNm(l)), zmode: k }); return; }
   if (d.zv === 'lf') { ui.lf = d.v; render(); }
 });
 document.addEventListener('change', e => { const d = e.target.dataset || {}; if (d.zvo) { ui.vo = ui.vo || { scope: 'cur', size: '20', weak: true }; ui.vo[d.zvo] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; render(); } else if (d.mto) { ui.mo = ui.mo || { mode: 'hm', n: '12', scope: 'cur' }; ui.mo[d.mto] = e.target.value; render(); } });
@@ -381,7 +382,7 @@ VIEWS.lesson = bar => {
   const ws = l.vocab.map(w => card(cid(l, w))), O = fcCnt(l.id), r = S.res[l.id];
   const it = (ok, ic, lab, sub, attrs) => `<button class="zsy-i" ${attrs}><i class="zk ${ok ? 'ok' : ''}">${ok ? '✓' : ic}</i><span><b>${lab}</b>${sub ? `<small>${sub}</small>` : ''}</span><em>›</em></button>`;
   const vocab = it(O.t > 0 && O.k === O.t, '🃏', 'Từ vựng: Flashcards', fcLine(O), `data-go="cards" data-lid="${esc(l.id)}"`) +
-    VM.filter(m => m[0] !== 'cards' && m[0] !== 'list').map(m => it(doneToday(vmKey(m)), m[2], 'Luyện tập: ' + m[3], m[4] + (doneToday(vmKey(m)) ? ' · hôm nay đã làm' : ''), `data-go="${m[0]}" ${m[1] ? `data-vm="${m[1]}"` : ''} data-lid="${esc(l.id)}"`)).join('');
+    VM.filter(m => m[0] !== 'cards' && m[0] !== 'list').map(m => it(doneToday(vmKey(m)), m[2], (m[0] === 'read' ? 'Từ vựng: ' : 'Luyện tập: ') + m[3], m[4] + (doneToday(vmKey(m)) ? ' · hôm nay đã làm' : ''), `data-go="${m[0]}" ${m[1] ? `data-vm="${m[1]}"` : ''} data-lid="${esc(l.id)}"`)).join('');
   const texts = (l.texts || []).map((t, i) => it(false, String(i + 1), esc(t.title), esc(t.viTitle || ''), `data-go="text" data-ti="${i}" data-lid="${esc(l.id)}"`)).join('');
   const gram = it(false, '📘', 'Ngữ pháp: Bài giảng', `${nG} điểm ngữ pháp`, `data-go="grammar" data-lid="${esc(l.id)}"`) + it(secDone(l) === partsOf(l).length, '✏️', 'Luyện tập: Bài tập ngữ pháp', `Đã làm ${secDone(l)}/${partsOf(l).length} dạng`, `data-go="ex" data-lid="${esc(l.id)}"`) + (hoiOf(l).length ? (h => it(h && h.best >= 80, '👂', 'Luyện nghe: Nghe hội thoại', h ? `Điểm tốt nhất ${h.best}%` : `${hoiOf(l).length} đoạn hai người nói chuyện`, `data-act="exsec" data-sec="hoi" data-lid="${esc(l.id)}"`))(secRes(l, 'hoi')) : '') + (window.GK && GK.gmHas && GK.gmHas(l.id) ? it(doneToday('ggame'), '🎮', 'Trò chơi: Ngữ pháp', '3 trò: săn lỗi, xếp toa tàu, leo núi', `data-go="ggame" data-lid="${esc(l.id)}"`) : '');
   return bar + `<h1 class="cn">${esc(l.title)}</h1><p class="muted" style="margin-top:-6px">${esc(l.course)} · Buổi ${l.no}${l.viTitle ? ' · ' + esc(l.viTitle) : ''}</p>
@@ -652,7 +653,7 @@ document.addEventListener('click', e => {
   if (C && C.prac && (a === 'pok' || a === 'pno')) { const id = C.pool.shift(); if (a === 'pok') C.done++; else { C.miss++; C.pool.splice(Math.min(3, C.pool.length), 0, id); } C.flip = false; render(); const n = C.pool[0] && findW(C.pool[0]); if (n && !S.settings.py) { } return; }
   if (a === 'pstop') { ui.cs = null; render(); return; }
   if (a === 'start') { C.started = true; C.cur = null; render(); }
-  else if (a === 'flip') { const fid = C && (C.prac ? C.pool[0] : C.cur); if (fid && !C.flip) { C.flip = true; render(); const f = findW(fid); if (f) say(f.w.h); } }
+  else if (a === 'flip') { const fid = C && (C.prac ? C.pool[0] : C.cur); if (fid && !C.flip) { C.flip = true; render(); const f = findW(fid); if (f && !window.ASAY) say(f.w.h); } }
   else if (a === 'early') { const x = lrnCards()[0]; if (x) { C.force = x.id; render(); } }
   else if (a === 'playall') { const l = curL(), tx = l.texts[ui.ti || 0]; sayAll(tx.lines); }
   else if (a === 'stopall') { stopSay(); }
@@ -689,7 +690,7 @@ document.addEventListener('change', e => {
 document.addEventListener('click', e => { const t = e.target.closest('#tabs [data-go]'); if (t) { /* xử lý bởi handler chung */ } });
 document.addEventListener('keydown', e => {
   if (ui.view !== 'cards' || !ui.cs || !ui.cs.started || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
-  if (e.key === ' ') { e.preventDefault(); const fid = ui.cs.prac ? ui.cs.pool[0] : ui.cs.cur; if (!ui.cs.flip && fid) { ui.cs.flip = true; render(); const f = findW(fid); if (f) say(f.w.h); } }
+  if (e.key === ' ') { e.preventDefault(); const fid = ui.cs.prac ? ui.cs.pool[0] : ui.cs.cur; if (!ui.cs.flip && fid) { ui.cs.flip = true; render(); const f = findW(fid); if (f && !window.ASAY) say(f.w.h); } }
   else if (ui.cs.prac && ui.cs.flip && (e.key === '1' || e.key === '3')) { const b = document.querySelector(e.key === '1' ? '[data-act="pno"]' : '[data-act="pok"]'); if (b) b.click(); }
   else if (/^[1-4]$/.test(e.key)) grade(+e.key);
 });

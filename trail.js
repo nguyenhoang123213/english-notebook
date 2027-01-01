@@ -26,13 +26,13 @@
      ui.les = { id: chủ đề, i: số bài, null = cả chủ đề }. Chưa chọn thì lấy bài xa nhất đã có từ học. */
   const objOf = x => typeof x === 'string' ? find(x) : x;
   const LES = window.LES = {
-    at: x => { const t = objOf(x), P = t && parts(t); if (!P || P.length < 2) return null; if (ui.les && ui.les.id === t.id) return ui.les.i != null && P[ui.les.i] ? ui.les.i : null; for (let i = P.length - 1; i > 0; i--) if (left(t, P[i]).length < P[i].length) return i; return 0; },
+    at: () => null, /* v139: luyện tập luôn lấy từ của cả chủ đề, không chia theo bài nhỏ. Thẻ từ mới vẫn học theo từng bài. */
     words: x => { const t = objOf(x), i = LES.at(t); return i == null ? listOf(t) : parts(t)[i]; },
     sid: x => { const t = objOf(x), i = LES.at(t); return i == null ? t.id : t.id + '#' + (i + 1); },
     keys: (id, i) => { const t = find(id), ws = t && parts(t)[i]; return (ws || []).map(w => ZH ? cid(t, w) : t.id + '|' + w.w); },
     topic: t => { const i = LES.at(t); return i == null ? t : Object.assign({}, t, { words: parts(t)[i], all: t.words, sid: t.id + '#' + (i + 1) }); },
     set: (id, i) => { ui.les = { id, i }; },
-    bar: (x, none) => { const t = objOf(x), P = t ? parts(t) : []; if (P.length < 2) return ''; const a = LES.at(t), b = (i, s, n) => `<button type="button" data-les="${i == null ? 'all' : i}" data-id="${H(t.id)}" aria-pressed="${!none && a === i}">${s}<small>${n} từ</small></button>`; return `<div class="lesb" role="group" aria-label="Luyện từ của bài nào">${P.map((ws, i) => b(i, 'Bài ' + (i + 1), ws.length)).join('')}${b(null, ZH ? 'Cả buổi' : 'Cả chủ đề', listOf(t).length)}</div>`; }
+    prog: x => { const t = objOf(x), n = listOf(t).length; return { n, k: n - left(t, listOf(t)).length }; }, bar: () => '', bar0: (x, none) => { const t = objOf(x), P = t ? parts(t) : []; if (P.length < 2) return ''; const a = LES.at(t), b = (i, s, n) => `<button type="button" data-les="${i == null ? 'all' : i}" data-id="${H(t.id)}" aria-pressed="${!none && a === i}">${s}<small>${n} từ</small></button>`; return `<div class="lesb" role="group" aria-label="Luyện từ của bài nào">${P.map((ws, i) => b(i, 'Bài ' + (i + 1), ws.length)).join('')}${b(null, ZH ? 'Cả buổi' : 'Cả chủ đề', listOf(t).length)}</div>`; }
   };
   D.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('[data-les]'); if (!b) return; stop(); LES.set(b.dataset.id, b.dataset.les === 'all' ? null : +b.dataset.les);
@@ -69,10 +69,10 @@
     const id = H(t.id), tid = (ZH ? 'data-lid="' : 'data-tid="') + id + '"';
     const go = cur >= 0 ? `<button type="button" class="btn pri big" data-tl="new" data-i="${cur}">▶ Học Bài ${cur + 1} (${L[cur].ws.length - L[cur].k} từ mới)</button>` : '';
     const rv = due ? `<button type="button" class="btn ${go ? '' : 'pri '}big" data-tl="rev">🔁 Ôn ${due} từ</button>` : '';
-    const quick = ZH ? `<button type="button" class="btn sm" data-go="vx" data-vm="mc" ${tid}>✏️ Bài tập</button><button type="button" class="btn sm" data-go="read" ${tid}>📖 Bài đọc</button><button type="button" class="btn sm" data-go="game" ${tid}>🎮 Trò chơi</button>`
-      : `<button type="button" class="btn sm" data-act="openTp" ${tid}>✏️ Bài tập</button><button type="button" class="btn sm" data-tl="read">📖 Bài đọc</button>${all.length > 3 ? '<button type="button" class="btn sm" data-tl="game">🎮 Trò chơi</button>' : ''}`;
+    const quick = ZH ? `<button type="button" class="btn sm" data-go="game" ${tid}>🎯 Luyện tập</button><button type="button" class="btn sm" data-go="read" ${tid}>📖 Bài đọc</button>`
+      : `<button type="button" class="btn sm" data-tl="game">🎯 Luyện tập</button><button type="button" class="btn sm" data-tl="read">📖 Bài đọc</button>`;
     return `<div class="tl"><button type="button" class="btn sm tlb" data-tl="out">← Tất cả ${ZH ? 'các buổi' : 'chủ đề'}</button>
-      <div class="tlh">${TART.svg(t.id)}<div><small class="${ZH ? 'cn' : ''}">${H(kind(t))}</small><h1>${H(name(t))}</h1><p><span>${all.length} từ</span><span>${n} bài</span>${TG.badge(TG.pct(all.map(w => srs(t, w))))}</p></div></div>
+      <div class="tlh">${TART.svg(t.id)}<div><small class="${ZH ? 'cn' : ''}">${H(kind(t))}</small><h1>${H(name(t))}</h1><p><span>${all.length} từ</span><span>${n} bài</span>${window.GK && GK.won && GK.won(t.id) ? '<span>👑 Đã hạ trùm</span>' : ''}${TG.badge(TG.pct(all.map(w => srs(t, w))))}</p></div></div>
       ${fcLine(o)}<div class="tla">${go}${rv}</div><div class="tlq">${quick}<button type="button" class="btn sm" data-tl="sheet">☰ Tất cả chức năng</button></div>${window.ZOO ? ZOO.card(t.id) : ''}
       <div class="tlm" style="height:${hh}px"><svg class="tlr" viewBox="0 0 100 ${hh}" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M0 ${hh * .3}Q30 ${hh * .3 - 70} 60 ${hh * .3}T100 ${hh * .3 - 20}V${hh}H0z"/><path class="h2" d="M0 ${hh * .66}Q40 ${hh * .66 - 80} 70 ${hh * .66}T100 ${hh * .66 - 30}V${hh}H0z"/><path class="r1" d="${d}"/><path class="r2" d="${d}"/></svg>${nodes}
         <div class="tle" style="top:${hh - 62}px">${cur < 0 ? '🎉 Đã học hết ' + all.length + ' từ' : '🏁 Đích: ' + all.length + ' từ'}</div></div></div>`;
@@ -94,7 +94,8 @@
     return `<div class="tl"><button type="button" class="btn sm tlb" data-tl="road">← Con đường bài học</button>
       <div class="tlh sm">${TART.svg(t.id)}<div><small>${H(name(t))}</small><h1>Bài ${i + 1}<em>/${P.length}</em></h1><p><span>${ws.length} từ</span><span>★ Đã học ${kn}/${ws.length}</span></p></div></div>
       <div class="tla">${nw ? `<button type="button" class="btn pri big" data-tl="new" data-i="${i}">▶ Học ${nw} từ mới</button>` : ''}${due ? `<button type="button" class="btn ${nw ? '' : 'pri '}big" data-tl="rev" data-i="${i}">🔁 Ôn ${due} từ</button>` : kn ? `<button type="button" class="btn ${nw ? '' : 'pri '}big" data-tl="prac" data-i="${i}">🔁 Ôn lại ${kn} từ đã học</button>` : ''}</div>
-      <div class="tlq"><button type="button" class="btn sm" data-tl="hide" aria-pressed="${!!ui.tr.hide}">${ui.tr.hide ? '👁 Hiện nghĩa' : '🙈 Che nghĩa'}</button><button type="button" class="btn sm" data-tl="ex" data-i="${i}">✏️ Bài tập Bài ${i + 1}</button><button type="button" class="btn sm" data-tl="play" data-i="${i}">🎮 Trò chơi</button>${window.GK && GK.won ? `<button type="button" class="btn sm" data-gk="open" data-g="boss" data-id="${H(gid(t, i))}">${won(t, i) ? '👑 Đấu lại trùm' : '⚔️ Đấu trùm'}</button>` : ''}${nav(i - 1, '← Bài ' + i)}${nav(i + 1, 'Bài ' + (i + 2) + ' →')}</div>
+      <div class="tlq"><button type="button" class="btn sm" data-tl="hide" aria-pressed="${!!ui.tr.hide}">${ui.tr.hide ? '👁 Hiện nghĩa' : '🙈 Che nghĩa'}</button>${nav(i - 1, '← Bài ' + i)}${nav(i + 1, 'Bài ' + (i + 2) + ' →')}</div>
+      ${P.length > 1 && left(t, listOf(t)).length ? `<p class="tlz">Học hết ${P.length} bài rồi luyện tập một thể cho cả ${ZH ? 'buổi' : 'chủ đề'}.</p>` : `<button type="button" class="btn pri big tlz" data-tl="play">🎯 Luyện tập cả ${ZH ? 'buổi' : 'chủ đề'}</button>`}
       <div class="tll${ui.tr.hide ? ' cov' : ''}">${ws.map(w => wordCard(t, w)).join('')}</div></div>`;
   }
   const HOME = ZH ? 'cards' : 'home';
@@ -120,8 +121,10 @@
     if (ui.cs) ui.cs.tl = tl; else if (ui.pr) ui.pr.tl = tl;
   }
   const sess = () => ui.view === 'cards' && ((ui.cs && ui.cs.tl) || (ui.pr && ui.pr.tl)) || null;
+  /* v139: học xong một bài thì sang bài kế; hết từ mới của chủ đề thì mời luyện tập một thể */
+  const after = s => { const t = find(s.id); if (!t) return ''; const P = parts(t); let j = -1; for (let k = 1; k <= P.length; k++) { const x = ((s.i == null ? -1 : s.i) + k) % P.length; if (left(t, P[x]).length) { j = x; break; } } return j < 0 ? `<button type="button" class="btn pri" data-tl="play">🎯 Luyện tập cả ${ZH ? 'buổi' : 'chủ đề'}</button>` : j === s.i ? '' : `<button type="button" class="btn pri" data-tl="les" data-i="${j}">▶ Sang Bài ${j + 1}</button>`; };
   /* học xong thì có thêm nút quay về bài vừa học */
-  const base = VIEWS.cards; VIEWS.cards = function () { const h = base.apply(this, arguments), s = sess(); return s && /🎉|🌟/.test(h) ? h + `<div class="row" style="justify-content:center;margin-top:14px">${s.i == null ? '' : `<button type="button" class="btn pri" data-tl="ex" data-i="${s.i}">✏️ Làm bài tập Bài ${s.i + 1}</button>`}<button type="button" class="btn" data-tl="ret">🗺️ ${s.i == null ? 'Về con đường bài học' : 'Về Bài ' + (s.i + 1)}</button></div>` : h; };
+  const base = VIEWS.cards; VIEWS.cards = function () { const h = base.apply(this, arguments), s = sess(); return s && /🎉|🌟/.test(h) ? h + `<div class="row" style="justify-content:center;margin-top:14px">${after(s)}<button type="button" class="btn" data-tl="ret">🗺️ ${s.i == null ? 'Về con đường bài học' : 'Về Bài ' + (s.i + 1)}</button></div>` : h; };
 
   D.addEventListener('click', e => {
     const x = e.target.closest && e.target.closest('[data-act="endSess"],[data-act="pstop"],[data-fc="stop"]'), s = x && x.textContent.trim() === 'Dừng' && sess();
@@ -134,9 +137,9 @@
     if (a === 'les') show(id, i); else if (a === 'road') { show(id, null); near(); }
     else if (a === 'out') { stop(); ui.view = HOME; if (ZH) ui.cs = null; render(); window.scrollTo(0, 0); }
     else if (a === 'new' || a === 'rev' || a === 'prac') study(a, i);
-    else if (a === 'ex' || a === 'play') { /* bài tập, trò chơi chỉ gồm từ của bài này */
-      stop(); LES.set(id, i); if (ZH) { [ui.vo, ui.mo, ui.lo, ui.wo].forEach(o => { if (o) o.scope = 'cur'; }); ui.cs = null; ui.mt = ui.ln = null; ui.lid = id; ui.vm = 'mc'; ui.view = a === 'ex' ? 'vx' : 'game'; render(); }
-      else { ui.cs = ui.pr = null; ACT.openTp({ dataset: { tid: id } }); ui.tp.sec = a === 'ex' ? 'mem' : 'game'; render(); }
+    else if (a === 'ex' || a === 'play') { /* v139: mở trang Luyện tập của cả chủ đề */
+      stop(); if (ZH) { [ui.vo, ui.mo, ui.lo, ui.wo].forEach(o => { if (o) o.scope = 'cur'; }); ui.cs = null; ui.mt = ui.ln = null; ui.lid = id; ui.vm = 'mc'; ui.view = 'game'; render(); }
+      else { ui.cs = ui.pr = null; ACT.openTp({ dataset: { tid: id } }); ui.tp.sec = 'game'; render(); }
       window.scrollTo(0, 0);
     }
     else if (a === 'sheet') TG.open(id);
@@ -160,7 +163,7 @@ html[data-season=winter] .tlm{--a1:#cde6fa;--a2:#e4f1f6;--a3:#fdf1dc;--gd:#fff}:
 .tlp{margin-top:5px;padding:4px 16px;border-radius:99px;background:#fff0c9;color:#5e4300;font-weight:800;font-size:15px}.tln.ok .tlp{background:#cdeec0;color:#1d5a26}.tln.on{border:5px solid var(--btn)}.tln.ok{border-color:#58b25a}.tlc{position:absolute;left:8px;top:6px;font-size:25px;line-height:1.2;font-style:normal}.tli{position:absolute;right:9px;top:9px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 var(--serif);background:var(--pri-soft);color:var(--text)}.tln.on .tli{background:var(--btn);color:#fff}.tln.ok .tli{background:#2f8a45;color:#fff}
 .tld{position:absolute;transform:translate(-50%,-50%);width:min(36%,150px);z-index:1;pointer-events:none;text-align:center}.tld svg,.tld img{display:block;width:100%}.tld .gr{fill:var(--gd)}.tld .sn{display:none}html[data-season=winter] .tld .sn{display:inline}html[data-season=winter] .tld .fl{display:none}.tld.me img{width:82%;margin:10px auto 0}.tld.me span{display:inline-block;position:relative;background:var(--card);color:var(--text);border-radius:16px;padding:8px 12px;font-weight:800;font-size:14px;line-height:1.3}.tld.me span:after{content:"";position:absolute;left:50%;bottom:-6px;width:14px;height:14px;background:inherit;transform:translateX(-50%) rotate(45deg)}
 .tle{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:2;background:var(--card);color:var(--text);border-radius:99px;padding:12px 22px;font:800 17px/1.2 var(--serif);white-space:nowrap;box-shadow:0 5px 0 rgba(20,60,100,.16)}
-.tll{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:13px;align-items:start}.tlw{position:relative;overflow:hidden;background:var(--card);border-radius:24px;padding:15px 16px 14px 24px;box-shadow:0 4px 0 var(--edge)}.tlw:before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:#9db4c9}.tlw.l:before{background:#f0a02e}.tlw.d:before{background:#f26d61}.tlw.k:before{background:#3fae5a}
+p.tlz{margin:-4px 2px 16px;color:var(--muted);font-size:15.5px}.btn.tlz{width:100%;justify-content:center;margin:0 0 16px}.tll{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:13px;align-items:start}.tlw{position:relative;overflow:hidden;background:var(--card);border-radius:24px;padding:15px 16px 14px 24px;box-shadow:0 4px 0 var(--edge)}.tlw:before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:#9db4c9}.tlw.l:before{background:#f0a02e}.tlw.d:before{background:#f26d61}.tlw.k:before{background:#3fae5a}
 .tl1{display:flex;align-items:flex-start;gap:10px}.tl1>div{flex:1;min-width:0}.tl1 .ico{flex:none}.tlt{display:block;font:800 23px/1.2 var(--serif);overflow-wrap:anywhere}.tl .tlt.cn{font-family:var(--kai,'KaiTi','STKaiti',serif);font-weight:400;font-size:36px}.tls{display:block;color:var(--muted);font-size:16px;margin-top:2px}.tlg{margin:9px 0 0;font-size:17.5px;line-height:1.4}.tlg i{font-size:14px;color:var(--muted);font-weight:600;font-style:normal}
 .tlv{display:none;width:100%;min-height:46px;margin-top:9px;border:2px dashed var(--line);border-radius:14px;background:var(--surface2);color:var(--muted);font:700 15px/1.2 var(--font);cursor:pointer}.cov .tlw:not(.rev) .tlv{display:block}.cov .tlw:not(.rev) :is(.tlg,details){display:none}
 .tl2{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 12px;margin-top:10px}.tlk{border-radius:99px;padding:5px 11px;font-weight:800;font-size:13px;line-height:1.2;background:#e3ebf3;color:#34495e}.tlk.l{background:#ffe9ae;color:#6e4a00}.tlk.d{background:#ffd9cf;color:#8f2f14}.tlk.k{background:#cdeec0;color:#1d5a26}.tl2 details{flex:1;min-width:0}.tl2 details[open]{flex-basis:100%}.tl2 summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--pri);padding:3px 0}.tlx{border-top:1px solid var(--line);padding:9px 0 5px}.tlx p{margin:0;font-size:16.5px;line-height:1.45}.tlx p.cn{font-size:21px}.tlx small{display:block;font-size:14.5px;color:var(--muted);line-height:1.45}.tlc{font-size:15px;line-height:1.5;margin:8px 0 0}

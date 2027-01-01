@@ -20,8 +20,8 @@
   const SECS = [
     { id: 'cards', g: 'Từ vựng', ic: '🃏', t: 'Flashcards' },
     { id: 'read', ic: '📖', t: 'Bài đọc dùng đủ từ' },
-    { id: 'game', gk: 1, g: 'Trò chơi', ic: '🎮', t: '9 trò chơi nhớ từ' },
-    { id: 'mem', vb: 1, g: 'Luyện tập', ic: '🧠', t: 'Trắc nghiệm nhớ từ' },
+    { id: 'game', gk: 1, g: 'Luyện tập', ic: '🎯', t: 'Tất cả bài tập và trò chơi' }, /* v139: gộp trò chơi và bài tập thành một mục */
+    { id: 'mem', vb: 1, ic: '🧠', t: 'Trắc nghiệm nhớ từ' },
     { id: 'build', vb: 1, ic: '🧩', t: 'Đặt câu (ghép ô từ)' },
     { id: 'part', vb: 1, on: /^pv-/, ic: '🎯', t: 'Chọn tiểu từ đúng' },
     { id: 'fill', vb: 1, on: /^(?!pv-|co-)/, ic: '📝', t: 'Điền từ vào câu' },
@@ -53,7 +53,7 @@
   function body(t, s) {
     const P = ui.tp;
     if (s.id === 'read') return window.READ ? READ.html(t.id) : '';
-    if (s.gk) return window.GK ? GK.hub(t.sid || t.id) : '';
+    if (s.gk) return window.GK ? GK.hub(t.id, GRPS.map(g => [g[0], secsOf(t).filter(x => g[1].includes(x.id)).map(x => [`data-act="tpSec" data-s="${x.id}"`, x.ic, tn(t, x), x.vb ? vbN(t, x.id).replace(/<[^>]+>/g, '').trim() : ''])])) : '';
     if (s.vb && window.VB) return VB.body(t, s.id);
     if (s.id === 'cards') { const q = (typeof cardQueue === 'function') ? cardQueue(t.id) : null, due = q ? q.due.length : 0; const left = learnedOf(t).n - learnedOf(t).k; return `<h2 style="margin-top:0">🃏 Flashcards: ${esc(t.name)}</h2><div class="row">${left ? `<button class="btn pri big" data-act="newW" data-tid="${t.id}">Học từ mới (còn ${left})</button>` : '<p>✓ Đã học hết từ mới.</p>'}${due ? `<button class="btn big" data-fc="rev" data-tid="${t.id}">🔁 Ôn ${due} từ</button>` : learnedOf(t).k ? `<button class="btn big" data-fc="prac" data-tid="${t.id}">🔁 Ôn lại ${learnedOf(t).k} từ đã học</button>` : ''}</div>${!due && learnedOf(t).k ? '<p class="small muted">Hôm nay đã ôn hết. Ôn lại bao nhiêu lần cũng được, không ảnh hưởng lịch ôn.</p>' : ''}`; }
     if (s.id === 'match') {
@@ -84,11 +84,11 @@
     return `<h2 style="margin-top:0">${s.ic} ${tn(t, s)}</h2><p>${s.d}</p>${head(t)}<div class="row">${sel('n', P.n || 20, nOpt, 'Số từ')}<label class="small"><input type="checkbox" data-tpsel="weak" ${P.weak !== false ? 'checked' : ''}> Ưu tiên từ chưa luyện / hay sai</label><button class="btn pri big" data-act="tpStart" ${t.words.length ? '' : 'disabled'}>▶ Bắt đầu</button></div>`;
   }
   const tn = (t, x) => t.sid ? x.t.replace('cả chủ đề', 'nhiều dạng') : x.t;
-  const vbN = (t, k) => { const x = VB.stat(t, k); return ' <small style="display:inline;font-weight:600;color:var(--muted)">' + x.d + '/' + x.n + (t.sid ? ' lượt' : ' bài') + '</small>'; };
-  const secsOf = t => SECS.filter(x => (!x.co || /^co-/.test(t.id)) && (!x.vb || window.VB) && (!x.gk || window.GK && t.words.length > 3) && (!x.on || x.on.test(t.id)));
+  const vbN = (t, k) => { const x = VB.stat(t, k); return ' <small style="display:inline;font-weight:600;color:var(--muted)">' + x.d + '/' + x.n + ' lượt' + '</small>'; };
+  const secsOf = t => SECS.filter(x => (!x.co || /^co-/.test(t.id)) && (!x.vb || window.VB) && (!x.gk || window.GK) && (!x.on || x.on.test(t.id)));
   /* điện thoại: thanh mục nằm ngang bị khuất, nên bày sẵn mọi bài tập dưới phần Flashcards */
-  const GRPS = [['Nhớ nghĩa', ['mem', 'quiz', 'match']], ['Dùng từ trong câu', ['build', 'part', 'fill', 'collo', 'write', 'cloze']], ['Nghe', ['listen']], ['Đọc và chơi', ['read', 'game', 'speed']], ['AI', ['ai', 'story']]]; /* v131 */
-  const allSecs = t => `<div class="tp-all"><h3>Bài tập của chủ đề này</h3>${window.LES ? LES.bar(T0()) : ''}${GRPS.map(g => { const L = secsOf(t).filter(x => g[1].includes(x.id)); return L.length ? `<h4>${g[0]}</h4>` + L.map(x => `<button type="button" data-act="tpSec" data-s="${x.id}"><span>${x.ic}</span><b>${tn(t, x)}</b>${x.vb ? vbN(t, x.id) : ''}</button>`).join('') : ''; }).join('')}</div>`;
+  const GRPS = [['Nhớ nghĩa', ['mem', 'quiz', 'match']], ['Dùng từ trong câu', ['build', 'part', 'fill', 'collo', 'write', 'cloze']], ['Nghe', ['listen']], ['Tốc độ', ['speed']], ['AI', ['ai', 'story']]]; /* v131 */
+  const allSecs = t => `<div class="tp-all">${[['game', '🎯', 'Luyện tập: bài tập và trò chơi'], ['read', '📖', 'Bài đọc dùng đủ từ']].map(x => `<button type="button" data-act="tpSec" data-s="${x[0]}"><span>${x[1]}</span><b>${x[2]}</b></button>`).join('')}</div>`;
   VIEWS.tp = () => {
     const t = T(), t0 = T0(), P = ui.tp; if (!t) { ui.view = 'home'; return VIEWS.home(); }
     const cur = SECS.find(x => x.id === ui.tp.sec) || SECS[0]; let lastG = '';
