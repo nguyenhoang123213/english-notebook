@@ -44,7 +44,7 @@
     [/^band-/, '🎧', 'Bài nghe theo trình độ', 'Mỗi ô là một đoạn để nghe và nhại lại, không có thẻ từ'],
     [/./, '📚', 'Chủ đề của bạn', 'Các chủ đề bạn tự nhập']
   ];
-  var ICO = { 'rd-arch': '🏛️', 'rd-med': '🩺', 'rd-nat': '⛰️', 'rd-verb': '⚙️', 'rd-adj': '🎨', 'rd-bio-animal': '🐾', 'rd-bio-plant': '🌱', 'rd-bio-env': '🌍', 'rd-bio-acad': '🧠', 'rd-space': '🚀' };
+  var ICO = { 'rd-arch': '🏛️', 'rd-med': '🩺', 'rd-nat': '⛰️', 'rd-verb': '⚙️', 'rd-adj': '🎨', 'rd-bio-animal': '🐾', 'rd-bio-plant': '🌱', 'rd-bio-env': '🌍', 'rd-bio-acad': '🧠', 'rd-space': '🚀', 'rd-home': '🏠' };
   TG.en = function (t) {
     var g = TG.VG.find(function (x) { return x[0].test(String(t.id || '-')); }), n = t.words.length, due = n && window.fcDue ? fcDue(t.id) : 0;
     var nm = String(t.name || '').replace(/^(Collocation|Cụm động từ) · /, '').replace(/^🎧\s*/, '');

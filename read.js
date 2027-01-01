@@ -39,6 +39,7 @@
     'co-big-great-large': ['The Biggest Loaf in the World', 'Ổ bánh mì to nhất thế giới', 3168, 'Collocation · Big, Great & Large'],
     'co-strong-deep-all-of': ['Night Line', 'Đường dây ban đêm', 3560, 'Collocation · Strong, Deep, All & Of'],
     'lk-linking': ['The Man Who Mended Letters', 'Người sửa thư', 2862, 'Từ liên kết câu'],
+    'rd-home': ['The House That Waited for Rain', 'Ngôi nhà đợi mưa', 3179, 'Nhà cửa, kiến trúc & thiết kế'],
     'hsk2-b3': ['我们的新家', 'Ngôi nhà mới của chúng mình', 1426, 'Buổi 3'],
     'hsk2-b4': ['最好的礼物', 'Món quà đẹp nhất', 1967, 'Buổi 4'],
     'hsk2-b5': ['明天还来', 'Mai lại đến', 1630, 'Buổi 5'],
@@ -86,12 +87,12 @@
   };
   function load(id) {
     if (DATA[id] || DATA['_' + id]) return; DATA['_' + id] = 1; ERR[id] = 0; loadDict();
-    fetch('reads/' + id + '.txt?v=' + (READ.V || 120)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { DATA[id] = READ.parse(t); }).catch(function () { ERR[id] = 1; }).then(function () { DATA['_' + id] = 0; if (D.querySelector('.rd-wait')) render(); });
+    fetch('reads/' + id + '.txt?v=' + (READ.V || 141)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (t) { DATA[id] = READ.parse(t); }).catch(function () { ERR[id] = 1; }).then(function () { DATA['_' + id] = 0; if (D.querySelector('.rd-wait')) render(); });
   }
   /* từ điển nhỏ Anh – Việt đi kèm (reads/en-vi.txt), dùng chung cho mọi bài: từ=nghĩa, cách nhau bằng dấu ; ngay trước từ kế tiếp */
   var EV = {};
   READ.dict = function (t) { var o = {}; t.trim().split(/;(?=[a-z][a-z' -]*=)/).forEach(function (x) { var i = x.indexOf('='); if (i > 0) o[x.slice(0, i)] = x.slice(i + 1); }); return o; };
-  function loadDict() { if (ZH || EV._) return; EV = { _: 1 }; fetch('reads/en-vi.txt?v=' + (READ.V || 120)).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { EV = READ.dict(t); EV._ = 1; }).catch(function () { EV = {}; }); }
+  function loadDict() { if (ZH || EV._) return; EV = { _: 1 }; fetch('reads/en-vi.txt?v=' + (READ.V || 141)).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (t) { EV = READ.dict(t); EV._ = 1; }).catch(function () { EV = {}; }); }
   var plain = function (s) { return s.replace(/\{([^}|]+)(\|[^}]+)?\}/g, '$1'); };
 
   /* ---------- vẽ ---------- */

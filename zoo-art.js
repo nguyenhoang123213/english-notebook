@@ -1,5 +1,5 @@
 'use strict';
-/* zoo-art.js (v130): 36 linh vật tự vẽ, mỗi chủ đề từ vựng (Anh) và mỗi buổi (Trung) một con khác nhau.
+/* zoo-art.js (v130): 39 linh vật tự vẽ, mỗi chủ đề từ vựng (Anh) và mỗi buổi (Trung) một con khác nhau.
    ZART.svg(id) trả về hình 120x120 cùng kiểu với cáo và gấu trúc. Chủ đề mới chưa có con riêng thì dùng "thú lạ" đổi màu theo tên.
    Thêm chủ đề: thêm một dòng vào Z (loài, tên riêng, tên chủ đề, hàm vẽ). Nạp TRƯỚC zoo.js. */
 (function () {
@@ -74,6 +74,7 @@
     kangaroo: () => mk({ b: '#c98a58', l: '#f5dcbd', d: '#99623a', i: '#f3bcae', ear: 'long', rx: 31, ry: 28, back: P('M80 98q22 2 30 16-22 6-38-4z', '#b57747'), bp: P('M44 94h32q0 16-16 17-16-1-16-17z', '#e7bd91', 'stroke="#99623a" stroke-width="2"') + C(60, 92, 7, '#c98a58') + two(E(56, 84, 2.4, 6, '#c98a58') + C(57.500, 91, 1.2, K)) }),
     raccoon: () => mk({ b: '#8f98a3', l: '#f3f5f7', d: '#4a525c', i: '#f3f5f7', ear: 'point', back: L('M84 104q26 4 24-22', '#8f98a3', 12) + L('M104 100l6 4M107 88l7 1', '#4a525c', 5), pat: two(P('M26 44q14-8 28 6-2 14-16 14-12-4-12-20z', '#4a525c')) + E(60, 36, 5, 10, '#f3f5f7'), muz: E(60, 68, 17, 12, '#f3f5f7') + two(C(43, 52, 7.4, W)) }),
     penguin: () => mk({ b: '#2f3a50', l: '#fff', d: '#f0a63a', ear: 'none', back: two(E(29, 92, 8, 19, '#243044', 'transform="rotate(20 29 92)"')), pat: two(E(45, 54, 15, 18, W)) + E(60, 66, 20, 14, W), muz: '', nose: beak('#f0a63a', 8), mouth: '', bp: P('M34 78q26 13 52 0l1 9q-27 13-54 0z', '#d8443c') + P('M70 86l12-3 5 20-11 3z', '#d8443c') + L('M79 99l2 6M84 98l2 6', '#fff3df', 2) }),
+    snail: () => mk({ b: '#f2c48d', l: '#fff0d9', d: '#d99a5b', ear: 'none', rx: 32, ry: 27, ey: 54, ex: 15, body: E(64, 107, 46, 10, '#d99a5b') + C(86, 78, 31, '#b5673f') + C(86, 78, 23, '#d98a57') + C(86, 78, 15, '#b5673f') + C(86, 78, 7.5, '#f0b27c') + E(52, 92, 20, 18, '#f2c48d') + E(50, 97, 11, 12, '#fff0d9'), top: two(L('M46 30Q42 14 36 8', '#d99a5b', 4.500) + C(35, 7, 5.500, '#f58f78')), nose: '' }),
     caterpillar: () => mk({ b: '#8fce4f', l: '#eef9cf', d: '#5f9f35', ear: 'none', top: two(L('M46 24Q42 8 30 6', '#5f9f35', 4) + C(29, 6, 5.5, '#f2a03d')), muz: '', nose: '', mouth: L('M50 66q10 9 20 0', '#3f6f22', 3), body: C(106, 92, 11, '#5f9f35') + C(92, 98, 14, '#a6dc68') + C(76, 101, 16, '#6fb53c') + C(56, 99, 19, '#a6dc68') + [46, 60, 74, 90, 105].map((x, i) => E(x, i === 4 ? 104 : 116, 5, 3.6, '#e27a3a')).join(''), pat: spots('#b9e583', [[60, 29, 4.5], [45, 34, 3.2], [75, 34, 3.2]]) }),
     tiger: () => mk({ b: '#f59a3c', l: '#fff3df', d: '#c96f1c', i: '#fff3df', ear: 'round', pat: strip('#3a2d23') + two(E(43, 40, 6, 3.4, '#fff3df')), n: '#e2607a', back: L('M84 104q26 2 24-24', '#f59a3c', 9) + L('M102 100l7 3M106 89l7 0', '#3a2d23', 5) })
   };
@@ -84,6 +85,7 @@
     'rd-verb': ['Hải ly', 'Chăm Chỉ', 'Động từ học thuật', 'beaver'], 'rd-adj': ['Vẹt đỏ', 'Sặc Sỡ', 'Tính từ, trạng từ', 'parrot'], 'rd-bio-animal': ['Sư tử', 'Gầm Gừ', 'Động vật', 'lion'],
     'rd-bio-plant': ['Thỏ', 'Cà Rốt', 'Thực vật, rau quả', 'rabbit'], 'rd-bio-env': ['Trâu', 'Cày Bừa', 'Nông nghiệp, môi trường', 'buffalo'], 'rd-bio-acad': ['Cú mèo', 'Giáo Sư', 'Từ học thuật', 'owl'],
     'rd-space': ['Rồng', 'Sao Băng', 'Vũ trụ, không gian', 'dragon'], 'pv-in-out': ['Chuột chũi', 'Ra Vào', 'Cụm động từ In & Out', 'mole'], 'pv-on-off': ['Mèo đen', 'Bật Tắt', 'Cụm động từ On & Off', 'cat'],
+    'rd-home': ['Ốc sên', 'Cõng Nhà', 'Nhà cửa, kiến trúc', 'snail'],
     'lk-linking': ['Sâu xanh', 'Nối Đuôi', 'Từ liên kết câu', 'caterpillar'],
     'pv-up-down': ['Sóc', 'Nhảy Nhót', 'Cụm động từ Up & Down', 'squirrel'], 'pv-away-back': ['Bồ câu', 'Đưa Thư', 'Cụm động từ Away & Back', 'pigeon'], 'pv-common': ['Vịt vàng', 'Cạp Cạp', 'Cụm động từ thông dụng', 'duck'],
     'co-have-take': ['Gấu nâu', 'Mật Ong', 'Collocation have, take', 'bear'], 'co-make': ['Ong', 'Vo Ve', 'Collocation make', 'bee'], 'co-do-get': ['Khỉ', 'Chuối', 'Collocation do, get', 'monkey'],

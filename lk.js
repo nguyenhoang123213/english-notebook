@@ -11,7 +11,15 @@
     ['but', 'although', 'however', 'despite', 'while', 'on the other hand', 'even though', 'in spite of', 'in contrast', 'nevertheless', 'whereas', 'nonetheless', 'on the contrary', 'unlike', 'yet', 'though', 'on the one hand', 'anyway', 'even if'],
     ['for example', 'such as', 'for instance', 'in other words', 'namely', 'e.g.', 'that is to say', 'in particular', 'i.e.'],
     ['if', 'unless', 'otherwise', 'as long as', 'provided that', 'in case', 'even if'],
-    ['or', 'instead', 'instead of', 'alternatively']
+    ['or', 'instead', 'instead of', 'alternatively'],
+    /* v141: chủ đề Nhà cửa, kiến trúc (rd-home): các từ gần nghĩa dễ thay cho nhau trong câu */
+    ['flat', 'cottage', 'dwelling'], ['storey', 'level'], ['interior', 'internal'], ['exterior', 'external'],
+    ['construct', 'reconstruct', 'renovate', 'develop', 'engineer', 'maintain'], ['invent', 'devise', 'innovate', 'engineer', 'construct'],
+    ['brick', 'stone', 'concrete', 'steel', 'timber', 'marble', 'granite', 'limestone', 'slate'],
+    ['apparent', 'stark', 'striking', 'prominent'], ['towering', 'high-rise'], ['spacious', 'airy', 'cosy'], ['haul', 'hoist'],
+    ['gadget', 'appliance', 'contraption', 'monitor'], ['fundamental', 'overriding'], ['depict', 'represent', 'reflect', 'feature'],
+    ['crisis', 'turmoil'], ['ideal', 'idyllic', 'utopian', 'rosy'], ['state-of-the-art', 'futuristic'], ['innovation', 'automation'],
+    ['feminine', 'masculine'], ['femininity', 'masculinity'], ['emphasize', 'exhort'], ['obsession', 'fascination'], ['incorporate', 'feature'], ['drain', 'hose', 'shaft']
   ], M = {};
   G.forEach((a, i) => a.forEach(w => (M[w] = M[w] || []).push(i)));
   const of = w => M[String(w || '').toLowerCase().trim()] || null;
